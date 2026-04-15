@@ -8,7 +8,7 @@ import { ComponentProps, useRef } from 'react';
 import { cn } from '@/utils';
 
 const SEARCH_VARIANTS = cva(
-  'flex items-center gap-2 rounded-lg border transition-colors focus-within:ring-2 focus-within:ring-primary/50',
+  'flex items-center gap-2 rounded-lg border border-[#C6C6C6] bg-white transition-all focus-within:border-primary focus-within:shadow-[0px_0px_0px_4px_rgba(97,58,245,0.50)] dark:border-neutral-700 dark:bg-neutral-900',
   {
     variants: {
       size: {
@@ -37,7 +37,7 @@ function Search({ className, size, onClear, containerClassName, value, ...props 
     <div
       className={cn(
         SEARCH_VARIANTS({ size, className: containerClassName }),
-        'bg-neutral-0 border-neutral-200 dark:border-neutral-700 dark:bg-neutral-900',
+        '',
       )}
       onClick={() => inputRef.current?.focus()}
     >
