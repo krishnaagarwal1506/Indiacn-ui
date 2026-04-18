@@ -1,12 +1,12 @@
 'use client';
 
-import { ArrowRight, Code2, Copy, Github, Layers, Palette, Sparkles } from 'lucide-react';
+import { ArrowRight, Code2, Github, Layers, Palette, Sparkles } from 'lucide-react';
 import Link from 'next/link';
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Body1, Body2, Display6, Headline2, Headline5, Label1 } from '@/components/ui/typography';
+import { Body1, Body2, Headline2, Headline5, Label1 } from '@/components/ui/typography';
 import { GITHUB_URL } from '@/constants';
 import { cn } from '@/utils';
 
@@ -37,70 +37,6 @@ const COMPONENTS = [
   'Typography',
 ];
 
-/** Decorative background grid. */
-function AnimatedGrid() {
-  return (
-    <div className='pointer-events-none absolute inset-0 overflow-hidden'>
-      <div className='absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,transparent_20%,var(--color-neutral))]'>
-        <div className='absolute inset-0 bg-[linear-gradient(var(--color-primary)_1px,transparent_1px),linear-gradient(to_right,var(--color-primary)_1px,transparent_1px)] bg-[size:60px_60px] opacity-[0.03] dark:opacity-[0.06]' />
-      </div>
-    </div>
-  );
-}
-
-/** Decorative floating label shown on desktop. */
-function FloatingComponent({
-  name,
-  delay,
-  className,
-}: {
-  name: string;
-  delay: number;
-  className?: string;
-}) {
-  return (
-    <div
-      className={cn(
-        'bg-neutral-0/80 absolute rounded-lg border border-neutral-200/60 px-3 py-1.5 text-xs font-medium text-neutral-500 shadow-sm backdrop-blur-sm dark:border-neutral-700/60 dark:bg-neutral-900/80 dark:text-neutral-400',
-        className,
-      )}
-      style={{
-        animation: `float ${3 + delay * 0.5}s ease-in-out infinite`,
-        animationDelay: `${delay * 0.3}s`,
-      }}
-    >
-      {name}
-    </div>
-  );
-}
-
-/** Copyable CLI command display. */
-function CopyCommand() {
-  const [copied, setCopied] = useState(false);
-  const command = 'npx indiacn-ui init';
-
-  const handleCopy = useCallback(() => {
-    void navigator.clipboard.writeText(command);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  }, [command]);
-
-  return (
-    <button
-      onClick={handleCopy}
-      className='group flex items-center gap-3 rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-2.5 font-mono text-sm transition-colors hover:border-neutral-300 hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800 dark:hover:border-neutral-600 dark:hover:bg-neutral-700'
-    >
-      <Body2 className='text-neutral-500'>$</Body2>
-      <Body2 className='text-neutral-700 dark:text-neutral-300'>{command}</Body2>
-      {copied ? (
-        <Label1 className='text-success text-xs'>Copied!</Label1>
-      ) : (
-        <Copy className='size-3.5 text-neutral-400 transition-colors group-hover:text-neutral-600 dark:group-hover:text-neutral-300' />
-      )}
-    </button>
-  );
-}
-
 /** Homepage for IndiaCN UI. */
 export default function Home() {
   const [mounted, setMounted] = useState(false);
@@ -109,72 +45,59 @@ export default function Home() {
   }, []);
 
   return (
-    <div className='relative min-h-screen overflow-hidden'>
-      <AnimatedGrid />
-
-      {mounted && (
-        <div className='pointer-events-none absolute inset-0 hidden lg:block'>
-          <FloatingComponent name='Button' delay={0} className='top-[18%] left-[8%]' />
-          <FloatingComponent name='Card' delay={1} className='top-[22%] right-[12%]' />
-          <FloatingComponent name='Modal' delay={2} className='top-[55%] left-[5%]' />
-          <FloatingComponent name='Tabs' delay={3} className='top-[48%] right-[8%]' />
-          <FloatingComponent name='Accordion' delay={4} className='top-[75%] left-[15%]' />
-          <FloatingComponent name='Toast' delay={5} className='top-[72%] right-[15%]' />
-        </div>
-      )}
-
+    <div className='relative min-h-screen'>
       {/* Hero */}
-      <section className='relative flex min-h-[85vh] flex-col items-center justify-center px-6 text-center'>
+      <section className='relative flex min-h-[80vh] flex-col items-center justify-center px-6 pt-16 text-center'>
+        {/* Subtle grid bg */}
+        <div className='pointer-events-none absolute inset-0 overflow-hidden'>
+          <div className='absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,transparent_20%,var(--color-neutral-0))]'>
+            <div className='absolute inset-0 bg-[linear-gradient(var(--color-primary-200)_1px,transparent_1px),linear-gradient(to_right,var(--color-primary-200)_1px,transparent_1px)] bg-[size:60px_60px] opacity-[0.15] dark:opacity-[0.06]' />
+          </div>
+        </div>
+
         <div
           className={cn(
-            'mx-auto max-w-4xl transition-all duration-700',
+            'relative mx-auto max-w-3xl transition-all duration-700',
             mounted ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0',
           )}
         >
-          <Badge variant='tonal' theme='primary' shape='pill' size='lg' className='mb-6'>
-            <Sparkles className='mr-1 size-3.5' />
+          <Badge variant='tonal' theme='primary' shape='pill' size='lg' className='mb-8'>
+            <Sparkles className='mr-1.5 size-3.5' />
             Open Source Design System for India
           </Badge>
 
-          <Display6 className='mb-6 text-5xl leading-[1.1] tracking-tight text-neutral-900 sm:text-6xl lg:text-7xl dark:text-neutral-100'>
-            Beautiful components
-            <br />
-            for{' '}
-            <Display6 className='from-primary to-primary-400 inline bg-linear-to-r bg-clip-text text-transparent'>
+          <h1 className='mb-6 text-4xl leading-[1.15] font-bold tracking-tight text-neutral-900 sm:text-5xl lg:text-6xl dark:text-neutral-100'>
+            Beautiful components for{' '}
+            <span className='from-primary to-primary-400 bg-linear-to-r bg-clip-text text-transparent'>
               Indian Digital
-            </Display6>{' '}
+            </span>{' '}
             Services
-          </Display6>
+          </h1>
 
-          <Body1 className='mx-auto mb-10 max-w-2xl text-lg text-neutral-500 sm:text-xl dark:text-neutral-400'>
-            Copy-paste ready React components built with Tailwind CSS and Radix UI. Based on the
-            UX4G 2.0 Design System for government and public-service applications.
+          <Body1 className='mx-auto mb-10 max-w-2xl text-lg text-neutral-600 dark:text-neutral-400'>
+            Copy-paste ready React components built with Tailwind CSS and Radix UI.
+            <br className='hidden sm:block' /> Based on the UX4G 2.0 Design System for government
+            and public-service applications.
           </Body1>
 
-          <div className='flex flex-col items-center gap-4 sm:flex-row sm:justify-center'>
+          <div className='flex flex-wrap items-center justify-center gap-4'>
             <Link href='/docs'>
-              <Button size='lg'>
+              <Button size='lg' suffixIcon={<ArrowRight className='size-4' />}>
                 Get Started
-                <ArrowRight className='ml-1 size-4' />
               </Button>
             </Link>
             <a href={GITHUB_URL} target='_blank' rel='noopener noreferrer'>
-              <Button size='lg' variant='outlined'>
-                <Github className='mr-1 size-4' />
+              <Button size='lg' variant='outlined' prefixIcon={<Github className='size-4' />}>
                 GitHub
               </Button>
             </a>
-          </div>
-
-          <div className='mt-8'>
-            <CopyCommand />
           </div>
         </div>
       </section>
 
       {/* Component ticker */}
-      <section className='relative overflow-hidden border-y border-neutral-200 bg-neutral-50/50 py-6 dark:border-neutral-800 dark:bg-neutral-900/50'>
-        <div className='flex animate-[scroll_30s_linear_infinite] gap-6 whitespace-nowrap'>
+      <section className='relative overflow-hidden border-y border-neutral-200 bg-neutral-50/50 py-5 dark:border-neutral-800 dark:bg-neutral-900/50'>
+        <div className='flex animate-[scroll_30s_linear_infinite] gap-4 whitespace-nowrap'>
           {[...COMPONENTS, ...COMPONENTS].map((name, i) => (
             <Label1
               key={`${name}-${i}`}
@@ -259,9 +182,8 @@ export default function Home() {
           Browse the docs, pick a component, and paste it into your project.
         </Body1>
         <Link href='/docs'>
-          <Button size='lg'>
+          <Button size='lg' suffixIcon={<ArrowRight className='size-4' />}>
             Browse Components
-            <ArrowRight className='ml-1 size-4' />
           </Button>
         </Link>
       </section>
@@ -270,7 +192,7 @@ export default function Home() {
       <footer className='border-t border-neutral-200 px-6 py-8 dark:border-neutral-800'>
         <div className='mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 sm:flex-row'>
           <Body2 className='text-neutral-500 dark:text-neutral-400'>
-            IndiaCN UI — Open Source Design System for India
+            IndiaCN — Open Source Design System for India
           </Body2>
           <div className='flex items-center gap-4'>
             <a

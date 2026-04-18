@@ -74,7 +74,7 @@ export async function ComponentSource({
 
   if (!shouldCollapse) {
     return (
-      <div className={cn('relative', className)}>
+      <div className={cn('relative my-4', className)}>
         <ComponentCode
           code={code}
           highlightedCode={highlightedCode}
@@ -105,9 +105,9 @@ function ComponentCode({
   title: string | undefined;
 }) {
   return (
-    <figure className='relative overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900 font-mono'>
+    <figure className='relative overflow-hidden rounded-lg border border-[#1e2330] bg-[#0b0e14] font-mono'>
       {title && (
-        <figcaption className='flex items-center gap-2 border-b border-zinc-700/60 bg-zinc-800/80 px-4 py-2 text-xs text-zinc-400'>
+        <figcaption className='flex items-center gap-2 border-b border-[#1e2330] bg-[#0d1017] px-4 py-2 text-xs text-zinc-400'>
           {getIconForLanguageExtension(language)}
           {title}
         </figcaption>
