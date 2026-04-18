@@ -373,3 +373,54 @@
     @apply bg-neutral-0 text-neutral;
   }
 }
+
+/* Fix fumadocs code block styling */
+.prose pre,
+[data-rehype-pretty-code-figure] pre,
+figure[data-rehype-pretty-code-figure] pre {
+  background-color: #0b0e14 !important;
+  color: #bfbdb6 !important;
+  border: 1px solid #1e2330;
+  border-radius: 0.5rem;
+}
+
+.prose pre code,
+[data-rehype-pretty-code-figure] pre code {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  color: inherit !important;
+  box-shadow: none !important;
+}
+
+.prose code:not(pre code) {
+  background-color: var(--neutral-100);
+  border-radius: 0.25rem;
+  padding: 0.15rem 0.4rem;
+  font-size: 0.875em;
+}
+
+.dark .prose code:not(pre code) {
+  background-color: var(--neutral-50);
+}
+
+/* Fix Shiki code block text selection */
+.prose pre code span,
+[data-rehype-pretty-code-figure] code span {
+  background: transparent !important;
+}
+
+/* Reduce excessive gaps around code blocks in docs */
+.prose figure + *,
+.prose [data-rehype-pretty-code-figure] + * {
+  margin-top: 1.5em !important;
+}
+
+.prose h2 {
+  margin-top: 2em !important;
+}
+
+.prose > div:has(> figure) {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+}

@@ -60,8 +60,8 @@ export async function highlightCode(code: string, language: string = 'tsx') {
         pre(node) {
           node.properties['class'] =
             'no-scrollbar min-w-0 overflow-x-auto px-4 py-4 outline-none text-[13px] leading-relaxed';
-          // Remove Shiki's inline background so the figure wrapper controls it
-          node.properties['style'] = '';
+          // Use ayu-dark background
+          node.properties['style'] = 'background-color: #0b0e14; color: #bfbdb6;';
         },
       },
     ],
