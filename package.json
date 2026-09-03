@@ -15,7 +15,10 @@
     "theme:sync": "node scripts/sync-theme-registry.mjs",
     "theme:check": "node scripts/sync-theme-registry.mjs --check",
     "check:contrast": "node scripts/check-contrast.mjs",
-    "check:facts": "node scripts/check-site-facts.mjs"
+    "check:facts": "node scripts/check-site-facts.mjs",
+    "check:seo": "node scripts/check-seo.mjs",
+    "seo:dates": "node scripts/sync-doc-dates.mjs",
+    "seo:dates:check": "node scripts/sync-doc-dates.mjs --check"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "^1.2.12",

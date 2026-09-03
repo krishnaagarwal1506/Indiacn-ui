@@ -1,26 +1,34 @@
 import { SITE_URL } from '@/constants';
-import { source } from '@/utils/source';
+import { getDocEntries } from '@/utils/seo/docs';
 
 import type { MetadataRoute } from 'next';
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const lastModified = new Date();
-  const params = await Promise.resolve(source.generateParams());
-
-  const docsRoutes = params.map(({ slug }) => ({
-    url: slug?.length ? `${SITE_URL}/docs/${slug.join('/')}` : `${SITE_URL}/docs`,
-    lastModified,
-    changeFrequency: 'weekly' as const,
-    priority: slug?.length ? 0.8 : 0.9,
-  }));
+/*
+ * `lastModified` used to be the build clock, which told crawlers that all 60
+ * URLs changed on every deploy — a signal worth nothing. These dates come from
+ * the committed git snapshot, so a page's entry moves only when the page does.
+ */
+export default function sitemap(): MetadataRoute.Sitemap {
+  const entries = getDocEntries();
+  const latest = entries.reduce(
+    (newest, entry) => (entry.modifiedTime > newest ? entry.modifiedTime : newest),
+    entries[0]?.modifiedTime ?? new Date().toISOString(),
+  );
 
   return [
     {
       url: SITE_URL,
-      lastModified,
+      lastModified: new Date(latest),
       changeFrequency: 'weekly',
       priority: 1,
+      images: [`${SITE_URL}/opengraph-image`],
     },
-    ...docsRoutes,
+    ...entries.map(entry => ({
+      url: entry.url,
+      lastModified: new Date(entry.modifiedTime),
+      changeFrequency: 'monthly' as const,
+      priority: entry.slugs.length ? 0.8 : 0.9,
+      images: [entry.ogImageUrl],
+    })),
   ];
 }

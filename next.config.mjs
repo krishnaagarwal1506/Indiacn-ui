@@ -16,6 +16,23 @@ const nextConfig = {
       },
     },
   },
+  // `/docs/<slug>.md` serves the plain-markdown twin of a docs page for LLM
+  // crawlers. The handler lives under /api so it does not collide with the
+  // page route, but the public address stays under /docs, where robots.txt
+  // allows it.
+  async rewrites() {
+    return [
+      { source: '/docs.md', destination: '/api/content' },
+      { source: '/docs/:slug*.md', destination: '/api/content/:slug*' },
+    ];
+  },
+
+  // The page was published at the misspelled /docs/typograpy. A permanent
+  // redirect keeps existing links and index entries working.
+  async redirects() {
+    return [{ source: '/docs/typograpy', destination: '/docs/typography', permanent: true }];
+  },
+
   // Serve the shadcn registry JSON files cross-origin so `npx shadcn add`
   // can fetch them from any consumer machine.
   async headers() {

@@ -3,8 +3,10 @@ import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layo
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { notFound } from 'next/navigation';
 
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/constants';
+import { SITE_NAME } from '@/constants';
 import { getMDXComponents } from '@/utils/mdx-components';
+import { getDocEntries, getDocEntry } from '@/utils/seo/docs';
+import { docPageGraph, docsIndexGraph, jsonLd } from '@/utils/seo/schema';
 import { source } from '@/utils/source';
 
 import type { Metadata } from 'next';
@@ -17,25 +19,18 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const MDX = page.data.body;
   const { toc, full, title, description } = page.data;
 
-  const slug = params.slug?.join('/');
-  const url = slug ? `${SITE_URL}/docs/${slug}` : `${SITE_URL}/docs`;
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-      { '@type': 'ListItem', position: 2, name: 'Docs', item: `${SITE_URL}/docs` },
-      ...(slug ? [{ '@type': 'ListItem', position: 3, name: title, item: url }] : []),
-    ],
-  };
+  const entry = getDocEntry(params.slug);
+  // The index describes the collection it heads; a component page describes
+  // itself as an article. Both carry the same breadcrumb.
+  const graph = entry
+    ? entry.slugs.length
+      ? docPageGraph(entry)
+      : docsIndexGraph(entry, getDocEntries())
+    : [];
 
   return (
     <>
-      <script
-        type='application/ld+json'
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
+      <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: jsonLd(graph) }} />
       <DocsPage toc={toc} full={full}>
         <DocsTitle>{title}</DocsTitle>
         <DocsDescription>{description}</DocsDescription>
@@ -58,43 +53,36 @@ export async function generateStaticParams() {
 
 export async function generateMetadata(props: PageProps<'/docs/[[...slug]]'>): Promise<Metadata> {
   const params = await props.params;
-  const page = source.getPage(params.slug);
-  if (!page) notFound();
-
-  const slug = params.slug?.join('/');
-  const url = slug ? `${SITE_URL}/docs/${slug}` : `${SITE_URL}/docs`;
-  const description = page.data.description || SITE_DESCRIPTION;
-  const modifiedTime = new Date().toISOString();
+  const entry = getDocEntry(params.slug);
+  if (!entry) notFound();
 
   return {
-    title: page.data.title,
-    description,
+    title: entry.title,
+    description: entry.description,
     alternates: {
-      canonical: url,
+      canonical: entry.url,
+      // Points agents at the plain-markdown twin of this page.
+      types: { 'text/markdown': entry.markdownUrl },
     },
     openGraph: {
-      title: page.data.title,
-      description,
-      url,
+      title: entry.title,
+      description: entry.description,
+      url: entry.url,
       siteName: SITE_NAME,
+      locale: 'en_IN',
       type: 'article',
-      publishedTime: '2025-01-01T00:00:00.000Z',
-      modifiedTime,
+      // Real dates from the committed git snapshot, replacing a hardcoded
+      // publish date and a modified date that was just the build clock.
+      publishedTime: entry.publishedTime,
+      modifiedTime: entry.modifiedTime,
       authors: ['IndiaCN Community'],
-      images: [
-        {
-          url: '/opengraph-image',
-          width: 1200,
-          height: 630,
-          alt: page.data.title,
-        },
-      ],
+      images: [{ url: entry.ogImageUrl, width: 1200, height: 630, alt: entry.title }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: page.data.title,
-      description,
-      images: ['/twitter-image'],
+      title: entry.title,
+      description: entry.description,
+      images: [entry.ogImageUrl],
     },
   };
 }

@@ -1,22 +1,11 @@
 import { RootProvider } from 'fumadocs-ui/provider/next';
-import {
-  Noto_Sans,
-  Noto_Sans_Bengali,
-  Noto_Sans_Tamil,
-  Noto_Sans_Telugu,
-} from 'next/font/google';
+import { Noto_Sans, Noto_Sans_Bengali, Noto_Sans_Tamil, Noto_Sans_Telugu } from 'next/font/google';
 import { ReactNode } from 'react';
 
 import { AccessibilityWidget } from '@/components/ui/accessibility-widget';
-import {
-  GITHUB_URL,
-  SITE_DESCRIPTION,
-  SITE_KEYWORDS,
-  SITE_NAME,
-  SITE_TITLE,
-  SITE_URL,
-} from '@/constants';
+import { SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_TITLE, SITE_URL } from '@/constants';
 import { cn } from '@/lib/utils';
+import { jsonLd, siteGraph } from '@/utils/seo/schema';
 
 import type { Metadata, Viewport } from 'next';
 
@@ -95,25 +84,18 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: [
-      {
-        url: '/opengraph-image',
-        width: 1200,
-        height: 630,
-        alt: SITE_TITLE,
-      },
-    ],
   },
+  // The colocated opengraph-image / twitter-image routes take priority over
+  // anything listed here, so the card is described in one place only.
   twitter: {
     card: 'summary_large_image',
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: ['/twitter-image'],
   },
   icons: {
     icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
     shortcut: ['/icon.svg'],
-    apple: [{ url: '/icon.png', sizes: '180x180', type: 'image/png' }],
+    apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
   },
 };
 
@@ -130,57 +112,6 @@ export default function RootLayout({
 }: Readonly<{
   children: ReactNode;
 }>) {
-  const structuredData = [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'WebSite',
-      name: SITE_NAME,
-      url: SITE_URL,
-      description: SITE_DESCRIPTION,
-      inLanguage: 'en-IN',
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Organization',
-      name: SITE_NAME,
-      url: SITE_URL,
-      description: SITE_DESCRIPTION,
-      sameAs: [GITHUB_URL],
-      logo: `${SITE_URL}/icon.svg`,
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'SoftwareApplication',
-      name: SITE_NAME,
-      applicationCategory: 'DeveloperApplication',
-      operatingSystem: 'Web',
-      isAccessibleForFree: true,
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'USD',
-      },
-      url: SITE_URL,
-      description: SITE_DESCRIPTION,
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'SoftwareSourceCode',
-      name: SITE_NAME,
-      description: SITE_DESCRIPTION,
-      url: SITE_URL,
-      codeRepository: GITHUB_URL,
-      programmingLanguage: [
-        { '@type': 'ComputerLanguage', name: 'TypeScript' },
-        { '@type': 'ComputerLanguage', name: 'React' },
-        { '@type': 'ComputerLanguage', name: 'CSS' },
-      ],
-      license: 'https://opensource.org/licenses/MIT',
-      isAccessibleForFree: true,
-      runtimePlatform: 'Node.js',
-    },
-  ];
-
   return (
     <html lang='en-IN' suppressHydrationWarning>
       <body
@@ -194,7 +125,7 @@ export default function RootLayout({
       >
         <script
           type='application/ld+json'
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(siteGraph()) }}
         />
         <RootProvider>{children}</RootProvider>
         {/* The library's own accessibility panel, running on the site that
