@@ -1,0 +1,93 @@
+---
+title: Drawer
+description: A sliding panel that appears from any edge of the screen.
+---
+
+## Introduction
+
+Drawer slides in from the edge of the viewport to show additional content, navigation or actions while keeping the main interface uncluttered. It follows the [UX4G 3.4 Drawer](https://web.ux4g.gov.in/?path=/docs/ux4g-components-drawer--introduction) and is built on Radix UI Dialog for accessibility.
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`import {
+  Drawer, DrawerTrigger, DrawerContent, DrawerHeader,
+  DrawerTitle, DrawerSubtitle, DrawerBody, DrawerFooter, DrawerClose,
+} from '@/components/ui/drawer';`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<Drawer>
+  <DrawerTrigger asChild>
+    <Button>Open</Button>
+  </DrawerTrigger>
+  <DrawerContent>
+    <DrawerHeader>
+      <DrawerTitle>Title</DrawerTitle>
+      <DrawerSubtitle>Optional subtitle</DrawerSubtitle>
+    </DrawerHeader>
+    <DrawerBody>Content here</DrawerBody>
+    <DrawerFooter>
+      <DrawerClose asChild><Button>Done</Button></DrawerClose>
+    </DrawerFooter>
+  </DrawerContent>
+</Drawer>`}
+/>
+
+## Examples
+
+### Default
+
+<ComponentPreview name='DrawerDefault' />
+
+### Sides
+
+Use the `side` prop to control which edge the panel slides from.
+
+<ComponentPreview name='DrawerSides' />
+
+### Structured
+
+A title with an icon, a subtitle, and a footer with actions.
+
+<ComponentPreview name='DrawerStructured' />
+
+### Body Scroll
+
+Use the `bodyScroll` prop to allow the page body to remain scrollable while the drawer is open.
+
+<ComponentPreview name='DrawerBodyScroll' />
+
+> **Note:** Left and right drawers are full height and up to 500px wide. Top and bottom drawers are the smaller of 50vh and 500px tall.
+
+## API Reference
+
+### DrawerContent
+
+| Prop         | Type                             | Default | Description                     |
+| ------------ | -------------------------------- | ------- | ------------------------------- |
+| `side`       | `left \| right \| top \| bottom` | `right` | Slide direction                 |
+| `bodyScroll` | `boolean`                        | `false` | Allow body scrolling while open |
+
+### DrawerTitle
+
+| Prop   | Type        | Default | Description                      |
+| ------ | ----------- | ------- | -------------------------------- |
+| `icon` | `ReactNode` | -       | 24px icon shown before the title |
+
+### Parts
+
+| Export           | Description                                                 |
+| ---------------- | ----------------------------------------------------------- |
+| `Drawer`         | Root. Accepts `open`, `defaultOpen` and `onOpenChange`      |
+| `DrawerTrigger`  | Opens the drawer                                            |
+| `DrawerContent`  | The panel and backdrop                                      |
+| `DrawerHeader`   | Holds the title and subtitle, and renders the close button  |
+| `DrawerSubtitle` | Secondary line under the title; also the dialog description |
+| `DrawerBody`     | Scrollable content area                                     |
+| `DrawerFooter`   | Action row with a top border                                |
+| `DrawerClose`    | Closes the drawer when clicked                              |

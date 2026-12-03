@@ -121,6 +121,12 @@ import {
   TimePickerFieldDefault,
 } from '@/components/examples/date-picker-demo';
 import {
+  DrawerBodyScroll,
+  DrawerDefault,
+  DrawerSides,
+  DrawerStructured,
+} from '@/components/examples/drawer-demo';
+import {
   DropdownDark,
   DropdownDefault,
   DropdownDisabledItems,
@@ -154,11 +160,6 @@ import {
 } from '@/components/examples/list-group-demo';
 import { ModalDefault, ModalScrollable, ModalSizes } from '@/components/examples/modal-demo';
 import { NavbarDefault } from '@/components/examples/navbar-demo';
-import {
-  OffcanvasBodyScroll,
-  OffcanvasDefault,
-  OffcanvasSides,
-} from '@/components/examples/offcanvas-demo';
 import {
   PaginationDefault,
   PaginationJoined,
@@ -274,6 +275,7 @@ import { Chip } from '@/components/ui/chip';
 import { CloseButton } from '@/components/ui/close-button';
 import { Collapse } from '@/components/ui/collapse';
 import { DatePicker } from '@/components/ui/date-picker';
+import { Drawer } from '@/components/ui/drawer';
 import { Dropdown } from '@/components/ui/dropdown';
 import { EmptyState } from '@/components/ui/empty-state';
 import { FeedbackWidget } from '@/components/ui/feedback-widget';
@@ -283,7 +285,6 @@ import { Label } from '@/components/ui/label';
 import { ListGroup } from '@/components/ui/list-group';
 import { Modal } from '@/components/ui/modal';
 import { Navbar } from '@/components/ui/navbar';
-import { Offcanvas } from '@/components/ui/offcanvas';
 import { Pagination } from '@/components/ui/pagination';
 import { Popover } from '@/components/ui/popover';
 import { Progress, ProgressBar } from '@/components/ui/progress';
@@ -490,12 +491,12 @@ export const Index: Record<string, IRegistryEntry> = {
     component: Collapse,
     files: [{ path: 'components/ui/collapse.tsx', type: 'registry:ui', target: '' }],
   },
-  offcanvas: {
-    name: 'offcanvas',
+  drawer: {
+    name: 'drawer',
     description: 'Sliding panel component',
     type: 'registry:ui',
-    component: Offcanvas,
-    files: [{ path: 'components/ui/offcanvas.tsx', type: 'registry:ui', target: '' }],
+    component: Drawer,
+    files: [{ path: 'components/ui/drawer.tsx', type: 'registry:ui', target: '' }],
   },
   search: {
     name: 'search',
@@ -2794,65 +2795,89 @@ export default function Component() {
     ],
   },
 
-  // ── Offcanvas examples ────────────────────────────────────────
-  OffcanvasDefault: {
-    name: 'OffcanvasDefault',
-    description: 'Default offcanvas example',
+  // ── Drawer examples ───────────────────────────────────────────
+  DrawerDefault: {
+    name: 'DrawerDefault',
+    description: 'Default drawer example',
     type: 'registry:example',
-    component: OffcanvasDefault,
+    component: DrawerDefault,
     code: `import { Button } from '@/components/ui/button';
-import { Offcanvas, OffcanvasTrigger, OffcanvasContent, OffcanvasHeader, OffcanvasTitle, OffcanvasBody } from '@/components/ui/offcanvas';
+import { Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, DrawerBody } from '@/components/ui/drawer';
 
 export default function Component() {
   return (
-    <Offcanvas>
-      <OffcanvasTrigger asChild><Button variant="outlined">Open Offcanvas</Button></OffcanvasTrigger>
-      <OffcanvasContent>
-        <OffcanvasHeader><OffcanvasTitle>Offcanvas</OffcanvasTitle></OffcanvasHeader>
-        <OffcanvasBody><p className="text-sm">Offcanvas content here.</p></OffcanvasBody>
-      </OffcanvasContent>
-    </Offcanvas>
+    <Drawer>
+      <DrawerTrigger asChild><Button variant="outlined">Open Drawer</Button></DrawerTrigger>
+      <DrawerContent>
+        <DrawerHeader><DrawerTitle>Drawer</DrawerTitle></DrawerHeader>
+        <DrawerBody><p>Drawer content here.</p></DrawerBody>
+      </DrawerContent>
+    </Drawer>
   );
 }`,
-    files: [
-      { path: 'components/examples/offcanvas-demo.tsx', type: 'registry:example', target: '' },
-    ],
+    files: [{ path: 'components/examples/drawer-demo.tsx', type: 'registry:example', target: '' }],
   },
-  OffcanvasSides: {
-    name: 'OffcanvasSides',
-    description: 'Offcanvas sides example',
+  DrawerSides: {
+    name: 'DrawerSides',
+    description: 'Drawer sides example',
     type: 'registry:example',
-    component: OffcanvasSides,
+    component: DrawerSides,
     code: `import { Button } from '@/components/ui/button';
-import { Offcanvas, OffcanvasTrigger, OffcanvasContent, OffcanvasHeader, OffcanvasTitle, OffcanvasBody } from '@/components/ui/offcanvas';
+import { Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, DrawerBody } from '@/components/ui/drawer';
 
 export default function Component() {
   return (
     <div className="flex gap-2">
       {(['left', 'right', 'top', 'bottom'] as const).map((side) => (
-        <Offcanvas key={side}>
-          <OffcanvasTrigger asChild><Button variant="outlined" size="sm">{side}</Button></OffcanvasTrigger>
-          <OffcanvasContent side={side}>
-            <OffcanvasHeader><OffcanvasTitle>Offcanvas {side}</OffcanvasTitle></OffcanvasHeader>
-            <OffcanvasBody><p className="text-sm">Slides from {side}.</p></OffcanvasBody>
-          </OffcanvasContent>
-        </Offcanvas>
+        <Drawer key={side}>
+          <DrawerTrigger asChild><Button variant="outlined" size="sm">{side}</Button></DrawerTrigger>
+          <DrawerContent side={side}>
+            <DrawerHeader><DrawerTitle>Drawer {side}</DrawerTitle></DrawerHeader>
+            <DrawerBody><p>Slides from {side}.</p></DrawerBody>
+          </DrawerContent>
+        </Drawer>
       ))}
     </div>
   );
 }`,
-    files: [
-      { path: 'components/examples/offcanvas-demo.tsx', type: 'registry:example', target: '' },
-    ],
+    files: [{ path: 'components/examples/drawer-demo.tsx', type: 'registry:example', target: '' }],
   },
-  OffcanvasBodyScroll: {
-    name: 'OffcanvasBodyScroll',
-    description: 'Offcanvas with body scroll enabled',
+  DrawerStructured: {
+    name: 'DrawerStructured',
+    description: 'Drawer with icon title, subtitle and footer',
     type: 'registry:example',
-    component: OffcanvasBodyScroll,
-    files: [
-      { path: 'components/examples/offcanvas-demo.tsx', type: 'registry:example', target: '' },
-    ],
+    component: DrawerStructured,
+    code: `import { Info } from 'lucide-react';
+
+import { Button } from '@/components/ui/button';
+import { Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, DrawerSubtitle, DrawerBody, DrawerFooter, DrawerClose } from '@/components/ui/drawer';
+
+export default function Component() {
+  return (
+    <Drawer>
+      <DrawerTrigger asChild><Button variant="outlined">Open structured drawer</Button></DrawerTrigger>
+      <DrawerContent>
+        <DrawerHeader>
+          <DrawerTitle icon={<Info />}>Application details</DrawerTitle>
+          <DrawerSubtitle>Review the information before you continue.</DrawerSubtitle>
+        </DrawerHeader>
+        <DrawerBody><p>Drawer content here.</p></DrawerBody>
+        <DrawerFooter>
+          <DrawerClose asChild><Button variant="outlined">Cancel</Button></DrawerClose>
+          <DrawerClose asChild><Button>Save</Button></DrawerClose>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  );
+}`,
+    files: [{ path: 'components/examples/drawer-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  DrawerBodyScroll: {
+    name: 'DrawerBodyScroll',
+    description: 'Drawer with body scroll enabled',
+    type: 'registry:example',
+    component: DrawerBodyScroll,
+    files: [{ path: 'components/examples/drawer-demo.tsx', type: 'registry:example', target: '' }],
   },
 
   // ── Search examples ───────────────────────────────────────────

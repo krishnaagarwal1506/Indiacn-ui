@@ -728,9 +728,9 @@
       ]
     },
     {
-      "name": "offcanvas",
+      "name": "drawer",
       "type": "registry:ui",
-      "title": "Offcanvas",
+      "title": "Drawer",
       "description": "Slide-in panel from any side with optional body-scroll mode.",
       "dependencies": ["@radix-ui/react-dialog", "lucide-react"],
       "registryDependencies": [
@@ -740,7 +740,7 @@
       ],
       "files": [
         {
-          "path": "components/ui/offcanvas.tsx",
+          "path": "components/ui/drawer.tsx",
           "type": "registry:ui"
         }
       ]
