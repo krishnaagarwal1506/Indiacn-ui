@@ -4,7 +4,6 @@ import { Star } from 'lucide-react';
 import { useCallback, useState } from 'react';
 
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import {
@@ -18,6 +17,7 @@ import {
   TableRow,
   TableRowHeader,
 } from '@/components/ui/table';
+import { Tag } from '@/components/ui/tag';
 import { Label3 } from '@/components/ui/typography';
 
 const APPLICATIONS = [
@@ -54,7 +54,7 @@ const APPLICATIONS = [
 const STATUS_THEME = {
   Approved: 'success',
   'In review': 'warning',
-  Rejected: 'danger',
+  Rejected: 'error',
 } as const;
 
 export function TableDefault() {
@@ -107,9 +107,9 @@ function SelectableRow({
       <TableRowHeader>{row.id}</TableRowHeader>
       <TableCell>{row.name}</TableCell>
       <TableCell>
-        <Badge theme={STATUS_THEME[row.status as keyof typeof STATUS_THEME]} variant='tonal'>
+        <Tag color={STATUS_THEME[row.status as keyof typeof STATUS_THEME]} variant='tonal'>
           {row.status}
-        </Badge>
+        </Tag>
       </TableCell>
     </TableRow>
   );

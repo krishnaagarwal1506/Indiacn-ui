@@ -8,10 +8,10 @@ import { BharatCycle } from '@/components/home/bharat-cycle';
 import { ChakraBg } from '@/components/home/chakra-bg';
 import { WindowChromeDots } from '@/components/home/window-chrome-dots';
 import { Alert, AlertDescription, AlertIcon, AlertTitle } from '@/components/ui/alert';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Step, Stepper } from '@/components/ui/stepper';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Tag } from '@/components/ui/tag';
 import { Body1, Headline1, Label2, Label3 } from '@/components/ui/typography';
 import {
   COMPONENT_COUNT,
@@ -131,10 +131,10 @@ export const HeroSection = () => (
     </div>
 
     <div className='relative mx-auto max-w-6xl px-6'>
-      <Badge variant='tonal' theme='primary' shape='pill' className='mb-8'>
-        <Sparkles className='mr-1.5 size-3.5' />
+      <Tag variant='tonal' color='primary' className='mb-8'>
+        <Sparkles className='size-3.5' />
         Open source · MIT · Built in India
-      </Badge>
+      </Tag>
 
       {/* The masthead. The heading carries the whole sentence for screen
           readers; the cycling word below it is decorative and aria-hidden. */}

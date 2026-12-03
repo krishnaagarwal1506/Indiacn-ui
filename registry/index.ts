@@ -37,13 +37,12 @@ import {
   AvatarWithBadge,
 } from '@/components/examples/avatar-demo';
 import {
+  BadgeAttached,
   BadgeDefault,
-  BadgeHeadings,
-  BadgeOutlined,
-  BadgePill,
+  BadgeDigit,
+  BadgeDot,
+  BadgeIcon,
   BadgeSizes,
-  BadgeThemes,
-  BadgeVariants,
 } from '@/components/examples/badge-demo';
 import {
   BreadcrumbCustomSeparator,
@@ -139,12 +138,6 @@ import {
 } from '@/components/examples/feedback-widget-demo';
 import { FooterDefault } from '@/components/examples/footer-demo';
 import {
-  IndicatorAttached,
-  IndicatorCounts,
-  IndicatorDefault,
-  IndicatorThemes,
-} from '@/components/examples/indicator-demo';
-import {
   InputDefault,
   InputSizes,
   InputStates,
@@ -226,6 +219,14 @@ import {
   TabsUnderline,
 } from '@/components/examples/tabs-demo';
 import {
+  TagDefault,
+  TagFilled,
+  TagOutline,
+  TagText,
+  TagTonal,
+  TagWithIcon,
+} from '@/components/examples/tag-demo';
+import {
   TextareaDefault,
   TextareaStates,
   TextareaWithCount,
@@ -277,7 +278,6 @@ import { Dropdown } from '@/components/ui/dropdown';
 import { EmptyState } from '@/components/ui/empty-state';
 import { FeedbackWidget } from '@/components/ui/feedback-widget';
 import { Footer } from '@/components/ui/footer';
-import { Indicator } from '@/components/ui/indicator';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { ListGroup } from '@/components/ui/list-group';
@@ -298,6 +298,7 @@ import { Stepper } from '@/components/ui/stepper';
 import { Switch } from '@/components/ui/switch';
 import { Table } from '@/components/ui/table';
 import { Tabs } from '@/components/ui/tabs';
+import { Tag } from '@/components/ui/tag';
 import { Textarea } from '@/components/ui/textarea';
 import { TimePicker } from '@/components/ui/time-picker';
 import { Toast } from '@/components/ui/toast';
@@ -328,9 +329,16 @@ import {
 
 export const Index: Record<string, IRegistryEntry> = {
   // ── UI components ──────────────────────────────────────────────
+  tag: {
+    name: 'tag',
+    description: 'Small label for categorising or marking content',
+    type: 'registry:ui',
+    component: Tag,
+    files: [{ path: 'components/ui/tag.tsx', type: 'registry:ui', target: '' }],
+  },
   badge: {
     name: 'badge',
-    description: 'Small count and labeling component',
+    description: 'Dot, digit or icon badge that marks another element',
     type: 'registry:ui',
     component: Badge,
     files: [{ path: 'components/ui/badge.tsx', type: 'registry:ui', target: '' }],
@@ -900,6 +908,127 @@ export default function Component() {
     ],
   },
 
+  // ── Tag examples ────────────────────────────────────────────
+  TagDefault: {
+    name: 'TagDefault',
+    description: 'Default tag example',
+    type: 'registry:example',
+    component: TagDefault,
+    code: `import { Tag } from '@/components/ui/tag';
+
+export default function Component() {
+  return <Tag>Tag</Tag>;
+}`,
+    files: [{ path: 'components/examples/tag-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  TagTonal: {
+    name: 'TagTonal',
+    description: 'Tonal tags in six colours',
+    type: 'registry:example',
+    component: TagTonal,
+    code: `import { Tag } from '@/components/ui/tag';
+
+export default function Component() {
+  return (
+    <div className="flex flex-wrap gap-2">
+      <Tag variant="tonal" color="primary">Primary</Tag>
+      <Tag variant="tonal" color="success">Success</Tag>
+      <Tag variant="tonal" color="warning">Warning</Tag>
+      <Tag variant="tonal" color="error">Error</Tag>
+      <Tag variant="tonal" color="info">Info</Tag>
+      <Tag variant="tonal" color="neutral">Neutral</Tag>
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/tag-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  TagFilled: {
+    name: 'TagFilled',
+    description: 'Filled tags in six colours',
+    type: 'registry:example',
+    component: TagFilled,
+    code: `import { Tag } from '@/components/ui/tag';
+
+export default function Component() {
+  return (
+    <div className="flex flex-wrap gap-2">
+      <Tag variant="filled" color="primary">Primary</Tag>
+      <Tag variant="filled" color="success">Success</Tag>
+      <Tag variant="filled" color="warning">Warning</Tag>
+      <Tag variant="filled" color="error">Error</Tag>
+      <Tag variant="filled" color="info">Info</Tag>
+      <Tag variant="filled" color="neutral">Neutral</Tag>
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/tag-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  TagOutline: {
+    name: 'TagOutline',
+    description: 'Outline tags in six colours',
+    type: 'registry:example',
+    component: TagOutline,
+    code: `import { Tag } from '@/components/ui/tag';
+
+export default function Component() {
+  return (
+    <div className="flex flex-wrap gap-2">
+      <Tag variant="outline" color="primary">Primary</Tag>
+      <Tag variant="outline" color="success">Success</Tag>
+      <Tag variant="outline" color="warning">Warning</Tag>
+      <Tag variant="outline" color="error">Error</Tag>
+      <Tag variant="outline" color="info">Info</Tag>
+      <Tag variant="outline" color="neutral">Neutral</Tag>
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/tag-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  TagText: {
+    name: 'TagText',
+    description: 'Text tags in six colours',
+    type: 'registry:example',
+    component: TagText,
+    code: `import { Tag } from '@/components/ui/tag';
+
+export default function Component() {
+  return (
+    <div className="flex flex-wrap gap-2">
+      <Tag variant="text" color="primary">Primary</Tag>
+      <Tag variant="text" color="success">Success</Tag>
+      <Tag variant="text" color="warning">Warning</Tag>
+      <Tag variant="text" color="error">Error</Tag>
+      <Tag variant="text" color="info">Info</Tag>
+      <Tag variant="text" color="neutral">Neutral</Tag>
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/tag-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  TagWithIcon: {
+    name: 'TagWithIcon',
+    description: 'Tonal tags with a leading icon',
+    type: 'registry:example',
+    component: TagWithIcon,
+    code: `import { Box } from 'lucide-react';
+
+import { Tag } from '@/components/ui/tag';
+
+export default function Component() {
+  return (
+    <div className="flex flex-wrap gap-2">
+      <Tag color="primary"><Box aria-hidden="true" />Primary</Tag>
+      <Tag color="success"><Box aria-hidden="true" />Success</Tag>
+      <Tag color="warning"><Box aria-hidden="true" />Warning</Tag>
+      <Tag color="error"><Box aria-hidden="true" />Error</Tag>
+      <Tag color="info"><Box aria-hidden="true" />Info</Tag>
+      <Tag color="neutral"><Box aria-hidden="true" />Neutral</Tag>
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/tag-demo.tsx', type: 'registry:example', target: '' }],
+  },
+
   // ── Badge examples ────────────────────────────────────────────
   BadgeDefault: {
     name: 'BadgeDefault',
@@ -909,83 +1038,77 @@ export default function Component() {
     code: `import { Badge } from '@/components/ui/badge';
 
 export default function Component() {
-  return <Badge>Badge</Badge>;
+  return <Badge label="New activity" />;
 }`,
     files: [{ path: 'components/examples/badge-demo.tsx', type: 'registry:example', target: '' }],
   },
-  BadgeVariants: {
-    name: 'BadgeVariants',
-    description: 'Badge variants example',
+  BadgeDot: {
+    name: 'BadgeDot',
+    description: 'Dot badges in eight colours',
     type: 'registry:example',
-    component: BadgeVariants,
+    component: BadgeDot,
     code: `import { Badge } from '@/components/ui/badge';
 
 export default function Component() {
   return (
-    <div className="flex flex-wrap gap-2">
-      <Badge variant="filled">Filled</Badge>
-      <Badge variant="outlined">Outlined</Badge>
-      <Badge variant="tonal">Tonal</Badge>
+    <div className="flex flex-wrap items-center gap-4">
+      <Badge type="dot" color="primary" label="primary status" />
+      <Badge type="dot" color="secondary" label="secondary status" />
+      <Badge type="dot" color="tertiary" label="tertiary status" />
+      <Badge type="dot" color="success" label="success status" />
+      <Badge type="dot" color="warning" label="warning status" />
+      <Badge type="dot" color="danger" label="danger status" />
+      <Badge type="dot" color="info" label="info status" />
+      <Badge type="dot" color="neutral" label="neutral status" />
     </div>
   );
 }`,
     files: [{ path: 'components/examples/badge-demo.tsx', type: 'registry:example', target: '' }],
   },
-  BadgeThemes: {
-    name: 'BadgeThemes',
-    description: 'Badge themes example',
+  BadgeDigit: {
+    name: 'BadgeDigit',
+    description: 'Digit badges in eight colours',
     type: 'registry:example',
-    component: BadgeThemes,
+    component: BadgeDigit,
     code: `import { Badge } from '@/components/ui/badge';
 
 export default function Component() {
   return (
-    <div className="flex flex-wrap gap-2">
-      <Badge theme="primary">Primary</Badge>
-      <Badge theme="secondary">Secondary</Badge>
-      <Badge theme="success">Success</Badge>
-      <Badge theme="danger">Danger</Badge>
-      <Badge theme="warning">Warning</Badge>
+    <div className="flex flex-wrap items-center gap-4">
+      <Badge type="digit" color="primary" label="3 primary updates">3</Badge>
+      <Badge type="digit" color="secondary" label="3 secondary updates">3</Badge>
+      <Badge type="digit" color="tertiary" label="3 tertiary updates">3</Badge>
+      <Badge type="digit" color="success" label="3 success updates">3</Badge>
+      <Badge type="digit" color="warning" label="3 warning updates">3</Badge>
+      <Badge type="digit" color="danger" label="3 danger updates">3</Badge>
+      <Badge type="digit" color="info" label="3 info updates">3</Badge>
+      <Badge type="digit" color="neutral" label="3 neutral updates">3</Badge>
+      <Badge type="digit" label="99+ updates">99+</Badge>
     </div>
   );
 }`,
     files: [{ path: 'components/examples/badge-demo.tsx', type: 'registry:example', target: '' }],
   },
-  BadgeOutlined: {
-    name: 'BadgeOutlined',
-    description: 'Badge outlined example',
+  BadgeIcon: {
+    name: 'BadgeIcon',
+    description: 'Icon badges in eight colours',
     type: 'registry:example',
-    component: BadgeOutlined,
-    code: `import { Badge } from '@/components/ui/badge';
+    component: BadgeIcon,
+    code: `import { Check } from 'lucide-react';
+
+import { Badge } from '@/components/ui/badge';
 
 export default function Component() {
   return (
-    <div className="flex flex-wrap gap-2">
-      <Badge variant="outlined" theme="primary">Primary</Badge>
-      <Badge variant="outlined" theme="secondary">Secondary</Badge>
-      <Badge variant="outlined" theme="success">Success</Badge>
-      <Badge variant="outlined" theme="danger">Danger</Badge>
-      <Badge variant="outlined" theme="warning">Warning</Badge>
-    </div>
-  );
-}`,
-    files: [{ path: 'components/examples/badge-demo.tsx', type: 'registry:example', target: '' }],
-  },
-  BadgePill: {
-    name: 'BadgePill',
-    description: 'Badge pill shape example',
-    type: 'registry:example',
-    component: BadgePill,
-    code: `import { Badge } from '@/components/ui/badge';
-
-export default function Component() {
-  return (
-    <div className="flex flex-wrap gap-2">
-      <Badge shape="pill" theme="primary">Primary</Badge>
-      <Badge shape="pill" theme="secondary">Secondary</Badge>
-      <Badge shape="pill" theme="success">Success</Badge>
-      <Badge shape="pill" theme="danger">Danger</Badge>
-      <Badge shape="pill" theme="warning">Warning</Badge>
+    <div className="flex flex-wrap items-center gap-4">
+      <Badge type="icon" color="primary" label="primary confirmed"><Check aria-hidden /></Badge>
+      <Badge type="icon" color="secondary" label="secondary confirmed"><Check aria-hidden /></Badge>
+      <Badge type="icon" color="tertiary" label="tertiary confirmed"><Check aria-hidden /></Badge>
+      <Badge type="icon" color="success" label="success confirmed"><Check aria-hidden /></Badge>
+      <Badge type="icon" color="warning" label="warning confirmed"><Check aria-hidden /></Badge>
+      <Badge type="icon" color="danger" label="danger confirmed"><Check aria-hidden /></Badge>
+      <Badge type="icon" color="info" label="info confirmed"><Check aria-hidden /></Badge>
+      <Badge type="icon" color="neutral" label="neutral confirmed"><Check aria-hidden /></Badge>
     </div>
   );
 }`,
@@ -993,27 +1116,60 @@ export default function Component() {
   },
   BadgeSizes: {
     name: 'BadgeSizes',
-    description: 'Badge sizes example',
+    description: 'Badge sizes s, m and l',
     type: 'registry:example',
     component: BadgeSizes,
-    code: `import { Badge } from '@/components/ui/badge';
+    code: `import { Check } from 'lucide-react';
+
+import { Badge } from '@/components/ui/badge';
 
 export default function Component() {
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <Badge size="sm">Small</Badge>
-      <Badge size="md">Medium</Badge>
-      <Badge size="lg">Large</Badge>
+    <div className="flex flex-wrap items-center gap-6">
+      {(['s', 'm', 'l'] as const).map((size) => (
+        <div key={size} className="flex items-center gap-4">
+          <Badge type="dot" size={size} label={'Dot, size ' + size} />
+          <Badge type="digit" size={size} label={'5 updates, size ' + size}>5</Badge>
+          <Badge type="icon" size={size} label={'Done, size ' + size}>
+            <Check aria-hidden />
+          </Badge>
+        </div>
+      ))}
     </div>
   );
 }`,
     files: [{ path: 'components/examples/badge-demo.tsx', type: 'registry:example', target: '' }],
   },
-  BadgeHeadings: {
-    name: 'BadgeHeadings',
-    description: 'Badges inside heading elements',
+  BadgeAttached: {
+    name: 'BadgeAttached',
+    description: 'Badges attached to icon buttons',
     type: 'registry:example',
-    component: BadgeHeadings,
+    component: BadgeAttached,
+    code: `import { Bell, Mail } from 'lucide-react';
+
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+
+export default function Component() {
+  return (
+    <div className="flex items-center gap-8">
+      <div className="relative inline-flex">
+        <Button theme="primary" variant="outlined" size="md" iconButton aria-label="Notifications">
+          <Bell />
+        </Button>
+        <Badge type="digit" color="danger" label="5 unread notifications" className="absolute -top-1 -right-1">
+          5
+        </Badge>
+      </div>
+      <div className="relative inline-flex">
+        <Button theme="primary" variant="outlined" size="md" iconButton aria-label="Inbox">
+          <Mail />
+        </Button>
+        <Badge type="dot" color="danger" size="l" label="Unread messages" className="absolute top-0 right-0" />
+      </div>
+    </div>
+  );
+}`,
     files: [{ path: 'components/examples/badge-demo.tsx', type: 'registry:example', target: '' }],
   },
 
@@ -2197,14 +2353,14 @@ export default function Component() {
     description: 'List group with badges example',
     type: 'registry:example',
     component: ListGroupWithBadges,
-    code: `import { Badge } from '@/components/ui/badge';
-import { ListGroup, ListGroupItem } from '@/components/ui/list-group';
+    code: `import { ListGroup, ListGroupItem } from '@/components/ui/list-group';
+import { Tag } from '@/components/ui/tag';
 
 export default function Component() {
   return (
     <ListGroup className="w-full max-w-sm">
-      <ListGroupItem className="flex justify-between">A list item<Badge shape="pill">14</Badge></ListGroupItem>
-      <ListGroupItem className="flex justify-between">A second item<Badge shape="pill">2</Badge></ListGroupItem>
+      <ListGroupItem className="flex justify-between">A list item<Tag variant="filled">14</Tag></ListGroupItem>
+      <ListGroupItem className="flex justify-between">A second item<Tag variant="filled">2</Tag></ListGroupItem>
     </ListGroup>
   );
 }`,
@@ -3234,155 +3390,6 @@ export default function Component() {
 }`,
     files: [{ path: 'components/examples/switch-demo.tsx', type: 'registry:example', target: '' }],
   },
-  // ── Indicator ──────────────────────────────
-  indicator: {
-    name: 'indicator',
-    description: 'Notification dot, count, or status label',
-    type: 'registry:ui',
-    component: Indicator,
-    files: [{ path: 'components/ui/indicator.tsx', type: 'registry:ui', target: '' }],
-  },
-  IndicatorDefault: {
-    name: 'IndicatorDefault',
-    description: 'All three indicator variants',
-    type: 'registry:example',
-    component: IndicatorDefault,
-    code: `import { Bell, Mail } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Indicator } from '@/components/ui/indicator';
-import { Body3, Label2 } from '@/components/ui/typography';
-
-export default function Component() {
-  return (
-    <div className='flex items-center gap-6'>
-      <Indicator variant='dot' />
-      <Indicator variant='count'>3</Indicator>
-      <Indicator variant='count'>32</Indicator>
-      <Indicator variant='text'>Primary</Indicator>
-    </div>
-  );
-}`,
-    files: [
-      { path: 'components/examples/indicator-demo.tsx', type: 'registry:example', target: '' },
-    ],
-  },
-  IndicatorThemes: {
-    name: 'IndicatorThemes',
-    description: 'Indicator in primary, success and danger',
-    type: 'registry:example',
-    component: IndicatorThemes,
-    code: `import { Bell, Mail } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Indicator } from '@/components/ui/indicator';
-import { Body3, Label2 } from '@/components/ui/typography';
-
-export default function Component() {
-  return (
-    <div className='grid gap-4'>
-      <div className='flex items-center gap-4'>
-        <Indicator theme='primary' variant='dot' />
-        <Indicator theme='primary' variant='count'>
-          3
-        </Indicator>
-        <Indicator theme='primary' variant='text'>
-          Primary
-        </Indicator>
-      </div>
-      <div className='flex items-center gap-4'>
-        <Indicator theme='success' variant='dot' />
-        <Indicator theme='success' variant='count'>
-          3
-        </Indicator>
-        <Indicator theme='success' variant='text'>
-          Success
-        </Indicator>
-      </div>
-      <div className='flex items-center gap-4'>
-        <Indicator theme='danger' variant='dot' />
-        <Indicator theme='danger' variant='count'>
-          3
-        </Indicator>
-        <Indicator theme='danger' variant='text'>
-          Danger
-        </Indicator>
-      </div>
-    </div>
-  );
-}`,
-    files: [
-      { path: 'components/examples/indicator-demo.tsx', type: 'registry:example', target: '' },
-    ],
-  },
-  IndicatorAttached: {
-    name: 'IndicatorAttached',
-    description: 'Indicators attached to buttons and labels',
-    type: 'registry:example',
-    component: IndicatorAttached,
-    code: `import { Bell, Mail } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Indicator } from '@/components/ui/indicator';
-import { Body3, Label2 } from '@/components/ui/typography';
-
-export default function Component() {
-  return (
-    <div className='flex items-center gap-8'>
-      <div className='relative inline-flex'>
-        <Button theme='primary' variant='outlined' size='md' iconButton aria-label='Notifications'>
-          <Bell />
-        </Button>
-        <Indicator theme='danger' variant='count' className='absolute -top-1 -right-1'>
-          5
-        </Indicator>
-      </div>
-
-      <div className='relative inline-flex'>
-        <Button theme='primary' variant='outlined' size='md' iconButton aria-label='Inbox'>
-          <Mail />
-        </Button>
-        <Indicator theme='danger' variant='dot' className='absolute top-0 right-0' />
-      </div>
-
-      <div className='flex items-center gap-2'>
-        <Label2>Grievance status</Label2>
-        <Indicator theme='success' variant='text'>
-          Resolved
-        </Indicator>
-      </div>
-    </div>
-  );
-}`,
-    files: [
-      { path: 'components/examples/indicator-demo.tsx', type: 'registry:example', target: '' },
-    ],
-  },
-  IndicatorCounts: {
-    name: 'IndicatorCounts',
-    description: 'How count width grows with the value',
-    type: 'registry:example',
-    component: IndicatorCounts,
-    code: `import { Bell, Mail } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Indicator } from '@/components/ui/indicator';
-import { Body3, Label2 } from '@/components/ui/typography';
-
-export default function Component() {
-  return (
-    <div className='grid gap-3'>
-      <div className='flex items-center gap-4'>
-        <Indicator variant='count'>1</Indicator>
-        <Indicator variant='count'>12</Indicator>
-        <Indicator variant='count'>99+</Indicator>
-      </div>
-      <Body3 className='text-neutral-500'>
-        A single digit renders a 16px circle; longer values grow into a pill.
-      </Body3>
-    </div>
-  );
-}`,
-    files: [
-      { path: 'components/examples/indicator-demo.tsx', type: 'registry:example', target: '' },
-    ],
-  },
   // ── Card variants ──────────────────────────────
   CardElevated: {
     name: 'CardElevated',
@@ -3432,7 +3439,6 @@ export default function Component() {
     component: AvatarDefault,
     code: `import { User } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Indicator } from '@/components/ui/indicator';
 import { Body3 } from '@/components/ui/typography';
 
 export default function Component() {
@@ -3462,7 +3468,6 @@ export default function Component() {
     component: AvatarSizes,
     code: `import { User } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Indicator } from '@/components/ui/indicator';
 import { Body3 } from '@/components/ui/typography';
 
 export default function Component() {
@@ -3492,7 +3497,6 @@ export default function Component() {
     component: AvatarShapes,
     code: `import { User } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Indicator } from '@/components/ui/indicator';
 import { Body3 } from '@/components/ui/typography';
 
 export default function Component() {
@@ -3511,11 +3515,10 @@ export default function Component() {
   },
   AvatarWithBadge: {
     name: 'AvatarWithBadge',
-    description: 'Avatar composed with a status dot and a count Indicator',
+    description: 'Avatar composed with a status dot and a count Badge',
     type: 'registry:example',
     component: AvatarWithBadge,
     code: `import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Indicator } from '@/components/ui/indicator';
 import { Body3 } from '@/components/ui/typography';
 
 export default function Component() {
@@ -3525,22 +3528,29 @@ export default function Component() {
         <Avatar size='lg'>
           <AvatarFallback>AS</AvatarFallback>
         </Avatar>
-        <Indicator
-          theme='success'
-          variant='dot'
-          className='ring-neutral-0 absolute right-[3px] bottom-[3px] ring-2'
+        <Badge
+          type='dot'
+          color='success'
+          size='s'
+          label='Online'
+          className='absolute right-[3px] bottom-[3px]'
         />
       </div>
       <div className='relative inline-flex'>
         <Avatar size='lg'>
           <AvatarFallback>RK</AvatarFallback>
         </Avatar>
-        <Indicator theme='danger' className='ring-neutral-0 absolute -top-1 -right-1 ring-2'>
+        <Badge
+          type='digit'
+          color='danger'
+          label='3 unread notifications'
+          className='absolute -top-1 -right-1'
+        >
           3
-        </Indicator>
+        </Badge>
       </div>
       <Body3 className='max-w-[26rem] text-neutral-600'>
-        Indicators are positioned by the consumer. A status dot sits on the circle&apos;s
+        Badges are positioned by the consumer. A status dot sits on the circle&apos;s
         bottom-right edge; a count overhangs the top-right corner.
       </Body3>
     </div>

@@ -1,0 +1,77 @@
+---
+title: Tag
+description: A small label for categorising or marking content, in four styles and six colours.
+---
+
+## Introduction
+
+Tags label, categorise or mark content, so people can spot its status or type at a glance. This is UX4G 3.4's **Tag** component ([Storybook](https://web.ux4g.gov.in/?path=/docs/ux4g-components-tags--introduction)). There is one size, UX4G's `tag-s`: 12px text, 2px 8px padding, a 4px radius.
+
+For a notification dot, count or icon on top of another element, use [Badge](/docs/badge).
+
+## Installation
+
+<ComponentSource collapsible={false} code={`npx shadcn@latest add https://indiacn.in/r/tag.json`} />
+
+<ComponentSource collapsible={false} code={`import { Tag } from '@/components/ui/tag';`} />
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<Tag>Tag</Tag>
+<Tag variant="filled" color="success">Approved</Tag>
+<Tag variant="outline" color="error">Rejected</Tag>`}
+/>
+
+## Examples
+
+### Default
+
+<ComponentPreview name='TagDefault' />
+
+### Tonal
+
+A soft background with a semantic text colour.
+
+<ComponentPreview name='TagTonal' />
+
+### Filled
+
+A solid background, for higher emphasis.
+
+<ComponentPreview name='TagFilled' />
+
+### Outline
+
+A border and a semantic text colour, for low visual weight.
+
+<ComponentPreview name='TagOutline' />
+
+### Text
+
+No background and no border.
+
+<ComponentPreview name='TagText' />
+
+### With icon
+
+A leading icon, 11px, in the tag's text colour. Mark it `aria-hidden` when the text already says the same thing.
+
+<ComponentPreview name='TagWithIcon' />
+
+## Accessibility
+
+- A tag is plain text in a `span`. Its meaning comes from the words, so do not rely on colour alone to tell `success` from `error`; write the status out.
+- IndiaCN uses UX4G 3.4's exact tag colours. Where a pairing falls below AA contrast, the repo records it as an accepted UX4G exception.
+
+## API Reference
+
+### Tag
+
+| Prop        | Type                                                                    | Default     | Description                          |
+| ----------- | ----------------------------------------------------------------------- | ----------- | ------------------------------------ |
+| `variant`   | `'tonal' \| 'filled' \| 'outline' \| 'text'`                            | `'tonal'`   | Visual style                         |
+| `color`     | `'primary' \| 'success' \| 'warning' \| 'error' \| 'info' \| 'neutral'` | `'primary'` | Colour                               |
+| `className` | `string`                                                                | —           | Extra Tailwind classes               |
+| `children`  | `ReactNode`                                                             | —           | The label. Icons sit beside the text |
