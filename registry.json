@@ -651,12 +651,9 @@
       "name": "chip",
       "type": "registry:ui",
       "title": "Chip",
-      "description": "Tags, filters, or selections. 7 themes × 3 variants × 3 sizes; supports icons, avatars, dismiss, and selected state.",
+      "description": "UX4G 3.4 chips: filter, choice and input types in sizes xs, s and m; supports icons, removable input chips and a selected state.",
       "dependencies": ["class-variance-authority", "lucide-react"],
-      "registryDependencies": [
-        "https://indiacn.in/r/theme.json",
-        "https://indiacn.in/r/typography.json"
-      ],
+      "registryDependencies": ["https://indiacn.in/r/theme.json"],
       "files": [
         {
           "path": "components/ui/chip.tsx",

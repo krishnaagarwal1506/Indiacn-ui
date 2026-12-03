@@ -128,7 +128,7 @@ const ProgressTile = () => (
 const ChipTile = () => (
   <div className='flex max-w-[220px] flex-wrap justify-center gap-1.5'>
     {['PAN', 'Aadhaar', 'Driving Licence', 'Voter ID', 'Passport'].map(x => (
-      <Chip key={x} variant='outlined' theme='neutral' size='sm'>
+      <Chip key={x} size='s'>
         {x}
       </Chip>
     ))}

@@ -98,13 +98,13 @@ import {
   CheckboxStates,
 } from '@/components/examples/checkbox-demo';
 import {
+  ChipChoice,
   ChipDefault,
-  ChipDismissible,
   ChipDisabled,
-  ChipSelectable,
+  ChipFilter,
+  ChipRemovable,
   ChipSizes,
-  ChipThemes,
-  ChipVariants,
+  ChipTypes,
   ChipWithIcon,
 } from '@/components/examples/chip-demo';
 import {
@@ -407,7 +407,7 @@ export const Index: Record<string, IRegistryEntry> = {
   },
   chip: {
     name: 'chip',
-    description: 'Compact chip/tag element',
+    description: 'Compact filter, choice and input chips',
     type: 'registry:ui',
     component: Chip,
     files: [{ path: 'components/ui/chip.tsx', type: 'registry:ui', target: '' }],
@@ -1592,39 +1592,19 @@ export default function Component() {
 }`,
     files: [{ path: 'components/examples/chip-demo.tsx', type: 'registry:example', target: '' }],
   },
-  ChipVariants: {
-    name: 'ChipVariants',
-    description: 'Chip variants example',
+  ChipTypes: {
+    name: 'ChipTypes',
+    description: 'Chip types example',
     type: 'registry:example',
-    component: ChipVariants,
+    component: ChipTypes,
     code: `import { Chip } from '@/components/ui/chip';
 
 export default function Component() {
   return (
-    <div className="flex flex-wrap gap-2">
-      <Chip variant="filled">Filled</Chip>
-      <Chip variant="outlined">Outlined</Chip>
-      <Chip variant="tonal">Tonal</Chip>
-    </div>
-  );
-}`,
-    files: [{ path: 'components/examples/chip-demo.tsx', type: 'registry:example', target: '' }],
-  },
-  ChipThemes: {
-    name: 'ChipThemes',
-    description: 'Chip themes example',
-    type: 'registry:example',
-    component: ChipThemes,
-    code: `import { Chip } from '@/components/ui/chip';
-
-export default function Component() {
-  return (
-    <div className="flex flex-wrap gap-2">
-      <Chip theme="primary">Primary</Chip>
-      <Chip theme="secondary">Secondary</Chip>
-      <Chip theme="success">Success</Chip>
-      <Chip theme="danger">Danger</Chip>
-      <Chip theme="warning">Warning</Chip>
+    <div className="flex flex-wrap items-center gap-2">
+      <Chip type="filter">Filter</Chip>
+      <Chip type="choice">Choice</Chip>
+      <Chip type="input" onRemove={() => {}}>Input</Chip>
     </div>
   );
 }`,
@@ -1640,9 +1620,9 @@ export default function Component() {
 export default function Component() {
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <Chip size="sm">Small</Chip>
-      <Chip size="md">Medium</Chip>
-      <Chip size="lg">Large</Chip>
+      <Chip type="input" size="xs" onRemove={() => {}}>Extra small</Chip>
+      <Chip type="input" size="s" onRemove={() => {}}>Small</Chip>
+      <Chip type="input" size="m" onRemove={() => {}}>Medium</Chip>
     </div>
   );
 }`,
@@ -1653,34 +1633,43 @@ export default function Component() {
     description: 'Chip with icon example',
     type: 'registry:example',
     component: ChipWithIcon,
-    code: `import { Check, Star, User } from 'lucide-react';
+    code: `import { Star, User } from 'lucide-react';
 import { Chip } from '@/components/ui/chip';
 
 export default function Component() {
   return (
     <div className="flex flex-wrap gap-2">
       <Chip icon={<Star />}>Favourite</Chip>
-      <Chip icon={<Check />} theme="success">Approved</Chip>
-      <Chip icon={<User />} theme="secondary">User</Chip>
+      <Chip type="choice" icon={<User />}>User</Chip>
+      <Chip type="input" icon={<User />} onRemove={() => {}}>Asha</Chip>
     </div>
   );
 }`,
     files: [{ path: 'components/examples/chip-demo.tsx', type: 'registry:example', target: '' }],
   },
-  ChipDismissible: {
-    name: 'ChipDismissible',
-    description: 'Dismissible chip example',
+  ChipRemovable: {
+    name: 'ChipRemovable',
+    description: 'Removable input chips example',
     type: 'registry:example',
-    component: ChipDismissible,
-    code: `import { Check } from 'lucide-react';
+    component: ChipRemovable,
+    code: `import { useState } from 'react';
 import { Chip } from '@/components/ui/chip';
 
 export default function Component() {
+  const [items, setItems] = useState(['Delhi', 'Mumbai', 'Chennai']);
+
   return (
     <div className="flex flex-wrap gap-2">
-      <Chip onDismiss={() => {}}>Dismissible</Chip>
-      <Chip onDismiss={() => {}} theme="danger">Remove</Chip>
-      <Chip onDismiss={() => {}} theme="success" icon={<Check />}>Approved</Chip>
+      {items.map(item => (
+        <Chip
+          key={item}
+          type="input"
+          removeLabel={\`Remove \${item}\`}
+          onRemove={() => setItems(prev => prev.filter(i => i !== item))}
+        >
+          {item}
+        </Chip>
+      ))}
     </div>
   );
 }`,
@@ -1696,18 +1685,62 @@ export default function Component() {
 export default function Component() {
   return (
     <div className="flex flex-wrap gap-2">
-      <Chip disabled>Disabled</Chip>
-      <Chip disabled variant="filled">Disabled Filled</Chip>
+      <Chip disabled>Filter</Chip>
+      <Chip type="choice" disabled>Choice</Chip>
+      <Chip type="input" disabled onRemove={() => {}}>Input</Chip>
     </div>
   );
 }`,
     files: [{ path: 'components/examples/chip-demo.tsx', type: 'registry:example', target: '' }],
   },
-  ChipSelectable: {
-    name: 'ChipSelectable',
-    description: 'Selectable chip toggle example',
+  ChipFilter: {
+    name: 'ChipFilter',
+    description: 'Filter chips (multi select) example',
     type: 'registry:example',
-    component: ChipSelectable,
+    component: ChipFilter,
+    code: `import { useState } from 'react';
+import { Chip } from '@/components/ui/chip';
+
+export default function Component() {
+  const [selected, setSelected] = useState<string[]>(['React']);
+
+  const toggle = (label: string) => {
+    setSelected(prev => (prev.includes(label) ? prev.filter(l => l !== label) : [...prev, label]));
+  };
+
+  return (
+    <div className="flex flex-wrap gap-2">
+      {['React', 'Vue', 'Angular', 'Svelte'].map(label => (
+        <Chip key={label} selected={selected.includes(label)} onSelectedChange={() => toggle(label)}>
+          {label}
+        </Chip>
+      ))}
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/chip-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  ChipChoice: {
+    name: 'ChipChoice',
+    description: 'Choice chips (single select) example',
+    type: 'registry:example',
+    component: ChipChoice,
+    code: `import { useState } from 'react';
+import { Chip } from '@/components/ui/chip';
+
+export default function Component() {
+  const [value, setValue] = useState('Monthly');
+
+  return (
+    <div className="flex flex-wrap gap-2">
+      {['Daily', 'Weekly', 'Monthly', 'Yearly'].map(label => (
+        <Chip key={label} type="choice" selected={value === label} onSelectedChange={() => setValue(label)}>
+          {label}
+        </Chip>
+      ))}
+    </div>
+  );
+}`,
     files: [{ path: 'components/examples/chip-demo.tsx', type: 'registry:example', target: '' }],
   },
 

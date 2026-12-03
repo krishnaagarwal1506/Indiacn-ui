@@ -1,11 +1,11 @@
 ---
 title: Chip
-description: Small interactive elements for displaying tags, filters, or selections.
+description: Compact filter, choice and input chips, matching UX4G 3.4.
 ---
 
 ## Introduction
 
-Chips are compact elements used to represent inputs, attributes, or actions. They support icons, avatars, dismissible behavior, and multiple visual styles.
+Chips are compact elements that represent discrete information such as filters, selections and input values. They follow the [UX4G 3.4 Chips](https://web.ux4g.gov.in/?path=/docs/ux4g-components-chips--introduction) specification: three types (filter, choice, input) in sizes xs, s and m.
 
 ## Installation
 
@@ -13,10 +13,7 @@ Chips are compact elements used to represent inputs, attributes, or actions. The
 
 ## Usage
 
-<ComponentSource
-  collapsible={false}
-  code={`<Chip>Label</Chip>`}
-/>
+<ComponentSource collapsible={false} code={`<Chip>Label</Chip>`} />
 
 ## Examples
 
@@ -24,15 +21,15 @@ Chips are compact elements used to represent inputs, attributes, or actions. The
 
 <ComponentPreview name='ChipDefault' />
 
-### Variants
+### Types
 
-<ComponentPreview name='ChipVariants' />
+`filter` is a multi-select toggle, `choice` is a single-select toggle and `input` is a value token with a remove icon.
 
-### Themes
-
-<ComponentPreview name='ChipThemes' />
+<ComponentPreview name='ChipTypes' />
 
 ### Sizes
+
+Sizes `s` (28px) and `m` (32px) apply to every type. `xs` (20px) is only available for input chips.
 
 <ComponentPreview name='ChipSizes' />
 
@@ -42,32 +39,42 @@ Use the `icon` prop to add a leading icon.
 
 <ComponentPreview name='ChipWithIcon' />
 
-### Dismissible
+### Removable
 
-Pass an `onDismiss` callback to show a close button.
+Pass `onRemove` to an input chip to show its remove icon.
 
-<ComponentPreview name='ChipDismissible' />
+<ComponentPreview name='ChipRemovable' />
 
 ### Disabled
 
 <ComponentPreview name='ChipDisabled' />
 
-### Selectable
+### Filter
 
-Chips can be toggled into a selected state for use in filter or choice scenarios.
+Filter chips toggle independently, for multiple selection and filtering content.
 
-<ComponentPreview name='ChipSelectable' />
+<ComponentPreview name='ChipFilter' />
+
+### Choice
+
+Choice chips are used for a single selection from a set of options. The chip does not group itself, so set `selected` on the chosen one.
+
+<ComponentPreview name='ChipChoice' />
 
 ## API Reference
 
 ### Chip
 
-| Prop        | Type                          | Default    | Description                                             |
-| ----------- | ----------------------------- | ---------- | ------------------------------------------------------- |
-| `variant`   | `filled \| outlined \| tonal` | `outlined` | Visual style (neutral border by default, matching UX4G) |
-| `size`      | `sm \| md \| lg`              | `md`       | Chip size                                               |
-| `icon`      | `ReactNode`                   | —          | Leading icon                                            |
-| `avatar`    | `ReactNode`                   | —          | Avatar element                                          |
-| `onDismiss` | `() => void`                  | —          | Dismiss callback, shows close button                    |
-| `selected`  | `boolean`                     | —          | Selected state                                          |
-| `disabled`  | `boolean`                     | —          | Disabled state                                          |
+| Prop               | Type                          | Default  | Description                                                           |
+| ------------------ | ----------------------------- | -------- | --------------------------------------------------------------------- |
+| `type`             | `filter \| choice \| input`   | `filter` | Kind of chip                                                          |
+| `size`             | `xs \| s \| m`                | `m`      | Chip size. `xs` is input only                                         |
+| `icon`             | `ReactNode`                   | -        | Leading icon                                                          |
+| `selected`         | `boolean`                     | -        | Controlled selected state (filter and choice)                         |
+| `defaultSelected`  | `boolean`                     | `false`  | Initial selected state when uncontrolled (filter and choice)          |
+| `onSelectedChange` | `(selected: boolean) => void` | -        | Called when a filter or choice chip is toggled                        |
+| `onRemove`         | `() => void`                  | -        | Input chips only. Shows the remove icon and is called when it is used |
+| `removeLabel`      | `string`                      | `Remove` | Input chips only. Accessible name of the remove button                |
+| `disabled`         | `boolean`                     | -        | Disabled state                                                        |
+
+Filter and choice chips render a `button` with `aria-pressed`. Input chips render a `div` containing a separate remove `button`.
