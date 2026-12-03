@@ -31,7 +31,7 @@ export function ModalDefault() {
         </ModalBody>
         <ModalFooter>
           <ModalClose asChild>
-            <Button variant='outlined'>Cancel</Button>
+            <Button variant='outline'>Cancel</Button>
           </ModalClose>
           <Button>Save Changes</Button>
         </ModalFooter>
@@ -46,7 +46,7 @@ export function ModalSizes() {
       {(['sm', 'md', 'lg', 'xl'] as const).map(size => (
         <Modal key={size}>
           <ModalTrigger asChild>
-            <Button variant='outlined'>{size.toUpperCase()}</Button>
+            <Button variant='outline'>{size.toUpperCase()}</Button>
           </ModalTrigger>
           <ModalContent size={size}>
             <ModalHeader>
@@ -74,7 +74,7 @@ export function ModalScrollable() {
   return (
     <Modal>
       <ModalTrigger asChild>
-        <Button variant='outlined'>Scrollable Modal</Button>
+        <Button variant='outline'>Scrollable Modal</Button>
       </ModalTrigger>
       <ModalContent scrollable>
         <ModalHeader>

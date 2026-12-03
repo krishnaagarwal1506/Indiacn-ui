@@ -335,11 +335,11 @@ function TimePicker({
         className='py-2'
       />
       <div className='flex items-center justify-between gap-3 p-2.5'>
-        <Button variant='text' size='sm' onClick={handleNow}>
+        <Button variant='text' size='s' onClick={handleNow}>
           Now
         </Button>
         {onConfirm && (
-          <Button size='sm' onClick={onConfirm}>
+          <Button size='s' onClick={onConfirm}>
             Ok
           </Button>
         )}

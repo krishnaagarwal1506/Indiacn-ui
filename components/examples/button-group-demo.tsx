@@ -4,9 +4,9 @@ import { ButtonGroup, ButtonToolbar } from '@/components/ui/button-group';
 export function ButtonGroupDefault() {
   return (
     <ButtonGroup>
-      <Button variant='outlined'>Left</Button>
-      <Button variant='outlined'>Middle</Button>
-      <Button variant='outlined'>Right</Button>
+      <Button variant='outline'>Left</Button>
+      <Button variant='outline'>Middle</Button>
+      <Button variant='outline'>Right</Button>
     </ButtonGroup>
   );
 }
@@ -20,14 +20,14 @@ export function ButtonGroupThemes() {
         <Button>Right</Button>
       </ButtonGroup>
       <ButtonGroup>
-        <Button theme='success'>Left</Button>
-        <Button theme='success'>Middle</Button>
-        <Button theme='success'>Right</Button>
+        <Button color='danger'>Left</Button>
+        <Button color='danger'>Middle</Button>
+        <Button color='danger'>Right</Button>
       </ButtonGroup>
       <ButtonGroup>
-        <Button variant='outlined'>Left</Button>
-        <Button variant='outlined'>Middle</Button>
-        <Button variant='outlined'>Right</Button>
+        <Button variant='outline'>Left</Button>
+        <Button variant='outline'>Middle</Button>
+        <Button variant='outline'>Right</Button>
       </ButtonGroup>
     </div>
   );
@@ -36,9 +36,9 @@ export function ButtonGroupThemes() {
 export function ButtonGroupVertical() {
   return (
     <ButtonGroup orientation='vertical'>
-      <Button variant='outlined'>Top</Button>
-      <Button variant='outlined'>Middle</Button>
-      <Button variant='outlined'>Bottom</Button>
+      <Button variant='outline'>Top</Button>
+      <Button variant='outline'>Middle</Button>
+      <Button variant='outline'>Bottom</Button>
     </ButtonGroup>
   );
 }
@@ -47,26 +47,26 @@ export function ButtonGroupToolbar() {
   return (
     <ButtonToolbar>
       <ButtonGroup>
-        <Button size='sm'>1</Button>
-        <Button size='sm'>2</Button>
-        <Button size='sm'>3</Button>
+        <Button size='s'>1</Button>
+        <Button size='s'>2</Button>
+        <Button size='s'>3</Button>
       </ButtonGroup>
       <ButtonGroup>
-        <Button size='sm' variant='outlined'>
+        <Button size='s' variant='outline'>
           4
         </Button>
-        <Button size='sm' variant='outlined'>
+        <Button size='s' variant='outline'>
           5
         </Button>
-        <Button size='sm' variant='outlined'>
+        <Button size='s' variant='outline'>
           6
         </Button>
       </ButtonGroup>
       <ButtonGroup>
-        <Button size='sm' variant='tonal'>
+        <Button size='s' variant='tonal'>
           7
         </Button>
-        <Button size='sm' variant='tonal'>
+        <Button size='s' variant='tonal'>
           8
         </Button>
       </ButtonGroup>

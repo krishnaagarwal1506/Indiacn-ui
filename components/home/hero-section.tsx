@@ -73,7 +73,7 @@ const HeroPreviewCard = () => {
           <TabsContent value='button' className='w-full max-w-[280px]'>
             <div className='flex flex-col gap-3'>
               <Button className='w-full'>Apply for Aadhaar update</Button>
-              <Button className='w-full' variant='outlined'>
+              <Button className='w-full' variant='outline'>
                 View status
               </Button>
               <Button className='w-full' variant='tonal'>
@@ -153,17 +153,17 @@ export const HeroSection = () => (
 
           <div className='flex flex-wrap items-center gap-3'>
             <Link href='/docs'>
-              <Button size='lg' suffixIcon={<ArrowRight className='size-4' />}>
+              <Button size='l' suffixIcon={<ArrowRight className='size-4' />}>
                 Get started
               </Button>
             </Link>
             <a href={GITHUB_URL} target='_blank' rel='noopener noreferrer'>
-              <Button size='lg' variant='outlined' prefixIcon={<Github className='size-4' />}>
+              <Button size='l' variant='outline' prefixIcon={<Github className='size-4' />}>
                 Star on GitHub
               </Button>
             </a>
             <a href={UX_4G_URL} target='_blank' rel='noopener noreferrer'>
-              <Button size='lg' variant='text'>
+              <Button size='l' variant='text'>
                 UX4G inspiration
               </Button>
             </a>

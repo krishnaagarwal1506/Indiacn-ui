@@ -55,12 +55,12 @@ export const SiteHeader = () => {
             rel='noopener noreferrer'
             className='hidden sm:block'
           >
-            <Button variant='outlined' size='sm' prefixIcon={<Github className='size-3.5' />}>
+            <Button variant='outline' size='s' prefixIcon={<Github className='size-3.5' />}>
               Star on GitHub
             </Button>
           </a>
           <Link href='/docs'>
-            <Button size='sm' suffixIcon={<ArrowRight className='size-3.5' />}>
+            <Button size='s' suffixIcon={<ArrowRight className='size-3.5' />}>
               Get started
             </Button>
           </Link>

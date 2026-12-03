@@ -259,7 +259,7 @@ function FeedbackWidget({
             </form>
           </ModalBody>
           <ModalFooter className='flex-col items-stretch gap-3 sm:flex-row sm:items-center'>
-            <Button type='button' variant='outlined' onClick={close} className='sm:flex-1'>
+            <Button type='button' variant='outline' onClick={close} className='sm:flex-1'>
               Cancel
             </Button>
             <Button type='submit' form={formId} className='sm:flex-1'>

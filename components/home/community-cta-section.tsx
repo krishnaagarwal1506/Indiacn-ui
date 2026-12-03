@@ -40,7 +40,7 @@ export const CommunityCtaSection = () => (
                 <Button prefixIcon={<Github className='size-4' />}>Contribute on GitHub</Button>
               </a>
               <Link href='/docs'>
-                <Button variant='outlined' suffixIcon={<ArrowRight className='size-4' />}>
+                <Button variant='outline' suffixIcon={<ArrowRight className='size-4' />}>
                   Browse docs
                 </Button>
               </Link>
