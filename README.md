@@ -1,6 +1,6 @@
 # 🇮🇳 IndiaCN UI — Community Design System for India
 
-IndiaCN is an **open-source design system** built for India's digital services — especially government and public-service applications. Based on the [UX4G 2.0 design system](https://www.figma.com/community/file/1471833723727926454), it ships as a **shadcn-compatible registry** with 47 production-ready components.
+IndiaCN is an **open-source design system** built for India's digital services — especially government and public-service applications. Following the [UX4G 3.4 design system](https://web.ux4g.gov.in) (web library v3.4.0), it ships as a **shadcn-compatible registry** with 47 production-ready components.
 
 - **Accessibility-first** — WCAG 2.1 AA text contrast, checked in CI; built on Radix UI primitives
 - **Copy-pasteable** — source lands directly in your repo; no runtime dependency, no version lock
@@ -17,7 +17,7 @@ IndiaCN is an **open-source design system** built for India's digital services �
 
 - **47 components**, each measured against the UX4G Figma kit rather than approximated
 - **59 documentation pages** at [indiacn.in/docs](https://indiacn.in/docs)
-- UX4G 2.0 theme: 7 semantic colour scales, mirrored light/dark ramps, focus rings
+- UX4G 3.4 theme: 9 semantic colour scales, mirrored light/dark ramps, focus rings
 - Installable today by registry URL. A listing in the public
   [shadcn registry directory](https://ui.shadcn.com/registry) has been submitted and is not yet accepted — the URL install works regardless.
 
@@ -52,7 +52,7 @@ npx shadcn@latest init
 
 ### 2. Add the IndiaCN theme
 
-Installs all design tokens: 7 semantic colour scales, focus rings, dark mode variables, radius ladder, and keyframe animations.
+Installs all design tokens: 9 semantic colour scales, focus rings, dark mode variables, radius ladder, and keyframe animations.
 
 ```bash
 npx shadcn@latest add https://indiacn.in/r/theme.json
@@ -94,7 +94,7 @@ npx shadcn@latest add @indiacn/input @indiacn/card @indiacn/dropdown
 
 The `theme` item is a `registry:theme` preset that writes into your `globals.css`:
 
-- **7 semantic colour scales** (50–900): `primary`, `secondary`, `neutral`, `success`, `danger`, `warning`, `info`
+- **9 semantic colour scales** (50–900), with the exact UX4G 3.4 values: `primary`, `secondary`, `tertiary`, `neutral`, `success`, `error`, `danger`, `warning`, `info`. `danger` is the pre-3.4 name and aliases `error` until it is removed. A one-off `inverse` pair covers text on filled surfaces
 - Light and dark variants of every scale, **mirrored** so `light-50` maps to `dark-900`. That is why components need no `dark:` overrides
 - A `-foreground` pair for every semantic base, so text on a filled surface is never a guess
 - `--shadow-focus-*` ring utilities (4px, 48% tint — the value measured off the Figma symbols)

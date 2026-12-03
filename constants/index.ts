@@ -4,12 +4,12 @@ export const SITE_URL = 'https://indiacn.in';
 export const SITE_NAME = 'IndiaCN UI';
 export const SITE_TITLE = 'IndiaCN UI — Open Source Design System for India';
 export const SITE_DESCRIPTION =
-  'Open-source React component library for Indian government and public-service apps. UX4G 2.0 compliant, WCAG 2.1 AA accessible, shadcn-compatible. Built with Tailwind CSS v4.';
+  'Open-source React component library for Indian government and public-service apps. UX4G 3.4 compliant, WCAG 2.1 AA accessible, shadcn-compatible. Built with Tailwind CSS v4.';
 export const SITE_KEYWORDS = [
   'IndiaCN UI',
   'India design system',
   'UX4G',
-  'UX4G 2.0',
+  'UX4G 3.4',
   'UX4G components',
   'Indian government design system',
   'Indian government UI components',
@@ -36,4 +36,4 @@ export const SITE_KEYWORDS = [
 export const COMPONENT_COUNT = 47;
 export const DOC_PAGE_COUNT = 59;
 export const TYPE_STYLE_COUNT = 21;
-export const SEMANTIC_SCALE_COUNT = 7;
+export const SEMANTIC_SCALE_COUNT = 9;

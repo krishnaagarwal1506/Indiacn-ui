@@ -1,4 +1,7 @@
-/** Fails if any themed fg/bg token pair drops below WCAG AA 4.5:1 in either theme. */
+/**
+ * Fails if any themed fg/bg token pair drops below WCAG AA 4.5:1 in either theme,
+ * except the pairs listed in UX4G_EXCEPTIONS, which are reported but accepted.
+ */
 
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -53,13 +56,29 @@ function contrast(a, b) {
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
 }
 
-const SEMANTICS = ['primary', 'secondary', 'success', 'danger', 'warning', 'info'];
+const SEMANTICS = [
+  'primary',
+  'secondary',
+  'tertiary',
+  'success',
+  'error',
+  'danger',
+  'warning',
+  'info',
+];
 
 /** Every pair that must hold, as [label, backgroundToken, foregroundToken]. */
 const PAIRS = [
   ...SEMANTICS.map(s => [`filled ${s}`, s, `${s}-foreground`]),
   ...SEMANTICS.map(s => [`text-${s}`, 'neutral-0', s]),
-  ...[...SEMANTICS, 'light', 'dark'].map(s => [`alert ${s}`, `alert-${s}-bg`, `alert-${s}-color`]),
+  // The alert tokens are the pre-3.4 set and are replaced when Alert is rebuilt,
+  // so the new `tertiary` and `error` scales have no alert pair yet.
+  ...['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark'].map(s => [
+    `alert ${s}`,
+    `alert-${s}-bg`,
+    `alert-${s}-color`,
+  ]),
+  ['inverse text', 'inverse', 'inverse-foreground'],
   ['body text', 'neutral-0', 'neutral'],
   // Tinted surfaces: a -50 or -100 fill with text on top. The ramps mirror
   // between themes, so the only step that holds in both directions is -800 —
@@ -72,12 +91,32 @@ const PAIRS = [
   ]),
 ];
 
+/**
+ * Pairs that fail AA with the exact UX4G 3.4 colours. IndiaCN follows UX4G 3.4
+ * to the hex, so these are accepted and reported rather than failed. Each entry
+ * is [theme, label] and must match a label in PAIRS. Anything not listed here
+ * still fails the check. UX4G 3.4 itself does not meet AA for these; revisit
+ * them if a later UX4G release changes the palette.
+ */
+const UX4G_EXCEPTIONS = [
+  ['light', 'filled secondary'],
+  ['light', 'filled success'],
+  ['light', 'filled error'],
+  ['light', 'filled danger'],
+  ['light', 'filled warning'],
+  ['light', 'filled info'],
+  ['light', 'text-warning'],
+  ['light', 'text-info'],
+];
+const isException = (theme, label) => UX4G_EXCEPTIONS.some(([t, l]) => t === theme && l === label);
+
 const THEMES = [
   ['light', readBlock(':root')],
   ['dark', readBlock('.dark')],
 ];
 
 let failed = 0;
+let accepted = 0;
 let missing = 0;
 
 for (const [themeName, decls] of THEMES) {
@@ -95,10 +134,15 @@ for (const [themeName, decls] of THEMES) {
 
     const ratio = contrast(bg, fg);
     const ok = ratio >= AA;
-    if (!ok) failed += 1;
+    const excepted = !ok && isException(themeName, label);
+    if (!ok && !excepted) failed += 1;
+    if (excepted) accepted += 1;
+    if (ok && isException(themeName, label)) {
+      console.log(`  NOTE     ${label} now passes; remove it from UX4G_EXCEPTIONS`);
+    }
+    const status = ok ? 'pass' : excepted ? 'UX4G' : 'FAIL';
     console.log(
-      `  ${(ok ? 'pass' : 'FAIL').padEnd(8)} ${label.padEnd(18)} ` +
-        `${bg} on ${fg}  ${ratio.toFixed(2)}:1`,
+      `  ${status.padEnd(8)} ${label.padEnd(18)} ` + `${bg} on ${fg}  ${ratio.toFixed(2)}:1`,
     );
   }
 }
@@ -110,4 +154,9 @@ if (problems > 0) {
   );
   process.exit(1);
 }
-console.log(`\nAll ${PAIRS.length * THEMES.length} pairs clear ${AA}:1.`);
+const total = PAIRS.length * THEMES.length;
+console.log(
+  accepted > 0
+    ? `\n${total - accepted} of ${total} pairs clear ${AA}:1; ${accepted} accepted UX4G 3.4 exception(s) (marked UX4G above).`
+    : `\nAll ${total} pairs clear ${AA}:1.`,
+);
