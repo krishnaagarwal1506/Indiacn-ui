@@ -36,23 +36,24 @@ Tooltips display supplementary information on hover or focus. Built on Radix UI 
 
 ### Placements
 
-Use the `side` prop on `TooltipContent` to control placement.
+Use the `placement` prop on `TooltipContent` for any of the eight UX4G 3.4 placements.
 
 <ComponentPreview name='TooltipPlacements' />
 
-### Themes
+### Sizes
 
-Set `theme` on `TooltipContent` to use one of the design system colors.
+`size` is `s` (14px text, default) or `xs` (12px text).
 
-<ComponentPreview name='TooltipThemes' />
+<ComponentPreview name='TooltipSizes' />
 
 ## API Reference
+
+Follows the [UX4G 3.4 tooltip](https://web.ux4g.gov.in). There is one neutral style (`bg-neutral-stronger`); colour themes are not part of 3.4.
 
 ### TooltipContent
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `side` | `top \| bottom \| left \| right` | `top` | Preferred placement |
-| `sideOffset` | `number` | `4` | Distance from trigger |
-| `align` | `start \| center \| end` | `center` | Alignment |
-| `theme` | `'neutral' \| 'primary' \| 'secondary' \| 'success' \| 'danger' \| 'warning' \| 'info' \| 'light'` | `'neutral'` | Color theme |
+| `placement` | `'top-left' \| 'top-center' \| 'top-right' \| 'bottom-left' \| 'bottom-center' \| 'bottom-right' \| 'left-center' \| 'right-center'` | `'top-center'` | Where the tooltip opens, relative to the trigger |
+| `size` | `'xs' \| 's'` | `'s'` | Text size |
+| `sideOffset` | `number` | `2` | Gap in px between the arrow tip and the trigger. The 6px arrow puts the tooltip box 8px from the trigger, as in UX4G |

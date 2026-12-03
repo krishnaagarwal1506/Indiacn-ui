@@ -17,21 +17,30 @@ export function TooltipDefault() {
   );
 }
 
-export function TooltipThemes() {
-  const themes = ['neutral', 'primary', 'success', 'danger', 'warning', 'info', 'light'] as const;
+export function TooltipPlacements() {
+  const placements = [
+    'top-left',
+    'top-center',
+    'top-right',
+    'left-center',
+    'right-center',
+    'bottom-left',
+    'bottom-center',
+    'bottom-right',
+  ] as const;
 
   return (
     <TooltipProvider>
-      <div className='flex flex-wrap gap-3'>
-        {themes.map(theme => (
-          <Tooltip key={theme}>
+      <div className='flex flex-wrap gap-4 px-24 py-10'>
+        {placements.map(placement => (
+          <Tooltip key={placement}>
             <TooltipTrigger asChild>
               <Button variant='outline' size='s'>
-                {theme}
+                {placement}
               </Button>
             </TooltipTrigger>
-            <TooltipContent theme={theme}>
-              <p>{theme} tooltip</p>
+            <TooltipContent placement={placement}>
+              <p>Tooltip on {placement}</p>
             </TooltipContent>
           </Tooltip>
         ))}
@@ -40,19 +49,19 @@ export function TooltipThemes() {
   );
 }
 
-export function TooltipPlacements() {
+export function TooltipSizes() {
   return (
     <TooltipProvider>
       <div className='flex flex-wrap gap-4'>
-        {(['top', 'bottom', 'left', 'right'] as const).map(side => (
-          <Tooltip key={side}>
+        {(['s', 'xs'] as const).map(size => (
+          <Tooltip key={size}>
             <TooltipTrigger asChild>
               <Button variant='outline' size='s'>
-                {side}
+                Size {size}
               </Button>
             </TooltipTrigger>
-            <TooltipContent side={side}>
-              <p>Tooltip on {side}</p>
+            <TooltipContent size={size}>
+              <p>This is a {size} tooltip</p>
             </TooltipContent>
           </Tooltip>
         ))}
