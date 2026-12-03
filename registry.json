@@ -878,7 +878,7 @@
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
-      "description": "Hover/focus tooltip with 8 theme variants. Built on Radix Tooltip.",
+      "description": "Hover/focus tooltip with the 8 UX4G 3.4 placements and sizes xs and s. Built on Radix Tooltip.",
       "dependencies": ["@radix-ui/react-tooltip", "class-variance-authority"],
       "registryDependencies": ["https://indiacn.in/r/theme.json"],
       "files": [
