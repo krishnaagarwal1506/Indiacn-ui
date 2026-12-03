@@ -690,15 +690,15 @@
       ]
     },
     {
-      "name": "list-group",
+      "name": "list",
       "type": "registry:ui",
-      "title": "List Group",
-      "description": "Vertical list with optional flush, horizontal, and contextual-color variants.",
-      "dependencies": ["class-variance-authority"],
+      "title": "List",
+      "description": "UX4G 3.4 list with s/m/l/xl sizes, error/success/warning states, and select, multi-select and switch rows.",
+      "dependencies": ["@radix-ui/react-slot", "class-variance-authority", "lucide-react"],
       "registryDependencies": ["https://indiacn.in/r/theme.json"],
       "files": [
         {
-          "path": "components/ui/list-group.tsx",
+          "path": "components/ui/list.tsx",
           "type": "registry:ui"
         }
       ]

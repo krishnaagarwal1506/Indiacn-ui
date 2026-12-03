@@ -1,0 +1,129 @@
+---
+title: List
+description: A card of rows for showing, selecting or switching a collection of related items.
+---
+
+## Introduction
+
+A list organises a continuous collection of related items in a structured, scannable format. Rows can be plain content, links or buttons, single-select (radio or check mark), multi-select (checkbox) or switch rows, with a start and an end slot. Aligned with the [UX4G 3.4 List](https://web.ux4g.gov.in/?path=/docs/ux4g-components-list--introduction).
+
+List was called `ListGroup` before UX4G 3.4. The old name, `ListGroupItem`, `ListGroupAction` and the `flush`, `horizontal`, `theme`, `active` (on the item), `action` props are removed. Use `status` for error, success and warning, and `active` on `ListItemRow` for the selected row.
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`import {
+  List,
+  ListItem,
+  ListItemRow,
+  ListItemStart,
+  ListItemEnd,
+  ListItemCheck,
+  ListItemIndicator,
+} from '@/components/ui/list';`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<List>
+  <ListItem>
+    <ListItemRow>
+      <ListItemStart>Profile</ListItemStart>
+      <ListItemEnd>12</ListItemEnd>
+    </ListItemRow>
+  </ListItem>
+</List>`}
+/>
+
+## Examples
+
+### Default
+
+<ComponentPreview name='ListDefault' />
+
+### Sizes
+
+`s`, `m`, `l` and `xl`. Medium is the default.
+
+<ComponentPreview name='ListSizes' />
+
+### Status
+
+`error`, `success` and `warning` colour the text, icons and hover state of every row.
+
+<ComponentPreview name='ListStatus' />
+
+### Single select with a check mark
+
+Set `type='single'` on the `List` and a `value` on each `ListItemRow`. The list keeps the selection (`defaultValue` uncontrolled, or `value` and `onValueChange` controlled), and `ListItemCheck` fades in on the selected row.
+
+<ComponentPreview name='ListSingleSelect' />
+
+### Single select with supporting text
+
+A controlled list (the selected value lives in the parent's state) with a leading icon and the supporting text in the end slot.
+
+<ComponentPreview name='ListSingleSelectSupportingText' />
+
+### Single select with radio marks
+
+`ListItemIndicator type='radio'` draws a radio mark that follows the row's selected state.
+
+<ComponentPreview name='ListSingleSelectRadio' />
+
+### Multi select
+
+`type='multiple'` takes an array of values. `ListItemIndicator` draws a checkbox mark.
+
+<ComponentPreview name='ListMultiSelect' />
+
+### Switch rows
+
+Wrap the switch in a `label` so the whole row toggles it, or use `interactive={false}` on a `div` row so only the switch is clickable.
+
+<ComponentPreview name='ListSwitch' />
+
+### With tags
+
+<ComponentPreview name='ListWithTags' />
+
+## API Reference
+
+### List
+
+| Prop            | Type                                     | Default   | Description                                                             |
+| --------------- | ---------------------------------------- | --------- | ----------------------------------------------------------------------- |
+| `size`          | `s \| m \| l \| xl`                      | `m`       | Row padding, minimum height and type size                               |
+| `status`        | `default \| error \| success \| warning` | `default` | Status colours for every row                                            |
+| `type`          | `single \| multiple`                     | —         | Makes the list a listbox that owns the selection of rows with a `value` |
+| `value`         | `string \| string[]`                     | —         | Controlled selection (`string[]` for `multiple`)                        |
+| `defaultValue`  | `string \| string[]`                     | —         | Initial selection when uncontrolled                                     |
+| `onValueChange` | `(value) => void`                        | —         | Called with the new selection                                           |
+
+### ListItem
+
+Renders an `li`. Accepts the props of `li`.
+
+### ListItemRow
+
+| Prop          | Type      | Default | Description                                                                      |
+| ------------- | --------- | ------- | -------------------------------------------------------------------------------- |
+| `asChild`     | `boolean` | `false` | Render the child (link, `label`, `div`) instead of a `button`                    |
+| `active`      | `boolean` | `false` | Selected row outside a selection list; sets `aria-current`                       |
+| `value`       | `string`  | —       | In a list with `type`, makes the row an option; the list sets its selected state |
+| `disabled`    | `boolean` | `false` | Dims the row and ignores the pointer                                             |
+| `interactive` | `boolean` | `true`  | `false` removes the pointer cursor and the hover and pressed colours             |
+
+### ListItemStart / ListItemEnd
+
+Leading and trailing slots of a row. `ListItemCheck` and `ListItemIndicator` (`type`: `checkbox` or `radio`) are helpers for check marks and selection marks.
+
+## Accessibility
+
+- A row is a real `button` or, with `asChild`, a link or `label`, so it is reachable by keyboard and shows the focus ring.
+- With `type`, the list is a `listbox` (`aria-multiselectable` for `multiple`) and rows with a `value` are `option`s with `aria-selected`. One row holds the tab stop; Arrow Up, Arrow Down, Home and End move between rows, and Enter or Space selects.
+- Give the `List` an `aria-label` when it is a group of options.
+- A switch row without a wrapping `label` needs `aria-labelledby` on the `Toggle`.
