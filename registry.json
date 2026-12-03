@@ -830,7 +830,7 @@
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
-      "description": "Loading indicator with border/grow variants, theme colors, and sm/md/lg sizes.",
+      "description": "Loading indicator following UX4G 3.4: full, partial and split styles, primary, danger, neutral and inverse colors, and xs to xl sizes.",
       "dependencies": ["class-variance-authority"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",

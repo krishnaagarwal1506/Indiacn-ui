@@ -1,11 +1,11 @@
 ---
 title: Spinner
-description: Indicates a loading state with animated spinning or growing indicators.
+description: Indicates a loading state with a rotating ring, following UX4G 3.4.
 ---
 
 ## Introduction
 
-Spinners provide a visual cue that an action is being processed. They are built with HTML and CSS only, support multiple color themes, and include proper accessibility attributes.
+Spinners provide a visual cue that an action is being processed. They are built with HTML and CSS only, follow the [UX4G 3.4 Spinner](https://web.ux4g.gov.in), and include proper accessibility attributes. The ring does not rotate when the user prefers reduced motion.
 
 ## Installation
 
@@ -27,17 +27,17 @@ Spinners provide a visual cue that an action is being processed. They are built 
 
 <ComponentPreview name='SpinnerDefault' />
 
-### Themes
+### Variants
 
-Use the `theme` prop to change the spinner color.
+Use `variant` to choose the ring: `full` (the whole ring), `split` (three quarters) or `partial` (one quarter).
 
-<ComponentPreview name='SpinnerThemes' />
+<ComponentPreview name='SpinnerVariants' />
 
-### Growing Spinner
+### Colors
 
-Use `variant="grow"` for a pulsing grow animation instead of spinning.
+Use `color` to change the spinner colour. Use `inverse` on a dark or brand-coloured surface. UX4G 3.4 defines no separate neutral spinner, so `neutral` renders in the primary colours.
 
-<ComponentPreview name='SpinnerGrow' />
+<ComponentPreview name='SpinnerColors' />
 
 ### Sizes
 
@@ -49,7 +49,7 @@ Use `variant="grow"` for a pulsing grow animation instead of spinning.
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `theme` | `primary \| secondary \| success \| danger \| warning \| info \| light \| dark \| neutral` | `primary` | Color theme |
-| `variant` | `border \| grow` | `border` | Animation style |
-| `size` | `sm \| md \| lg` | `md` | Spinner size |
+| `variant` | `full \| partial \| split` | `full` | Ring style |
+| `color` | `primary \| danger \| neutral \| inverse` | `primary` | Spinner colour |
+| `size` | `xs \| s \| m \| l \| xl` | `m` | Spinner size (16, 20, 24, 32, 40px) |
 | `label` | `string` | `Loading...` | Screen reader text |
