@@ -805,15 +805,15 @@
       ]
     },
     {
-      "name": "separator",
+      "name": "divider",
       "type": "registry:ui",
-      "title": "Separator",
-      "description": "Horizontal or vertical divider built on Radix Separator.",
+      "title": "Divider",
+      "description": "Horizontal or vertical divider (UX4G 3.4 Divider) built on Radix Separator.",
       "dependencies": ["@radix-ui/react-separator"],
       "registryDependencies": ["https://indiacn.in/r/theme.json"],
       "files": [
         {
-          "path": "components/ui/separator.tsx",
+          "path": "components/ui/divider.tsx",
           "type": "registry:ui"
         }
       ]

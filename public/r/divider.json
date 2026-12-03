@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "divider",
+  "title": "Divider",
+  "description": "Horizontal or vertical divider (UX4G 3.4 Divider) built on Radix Separator.",
+  "dependencies": ["@radix-ui/react-separator"],
+  "registryDependencies": ["https://indiacn.in/r/theme.json"],
+  "files": [
+    {
+      "path": "components/ui/divider.tsx",
+      "content": "'use client';\n\nimport * as DividerPrimitive from '@radix-ui/react-separator';\nimport { ComponentProps } from 'react';\n\nimport { cn } from '@/lib/utils';\n\n/**\n * Visual divider line, horizontal or vertical (UX4G 3.4 Divider): 1px rule in\n * neutral-200 (`border-color-neutral-subtle`; neutral-700 in dark mode, which\n * the `.dark` token mapping already provides). Like `.ux4g-divider-vertical`,\n * the vertical line stretches to the height of its flex row.\n */\nfunction Divider({\n  className,\n  orientation = 'horizontal',\n  decorative = true,\n  ...props\n}: ComponentProps<typeof DividerPrimitive.Root>) {\n  return (\n    <DividerPrimitive.Root\n      decorative={decorative}\n      orientation={orientation}\n      className={cn(\n        'shrink-0 bg-neutral-200',\n        orientation === 'horizontal' ? 'h-px w-full' : 'w-px self-stretch',\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Divider };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

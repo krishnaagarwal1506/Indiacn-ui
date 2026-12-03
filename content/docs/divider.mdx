@@ -1,0 +1,44 @@
+---
+title: Divider
+description: A thin line that groups content in lists and containers.
+---
+
+## Introduction
+
+Dividers visually divide content into clear sections. They support horizontal and vertical orientations and are accessible by default (built on Radix UI's Separator primitive).
+
+## Installation
+
+<ComponentSource collapsible={false} code={`import { Divider } from '@/components/ui/divider';`} />
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<Divider />
+<Divider orientation="vertical" className="h-6" />`}
+/>
+
+## Examples
+
+### Default
+
+<ComponentPreview name='DividerDefault' />
+
+### Vertical
+
+<ComponentPreview name='DividerVertical' />
+
+### Inside a List
+
+<ComponentPreview name='DividerInList' />
+
+## API Reference
+
+### Divider
+
+| Prop          | Type                         | Default        | Description                                            |
+| ------------- | ---------------------------- | -------------- | ------------------------------------------------------ |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Direction of the divider line                          |
+| `decorative`  | `boolean`                    | `true`         | When `true`, the element is hidden from assistive tech |
+| `className`   | `string`                     | —              | Extra Tailwind classes                                 |
