@@ -1,0 +1,140 @@
+---
+title: Toggle
+description: An on/off control that applies immediately.
+---
+
+## Introduction
+
+Toggles switch a single setting on or off and take effect straight away, with no save step. If the change only applies once a form is submitted, use a [Checkbox](/docs/checkbox) instead. Built on Radix UI's Switch primitive and aligned with the [UX4G 3.4 Toggle](https://web.ux4g.gov.in/?path=/docs/ux4g-components-toggle--introduction).
+
+Toggle was called `Switch` before UX4G 3.4. The old name is removed.
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/toggle.json`}
+/>
+
+<ComponentSource
+  collapsible={false}
+  code={`import {
+  Toggle,
+  ToggleContent,
+  ToggleDescription,
+  ToggleField,
+  ToggleLabel,
+  ToggleList,
+  ToggleListItem,
+} from '@/components/ui/toggle';`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<ToggleField>
+  <Toggle defaultChecked />
+  <ToggleContent>
+    <ToggleLabel>SMS notifications</ToggleLabel>
+  </ToggleContent>
+</ToggleField>`}
+/>
+
+`Toggle` is the bare control. `ToggleField` lays it out beside a `ToggleContent` block holding the label and description, and links them: clicking the label toggles the control, and the description is announced with it.
+
+## Examples
+
+### Default
+
+<ComponentPreview name='ToggleDefault' />
+
+### Sizes
+
+Small, medium and large tracks are 32, 40 and 48px wide. Medium is the default. As in UX4G, medium grows to the large size on screens 768px wide or narrower, to give a bigger touch target.
+
+<ComponentPreview name='ToggleSizes' />
+
+### Label, required marker and icon
+
+The label can carry a required marker and an icon. A toggle with no visible label, such as the last one here, needs an `aria-label`.
+
+<ComponentPreview name='ToggleVariants' />
+
+### Descriptions
+
+A description sits under the label as helper, error, warning or success text, each with its own icon.
+
+<ComponentPreview name='ToggleStatus' />
+
+### List
+
+`ToggleListItem` puts a label at the start of a row and the toggle at the end. By default the whole row toggles. Pass `rowToggles={false}` to make only the toggle clickable.
+
+<ComponentPreview name='ToggleListPattern' />
+
+### Disabled
+
+<ComponentPreview name='ToggleDisabled' />
+
+## Accessibility
+
+- Toggles with <kbd>Space</kbd> or <kbd>Enter</kbd> and is reachable with <kbd>Tab</kbd>. The control has the `switch` role.
+- Label the toggle with what it controls, not its current state: "SMS notifications", not "Notifications on".
+- `ToggleLabel` is a real `<label>` tied to the control, and `ToggleDescription` is linked through `aria-describedby`. The required marker is decorative, so say a field is required in the label text or set `required` on the `Toggle`.
+- Because a toggle applies immediately, avoid pairing it with a save button for the same setting.
+
+## API Reference
+
+### Toggle
+
+| Prop              | Type                         | Default                     | Description                           |
+| ----------------- | ---------------------------- | --------------------------- | ------------------------------------- |
+| `size`            | `'s' \| 'm' \| 'l'`          | `'m'` (or the field's size) | Track size: 32×18, 40×22 or 48×28     |
+| `checked`         | `boolean`                    | -                           | Controlled state                      |
+| `defaultChecked`  | `boolean`                    | `false`                     | Initial state when uncontrolled       |
+| `onCheckedChange` | `(checked: boolean) => void` | -                           | Fires when the state changes          |
+| `disabled`        | `boolean`                    | `false` (or the field's)    | Prevents interaction                  |
+| `required`        | `boolean`                    | `false`                     | Marks the field as required in a form |
+| `name`            | `string`                     | -                           | Name submitted with the parent form   |
+| `value`           | `string`                     | `'on'`                      | Value submitted when checked          |
+| `className`       | `string`                     | -                           | Extra Tailwind classes                |
+
+### ToggleField
+
+| Prop        | Type                | Default   | Description                                            |
+| ----------- | ------------------- | --------- | ------------------------------------------------------ |
+| `size`      | `'s' \| 'm' \| 'l'` | `'m'`     | Size of the control and text, shared with its children |
+| `id`        | `string`            | generated | Id given to the toggle and used by `ToggleLabel`       |
+| `disabled`  | `boolean`           | `false`   | Disables the toggle and dims the label block to 60%    |
+| `reverse`   | `boolean`           | `false`   | Puts the control after the text                        |
+| `className` | `string`            | -         | Extra Tailwind classes                                 |
+
+### ToggleContent
+
+Wrapper for the label and description. Accepts `div` props.
+
+### ToggleLabel
+
+| Prop       | Type        | Default | Description                     |
+| ---------- | ----------- | ------- | ------------------------------- |
+| `required` | `boolean`   | `false` | Shows the required marker       |
+| `icon`     | `ReactNode` | -       | Icon shown after the label text |
+
+### ToggleDescription
+
+| Prop     | Type                                            | Default    | Description                   |
+| -------- | ----------------------------------------------- | ---------- | ----------------------------- |
+| `status` | `'helper' \| 'error' \| 'warning' \| 'success'` | `'helper'` | Tone of the text and its icon |
+
+### ToggleList
+
+A rounded card for `ToggleListItem` rows. Accepts `ul` props.
+
+### ToggleListItem
+
+| Prop          | Type                                           | Default | Description                                    |
+| ------------- | ---------------------------------------------- | ------- | ---------------------------------------------- |
+| `label`       | `ReactNode`                                    | -       | Text at the start of the row                   |
+| `rowToggles`  | `boolean`                                      | `true`  | When false only the toggle is clickable        |
+| `toggleProps` | `Omit<ToggleProps, 'id' \| 'aria-labelledby'>` | -       | Props for the toggle, such as `defaultChecked` |

@@ -211,7 +211,6 @@ import {
   StepperVertical,
   StepperWarning,
 } from '@/components/examples/stepper-demo';
-import { SwitchDefault, SwitchDisabled, SwitchSizes } from '@/components/examples/switch-demo';
 import { TableDefault, TableRichCells, TableSelectable } from '@/components/examples/table-demo';
 import {
   TabsDefault,
@@ -239,6 +238,14 @@ import {
 } from '@/components/examples/time-picker-demo';
 import { ToastDefault, ToastSimple, ToastThemes } from '@/components/examples/toast-demo';
 import { ToastStatuses } from '@/components/examples/toast-demo';
+import {
+  ToggleDefault,
+  ToggleDisabled,
+  ToggleListPattern,
+  ToggleSizes,
+  ToggleStatus,
+  ToggleVariants,
+} from '@/components/examples/toggle-demo';
 import {
   TooltipDefault,
   TooltipPlacements,
@@ -296,13 +303,13 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Slider } from '@/components/ui/slider';
 import { Spinner } from '@/components/ui/spinner';
 import { Stepper } from '@/components/ui/stepper';
-import { Switch } from '@/components/ui/switch';
 import { Table } from '@/components/ui/table';
 import { Tabs } from '@/components/ui/tabs';
 import { Tag } from '@/components/ui/tag';
 import { Textarea } from '@/components/ui/textarea';
 import { TimePicker } from '@/components/ui/time-picker';
 import { Toast } from '@/components/ui/toast';
+import { Toggle } from '@/components/ui/toggle';
 import { Tooltip } from '@/components/ui/tooltip';
 import {
   Body1,
@@ -3129,12 +3136,12 @@ export default function Component() {
     component: RadioGroup,
     files: [{ path: 'components/ui/radio-group.tsx', type: 'registry:ui', target: '' }],
   },
-  switch: {
-    name: 'switch',
-    description: 'On/off toggle in two sizes',
+  toggle: {
+    name: 'toggle',
+    description: 'On/off toggle in three sizes, with label, description and list rows',
     type: 'registry:ui',
-    component: Switch,
-    files: [{ path: 'components/ui/switch.tsx', type: 'registry:ui', target: '' }],
+    component: Toggle,
+    files: [{ path: 'components/ui/toggle.tsx', type: 'registry:ui', target: '' }],
   },
   CheckboxDefault: {
     name: 'CheckboxDefault',
@@ -3341,79 +3348,195 @@ export default function Component() {
       { path: 'components/examples/radio-group-demo.tsx', type: 'registry:example', target: '' },
     ],
   },
-  SwitchDefault: {
-    name: 'SwitchDefault',
-    description: 'Switch with an associated label',
+  ToggleDefault: {
+    name: 'ToggleDefault',
+    description: 'Toggle with an associated label',
     type: 'registry:example',
-    component: SwitchDefault,
-    code: `import { Label } from '@/components/ui/label';
-import { Switch } from '@/components/ui/switch';
+    component: ToggleDefault,
+    code: `import { Toggle, ToggleContent, ToggleField, ToggleLabel } from '@/components/ui/toggle';
 
 export default function Component() {
   return (
-    <div className='flex items-center gap-3'>
-      <Switch id='notifications' defaultChecked />
-      <Label htmlFor='notifications'>SMS notifications</Label>
-    </div>
+    <ToggleField>
+      <Toggle defaultChecked />
+      <ToggleContent>
+        <ToggleLabel>SMS notifications</ToggleLabel>
+      </ToggleContent>
+    </ToggleField>
   );
 }`,
-    files: [{ path: 'components/examples/switch-demo.tsx', type: 'registry:example', target: '' }],
+    files: [{ path: 'components/examples/toggle-demo.tsx', type: 'registry:example', target: '' }],
   },
-  SwitchSizes: {
-    name: 'SwitchSizes',
-    description: 'Default and small switch sizes, on and off',
+  ToggleSizes: {
+    name: 'ToggleSizes',
+    description: 'Large, medium and small toggles',
     type: 'registry:example',
-    component: SwitchSizes,
-    code: `import { Label } from '@/components/ui/label';
-import { Switch } from '@/components/ui/switch';
+    component: ToggleSizes,
+    code: `import { Toggle, ToggleContent, ToggleField, ToggleLabel } from '@/components/ui/toggle';
 
 export default function Component() {
   return (
     <div className='grid gap-4'>
-      <div className='flex items-center gap-3'>
-        <Switch id='size-default' defaultChecked />
-        <Label htmlFor='size-default'>Default, on</Label>
-      </div>
-      <div className='flex items-center gap-3'>
-        <Switch id='size-default-off' />
-        <Label htmlFor='size-default-off'>Default, off</Label>
-      </div>
-      <div className='flex items-center gap-3'>
-        <Switch id='size-sm' size='sm' defaultChecked />
-        <Label htmlFor='size-sm'>Small, on</Label>
-      </div>
-      <div className='flex items-center gap-3'>
-        <Switch id='size-sm-off' size='sm' />
-        <Label htmlFor='size-sm-off'>Small, off</Label>
-      </div>
+      <ToggleField size='l'>
+        <Toggle defaultChecked />
+        <ToggleContent>
+          <ToggleLabel>Large</ToggleLabel>
+        </ToggleContent>
+      </ToggleField>
+      <ToggleField size='m'>
+        <Toggle defaultChecked />
+        <ToggleContent>
+          <ToggleLabel>Medium</ToggleLabel>
+        </ToggleContent>
+      </ToggleField>
+      <ToggleField size='s'>
+        <Toggle defaultChecked />
+        <ToggleContent>
+          <ToggleLabel>Small</ToggleLabel>
+        </ToggleContent>
+      </ToggleField>
     </div>
   );
 }`,
-    files: [{ path: 'components/examples/switch-demo.tsx', type: 'registry:example', target: '' }],
+    files: [{ path: 'components/examples/toggle-demo.tsx', type: 'registry:example', target: '' }],
   },
-  SwitchDisabled: {
-    name: 'SwitchDisabled',
-    description: 'Disabled switch in both states',
+  ToggleVariants: {
+    name: 'ToggleVariants',
+    description: 'Full, required, label-only and control-only toggles',
     type: 'registry:example',
-    component: SwitchDisabled,
-    code: `import { Label } from '@/components/ui/label';
-import { Switch } from '@/components/ui/switch';
+    component: ToggleVariants,
+    code: `import { Bell } from 'lucide-react';
+
+import { Toggle, ToggleContent, ToggleDescription, ToggleField, ToggleLabel } from '@/components/ui/toggle';
 
 export default function Component() {
   return (
     <div className='grid gap-4'>
-      <div className='flex items-center gap-3'>
-        <Switch id='disabled-on' disabled defaultChecked />
-        <Label htmlFor='disabled-on'>Disabled, on</Label>
-      </div>
-      <div className='flex items-center gap-3'>
-        <Switch id='disabled-off' disabled />
-        <Label htmlFor='disabled-off'>Disabled, off</Label>
-      </div>
+      <ToggleField>
+        <Toggle defaultChecked />
+        <ToggleContent>
+          <ToggleLabel required icon={<Bell />}>
+            Email alerts
+          </ToggleLabel>
+          <ToggleDescription>Sent to your registered address.</ToggleDescription>
+        </ToggleContent>
+      </ToggleField>
+      <ToggleField>
+        <Toggle />
+        <ToggleContent>
+          <ToggleLabel required>Accept terms</ToggleLabel>
+        </ToggleContent>
+      </ToggleField>
+      <ToggleField>
+        <Toggle defaultChecked />
+        <ToggleContent>
+          <ToggleLabel>Label only</ToggleLabel>
+        </ToggleContent>
+      </ToggleField>
+      <Toggle aria-label='Control only' defaultChecked />
     </div>
   );
 }`,
-    files: [{ path: 'components/examples/switch-demo.tsx', type: 'registry:example', target: '' }],
+    files: [{ path: 'components/examples/toggle-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  ToggleStatus: {
+    name: 'ToggleStatus',
+    description: 'Helper, error, warning and success descriptions',
+    type: 'registry:example',
+    component: ToggleStatus,
+    code: `import { Toggle, ToggleContent, ToggleDescription, ToggleField, ToggleLabel } from '@/components/ui/toggle';
+
+export default function Component() {
+  return (
+    <div className='grid gap-4'>
+      <ToggleField>
+        <Toggle defaultChecked />
+        <ToggleContent>
+          <ToggleLabel>Helper text</ToggleLabel>
+          <ToggleDescription>Turn this on to receive weekly updates.</ToggleDescription>
+        </ToggleContent>
+      </ToggleField>
+      <ToggleField>
+        <Toggle />
+        <ToggleContent>
+          <ToggleLabel required>Error text</ToggleLabel>
+          <ToggleDescription status='error'>This setting must be turned on.</ToggleDescription>
+        </ToggleContent>
+      </ToggleField>
+      <ToggleField>
+        <Toggle defaultChecked />
+        <ToggleContent>
+          <ToggleLabel>Warning text</ToggleLabel>
+          <ToggleDescription status='warning'>Others can see your activity.</ToggleDescription>
+        </ToggleContent>
+      </ToggleField>
+      <ToggleField>
+        <Toggle defaultChecked />
+        <ToggleContent>
+          <ToggleLabel>Success text</ToggleLabel>
+          <ToggleDescription status='success'>Your preference was saved.</ToggleDescription>
+        </ToggleContent>
+      </ToggleField>
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/toggle-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  ToggleListPattern: {
+    name: 'ToggleListPattern',
+    description: 'List rows where the whole row toggles, or only the toggle',
+    type: 'registry:example',
+    component: ToggleListPattern,
+    code: `import { ToggleList, ToggleListItem } from '@/components/ui/toggle';
+
+export default function Component() {
+  return (
+    <div className='grid max-w-sm gap-6'>
+      <ToggleList>
+        <ToggleListItem label='Push notifications' toggleProps={{ defaultChecked: true }} />
+        <ToggleListItem label='Email digest' />
+        <ToggleListItem label='Location access' />
+      </ToggleList>
+      <ToggleList>
+        <ToggleListItem
+          rowToggles={false}
+          label='Dark theme'
+          toggleProps={{ defaultChecked: true }}
+        />
+        <ToggleListItem rowToggles={false} label='Compact layout' />
+      </ToggleList>
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/toggle-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  ToggleDisabled: {
+    name: 'ToggleDisabled',
+    description: 'Disabled toggle in both states',
+    type: 'registry:example',
+    component: ToggleDisabled,
+    code: `import { Toggle, ToggleContent, ToggleDescription, ToggleField, ToggleLabel } from '@/components/ui/toggle';
+
+export default function Component() {
+  return (
+    <div className='grid gap-4'>
+      <ToggleField disabled>
+        <Toggle defaultChecked />
+        <ToggleContent>
+          <ToggleLabel>Disabled, on</ToggleLabel>
+        </ToggleContent>
+      </ToggleField>
+      <ToggleField disabled>
+        <Toggle />
+        <ToggleContent>
+          <ToggleLabel>Disabled, off</ToggleLabel>
+          <ToggleDescription>This setting is managed by your administrator.</ToggleDescription>
+        </ToggleContent>
+      </ToggleField>
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/toggle-demo.tsx', type: 'registry:example', target: '' }],
   },
   // ── Card variants ──────────────────────────────
   CardElevated: {
