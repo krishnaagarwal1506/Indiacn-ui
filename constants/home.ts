@@ -11,7 +11,7 @@ export const COMPONENTS = [
   'Drawer',
   'Divider',
   'Dropdown',
-  'List Group',
+  'List',
   'Modal',
   'Pagination',
   'Popover',

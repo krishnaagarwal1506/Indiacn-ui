@@ -156,14 +156,16 @@ import {
   InputWithIcons,
 } from '@/components/examples/input-demo';
 import {
-  ListGroupActionable,
-  ListGroupActive,
-  ListGroupContextual,
-  ListGroupDefault,
-  ListGroupDisabled,
-  ListGroupFlush,
-  ListGroupWithBadges,
-} from '@/components/examples/list-group-demo';
+  ListDefault,
+  ListMultiSelect,
+  ListSingleSelect,
+  ListSingleSelectRadio,
+  ListSingleSelectSupportingText,
+  ListSizes,
+  ListStatus,
+  ListSwitch,
+  ListWithTags,
+} from '@/components/examples/list-demo';
 import { ModalDefault, ModalScrollable, ModalSizes } from '@/components/examples/modal-demo';
 import { NavbarDefault } from '@/components/examples/navbar-demo';
 import {
@@ -289,7 +291,7 @@ import { FeedbackWidget } from '@/components/ui/feedback-widget';
 import { Footer } from '@/components/ui/footer';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { ListGroup } from '@/components/ui/list-group';
+import { List } from '@/components/ui/list';
 import { Modal } from '@/components/ui/modal';
 import { Navbar } from '@/components/ui/navbar';
 import { Pagination } from '@/components/ui/pagination';
@@ -440,12 +442,12 @@ export const Index: Record<string, IRegistryEntry> = {
     component: ButtonGroup,
     files: [{ path: 'components/ui/button-group.tsx', type: 'registry:ui', target: '' }],
   },
-  'list-group': {
-    name: 'list-group',
-    description: 'List collection component',
+  list: {
+    name: 'list',
+    description: 'List of rows with select, multi-select and switch patterns',
     type: 'registry:ui',
-    component: ListGroup,
-    files: [{ path: 'components/ui/list-group.tsx', type: 'registry:ui', target: '' }],
+    component: List,
+    files: [{ path: 'components/ui/list.tsx', type: 'registry:ui', target: '' }],
   },
   modal: {
     name: 'modal',
@@ -2474,145 +2476,244 @@ export default function Component() {
     ],
   },
 
-  // ── List Group examples ───────────────────────────────────────
-  ListGroupDefault: {
-    name: 'ListGroupDefault',
-    description: 'Default list group example',
+  // ── List examples ─────────────────────────────────────────────
+  ListDefault: {
+    name: 'ListDefault',
+    description: 'Default list with icons, chevrons and a disabled row',
     type: 'registry:example',
-    component: ListGroupDefault,
-    code: `import { ListGroup, ListGroupItem } from '@/components/ui/list-group';
+    component: ListDefault,
+    code: `import { List, ListItem, ListItemEnd, ListItemRow, ListItemStart } from '@/components/ui/list';
 
 export default function Component() {
   return (
-    <ListGroup className="w-full max-w-sm">
-      <ListGroupItem>An item</ListGroupItem>
-      <ListGroupItem>A second item</ListGroupItem>
-      <ListGroupItem>A third item</ListGroupItem>
-    </ListGroup>
+    <List className="w-full max-w-sm">
+      <ListItem>
+        <ListItemRow>
+          <ListItemStart>Profile</ListItemStart>
+          <ListItemEnd>12</ListItemEnd>
+        </ListItemRow>
+      </ListItem>
+      <ListItem>
+        <ListItemRow>
+          <ListItemStart>Documents</ListItemStart>
+        </ListItemRow>
+      </ListItem>
+    </List>
   );
 }`,
-    files: [
-      { path: 'components/examples/list-group-demo.tsx', type: 'registry:example', target: '' },
-    ],
+    files: [{ path: 'components/examples/list-demo.tsx', type: 'registry:example', target: '' }],
   },
-  ListGroupActive: {
-    name: 'ListGroupActive',
-    description: 'Active list group example',
+  ListSizes: {
+    name: 'ListSizes',
+    description: 'Small, medium, large and extra-large lists',
     type: 'registry:example',
-    component: ListGroupActive,
-    code: `import { ListGroup, ListGroupItem } from '@/components/ui/list-group';
+    component: ListSizes,
+    code: `import { List, ListItem, ListItemEnd, ListItemRow, ListItemStart } from '@/components/ui/list';
 
 export default function Component() {
   return (
-    <ListGroup className="w-full max-w-sm">
-      <ListGroupItem active>An active item</ListGroupItem>
-      <ListGroupItem>A second item</ListGroupItem>
-    </ListGroup>
+    <List size="l">
+      <ListItem>
+        <ListItemRow>
+          <ListItemStart>Large item</ListItemStart>
+          <ListItemEnd>Value</ListItemEnd>
+        </ListItemRow>
+      </ListItem>
+    </List>
   );
 }`,
-    files: [
-      { path: 'components/examples/list-group-demo.tsx', type: 'registry:example', target: '' },
-    ],
+    files: [{ path: 'components/examples/list-demo.tsx', type: 'registry:example', target: '' }],
   },
-  ListGroupDisabled: {
-    name: 'ListGroupDisabled',
-    description: 'Disabled list group example',
+  ListStatus: {
+    name: 'ListStatus',
+    description: 'Error, success and warning lists',
     type: 'registry:example',
-    component: ListGroupDisabled,
-    code: `import { ListGroup, ListGroupItem } from '@/components/ui/list-group';
+    component: ListStatus,
+    code: `import { List, ListItem, ListItemEnd, ListItemRow, ListItemStart } from '@/components/ui/list';
 
 export default function Component() {
   return (
-    <ListGroup className="w-full max-w-sm">
-      <ListGroupItem disabled>A disabled item</ListGroupItem>
-      <ListGroupItem>A second item</ListGroupItem>
-    </ListGroup>
+    <List status="error">
+      <ListItem>
+        <ListItemRow>
+          <ListItemStart>Error item</ListItemStart>
+          <ListItemEnd>Value</ListItemEnd>
+        </ListItemRow>
+      </ListItem>
+    </List>
   );
 }`,
-    files: [
-      { path: 'components/examples/list-group-demo.tsx', type: 'registry:example', target: '' },
-    ],
+    files: [{ path: 'components/examples/list-demo.tsx', type: 'registry:example', target: '' }],
   },
-  ListGroupActionable: {
-    name: 'ListGroupActionable',
-    description: 'Actionable list group example',
+  ListSingleSelect: {
+    name: 'ListSingleSelect',
+    description: 'Single select with a trailing check mark',
     type: 'registry:example',
-    component: ListGroupActionable,
-    code: `import { ListGroup, ListGroupAction } from '@/components/ui/list-group';
+    component: ListSingleSelect,
+    code: `import { List, ListItem, ListItemCheck, ListItemEnd, ListItemRow, ListItemStart } from '@/components/ui/list';
 
 export default function Component() {
   return (
-    <ListGroup className="w-full max-w-sm">
-      <ListGroupAction href="#" active>Current link</ListGroupAction>
-      <ListGroupAction href="#">A second link</ListGroupAction>
-      <ListGroupAction href="#" disabled>Disabled link</ListGroupAction>
-    </ListGroup>
+    <List type="single" defaultValue="Email" aria-label="Contact method" className="w-full max-w-sm">
+      {['Email', 'SMS', 'Post'].map((option) => (
+        <ListItem key={option}>
+          <ListItemRow value={option}>
+            <ListItemStart>{option}</ListItemStart>
+            <ListItemEnd>
+              <ListItemCheck />
+            </ListItemEnd>
+          </ListItemRow>
+        </ListItem>
+      ))}
+    </List>
   );
 }`,
-    files: [
-      { path: 'components/examples/list-group-demo.tsx', type: 'registry:example', target: '' },
-    ],
+    files: [{ path: 'components/examples/list-demo.tsx', type: 'registry:example', target: '' }],
   },
-  ListGroupFlush: {
-    name: 'ListGroupFlush',
-    description: 'Flush list group example',
+  ListSingleSelectSupportingText: {
+    name: 'ListSingleSelectSupportingText',
+    description: 'Controlled single select rows with an icon and supporting text',
     type: 'registry:example',
-    component: ListGroupFlush,
-    code: `import { ListGroup, ListGroupItem } from '@/components/ui/list-group';
+    component: ListSingleSelectSupportingText,
+    code: `import { List, ListItem, ListItemEnd, ListItemRow, ListItemStart } from '@/components/ui/list';
+import { Mail } from 'lucide-react';
+import { useState } from 'react';
+
+export default function Component() {
+  const [value, setValue] = useState('Email');
+
+  return (
+    <List type="single" value={value} onValueChange={setValue} aria-label="Contact method" className="w-full max-w-sm">
+      <ListItem>
+        <ListItemRow value="Email">
+          <ListItemStart>
+            <Mail className="size-5" aria-hidden />
+            Email
+          </ListItemStart>
+          <ListItemEnd>Inbox</ListItemEnd>
+        </ListItemRow>
+      </ListItem>
+    </List>
+  );
+}`,
+    files: [{ path: 'components/examples/list-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  ListSingleSelectRadio: {
+    name: 'ListSingleSelectRadio',
+    description: 'Single select with radio marks',
+    type: 'registry:example',
+    component: ListSingleSelectRadio,
+    code: `import { List, ListItem, ListItemIndicator, ListItemRow, ListItemStart } from '@/components/ui/list';
 
 export default function Component() {
   return (
-    <ListGroup flush className="w-full max-w-sm">
-      <ListGroupItem>An item</ListGroupItem>
-      <ListGroupItem>A second item</ListGroupItem>
-    </ListGroup>
+    <List type="single" defaultValue="Email" aria-label="Contact method" className="w-full max-w-sm">
+      {['Email', 'SMS', 'Post'].map((option) => (
+        <ListItem key={option}>
+          <ListItemRow value={option}>
+            <ListItemStart>
+              <ListItemIndicator type="radio" />
+              {option}
+            </ListItemStart>
+          </ListItemRow>
+        </ListItem>
+      ))}
+    </List>
   );
 }`,
-    files: [
-      { path: 'components/examples/list-group-demo.tsx', type: 'registry:example', target: '' },
-    ],
+    files: [{ path: 'components/examples/list-demo.tsx', type: 'registry:example', target: '' }],
   },
-  ListGroupContextual: {
-    name: 'ListGroupContextual',
-    description: 'Contextual list group example',
+  ListMultiSelect: {
+    name: 'ListMultiSelect',
+    description: 'Multi select with checkbox marks',
     type: 'registry:example',
-    component: ListGroupContextual,
-    code: `import { ListGroup, ListGroupItem } from '@/components/ui/list-group';
+    component: ListMultiSelect,
+    code: `import { List, ListItem, ListItemIndicator, ListItemRow, ListItemStart } from '@/components/ui/list';
+import { useState } from 'react';
+
+export default function Component() {
+  const [selected, setSelected] = useState<string[]>(['PAN card']);
+
+  return (
+    <List type="multiple" value={selected} onValueChange={setSelected} aria-label="Documents" className="w-full max-w-sm">
+      {['Aadhaar card', 'PAN card', 'Passport'].map((option) => (
+        <ListItem key={option}>
+          <ListItemRow value={option}>
+            <ListItemStart>
+              <ListItemIndicator />
+              {option}
+            </ListItemStart>
+          </ListItemRow>
+        </ListItem>
+      ))}
+    </List>
+  );
+}`,
+    files: [{ path: 'components/examples/list-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  ListSwitch: {
+    name: 'ListSwitch',
+    description: 'Rows with a switch: whole row or switch only',
+    type: 'registry:example',
+    component: ListSwitch,
+    code: `import { List, ListItem, ListItemEnd, ListItemRow, ListItemStart } from '@/components/ui/list';
+import { Toggle } from '@/components/ui/toggle';
 
 export default function Component() {
   return (
-    <ListGroup className="w-full max-w-sm">
-      <ListGroupItem>Default</ListGroupItem>
-      <ListGroupItem theme="primary">Primary</ListGroupItem>
-      <ListGroupItem theme="success">Success</ListGroupItem>
-      <ListGroupItem theme="danger">Danger</ListGroupItem>
-      <ListGroupItem theme="warning">Warning</ListGroupItem>
-    </ListGroup>
+    <List aria-label="Notifications" className="w-full max-w-sm">
+      <ListItem>
+        <ListItemRow asChild>
+          <label htmlFor="row-toggle">
+            <ListItemStart>Whole row toggles</ListItemStart>
+            <ListItemEnd>
+              <Toggle id="row-toggle" defaultChecked />
+            </ListItemEnd>
+          </label>
+        </ListItemRow>
+      </ListItem>
+      <ListItem>
+        <ListItemRow asChild interactive={false}>
+          <div>
+            <ListItemStart id="only-label">Only the switch toggles</ListItemStart>
+            <ListItemEnd>
+              <Toggle aria-labelledby="only-label" />
+            </ListItemEnd>
+          </div>
+        </ListItemRow>
+      </ListItem>
+    </List>
   );
 }`,
-    files: [
-      { path: 'components/examples/list-group-demo.tsx', type: 'registry:example', target: '' },
-    ],
+    files: [{ path: 'components/examples/list-demo.tsx', type: 'registry:example', target: '' }],
   },
-  ListGroupWithBadges: {
-    name: 'ListGroupWithBadges',
-    description: 'List group with badges example',
+  ListWithTags: {
+    name: 'ListWithTags',
+    description: 'List with tag counts in the end slot',
     type: 'registry:example',
-    component: ListGroupWithBadges,
-    code: `import { ListGroup, ListGroupItem } from '@/components/ui/list-group';
+    component: ListWithTags,
+    code: `import { List, ListItem, ListItemEnd, ListItemRow, ListItemStart } from '@/components/ui/list';
 import { Tag } from '@/components/ui/tag';
 
 export default function Component() {
   return (
-    <ListGroup className="w-full max-w-sm">
-      <ListGroupItem className="flex justify-between">A list item<Tag variant="filled">14</Tag></ListGroupItem>
-      <ListGroupItem className="flex justify-between">A second item<Tag variant="filled">2</Tag></ListGroupItem>
-    </ListGroup>
+    <List className="w-full max-w-sm">
+      <ListItem>
+        <ListItemRow>
+          <ListItemStart>A list item</ListItemStart>
+          <ListItemEnd><Tag variant="filled">14</Tag></ListItemEnd>
+        </ListItemRow>
+      </ListItem>
+      <ListItem>
+        <ListItemRow>
+          <ListItemStart>A second item</ListItemStart>
+          <ListItemEnd><Tag variant="filled">2</Tag></ListItemEnd>
+        </ListItemRow>
+      </ListItem>
+    </List>
   );
 }`,
-    files: [
-      { path: 'components/examples/list-group-demo.tsx', type: 'registry:example', target: '' },
-    ],
+    files: [{ path: 'components/examples/list-demo.tsx', type: 'registry:example', target: '' }],
   },
 
   // ── Modal examples ────────────────────────────────────────────
