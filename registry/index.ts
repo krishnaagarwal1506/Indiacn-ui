@@ -21,13 +21,16 @@ import { AccessibilityWidgetDefault } from '@/components/examples/accessibility-
 import { AccordionDefault, AccordionMultiple } from '@/components/examples/accordion-demo';
 import { AccordionBorderless } from '@/components/examples/accordion-demo';
 import {
-  AlertAdditionalContent,
+  AlertControlled,
   AlertDefault,
   AlertDismissible,
-  AlertSimple,
-  AlertThemes,
-  AlertWithIcon,
-  AlertWithLink,
+  AlertStatuses,
+  AlertSystem,
+  AlertSystemLayouts,
+  AlertToast,
+  AlertWithActions,
+  AlertWithFooter,
+  AlertWithProgress,
 } from '@/components/examples/alert-demo';
 import {
   AvatarDefault,
@@ -234,8 +237,6 @@ import {
   TimePickerDefault,
   TimePickerNoSeconds,
 } from '@/components/examples/time-picker-demo';
-import { ToastDefault, ToastSimple, ToastThemes } from '@/components/examples/toast-demo';
-import { ToastStatuses } from '@/components/examples/toast-demo';
 import {
   ToggleDefault,
   ToggleDisabled,
@@ -306,7 +307,6 @@ import { Tabs } from '@/components/ui/tabs';
 import { Tag } from '@/components/ui/tag';
 import { Textarea } from '@/components/ui/textarea';
 import { TimePicker } from '@/components/ui/time-picker';
-import { Toast } from '@/components/ui/toast';
 import { Toggle } from '@/components/ui/toggle';
 import { Tooltip } from '@/components/ui/tooltip';
 import {
@@ -467,13 +467,6 @@ export const Index: Record<string, IRegistryEntry> = {
     type: 'registry:ui',
     component: Tabs,
     files: [{ path: 'components/ui/tabs.tsx', type: 'registry:ui', target: '' }],
-  },
-  toast: {
-    name: 'toast',
-    description: 'Notification toast component',
-    type: 'registry:ui',
-    component: Toast,
-    files: [{ path: 'components/ui/toast.tsx', type: 'registry:ui', target: '' }],
   },
   tooltip: {
     name: 'tooltip',
@@ -1185,13 +1178,11 @@ export default function Component() {
     description: 'Default alert example',
     type: 'registry:example',
     component: AlertDefault,
-    code: `import { Info } from 'lucide-react';
-import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
+    code: `import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 
 export default function Component() {
   return (
-    <Alert theme="primary">
-      <Info className="size-4" />
+    <Alert status="info">
       <AlertTitle>Heads up!</AlertTitle>
       <AlertDescription>You can add components to your app using the cli.</AlertDescription>
     </Alert>
@@ -1199,36 +1190,31 @@ export default function Component() {
 }`,
     files: [{ path: 'components/examples/alert-demo.tsx', type: 'registry:example', target: '' }],
   },
-  AlertThemes: {
-    name: 'AlertThemes',
-    description: 'Alert themes example',
+  AlertStatuses: {
+    name: 'AlertStatuses',
+    description: 'Info, success, warning and error alerts',
     type: 'registry:example',
-    component: AlertThemes,
-    code: `import { AlertCircle, CheckCircle2, Info, TriangleAlert } from 'lucide-react';
-import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
+    component: AlertStatuses,
+    code: `import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 
 export default function Component() {
   return (
     <div className="flex w-full flex-col gap-4">
-      <Alert theme="primary">
-        <Info className="size-4" />
-        <AlertTitle>Info</AlertTitle>
-        <AlertDescription>This is a primary alert for general information.</AlertDescription>
+      <Alert status="info">
+        <AlertTitle>Information</AlertTitle>
+        <AlertDescription>Detailed information regarding the info status message.</AlertDescription>
       </Alert>
-      <Alert theme="success">
-        <CheckCircle2 className="size-4" />
+      <Alert status="success">
         <AlertTitle>Success</AlertTitle>
-        <AlertDescription>Your changes have been saved successfully.</AlertDescription>
+        <AlertDescription>Detailed information regarding the success status message.</AlertDescription>
       </Alert>
-      <Alert theme="danger">
-        <AlertCircle className="size-4" />
-        <AlertTitle>Error</AlertTitle>
-        <AlertDescription>Something went wrong. Please try again.</AlertDescription>
-      </Alert>
-      <Alert theme="warning">
-        <TriangleAlert className="size-4" />
+      <Alert status="warning">
         <AlertTitle>Warning</AlertTitle>
-        <AlertDescription>Your session is about to expire.</AlertDescription>
+        <AlertDescription>Detailed information regarding the warning status message.</AlertDescription>
+      </Alert>
+      <Alert status="error">
+        <AlertTitle>Error</AlertTitle>
+        <AlertDescription>Detailed information regarding the error status message.</AlertDescription>
       </Alert>
     </div>
   );
@@ -1237,74 +1223,206 @@ export default function Component() {
   },
   AlertDismissible: {
     name: 'AlertDismissible',
-    description: 'Dismissible alert example',
+    description: 'Alert with a close button',
     type: 'registry:example',
     component: AlertDismissible,
-    code: `import { CheckCircle2 } from 'lucide-react';
+    code: `import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
+
+export default function Component() {
+  return (
+    <Alert status="warning" dismissible>
+      <AlertTitle>Session expiring</AlertTitle>
+      <AlertDescription>You will be signed out in two minutes.</AlertDescription>
+    </Alert>
+  );
+}`,
+    files: [{ path: 'components/examples/alert-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  AlertControlled: {
+    name: 'AlertControlled',
+    description: 'Controlled alert visibility',
+    type: 'registry:example',
+    component: AlertControlled,
+    code: `import { useState } from 'react';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
+import { Button } from '@/components/ui/button';
+
+export default function Component() {
+  const [open, setOpen] = useState(true);
+
+  return (
+    <div className="flex w-full flex-col items-start gap-4">
+      <Button size="s" variant="outline" onClick={() => setOpen(true)} disabled={open}>
+        Show alert
+      </Button>
+      <Alert status="success" dismissible open={open} onOpenChange={setOpen}>
+        <AlertTitle>Application submitted</AlertTitle>
+        <AlertDescription>Reference number MH-2026-44815.</AlertDescription>
+      </Alert>
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/alert-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  AlertWithActions: {
+    name: 'AlertWithActions',
+    description: 'Alert with an action link',
+    type: 'registry:example',
+    component: AlertWithActions,
+    code: `import { Alert, AlertActions, AlertDescription, AlertLink, AlertTitle } from '@/components/ui/alert';
 
 export default function Component() {
   return (
-    <Alert theme="success" dismissible>
-      <CheckCircle2 className="size-4" />
-      <AlertTitle>Success!</AlertTitle>
-      <AlertDescription>Your changes have been saved.</AlertDescription>
+    <Alert status="info" dismissible>
+      <AlertTitle>New version available</AlertTitle>
+      <AlertActions>
+        <AlertLink href="#">Update now</AlertLink>
+      </AlertActions>
+      <AlertDescription>Update to get the latest forms and fixes.</AlertDescription>
     </Alert>
   );
 }`,
     files: [{ path: 'components/examples/alert-demo.tsx', type: 'registry:example', target: '' }],
   },
-  AlertWithLink: {
-    name: 'AlertWithLink',
-    description: 'Alert with link example',
+  AlertWithProgress: {
+    name: 'AlertWithProgress',
+    description: 'Alert with a progress bar',
     type: 'registry:example',
-    component: AlertWithLink,
-    code: `import { Info } from 'lucide-react';
-import { Alert, AlertTitle, AlertDescription, AlertLink } from '@/components/ui/alert';
+    component: AlertWithProgress,
+    code: `import { Alert, AlertDescription, AlertProgress, AlertTitle } from '@/components/ui/alert';
 
 export default function Component() {
   return (
-    <Alert theme="primary">
-      <Info className="size-4" />
-      <AlertTitle>Update available</AlertTitle>
-      <AlertDescription>
-        A new version is available. <AlertLink href="#">Update now</AlertLink>.
-      </AlertDescription>
+    <Alert status="info">
+      <AlertTitle>Uploading documents</AlertTitle>
+      <AlertDescription>Please keep this tab open until the upload finishes.</AlertDescription>
+      <AlertProgress value={64} />
     </Alert>
   );
 }`,
     files: [{ path: 'components/examples/alert-demo.tsx', type: 'registry:example', target: '' }],
   },
-  AlertSimple: {
-    name: 'AlertSimple',
-    description: 'Simple alert without title',
+  AlertWithFooter: {
+    name: 'AlertWithFooter',
+    description: 'Alert with footer buttons',
     type: 'registry:example',
-    component: AlertSimple,
-    code: `import { AlertCircle } from 'lucide-react';
-import { Alert, AlertDescription } from '@/components/ui/alert';
+    component: AlertWithFooter,
+    code: `import { Alert, AlertDescription, AlertFooter, AlertTitle } from '@/components/ui/alert';
+import { Button } from '@/components/ui/button';
 
 export default function Component() {
   return (
-    <Alert theme="danger">
-      <AlertCircle className="size-4" />
-      <AlertDescription>Your session has expired. Please log in again.</AlertDescription>
+    <Alert status="error" dismissible>
+      <AlertTitle>Payment failed</AlertTitle>
+      <AlertDescription>Your bank declined the transaction. No money was deducted.</AlertDescription>
+      <AlertFooter>
+        <Button size="s" variant="outline">Try again</Button>
+        <Button size="s" variant="text">Contact support</Button>
+      </AlertFooter>
     </Alert>
   );
 }`,
     files: [{ path: 'components/examples/alert-demo.tsx', type: 'registry:example', target: '' }],
   },
-  AlertAdditionalContent: {
-    name: 'AlertAdditionalContent',
-    description: 'Alert with additional content and horizontal rule',
+  AlertSystem: {
+    name: 'AlertSystem',
+    description: 'System banner alerts',
     type: 'registry:example',
-    component: AlertAdditionalContent,
+    component: AlertSystem,
+    code: `import {
+  Alert, AlertActions, AlertContent, AlertDescription, AlertLink, AlertTitle,
+} from '@/components/ui/alert';
+
+export default function Component() {
+  return (
+    <Alert type="system" status="info" dismissible>
+      <AlertContent>
+        <AlertTitle>Scheduled maintenance</AlertTitle>
+        <AlertDescription>The portal will be offline on Sunday from 1 to 3 AM.</AlertDescription>
+      </AlertContent>
+      <AlertActions>
+        <AlertLink href="#">Learn more</AlertLink>
+      </AlertActions>
+    </Alert>
+  );
+}`,
     files: [{ path: 'components/examples/alert-demo.tsx', type: 'registry:example', target: '' }],
   },
-  AlertWithIcon: {
-    name: 'AlertWithIcon',
-    description: 'Alert with inline icon layout',
+  AlertSystemLayouts: {
+    name: 'AlertSystemLayouts',
+    description: 'Centre, wide and narrow system layouts',
     type: 'registry:example',
-    component: AlertWithIcon,
+    component: AlertSystemLayouts,
+    code: `import {
+  Alert, AlertActions, AlertContent, AlertDescription, AlertLink, AlertTitle,
+} from '@/components/ui/alert';
+
+export default function Component() {
+  return (
+    <div className="flex w-full flex-col gap-4">
+      <Alert type="system" status="info" layout="center" dismissible>
+        <AlertContent>
+          <AlertTitle>Centre</AlertTitle>
+          <AlertDescription>Content is centred in the banner.</AlertDescription>
+          <AlertLink href="#">Learn more</AlertLink>
+        </AlertContent>
+      </Alert>
+      <Alert type="system" status="warning" layout="wide" dismissible>
+        <AlertContent>
+          <AlertTitle>Wide</AlertTitle>
+          <AlertDescription>Content is inset 8.33% from the left edge.</AlertDescription>
+        </AlertContent>
+        <AlertActions>
+          <AlertLink href="#">Learn more</AlertLink>
+        </AlertActions>
+      </Alert>
+      <Alert type="system" status="success" layout="narrow" dismissible>
+        <AlertContent>
+          <AlertTitle>Narrow</AlertTitle>
+          <AlertDescription>Content is inset 25% on both sides.</AlertDescription>
+        </AlertContent>
+      </Alert>
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/alert-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  AlertToast: {
+    name: 'AlertToast',
+    description: 'Toasts through ToastProvider and useToast',
+    type: 'registry:example',
+    component: AlertToast,
+    code: `import { AlertLink, ToastProvider, useToast } from '@/components/ui/alert';
+import { Button } from '@/components/ui/button';
+
+function ToastButtons() {
+  const { toast } = useToast();
+
+  return (
+    <Button
+      variant="outline"
+      onClick={() =>
+        toast({
+          status: 'error',
+          title: 'Upload failed',
+          description: 'The file exceeds the 5 MB limit.',
+          actions: <AlertLink href="#">Retry</AlertLink>,
+          progress: 64,
+        })
+      }
+    >
+      Show toast
+    </Button>
+  );
+}
+
+export default function Component() {
+  return (
+    <ToastProvider>
+      <ToastButtons />
+    </ToastProvider>
+  );
+}`,
     files: [{ path: 'components/examples/alert-demo.tsx', type: 'registry:example', target: '' }],
   },
 
@@ -2733,54 +2851,6 @@ export default function Component() {
     files: [{ path: 'components/examples/tabs-demo.tsx', type: 'registry:example', target: '' }],
   },
 
-  // ── Toast examples ────────────────────────────────────────────
-  ToastDefault: {
-    name: 'ToastDefault',
-    description: 'Default toast example',
-    type: 'registry:example',
-    component: ToastDefault,
-    code: `import { Toast, ToastTitle, ToastDescription } from '@/components/ui/toast';
-
-export default function Component() {
-  return (
-    <Toast onDismiss={() => {}}>
-      <ToastTitle>Notification</ToastTitle>
-      <ToastDescription>This is a default toast message.</ToastDescription>
-    </Toast>
-  );
-}`,
-    files: [{ path: 'components/examples/toast-demo.tsx', type: 'registry:example', target: '' }],
-  },
-  ToastThemes: {
-    name: 'ToastThemes',
-    description: 'Toast themes example',
-    type: 'registry:example',
-    component: ToastThemes,
-    code: `import { Toast, ToastTitle, ToastDescription } from '@/components/ui/toast';
-
-export default function Component() {
-  return (
-    <div className="flex w-full flex-col gap-3">
-      <Toast theme="success" onDismiss={() => {}}><ToastTitle>Success</ToastTitle><ToastDescription>Done!</ToastDescription></Toast>
-      <Toast theme="danger" onDismiss={() => {}}><ToastTitle>Error</ToastTitle><ToastDescription>Failed.</ToastDescription></Toast>
-    </div>
-  );
-}`,
-    files: [{ path: 'components/examples/toast-demo.tsx', type: 'registry:example', target: '' }],
-  },
-  ToastSimple: {
-    name: 'ToastSimple',
-    description: 'Simple toast example',
-    type: 'registry:example',
-    component: ToastSimple,
-    code: `import { Toast, ToastDescription } from '@/components/ui/toast';
-
-export default function Component() {
-  return <Toast><ToastDescription>Your file has been uploaded.</ToastDescription></Toast>;
-}`,
-    files: [{ path: 'components/examples/toast-demo.tsx', type: 'registry:example', target: '' }],
-  },
-
   // ── Tooltip examples ──────────────────────────────────────────
   TooltipDefault: {
     name: 'TooltipDefault',
@@ -3863,42 +3933,6 @@ export default function Component() {
   );
 }`,
     files: [{ path: 'components/examples/avatar-demo.tsx', type: 'registry:example', target: '' }],
-  },
-  // ── Toast statuses ──────────────────────────────
-  ToastStatuses: {
-    name: 'ToastStatuses',
-    description: 'Toast status glyphs per UX4G',
-    type: 'registry:example',
-    component: ToastStatuses,
-    code: `import { Toast, ToastDescription, ToastTitle } from '@/components/ui/toast';
-
-export default function Component() {
-  return (
-    <div className='flex flex-col gap-3'>
-      <Toast status='success'>
-        <ToastTitle>Application submitted</ToastTitle>
-        <ToastDescription>Reference number MH-2026-44815.</ToastDescription>
-      </Toast>
-      <Toast status='warning'>
-        <ToastTitle>Session expiring</ToastTitle>
-        <ToastDescription>You will be signed out in two minutes.</ToastDescription>
-      </Toast>
-      <Toast status='error'>
-        <ToastTitle>Upload failed</ToastTitle>
-        <ToastDescription>The file exceeds the 5 MB limit.</ToastDescription>
-      </Toast>
-      <Toast status='info'>
-        <ToastTitle>Aadhaar verification pending</ToastTitle>
-        <ToastDescription>This usually takes under a minute.</ToastDescription>
-      </Toast>
-      <Toast status='loading'>
-        <ToastTitle>Uploading documents</ToastTitle>
-        <ToastDescription>Please keep this tab open.</ToastDescription>
-      </Toast>
-    </div>
-  );
-}`,
-    files: [{ path: 'components/examples/toast-demo.tsx', type: 'registry:example', target: '' }],
   },
   // ── Accordion borderless ──────────────────────────────
   AccordionBorderless: {

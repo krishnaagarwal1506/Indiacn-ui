@@ -1,6 +1,6 @@
 # 🇮🇳 IndiaCN UI — Community Design System for India
 
-IndiaCN is an **open-source design system** built for India's digital services — especially government and public-service applications. Following the [UX4G 3.4 design system](https://web.ux4g.gov.in) (web library v3.4.0), it ships as a **shadcn-compatible registry** with 47 production-ready components.
+IndiaCN is an **open-source design system** built for India's digital services — especially government and public-service applications. Following the [UX4G 3.4 design system](https://web.ux4g.gov.in) (web library v3.4.0), it ships as a **shadcn-compatible registry** with 46 production-ready components.
 
 - **Accessibility-first** — WCAG 2.1 AA text contrast, checked in CI; built on Radix UI primitives
 - **Copy-pasteable** — source lands directly in your repo; no runtime dependency, no version lock
@@ -15,8 +15,8 @@ IndiaCN is an **open-source design system** built for India's digital services �
 
 🟢 **Active development**
 
-- **47 components**, each measured against the UX4G Figma kit rather than approximated
-- **59 documentation pages** at [indiacn.in/docs](https://indiacn.in/docs)
+- **46 components**, each measured against the UX4G Figma kit rather than approximated
+- **58 documentation pages** at [indiacn.in/docs](https://indiacn.in/docs)
 - UX4G 3.4 theme: 9 semantic colour scales, mirrored light/dark ramps, focus rings
 - Installable today by registry URL. A listing in the public
   [shadcn registry directory](https://ui.shadcn.com/registry) has been submitted and is not yet accepted — the URL install works regardless.

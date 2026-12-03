@@ -586,12 +586,9 @@
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
-      "description": "Contextual feedback message. 8 themes (primary, secondary, success, danger, warning, info, light, dark) with optional dismiss button.",
+      "description": "Alert for status feedback per UX4G 3.4: context, toast and system types, info, success, warning and error statuses, actions, progress and footer, plus the ToastProvider and useToast stack.",
       "dependencies": ["class-variance-authority", "lucide-react"],
-      "registryDependencies": [
-        "https://indiacn.in/r/theme.json",
-        "https://indiacn.in/r/typography.json"
-      ],
+      "registryDependencies": ["https://indiacn.in/r/theme.json"],
       "files": [
         {
           "path": "components/ui/alert.tsx",
@@ -873,23 +870,6 @@
       "files": [
         {
           "path": "components/ui/tabs.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "toast",
-      "type": "registry:ui",
-      "title": "Toast",
-      "description": "Notification toast with provider, hook, container, and theme variants.",
-      "dependencies": ["class-variance-authority", "lucide-react"],
-      "registryDependencies": [
-        "https://indiacn.in/r/theme.json",
-        "https://indiacn.in/r/close-button.json"
-      ],
-      "files": [
-        {
-          "path": "components/ui/toast.tsx",
           "type": "registry:ui"
         }
       ]

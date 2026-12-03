@@ -239,7 +239,7 @@ export const ComponentsSection = () => (
           {' '}
           <ChipTile />{' '}
         </ComponentTile>
-        <ComponentTile title='Toast' tag='toast.tsx'>
+        <ComponentTile title='Toast alert' tag='alert.tsx'>
           {' '}
           <ToastTile />{' '}
         </ComponentTile>

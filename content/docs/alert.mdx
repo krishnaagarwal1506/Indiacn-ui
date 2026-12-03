@@ -1,24 +1,41 @@
 ---
 title: Alert
-description: Displays a contextual feedback message for user actions.
+description: Status feedback as a context card, a toast or a system banner, matching UX4G 3.4.
 ---
 
 ## Introduction
 
-Alerts provide contextual feedback messages for typical user actions. They support 8 themes matching UX4G 2.0, inline icons, links, and can be made dismissible.
+Alerts communicate status, warnings or contextual information. They follow the [UX4G 3.4 Alert](https://web.ux4g.gov.in/?path=/docs/ux4g-components-alert--introduction) specification: four statuses (info, success, warning, error) in three types.
+
+- **Context**: an inline card with a title, message, actions, a progress bar and a footer.
+- **Toast**: the same card, shown in a stack fixed at the top right through `ToastProvider` and `useToast`.
+- **System**: a full-width page banner with default, centre, wide and narrow layouts.
+
+Toast is part of Alert. There is no separate Toast component.
 
 ## Installation
 
 <ComponentSource
   collapsible={false}
-  code={`import { Alert, AlertTitle, AlertDescription, AlertLink, AlertIcon } from '@/components/ui/alert';`}
+  code={`import {
+  Alert,
+  AlertTitle,
+  AlertDescription,
+  AlertActions,
+  AlertLink,
+  AlertProgress,
+  AlertFooter,
+  AlertContent,
+  ToastProvider,
+  useToast,
+} from '@/components/ui/alert';`}
 />
 
 ## Usage
 
 <ComponentSource
   collapsible={false}
-  code={`<Alert theme='primary'>
+  code={`<Alert status='info'>
   <AlertTitle>Heads up!</AlertTitle>
   <AlertDescription>You can add components using the cli.</AlertDescription>
 </Alert>`}
@@ -28,68 +45,109 @@ Alerts provide contextual feedback messages for typical user actions. They suppo
 
 ### Default
 
-A simple alert with title and description, no icon.
+A context alert with a title and message.
 
 <ComponentPreview name='AlertDefault' />
 
-### Themes
+### Statuses
 
-All 8 UX4G theme variants: primary, secondary, success, danger, warning, info, light, dark.
+`info`, `success`, `warning` and `error`. Each status sets the icon and its colour.
 
-<ComponentPreview name='AlertThemes' />
-
-### With Icon
-
-Use `AlertIcon` to place an icon inline adjacent to the text (UX4G `d-flex align-items-center` pattern).
-
-<ComponentPreview name='AlertWithIcon' />
+<ComponentPreview name='AlertStatuses' />
 
 ### Dismissible
 
-Add the `dismissible` prop to allow users to close the alert.
+Add `dismissible` to show the close button.
 
 <ComponentPreview name='AlertDismissible' />
 
-### With Link
+### Controlled
 
-Use `AlertLink` for styled bold links inside alerts (UX4G font-weight: 700).
+Use `open` and `onOpenChange` to control visibility, or `defaultOpen` to start closed.
 
-<ComponentPreview name='AlertWithLink' />
+<ComponentPreview name='AlertControlled' />
 
-### Simple
+### With actions
 
-An alert without a title.
+`AlertActions` holds links or small buttons. In a card it sits beside the title on desktop and drops below it on mobile.
 
-<ComponentPreview name='AlertSimple' />
+<ComponentPreview name='AlertWithActions' />
 
-### Additional Content
+### With progress
 
-Alerts with extended content such as headings, horizontal rules, and paragraphs.
+`AlertProgress` renders an 8px bar in the alert's status colour with a percentage label. Pass `aria-label` to name the bar (default `Progress`).
 
-<ComponentPreview name='AlertAdditionalContent' />
+<ComponentPreview name='AlertWithProgress' />
+
+### With footer
+
+`AlertFooter` is a bottom row for secondary actions.
+
+<ComponentPreview name='AlertWithFooter' />
+
+### System
+
+`type='system'` is a page-level banner. Wrap the title, message and link in `AlertContent`.
+
+<ComponentPreview name='AlertSystem' />
+
+### System layouts
+
+`layout` is `default`, `center`, `wide` or `narrow`.
+
+<ComponentPreview name='AlertSystemLayouts' />
+
+### Toast
+
+Wrap your app in `ToastProvider` and call `toast()` from `useToast()`. The stack is fixed at the top right with the newest toast on top. Each toast is an `<Alert type='toast'>`.
+
+<ComponentPreview name='AlertToast' />
 
 ## API Reference
 
 ### Alert
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `theme` | `primary \| secondary \| success \| danger \| warning \| info \| light \| dark` | `primary` | Color theme (UX4G 2.0 exact colors) |
-| `dismissible` | `boolean` | `false` | Show close button |
-| `onDismiss` | `() => void` | — | Callback when dismissed |
+| Prop           | Type                                          | Default     | Description                                          |
+| -------------- | --------------------------------------------- | ----------- | ---------------------------------------------------- |
+| `type`         | `'context' \| 'toast' \| 'system'`            | `'context'` | Card, toast card or page banner                      |
+| `status`       | `'info' \| 'success' \| 'warning' \| 'error'` | `'info'`    | Status colour and default icon                       |
+| `layout`       | `'default' \| 'center' \| 'wide' \| 'narrow'` | `'default'` | System banners only                                  |
+| `icon`         | `ReactNode \| false`                          | status icon | Leading icon. `false` hides it                       |
+| `dismissible`  | `boolean`                                     | `false`     | Shows the close button                               |
+| `closeLabel`   | `string`                                      | `'Close'`   | Accessible name of the close button                  |
+| `open`         | `boolean`                                     | —           | Controlled visibility                                |
+| `defaultOpen`  | `boolean`                                     | `true`      | Initial visibility when uncontrolled                 |
+| `onOpenChange` | `(open: boolean) => void`                     | —           | Called with `false` when the close button is pressed |
 
-### AlertTitle
+### Subcomponents
 
-Renders an `<h6>` element with `color: inherit` per UX4G `.alert-heading`.
+| Component          | Description                                                    |
+| ------------------ | -------------------------------------------------------------- |
+| `AlertTitle`       | 16px bold title                                                |
+| `AlertDescription` | Message text                                                   |
+| `AlertActions`     | Trailing slot for links and buttons                            |
+| `AlertLink`        | Medium-weight primary link                                     |
+| `AlertProgress`    | Progress bar. Props: `value` (0 to 100), `label`, `aria-label` |
+| `AlertFooter`      | Bottom row of a card                                           |
+| `AlertContent`     | Baseline row for title, message and link in a system banner    |
 
-### AlertDescription
+### ToastProvider and useToast
 
-Renders a `<div>` for alert body content.
+`ToastProvider` renders the toast stack. `useToast()` returns `{ toast, dismiss, toasts }`.
 
-### AlertIcon
+`toast(options)` accepts:
 
-Flex wrapper for inline icon + text layout. Place icon and text as children.
+| Option        | Type                                          | Default  | Description                                         |
+| ------------- | --------------------------------------------- | -------- | --------------------------------------------------- |
+| `title`       | `string`                                      | —        | Toast title                                         |
+| `description` | `string`                                      | —        | Toast message                                       |
+| `status`      | `'info' \| 'success' \| 'warning' \| 'error'` | `'info'` | Status colour and icon                              |
+| `duration`    | `number`                                      | `5000`   | Milliseconds before auto-dismiss. `0` keeps it open |
+| `actions`     | `ReactNode`                                   | —        | Content for the action slot                         |
+| `progress`    | `number`                                      | —        | Shows a progress bar at this value (0 to 100)       |
 
-### AlertLink
+`toast()` returns the toast id, which `dismiss(id)` accepts.
 
-Renders a styled `<a>` with `font-weight: bold` matching UX4G's `font-weight: 700`.
+### Accessibility
+
+Info and success alerts render with `role='status'` (announced politely). Warning and error alerts render with `role='alert'` (announced at once). Pass `role` to override.
