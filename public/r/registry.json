@@ -739,11 +739,11 @@
       "name": "chip",
       "type": "registry:ui",
       "title": "Chip",
-      "description": "Tags, filters, or selections. 7 themes \u00d7 3 variants \u00d7 3 sizes; supports icons, avatars, dismiss, and selected state.",
+      "description": "UX4G 3.4 chips: filter, choice and input types in sizes xs, s and m; supports icons, removable input chips and a selected state. ChipGroup adds single-select (radio) choice groups, multi-select filter groups, count badges and wrap or scroll layouts.",
       "dependencies": ["class-variance-authority", "lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
-        "https://indiacn.in/r/typography.json"
+        "https://indiacn.in/r/badge.json"
       ],
       "files": [
         {
