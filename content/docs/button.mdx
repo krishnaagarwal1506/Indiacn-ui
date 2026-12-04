@@ -45,6 +45,8 @@ Set `pill` for a fully round button, in any style.
 
 <ComponentPreview name='ButtonWithIcons' />
 
+Icons are 16px in a labelled button at every size, as in UX4G 3.4. The default has zero specificity, so a class on the icon itself (for example `className='size-3.5'`) wins.
+
 ### Icon Buttons
 
 Set `iconButton` for a square, icon-only button at the same five sizes, and `pill` for a fully round one. Always give it an `aria-label`.
@@ -53,7 +55,22 @@ Set `iconButton` for a square, icon-only button at the same five sizes, and `pil
 
 ### Loading
 
+The spinner turns once every 0.9s and stops under `prefers-reduced-motion`. A loading button keeps focus and sets `aria-busy`; a button that is both `loading` and `disabled` is disabled.
+
 <ComponentPreview name='ButtonLoading' />
+
+### As a link
+
+Set `asChild` to put the button styles on its single child, such as a Next.js `Link` or an `<a>`. The child keeps its own props and receives the icons and label, so there is no button nested inside a link.
+
+<ComponentSource
+  collapsible={false}
+  code={`import Link from 'next/link';
+
+<Button asChild suffixIcon={<ArrowRight />}>
+  <Link href='/docs'>Get started</Link>
+</Button>
+`} />
 
 ## API Reference
 
@@ -70,5 +87,5 @@ Set `iconButton` for a square, icon-only button at the same five sizes, and `pil
 | `suffixIcon`                | `ReactNode`                          | —         | Trailing icon                                                    |
 | `iconButton`                | `boolean`                            | `false`   | Renders as a square icon-only button                             |
 | `pill`                      | `boolean`                            | `false`   | Fully round shape, for text and icon buttons                     |
-| `asChild`                   | `boolean`                            | `false`   | Renders the button styles onto a child element                   |
+| `asChild`                   | `boolean`                            | `false`   | Renders onto its single child element (e.g. a link)              |
 | `contentContainerClassName` | `string`                             | —         | Extra classes for the label wrapper                              |

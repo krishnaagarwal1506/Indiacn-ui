@@ -9,9 +9,9 @@ import {
   DrawerBody,
   DrawerClose,
   DrawerContent,
+  DrawerDescription,
   DrawerFooter,
   DrawerHeader,
-  DrawerSubtitle,
   DrawerTitle,
   DrawerTrigger,
 } from '@/components/ui/drawer';
@@ -22,7 +22,7 @@ export function DrawerDefault() {
       <DrawerTrigger asChild>
         <Button variant='outline'>Open Drawer</Button>
       </DrawerTrigger>
-      <DrawerContent>
+      <DrawerContent aria-describedby={undefined}>
         <DrawerHeader>
           <DrawerTitle>Drawer</DrawerTitle>
         </DrawerHeader>
@@ -44,7 +44,7 @@ export function DrawerSides() {
               {side}
             </Button>
           </DrawerTrigger>
-          <DrawerContent side={side}>
+          <DrawerContent side={side} aria-describedby={undefined}>
             <DrawerHeader>
               <DrawerTitle>Drawer {side}</DrawerTitle>
             </DrawerHeader>
@@ -67,7 +67,7 @@ export function DrawerStructured() {
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle icon={<Info />}>Application details</DrawerTitle>
-          <DrawerSubtitle>Review the information before you continue.</DrawerSubtitle>
+          <DrawerDescription>Review the information before you continue.</DrawerDescription>
         </DrawerHeader>
         <DrawerBody>
           <p>Body content scrolls when it is taller than the drawer.</p>
@@ -85,20 +85,21 @@ export function DrawerStructured() {
   );
 }
 
-export function DrawerBodyScroll() {
+export function DrawerNonModal() {
   return (
-    <Drawer>
+    <Drawer modal={false}>
       <DrawerTrigger asChild>
-        <Button variant='outline'>Enable Body Scroll</Button>
+        <Button variant='outline'>Open non-modal drawer</Button>
       </DrawerTrigger>
-      <DrawerContent bodyScroll>
+      <DrawerContent aria-describedby={undefined}>
         <DrawerHeader>
-          <DrawerTitle>Body Scrolling</DrawerTitle>
+          <DrawerTitle>Filters</DrawerTitle>
         </DrawerHeader>
         <DrawerBody>
           <p>
-            Try scrolling the rest of the page while this drawer is open. The backdrop is hidden and
-            body scroll is enabled.
+            The page stays usable while this drawer is open: there is no backdrop, the page scrolls,
+            and you can click or Tab to anything on it. Close the drawer with Escape or the close
+            button.
           </p>
         </DrawerBody>
       </DrawerContent>

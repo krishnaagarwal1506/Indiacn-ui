@@ -2,6 +2,7 @@ import { ArrowRight, Check } from 'lucide-react';
 import Link from 'next/link';
 import React from 'react';
 
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
 import { Progress, ProgressBar } from '@/components/ui/progress';
@@ -42,8 +43,8 @@ const ButtonTile = () => (
     <Button size='s' variant='outline'>
       Outlined
     </Button>
-    <Button size='s' color='danger'>
-      Danger
+    <Button size='s' variant='tonal'>
+      Tonal
     </Button>
   </div>
 );
@@ -135,15 +136,12 @@ const ChipTile = () => (
   </div>
 );
 
-/** Homepage preview tile showing a toast notification. */
+/** Homepage preview tile showing a 3.4 toast: the context alert card with a status icon. */
 const ToastTile = () => (
-  <div className='bg-neutral flex w-full max-w-[260px] items-center gap-2.5 rounded-lg p-3.5 shadow-lg dark:bg-neutral-100 dark:text-neutral-900'>
-    <Check className='text-success-400 size-4 shrink-0' />
-    <Label2 className='text-neutral-0 flex-1 dark:text-neutral-900'>
-      Document uploaded successfully
-    </Label2>
-    <Label3 className='font-mono text-neutral-500'>2s</Label3>
-  </div>
+  <Alert type='toast' status='success' className='w-full max-w-[280px] min-w-0'>
+    <AlertTitle>Document uploaded</AlertTitle>
+    <AlertDescription>Aadhaar.pdf was added to your application.</AlertDescription>
+  </Alert>
 );
 
 /** Homepage preview tile showing avatars. */

@@ -36,4 +36,4 @@ export const SITE_KEYWORDS = [
 export const COMPONENT_COUNT = 46;
 export const DOC_PAGE_COUNT = 58;
 export const TYPE_STYLE_COUNT = 21;
-export const SEMANTIC_SCALE_COUNT = 9;
+export const SEMANTIC_SCALE_COUNT = 8;

@@ -49,21 +49,20 @@ export const SiteHeader = () => {
           </nav>
         </div>
         <div className='flex items-center gap-2 sm:gap-3'>
-          <a
-            href={GITHUB_URL}
-            target='_blank'
-            rel='noopener noreferrer'
-            className='hidden sm:block'
+          <Button
+            asChild
+            variant='outline'
+            size='s'
+            prefixIcon={<Github className='size-3.5' />}
+            className='hidden sm:inline-flex'
           >
-            <Button variant='outline' size='s' prefixIcon={<Github className='size-3.5' />}>
+            <a href={GITHUB_URL} target='_blank' rel='noopener noreferrer'>
               Star on GitHub
-            </Button>
-          </a>
-          <Link href='/docs'>
-            <Button size='s' suffixIcon={<ArrowRight className='size-3.5' />}>
-              Get started
-            </Button>
-          </Link>
+            </a>
+          </Button>
+          <Button asChild size='s' suffixIcon={<ArrowRight className='size-3.5' />}>
+            <Link href='/docs'>Get started</Link>
+          </Button>
         </div>
       </div>
     </header>
