@@ -8,7 +8,7 @@ export function CollapseDefault() {
   return (
     <Collapse className='flex flex-col gap-2'>
       <CollapseTrigger asChild>
-        <Button variant='outlined'>Toggle Content</Button>
+        <Button variant='outline'>Toggle Content</Button>
       </CollapseTrigger>
       <CollapseContent>
         <div className='rounded-md border border-neutral-200 p-4 dark:border-neutral-700'>

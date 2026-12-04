@@ -20,7 +20,7 @@ export function DrawerDefault() {
   return (
     <Drawer>
       <DrawerTrigger asChild>
-        <Button variant='outlined'>Open Drawer</Button>
+        <Button variant='outline'>Open Drawer</Button>
       </DrawerTrigger>
       <DrawerContent aria-describedby={undefined}>
         <DrawerHeader>
@@ -40,7 +40,7 @@ export function DrawerSides() {
       {(['left', 'right', 'top', 'bottom'] as const).map(side => (
         <Drawer key={side}>
           <DrawerTrigger asChild>
-            <Button variant='outlined' size='sm'>
+            <Button variant='outline' size='s'>
               {side}
             </Button>
           </DrawerTrigger>
@@ -62,7 +62,7 @@ export function DrawerStructured() {
   return (
     <Drawer>
       <DrawerTrigger asChild>
-        <Button variant='outlined'>Open structured drawer</Button>
+        <Button variant='outline'>Open structured drawer</Button>
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
@@ -74,7 +74,7 @@ export function DrawerStructured() {
         </DrawerBody>
         <DrawerFooter>
           <DrawerClose asChild>
-            <Button variant='outlined'>Cancel</Button>
+            <Button variant='outline'>Cancel</Button>
           </DrawerClose>
           <DrawerClose asChild>
             <Button>Save</Button>
@@ -89,7 +89,7 @@ export function DrawerNonModal() {
   return (
     <Drawer modal={false}>
       <DrawerTrigger asChild>
-        <Button variant='outlined'>Open non-modal drawer</Button>
+        <Button variant='outline'>Open non-modal drawer</Button>
       </DrawerTrigger>
       <DrawerContent aria-describedby={undefined}>
         <DrawerHeader>

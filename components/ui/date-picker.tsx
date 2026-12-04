@@ -404,12 +404,12 @@ function DateTimePicker({
               />
             </div>
             <div className='flex items-center justify-center border-t border-neutral-100 p-2.5'>
-              <Button variant='text' size='sm' onClick={handleToday}>
+              <Button variant='text' size='s' onClick={handleToday}>
                 Today
               </Button>
             </div>
             <div className='flex items-center justify-end border-t border-neutral-100 p-2.5 sm:border-l'>
-              <Button size='sm' onClick={handleConfirm}>
+              <Button size='s' onClick={handleConfirm}>
                 Ok
               </Button>
             </div>
@@ -433,11 +433,11 @@ function PickerFooter({
   return (
     <div className='flex items-center justify-between gap-3 p-2.5'>
       <div className='flex-1 text-center'>
-        <Button variant='text' size='sm' onClick={onReset}>
+        <Button variant='text' size='s' onClick={onReset}>
           {resetLabel}
         </Button>
       </div>
-      <Button size='sm' onClick={onConfirm}>
+      <Button size='s' onClick={onConfirm}>
         Ok
       </Button>
     </div>

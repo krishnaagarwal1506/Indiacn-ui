@@ -77,7 +77,7 @@ export function BadgeAttached() {
   return (
     <div className='flex items-center gap-8'>
       <div className='relative inline-flex'>
-        <Button theme='primary' variant='outlined' size='md' iconButton aria-label='Notifications'>
+        <Button variant='outline' size='m' iconButton aria-label='Notifications'>
           <Bell />
         </Button>
         <Badge
@@ -91,7 +91,7 @@ export function BadgeAttached() {
       </div>
 
       <div className='relative inline-flex'>
-        <Button theme='primary' variant='outlined' size='md' iconButton aria-label='Inbox'>
+        <Button variant='outline' size='m' iconButton aria-label='Inbox'>
           <Mail />
         </Button>
         <Badge

@@ -1,11 +1,11 @@
 ---
 title: Button
-description: Trigger actions with flexible styles, themes, sizes, and icon support.
+description: Trigger actions with UX4G 3.4 styles, colours, sizes, and icon support.
 ---
 
 ## Introduction
 
-Buttons help users perform actions such as submitting forms, confirming choices, or navigating flows. The component supports multiple variants, semantic themes, icon placement, loading states, and icon-only buttons.
+Buttons help users perform actions such as submitting forms, confirming choices, or navigating flows. It follows the [UX4G 3.4 button](https://web.ux4g.gov.in): four styles, three colours, five sizes, icon placement, a loading state, a pill shape, and icon-only buttons.
 
 ## Installation
 
@@ -25,9 +25,17 @@ Buttons help users perform actions such as submitting forms, confirming choices,
 
 <ComponentPreview name='ButtonVariants' />
 
-### Themes
+### Colors
 
-<ComponentPreview name='ButtonThemes' />
+UX4G 3.4 defines primary in all four styles, danger in filled, outline and text, and neutral in outline and text. Other combinations compile but are not part of 3.4.
+
+<ComponentPreview name='ButtonColors' />
+
+### Pill
+
+Set `pill` for a fully round button, in any style.
+
+<ComponentPreview name='ButtonPill' />
 
 ### Sizes
 
@@ -37,23 +45,47 @@ Buttons help users perform actions such as submitting forms, confirming choices,
 
 <ComponentPreview name='ButtonWithIcons' />
 
+Icons are 16px in a labelled button at every size, as in UX4G 3.4. The default has zero specificity, so a class on the icon itself (for example `className='size-3.5'`) wins.
+
+### Icon Buttons
+
+Set `iconButton` for a square, icon-only button at the same five sizes, and `pill` for a fully round one. Always give it an `aria-label`.
+
+<ComponentPreview name='ButtonIconButtons' />
+
 ### Loading
 
+The spinner turns once every 0.9s and stops under `prefers-reduced-motion`. A loading button keeps focus and sets `aria-busy`; a button that is both `loading` and `disabled` is disabled.
+
 <ComponentPreview name='ButtonLoading' />
+
+### As a link
+
+Set `asChild` to put the button styles on its single child, such as a Next.js `Link` or an `<a>`. The child keeps its own props and receives the icons and label, so there is no button nested inside a link.
+
+<ComponentSource
+  collapsible={false}
+  code={`import Link from 'next/link';
+
+<Button asChild suffixIcon={<ArrowRight />}>
+  <Link href='/docs'>Get started</Link>
+</Button>
+`} />
 
 ## API Reference
 
 ### Button
 
-| Prop                        | Type                                  | Default   | Description                                    |
-| --------------------------- | ------------------------------------- | --------- | ---------------------------------------------- |
-| `variant`                   | `filled \| outlined \| tonal \| text` | `filled`  | Visual style of the button                     |
-| `theme`                     | `primary \| success \| destructive`   | `primary` | Color theme                                    |
-| `size`                      | `sm \| md \| lg`                      | `md`      | Button size                                    |
-| `loading`                   | `boolean`                             | `false`   | Shows a spinner and disables interaction       |
-| `disabled`                  | `boolean`                             | `false`   | Disables the button                            |
-| `prefixIcon`                | `ReactNode`                           | —         | Leading icon                                   |
-| `suffixIcon`                | `ReactNode`                           | —         | Trailing icon                                  |
-| `iconButton`                | `boolean`                             | `false`   | Renders as icon-only button                    |
-| `asChild`                   | `boolean`                             | `false`   | Renders the button styles onto a child element |
-| `contentContainerClassName` | `string`                              | —         | Extra classes for the label wrapper            |
+| Prop                        | Type                                 | Default   | Description                                                      |
+| --------------------------- | ------------------------------------ | --------- | ---------------------------------------------------------------- |
+| `variant`                   | `filled \| outline \| tonal \| text` | `filled`  | Visual style of the button                                       |
+| `color`                     | `primary \| danger \| neutral`       | `primary` | Colour. Neutral is defined by UX4G 3.4 for outline and text only |
+| `size`                      | `xs \| s \| m \| l \| xl`            | `m`       | Button size (24, 32, 40, 48, 56px)                               |
+| `loading`                   | `boolean`                            | `false`   | Shows the 3.4 spinner; stays focusable but ignores clicks        |
+| `disabled`                  | `boolean`                            | `false`   | Disables the button                                              |
+| `prefixIcon`                | `ReactNode`                          | —         | Leading icon                                                     |
+| `suffixIcon`                | `ReactNode`                          | —         | Trailing icon                                                    |
+| `iconButton`                | `boolean`                            | `false`   | Renders as a square icon-only button                             |
+| `pill`                      | `boolean`                            | `false`   | Fully round shape, for text and icon buttons                     |
+| `asChild`                   | `boolean`                            | `false`   | Renders onto its single child element (e.g. a link)              |
+| `contentContainerClassName` | `string`                             | —         | Extra classes for the label wrapper                              |

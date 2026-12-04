@@ -15,7 +15,7 @@ export function DropdownDefault() {
   return (
     <Dropdown>
       <DropdownTrigger asChild>
-        <Button variant='outlined'>Open Menu</Button>
+        <Button variant='outline'>Open Menu</Button>
       </DropdownTrigger>
       <DropdownContent>
         <DropdownLabel>My Account</DropdownLabel>
@@ -34,7 +34,7 @@ export function DropdownWithShortcuts() {
   return (
     <Dropdown>
       <DropdownTrigger asChild>
-        <Button variant='outlined'>Actions</Button>
+        <Button variant='outline'>Actions</Button>
       </DropdownTrigger>
       <DropdownContent className='w-56'>
         <DropdownLabel>Actions</DropdownLabel>
@@ -64,7 +64,7 @@ export function DropdownDisabledItems() {
   return (
     <Dropdown>
       <DropdownTrigger asChild>
-        <Button variant='outlined'>Options</Button>
+        <Button variant='outline'>Options</Button>
       </DropdownTrigger>
       <DropdownContent>
         <DropdownItem>Edit</DropdownItem>
@@ -81,7 +81,7 @@ export function DropdownDark() {
   return (
     <Dropdown>
       <DropdownTrigger asChild>
-        <Button variant='outlined'>Dark Menu</Button>
+        <Button variant='outline'>Dark Menu</Button>
       </DropdownTrigger>
       <DropdownContent variant='dark'>
         <DropdownLabel>Actions</DropdownLabel>

@@ -7,7 +7,7 @@ export function TooltipDefault() {
     <TooltipProvider>
       <Tooltip>
         <TooltipTrigger asChild>
-          <Button variant='outlined'>Hover me</Button>
+          <Button variant='outline'>Hover me</Button>
         </TooltipTrigger>
         <TooltipContent>
           <p>This is a tooltip</p>
@@ -26,7 +26,7 @@ export function TooltipThemes() {
         {themes.map(theme => (
           <Tooltip key={theme}>
             <TooltipTrigger asChild>
-              <Button variant='outlined' size='sm'>
+              <Button variant='outline' size='s'>
                 {theme}
               </Button>
             </TooltipTrigger>
@@ -47,7 +47,7 @@ export function TooltipPlacements() {
         {(['top', 'bottom', 'left', 'right'] as const).map(side => (
           <Tooltip key={side}>
             <TooltipTrigger asChild>
-              <Button variant='outlined' size='sm'>
+              <Button variant='outline' size='s'>
                 {side}
               </Button>
             </TooltipTrigger>
