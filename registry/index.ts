@@ -177,7 +177,16 @@ import {
   ListSwitch,
   ListWithTags,
 } from '@/components/examples/list-demo';
-import { ModalDefault, ModalScrollable, ModalSizes } from '@/components/examples/modal-demo';
+import {
+  ModalBackdrops,
+  ModalCentered,
+  ModalDanger,
+  ModalDefault,
+  ModalHeaderImage,
+  ModalScrollable,
+  ModalSizes,
+  ModalWithIcon,
+} from '@/components/examples/modal-demo';
 import { NavbarDefault } from '@/components/examples/navbar-demo';
 import {
   PaginationDefault,
@@ -2785,7 +2794,7 @@ import { Modal, ModalTrigger, ModalContent, ModalHeader, ModalTitle, ModalBody, 
 export default function Component() {
   return (
     <div className="flex flex-wrap gap-2">
-      {(['sm', 'md', 'lg'] as const).map((size) => (
+      {(['s', 'm', 'l'] as const).map((size) => (
         <Modal key={size}>
           <ModalTrigger asChild><Button variant="outline">{size.toUpperCase()}</Button></ModalTrigger>
           <ModalContent size={size}>
@@ -2796,6 +2805,149 @@ export default function Component() {
         </Modal>
       ))}
     </div>
+  );
+}`,
+    files: [{ path: 'components/examples/modal-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  ModalBackdrops: {
+    name: 'ModalBackdrops',
+    description: 'Modal backdrops example',
+    type: 'registry:example',
+    component: ModalBackdrops,
+    code: `import { Button } from '@/components/ui/button';
+import { Info } from 'lucide-react';
+import { Modal, ModalTrigger, ModalContent, ModalHeader, ModalSubHeading, ModalTitle, ModalDescription, ModalBody, ModalFooter, ModalClose } from '@/components/ui/modal';
+
+export default function Component() {
+  return (
+    <div className="flex flex-wrap gap-2">
+      {(['25', '50', '75', 'blur'] as const).map((backdrop) => (
+        <Modal key={backdrop}>
+          <ModalTrigger asChild><Button variant="outline">{backdrop}</Button></ModalTrigger>
+          <ModalContent size="s" backdrop={backdrop}>
+            <ModalHeader action={<ModalSubHeading>Action</ModalSubHeading>}>
+              <ModalTitle icon={<Info />}>{backdrop} Backdrop</ModalTitle>
+              <ModalDescription>Write description here</ModalDescription>
+            </ModalHeader>
+            <ModalBody><p className="text-sm">The overlay behind the modal.</p></ModalBody>
+            <ModalFooter><ModalClose asChild><Button>Close</Button></ModalClose></ModalFooter>
+          </ModalContent>
+        </Modal>
+      ))}
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/modal-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  ModalWithIcon: {
+    name: 'ModalWithIcon',
+    description: 'Modal with a title icon and subtitle',
+    type: 'registry:example',
+    component: ModalWithIcon,
+    code: `import { Button } from '@/components/ui/button';
+import { Info } from 'lucide-react';
+import { Modal, ModalTrigger, ModalContent, ModalHeader, ModalTitle, ModalDescription, ModalBody, ModalBodyTitle, ModalFooter, ModalClose } from '@/components/ui/modal';
+
+export default function Component() {
+  return (
+    <Modal>
+      <ModalTrigger asChild><Button variant="outline">With icon and subtitle</Button></ModalTrigger>
+      <ModalContent>
+        <ModalHeader>
+          <ModalTitle icon={<Info />}>Application details</ModalTitle>
+          <ModalDescription>Review the details before you continue.</ModalDescription>
+        </ModalHeader>
+        <ModalBody>
+          <ModalBodyTitle>Section heading</ModalBodyTitle>
+          <p>Body text sits under a section heading.</p>
+        </ModalBody>
+        <ModalFooter>
+          <ModalClose asChild><Button variant="outline">Cancel</Button></ModalClose>
+          <Button>Continue</Button>
+        </ModalFooter>
+      </ModalContent>
+    </Modal>
+  );
+}`,
+    files: [{ path: 'components/examples/modal-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  ModalHeaderImage: {
+    name: 'ModalHeaderImage',
+    description: 'Modal with a header image',
+    type: 'registry:example',
+    component: ModalHeaderImage,
+    code: `import { Button } from '@/components/ui/button';
+import { Modal, ModalTrigger, ModalImage, ModalContent, ModalHeader, ModalTitle, ModalDescription, ModalBody, ModalFooter, ModalClose } from '@/components/ui/modal';
+
+export default function Component() {
+  return (
+    <Modal>
+      <ModalTrigger asChild><Button variant="outline">Header image</Button></ModalTrigger>
+      <ModalContent>
+        <ModalImage src="/hero.jpg" alt="" />
+        <ModalHeader>
+          <ModalTitle>Welcome aboard</ModalTitle>
+          <ModalDescription>A hero image sits above the header.</ModalDescription>
+        </ModalHeader>
+        <ModalBody><p>Introduce a feature or announce a service.</p></ModalBody>
+        <ModalFooter><ModalClose asChild><Button>Got it</Button></ModalClose></ModalFooter>
+      </ModalContent>
+    </Modal>
+  );
+}`,
+    files: [{ path: 'components/examples/modal-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  ModalCentered: {
+    name: 'ModalCentered',
+    description: 'Modal with centred content',
+    type: 'registry:example',
+    component: ModalCentered,
+    code: `import { Button } from '@/components/ui/button';
+import { CircleCheck } from 'lucide-react';
+import { Modal, ModalTrigger, ModalContent, ModalHeader, ModalTitle, ModalDescription, ModalBody, ModalFooter, ModalClose } from '@/components/ui/modal';
+
+export default function Component() {
+  return (
+    <Modal>
+      <ModalTrigger asChild><Button variant="outline">Centered content</Button></ModalTrigger>
+      <ModalContent size="s" centered>
+        <ModalHeader>
+          <ModalTitle icon={<CircleCheck />}>Payment received</ModalTitle>
+          <ModalDescription>Your receipt has been emailed to you.</ModalDescription>
+        </ModalHeader>
+        <ModalBody><p>Reference number 2026-0001234.</p></ModalBody>
+        <ModalFooter><ModalClose asChild><Button>Done</Button></ModalClose></ModalFooter>
+      </ModalContent>
+    </Modal>
+  );
+}`,
+    files: [{ path: 'components/examples/modal-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  ModalDanger: {
+    name: 'ModalDanger',
+    description: 'Danger modal with an error border',
+    type: 'registry:example',
+    component: ModalDanger,
+    code: `import { Button } from '@/components/ui/button';
+import { TriangleAlert } from 'lucide-react';
+import { Modal, ModalTrigger, ModalContent, ModalHeader, ModalTitle, ModalDescription, ModalBody, ModalFooter, ModalClose } from '@/components/ui/modal';
+
+export default function Component() {
+  return (
+    <Modal>
+      <ModalTrigger asChild><Button variant="outline">Danger modal</Button></ModalTrigger>
+      <ModalContent size="s" status="error">
+        <ModalHeader>
+          <ModalTitle icon={<TriangleAlert />}>Delete application?</ModalTitle>
+          <ModalDescription>This action cannot be undone.</ModalDescription>
+        </ModalHeader>
+        <ModalBody><p>The draft and all uploaded documents will be removed.</p></ModalBody>
+        <ModalFooter>
+          <ModalClose asChild><Button variant="outline">Cancel</Button></ModalClose>
+          <Button color="danger">Delete</Button>
+        </ModalFooter>
+      </ModalContent>
+    </Modal>
   );
 }`,
     files: [{ path: 'components/examples/modal-demo.tsx', type: 'registry:example', target: '' }],
