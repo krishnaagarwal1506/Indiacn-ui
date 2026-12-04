@@ -197,12 +197,12 @@ function FeedbackWidget({
           </Label2>
         </button>
 
-        <ModalContent className='max-w-[560px]'>
+        <ModalContent className='w-[560px]'>
           <ModalHeader>
             <ModalTitle>{title}</ModalTitle>
           </ModalHeader>
           <ModalBody>
-            <ModalDescription className='mb-6'>{description}</ModalDescription>
+            <ModalDescription className='mb-6 text-neutral-500'>{description}</ModalDescription>
 
             <form id={formId} onSubmit={handleSubmit} className='flex flex-col gap-5'>
               <div className='grid grid-cols-1 gap-4 sm:grid-cols-2'>

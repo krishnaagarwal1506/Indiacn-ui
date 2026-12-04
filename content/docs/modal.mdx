@@ -12,8 +12,9 @@ Modals display focused content that requires user attention or interaction. Buil
 <ComponentSource
   collapsible={false}
   code={`import {
-  Modal, ModalTrigger, ModalContent, ModalHeader,
-  ModalTitle, ModalBody, ModalFooter, ModalClose,
+  Modal, ModalTrigger, ModalContent, ModalImage, ModalHeader,
+  ModalTitle, ModalDescription, ModalSubHeading, ModalBody,
+  ModalBodyTitle, ModalFooter, ModalClose,
 } from '@/components/ui/modal';`}
 />
 
@@ -44,9 +45,39 @@ Modals display focused content that requires user attention or interaction. Buil
 
 ### Sizes
 
-Use the `size` prop on `ModalContent` to change the dialog width. Available sizes: `sm` (300px), `md` (500px), `lg` (800px), `xl` (1140px), `fullscreen`.
+Use the `size` prop on `ModalContent` to change the dialog width. Available sizes: `s` (360px), `m` (500px), `l` (800px). All are capped at 90% of the viewport.
 
 <ComponentPreview name='ModalSizes' />
+
+### Backdrops
+
+Use the `backdrop` prop on `ModalContent`: `25`, `50` (default) and `75` percent black, or `blur` for an 8px blur with no tint. The `action` prop on `ModalHeader` puts content, such as a `ModalSubHeading`, before the close button.
+
+<ComponentPreview name='ModalBackdrops' />
+
+### Title icon and subtitle
+
+`ModalTitle` takes an `icon`. Put a `ModalDescription` under it for the subtitle, and use `ModalBodyTitle` for a heading inside the body.
+
+<ComponentPreview name='ModalWithIcon' />
+
+### Header image
+
+Place a `ModalImage` first inside `ModalContent`. It is 15rem tall and carries its own tonal close button in the top-right corner, so the header drops its close button. It works with `centered` and `status='error'` too.
+
+<ComponentPreview name='ModalHeaderImage' />
+
+### Centered content
+
+Set `centered` on `ModalContent` to centre the header, body and footer. The title icon moves above the title; the close button stays at the top right of the header.
+
+<ComponentPreview name='ModalCentered' />
+
+### Danger
+
+Set `status='error'` on `ModalContent` for the danger border and an error-coloured title icon. Pair it with `<Button color='danger'>` for the destructive action.
+
+<ComponentPreview name='ModalDanger' />
 
 ### Scrollable
 
@@ -54,7 +85,7 @@ Use the `scrollable` prop on `ModalContent` to make the modal body scrollable wh
 
 <ComponentPreview name='ModalScrollable' />
 
-> **Note:** UX4G removes header and footer borders from the modal for a cleaner appearance.
+> **Note:** UX4G 3.4 separates the header, body and footer with 1px neutral borders. See the [UX4G 3.4 modal](https://web.ux4g.gov.in/?path=/docs/ux4g-components-modal--introduction).
 
 ## API Reference
 
@@ -62,5 +93,24 @@ Use the `scrollable` prop on `ModalContent` to make the modal body scrollable wh
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `size` | `sm \| md \| lg \| xl \| fullscreen` | `md` | Dialog width (sm=300px, md=500px, lg=800px, xl=1140px) |
+| `size` | `s \| m \| l` | `m` | Dialog width (s=360px, m=500px, l=800px) |
+| `backdrop` | `25 \| 50 \| 75 \| blur` | `50` | Backdrop behind the modal |
+| `centered` | `boolean` | `false` | Centre the header, body and footer content |
+| `status` | `default \| error` | `default` | `error` gives the modal a danger border |
 | `scrollable` | `boolean` | `false` | Enable scrollable modal body |
+
+### ModalTitle
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `icon` | `ReactNode` | - | 20px icon before the title (above it when `centered`); a `ModalDescription` lines up with the title |
+
+### ModalHeader
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `action` | `ReactNode` | - | Content before the close button, such as a `ModalSubHeading` (12px / 16px secondary text) |
+
+### ModalImage
+
+Renders an `img`: 15rem tall, full width, `object-cover`, with a 24px tonal close button in its top-right corner. Accepts all `img` props; `alt` defaults to an empty string, so pass a description when the image carries meaning.
