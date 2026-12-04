@@ -796,9 +796,13 @@
       "name": "search",
       "type": "registry:ui",
       "title": "Search",
-      "description": "Search input with icon, sizes, and optional clear button.",
-      "dependencies": ["class-variance-authority", "lucide-react"],
-      "registryDependencies": ["https://indiacn.in/r/theme.json"],
+      "description": "UX4G 3.4 search: sizes s, m and l, filter modes, a results list, a loading spinner and trailing actions.",
+      "dependencies": ["@radix-ui/react-popover", "class-variance-authority", "lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/dropdown.json",
+        "https://indiacn.in/r/spinner.json"
+      ],
       "files": [
         {
           "path": "components/ui/search.tsx",

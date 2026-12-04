@@ -201,8 +201,14 @@ import {
   RadioGroupDisabled,
   RadioGroupHorizontal,
 } from '@/components/examples/radio-group-demo';
-import { SearchDefault, SearchSizes } from '@/components/examples/search-demo';
-import { SearchWithTrailingActions } from '@/components/examples/search-demo';
+import {
+  SearchDefault,
+  SearchFilterModes,
+  SearchLoading,
+  SearchResults,
+  SearchSizes,
+  SearchWithTrailingActions,
+} from '@/components/examples/search-demo';
 import { SkeletonCard, SkeletonDefault, SkeletonList } from '@/components/examples/skeleton-demo';
 import {
   SliderDefault,
@@ -3337,23 +3343,119 @@ import { Search } from '@/components/ui/search';
 
 export default function Component() {
   const [value, setValue] = useState('');
-  return <Search placeholder="Search..." value={value} onChange={(e) => setValue(e.target.value)} onClear={() => setValue('')} />;
+  return (
+    <div className="w-full max-w-sm">
+      <Search label="Search" placeholder="Search for..." value={value} onChange={(e) => setValue(e.target.value)} onClear={() => setValue('')} />
+    </div>
+  );
 }`,
     files: [{ path: 'components/examples/search-demo.tsx', type: 'registry:example', target: '' }],
   },
   SearchSizes: {
     name: 'SearchSizes',
-    description: 'Search sizes example',
+    description: 'Search sizes s, m and l with a voice action and a search button',
     type: 'registry:example',
     component: SearchSizes,
+    code: `import { Mic } from 'lucide-react';
+import { Search, SearchActionButton, SearchButton, type ISearchOption } from '@/components/ui/search';
+
+const SERVICES: ISearchOption[] = [
+  { value: 'passport', label: 'Passport renewal' },
+  { value: 'pan', label: 'PAN card application' },
+  { value: 'aadhaar', label: 'Aadhaar address update' },
+];
+
+export default function Component() {
+  return (
+    <div className="flex w-full max-w-sm flex-col gap-4">
+      {(['s', 'm', 'l'] as const).map((size) => (
+        <Search
+          key={size}
+          size={size}
+          label={\`Search (\${size})\`}
+          placeholder="Search for..."
+          options={SERVICES}
+          actions={
+            <SearchActionButton aria-label="Voice search">
+              <Mic aria-hidden />
+            </SearchActionButton>
+          }
+          trailing={<SearchButton aria-label="Search" />}
+        />
+      ))}
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/search-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  SearchLoading: {
+    name: 'SearchLoading',
+    description: 'Search with a loading spinner',
+    type: 'registry:example',
+    component: SearchLoading,
     code: `import { Search } from '@/components/ui/search';
 
 export default function Component() {
   return (
-    <div className="flex w-full max-w-sm flex-col gap-3">
-      <Search placeholder="Small..." size="sm" />
-      <Search placeholder="Medium..." size="md" />
-      <Search placeholder="Large..." size="lg" />
+    <div className="w-full max-w-sm">
+      <Search label="Search" placeholder="Search for..." defaultValue="Passport" loading />
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/search-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  SearchFilterModes: {
+    name: 'SearchFilterModes',
+    description: 'Search results with contains, starts-with and starts-with-term filters',
+    type: 'registry:example',
+    component: SearchFilterModes,
+    code: `import { Search, type ISearchOption } from '@/components/ui/search';
+
+const SERVICES: ISearchOption[] = [
+  { value: 'passport', label: 'Passport renewal' },
+  { value: 'pan', label: 'PAN card application' },
+  { value: 'aadhaar', label: 'Aadhaar address update' },
+  { value: 'ration', label: 'Ration card application' },
+];
+
+export default function Component() {
+  return (
+    <div className="grid w-full max-w-sm gap-6">
+      <Search label="Search mode: contains" placeholder="Search services..." filter="contains" options={SERVICES} />
+      <Search label="Search mode: starts with" placeholder="Search services..." filter="starts-with" options={SERVICES} />
+      <Search label="Search mode: starts with term" placeholder="Search services..." filter="starts-with-term" options={SERVICES} />
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/search-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  SearchResults: {
+    name: 'SearchResults',
+    description: 'Search with a results list and a controlled value',
+    type: 'registry:example',
+    component: SearchResults,
+    code: `import { useState } from 'react';
+import { Search, type ISearchOption } from '@/components/ui/search';
+
+const SERVICES: ISearchOption[] = [
+  { value: 'passport', label: 'Passport renewal' },
+  { value: 'pan', label: 'PAN card application' },
+  { value: 'aadhaar', label: 'Aadhaar address update' },
+];
+
+export default function Component() {
+  const [value, setValue] = useState('');
+  return (
+    <div className="w-full max-w-sm">
+      <Search
+        label="Search services"
+        placeholder="Search services..."
+        value={value}
+        options={SERVICES}
+        onChange={(e) => setValue(e.target.value)}
+        onClear={() => setValue('')}
+        onSelect={(option) => setValue(option.label)}
+      />
     </div>
   );
 }`,
@@ -4216,47 +4318,31 @@ export default function Component() {
   // ── Search trailing actions ──────────────────────────────
   SearchWithTrailingActions: {
     name: 'SearchWithTrailingActions',
-    description: 'Search with voice and assistant actions',
+    description: 'Search with voice, assistant and submit actions',
     type: 'registry:example',
     component: SearchWithTrailingActions,
     code: `import { Mic, Sparkles } from 'lucide-react';
-import { useCallback, useState } from 'react';
-import { Search } from '@/components/ui/search';
-import { Body3 } from '@/components/ui/typography';
-
-/** Icon button used in the search trailing slot. */
-function TrailingAction({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <button
-      type='button'
-      className='text-neutral-600 hover:text-primary shrink-0 rounded-md p-2 transition-colors focus-visible:outline-none'
-      aria-label={label}
-    >
-      {children}
-    </button>
-  );
-}
+import { Search, SearchActionButton, SearchButton } from '@/components/ui/search';
 
 export default function Component() {
   return (
-    <div className='grid w-full max-w-md gap-2'>
+    <div className="w-full max-w-md">
       <Search
-        size='xl'
-        placeholder='Search for services'
-        trailing={
+        size="l"
+        label="Search for services"
+        placeholder="Search for services"
+        actions={
           <>
-            <TrailingAction label='Search by voice'>
-              <Mic className='size-6' aria-hidden />
-            </TrailingAction>
-            <TrailingAction label='Ask the assistant'>
-              <Sparkles className='size-6' aria-hidden />
-            </TrailingAction>
+            <SearchActionButton aria-label="Voice search">
+              <Mic aria-hidden />
+            </SearchActionButton>
+            <SearchActionButton aria-label="Ask the assistant">
+              <Sparkles aria-hidden />
+            </SearchActionButton>
           </>
         }
+        trailing={<SearchButton aria-label="Search" />}
       />
-      <Body3 className='text-neutral-600'>
-        UX4G puts voice search and an assistant here. The slot takes any node.
-      </Body3>
     </div>
   );
 }`,
