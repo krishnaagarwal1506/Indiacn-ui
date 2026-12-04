@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { axe } from 'vitest-axe';
@@ -13,7 +16,6 @@ const VARIANTS = {
 const COLORS = {
   primary: ['[--spin-1:var(--color-primary-600)]', '[--spin-2:var(--color-primary-100)]'],
   danger: ['[--spin-1:var(--color-error-600)]', '[--spin-2:var(--color-error-100)]'],
-  neutral: ['[--spin-1:var(--color-primary-600)]', '[--spin-2:var(--color-primary-100)]'],
   inverse: [
     '[--spin-1:color-mix(in_srgb,var(--color-white)_25%,transparent)]',
     '[--spin-2:var(--color-white)]',
@@ -78,10 +80,61 @@ describe('Spinner', () => {
     expect(screen.getByRole('status')).toHaveClass(...classes);
   });
 
-  it('keeps inverse white in dark mode, as 3.4 renders it', () => {
+  it('keeps inverse white in dark mode: --color-white is #fff in both themes, unlike --neutral-0', () => {
     render(<Spinner color='inverse' />);
 
-    expect(screen.getByRole('status').className).not.toContain('dark:');
+    const { className } = screen.getByRole('status');
+    expect(className).toContain('var(--color-white)');
+    expect(className).not.toMatch(/dark:|neutral-0/);
+
+    // Tailwind defines --color-white once; the theme must not redefine it per mode. The theme's
+    // own white (--neutral-0) does flip, which is why the ring cannot use it.
+    const tailwind = readFileSync(resolve('node_modules/tailwindcss/theme.css'), 'utf8');
+    const theme = readFileSync(resolve('app/globals.css'), 'utf8');
+    expect(tailwind).toMatch(/--color-white:\s*#fff;/);
+    expect(theme).not.toMatch(/--color-white\s*:/);
+    const block = (selector: string) =>
+      theme.slice(
+        theme.indexOf(`${selector} {`),
+        theme.indexOf('\n}', theme.indexOf(`${selector} {`)),
+      );
+    expect(block(':root')).toMatch(/--neutral-0:\s*#ffffff;/);
+    expect(block('.dark')).toMatch(/--neutral-0:\s*#0a0a0a;/);
+  });
+
+  it('has no neutral colour (3.4 defines none)', () => {
+    // @ts-expect-error -- `neutral` is not a Spinner colour
+    render(<Spinner color='neutral' />);
+
+    expect(screen.getByRole('status').className).not.toContain('[--spin-1:');
+  });
+
+  it('is decorative when asked: aria-hidden, no status role, no label', () => {
+    const { container } = render(<Spinner decorative label='Ignored' data-testid='spinner' />);
+
+    const spinner = screen.getByTestId('spinner');
+    expect(spinner).toHaveAttribute('aria-hidden', 'true');
+    expect(spinner).not.toHaveAttribute('role');
+    expect(spinner).toBeEmptyDOMElement();
+    expect(screen.queryByRole('status')).toBeNull();
+    expect(container).not.toHaveTextContent('Ignored');
+  });
+
+  it('is a span, so it can sit inside a button or a line of text', () => {
+    render(<Spinner />);
+
+    expect(screen.getByRole('status').tagName).toBe('SPAN');
+  });
+
+  it('announces when mounted into a live region already on the page', () => {
+    const { rerender } = render(<div aria-live='polite' data-testid='region' />);
+    rerender(
+      <div aria-live='polite' data-testid='region'>
+        <Spinner label='Saving form' />
+      </div>,
+    );
+
+    expect(screen.getByTestId('region')).toHaveTextContent('Saving form');
   });
 
   it.each(Object.entries(SIZES))('renders the %s size', (size, classes) => {
@@ -105,6 +158,10 @@ describe('Spinner', () => {
         <Spinner />
         <Spinner variant='partial' color='danger' size='xs' label='Deleting' />
         <Spinner variant='split' color='inverse' size='xl' label='Uploading' />
+        <button type='button' aria-busy='true'>
+          <Spinner decorative size='xs' />
+          Saving
+        </button>
       </div>,
     );
 

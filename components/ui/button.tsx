@@ -4,6 +4,7 @@ import { Slot, Slottable } from '@radix-ui/react-slot';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cloneElement, ComponentProps, isValidElement, MouseEvent, ReactNode } from 'react';
 
+import { Spinner } from '@/components/ui/spinner';
 import { cn } from '@/lib/utils';
 
 interface IButtonProps
@@ -230,19 +231,18 @@ const BUTTON_VARIANTS = cva(
   },
 );
 
-// Spinner colours, 3.4 `spinner-xs` (16px, 3px stroke, one turn per 0.9s, still under reduced
-// motion). Filled buttons use `spinner-inverse`: white 25% to white in both modes, as in the
-// Spinner. 3.4's dark override of `--ux4g-spinner-light-color-*` sits in `@layer ux4g-semantics`,
-// below the `:root` values in `@layer ux4g-components`, so its rendered dark ring stays white.
-// `--color-white` does not flip in dark, unlike `--color-neutral-0`. Others use the button colour
-// from strong to soft. 3.4 has no neutral spinner colours, so its `spinner-neutral-full` falls
-// back to primary, as the neutral story shows.
-const SPINNER_TONES = {
-  inverse:
-    '[--btn-spin-1:color-mix(in_srgb,var(--color-white)_25%,transparent)] [--btn-spin-2:var(--color-white)]',
-  primary: '[--btn-spin-1:var(--color-primary-600)] [--btn-spin-2:var(--color-primary-100)]',
-  danger: '[--btn-spin-1:var(--color-error-600)] [--btn-spin-2:var(--color-error-100)]',
-} as const;
+/**
+ * The Spinner colour for a loading button. The ring is the Spinner at 3.4 `spinner-xs` (16px,
+ * 3px stroke, one turn per 0.9s, still under reduced motion). Filled buttons use
+ * `spinner-inverse` (white 25% to white in both modes); the others use the button colour. 3.4 has
+ * no neutral spinner colours, so its `spinner-neutral-full` falls back to primary, as the neutral
+ * story shows.
+ */
+const spinnerColorFor = (
+  variant: IButtonProps['variant'],
+  color: IButtonProps['color'],
+): 'inverse' | 'danger' | 'primary' =>
+  variant === 'filled' ? 'inverse' : color === 'danger' ? 'danger' : 'primary';
 
 /**
  * A button following UX4G 3.4.
@@ -294,8 +294,6 @@ function Button({
   ...props
 }: IButtonProps) {
   const Comp = asChild ? Slot : 'button';
-  const spinnerTone =
-    SPINNER_TONES[variant === 'filled' ? 'inverse' : color === 'danger' ? 'danger' : 'primary'];
 
   // A loading button stays focusable (so focus is not lost mid-action) but does nothing. A
   // disabled `asChild` element (e.g. a link) has no native `disabled`, so it is blocked here.
@@ -340,16 +338,12 @@ function Button({
       {...props}
     >
       {loading ? (
-        // eslint-disable-next-line eslint-frontend-rules/enforce-typography-components -- decorative spinner ring, no text
-        <span
+        <Spinner
           data-slot='button-spinner'
-          className={cn(
-            'inline-block size-4 shrink-0 rounded-full border-[3px] border-transparent motion-safe:animate-[spin_0.9s_linear_infinite]',
-            '[background:conic-gradient(from_180deg_at_50%_50%,var(--btn-spin-1)_0deg,var(--btn-spin-2)_360deg)_border-box]',
-            '[mask:linear-gradient(#000_0_0)_padding-box_exclude,linear-gradient(#000_0_0)]',
-            spinnerTone,
-          )}
-          aria-hidden='true'
+          decorative
+          size='xs'
+          color={spinnerColorFor(variant, color)}
+          className='shrink-0'
         />
       ) : (
         prefixIcon

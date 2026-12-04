@@ -9,17 +9,11 @@ Spinners provide a visual cue that an action is being processed. They are built 
 
 ## Installation
 
-<ComponentSource
-  collapsible={false}
-  code={`import { Spinner } from '@/components/ui/spinner';`}
-/>
+<ComponentSource collapsible={false} code={`import { Spinner } from '@/components/ui/spinner';`} />
 
 ## Usage
 
-<ComponentSource
-  collapsible={false}
-  code={`<Spinner />`}
-/>
+<ComponentSource collapsible={false} code={`<Spinner />`} />
 
 ## Examples
 
@@ -35,7 +29,9 @@ Use `variant` to choose the ring: `full` (the whole ring), `split` (three quarte
 
 ### Colors
 
-Use `color` to change the spinner colour. Use `inverse` on a dark or brand-coloured surface. UX4G 3.4 defines no separate neutral spinner, so `neutral` renders in the primary colours.
+Use `color` to change the spinner colour: `primary`, `danger` or `inverse`. UX4G 3.4 defines no neutral spinner.
+
+`inverse` is a white ring in both modes, so it needs a surface that stays dark in both modes, such as `bg-neutral-900 dark:bg-neutral-50` in the example below. Don't put it on a brand-coloured surface such as `bg-primary`: in dark mode that turns light lavender (`#a391ff`), where a white ring barely shows.
 
 <ComponentPreview name='SpinnerColors' />
 
@@ -43,13 +39,36 @@ Use `color` to change the spinner colour. Use `inverse` on a dark or brand-colou
 
 <ComponentPreview name='SpinnerSizes' />
 
+## Accessibility
+
+By default the spinner is a `role="status"` region with a screen-reader-only `label`. A status region that already holds its text when it mounts is often not announced, and several spinners on one page each announce separately. Use one of these two patterns.
+
+**The container reports the wait.** Set `aria-busy` on the region that is loading and make the spinner `decorative` (`aria-hidden`, no role, no label). Button does this for its `loading` state.
+
+<ComponentSource
+  collapsible={false}
+  code={`<section aria-busy={loading} aria-label='Results'>
+  {loading ? <Spinner decorative /> : <ResultsList />}
+</section>`}
+/>
+
+**Announce the wait.** Mount the spinner inside a live region that is already on the page, so its label is added to the region and read out.
+
+<ComponentSource
+  collapsible={false}
+  code={`<div aria-live='polite'>
+  {saving && <Spinner label='Saving form' />}
+</div>`}
+/>
+
 ## API Reference
 
 ### Spinner
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `variant` | `full \| partial \| split` | `full` | Ring style |
-| `color` | `primary \| danger \| neutral \| inverse` | `primary` | Spinner colour |
-| `size` | `xs \| s \| m \| l \| xl` | `m` | Spinner size (16, 20, 24, 32, 40px) |
-| `label` | `string` | `Loading...` | Screen reader text |
+| Prop         | Type                           | Default      | Description                                                                      |
+| ------------ | ------------------------------ | ------------ | -------------------------------------------------------------------------------- |
+| `variant`    | `full \| partial \| split`     | `full`       | Ring style                                                                       |
+| `color`      | `primary \| danger \| inverse` | `primary`    | Spinner colour; `inverse` needs a dark surface in both modes                     |
+| `size`       | `xs \| s \| m \| l \| xl`      | `m`          | Spinner size (16, 20, 24, 32, 40px)                                              |
+| `label`      | `string`                       | `Loading...` | Screen reader text                                                               |
+| `decorative` | `boolean`                      | `false`      | Hides the spinner from assistive technology (`aria-hidden`, no `role`, no label) |
