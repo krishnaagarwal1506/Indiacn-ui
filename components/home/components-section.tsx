@@ -42,8 +42,8 @@ const ButtonTile = () => (
     <Button size='s' variant='outline'>
       Outlined
     </Button>
-    <Button size='s' color='danger'>
-      Danger
+    <Button size='s' variant='tonal'>
+      Tonal
     </Button>
   </div>
 );

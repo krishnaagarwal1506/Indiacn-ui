@@ -152,21 +152,19 @@ export const HeroSection = () => (
           </Body1>
 
           <div className='flex flex-wrap items-center gap-3'>
-            <Link href='/docs'>
-              <Button size='l' suffixIcon={<ArrowRight className='size-4' />}>
-                Get started
-              </Button>
-            </Link>
-            <a href={GITHUB_URL} target='_blank' rel='noopener noreferrer'>
-              <Button size='l' variant='outline' prefixIcon={<Github className='size-4' />}>
+            <Button asChild size='l' suffixIcon={<ArrowRight className='size-4' />}>
+              <Link href='/docs'>Get started</Link>
+            </Button>
+            <Button asChild size='l' variant='outline' prefixIcon={<Github className='size-4' />}>
+              <a href={GITHUB_URL} target='_blank' rel='noopener noreferrer'>
                 Star on GitHub
-              </Button>
-            </a>
-            <a href={UX_4G_URL} target='_blank' rel='noopener noreferrer'>
-              <Button size='l' variant='text'>
+              </a>
+            </Button>
+            <Button asChild size='l' variant='text'>
+              <a href={UX_4G_URL} target='_blank' rel='noopener noreferrer'>
                 UX4G inspiration
-              </Button>
-            </a>
+              </a>
+            </Button>
           </div>
 
           {/* Reads like a package manifest. No character separators: at narrow

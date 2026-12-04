@@ -1,10 +1,9 @@
 'use client';
 
-import { Slot } from '@radix-ui/react-slot';
+import { Slot, Slottable } from '@radix-ui/react-slot';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { ComponentProps, MouseEvent, ReactNode } from 'react';
+import { cloneElement, ComponentProps, isValidElement, MouseEvent, ReactNode } from 'react';
 
-import { Label2 } from '@/components/ui/typography';
 import { cn } from '@/lib/utils';
 
 interface IButtonProps
@@ -22,25 +21,43 @@ interface IButtonProps
  * UX4G 3.4 buttons. Heights are min-height: xs 24, s 32, m 40, l 48, xl 56px. Horizontal
  * padding is 12px (xs, s), 16px (m) and 20px (l, xl); the label is medium weight, 12/16 (xs),
  * 14/18 (s) and 16/20 (m, l, xl); the radius is 4px for xs and 8px for the rest.
- * Icon buttons are square at the same ladder with 14/16/18/20/24px icons and an 8px radius
- * (`pill` makes any button fully round, as in 3.4's pill stories). Colours use the 3.4 semantic backgrounds: the light values
- * map to the scale steps below and `dark:` is added where 3.4's dark value is a different step.
+ * Icons in a labelled button are 16px at every size, as in 3.4's `.ux4g-btn-*`. Icon buttons are
+ * square at the same ladder with 14/16/18/20/24px icons and an 8px radius (`pill` makes any
+ * button fully round, as in 3.4's pill stories). Icon sizes sit in `:where()`, so a caller's own
+ * `size-*` on the icon wins. Colours use the 3.4 semantic roles through the theme's per-theme
+ * tokens (`-hover`, `-stronger`, `-text`, `neutral-subtle`); `dark:` remains only where 3.4's
+ * dark value has no token.
  * 3.4 defines filled primary and danger, outline primary, danger and neutral, text primary,
  * danger and neutral, and tonal primary. Filled neutral, tonal danger and tonal neutral are
  * not in 3.4; they follow the same step pattern.
  */
+const BUTTON_DEFAULTS = {
+  variant: 'filled',
+  color: 'primary',
+  size: 'm',
+  iconButton: false,
+  pill: false,
+} as const;
+
+/*
+ * Focus: the theme ring paired with `outline-hidden`, which keeps a 2px outline in forced-colors
+ * mode (Windows High Contrast) where a box-shadow is not drawn. Icon buttons swap the ring for
+ * 3.4's own `.ux4g-icon-btn:focus` outline, which forced colors also keeps.
+ * Disabled text (`data-disabled:text-*`) has no `dark:` twin to lose to: no colour sets a
+ * `dark:text-*`, so disabled wins in both modes.
+ */
 const BUTTON_VARIANTS = cva(
-  'inline-flex cursor-pointer items-center justify-center gap-1 border border-transparent font-medium whitespace-nowrap flex-nowrap outline-none transition-[color,background-color,border-color,box-shadow] duration-150 ease-in-out focus-visible:shadow-focus-ring disabled:pointer-events-none data-disabled:pointer-events-none',
+  'inline-flex cursor-pointer items-center justify-center gap-1 border border-transparent font-medium whitespace-nowrap flex-nowrap transition-[color,background-color,border-color,box-shadow] duration-150 ease-in-out motion-reduce:transition-none focus-visible:shadow-focus-ring focus-visible:outline-hidden aria-busy:cursor-progress disabled:pointer-events-none data-disabled:pointer-events-none [:where(&>svg)]:size-4 [:where(&>svg)]:shrink-0',
   {
     variants: {
       variant: {
         filled:
           'data-disabled:border-neutral-300 data-disabled:bg-neutral-200 data-disabled:text-neutral-900/25 dark:data-disabled:bg-neutral-900/25',
         outline:
-          'bg-neutral-0 data-disabled:border-neutral-300 data-disabled:bg-neutral-0 data-disabled:text-neutral-900/25 dark:data-disabled:text-neutral-900/25',
+          'bg-neutral-0 data-disabled:border-neutral-300 data-disabled:bg-neutral-0 data-disabled:text-neutral-900/25',
         tonal:
           'data-disabled:border-neutral-200 data-disabled:bg-neutral-200 data-disabled:text-neutral-900/25 dark:data-disabled:bg-neutral-900/25',
-        text: 'bg-transparent data-disabled:bg-transparent data-disabled:text-neutral-900/25 dark:data-disabled:text-neutral-900/25',
+        text: 'bg-transparent data-disabled:bg-transparent data-disabled:text-neutral-900/25',
       },
       color: {
         primary: '',
@@ -69,13 +86,15 @@ const BUTTON_VARIANTS = cva(
         variant: 'filled',
         color: 'primary',
         className:
-          'bg-primary-600 text-primary-foreground hover:bg-primary-700 active:bg-primary-800 dark:hover:bg-primary-500 dark:active:bg-primary-700',
+          'bg-primary-600 text-primary-foreground hover:bg-primary-hover active:bg-primary-stronger',
       },
       {
+        // 3.4's `--ux4g-bg-error-strong-hover` is red-700 in both modes (it has no dark
+        // override, unlike primary), so hover keeps the raw step instead of `bg-error-hover`.
         variant: 'filled',
         color: 'danger',
         className:
-          'bg-error-600 text-error-foreground hover:bg-error-700 active:bg-error-800 dark:hover:bg-error-200 dark:active:bg-error-700',
+          'bg-error-600 text-error-foreground hover:bg-error-700 active:bg-error-stronger dark:hover:bg-error-200',
       },
       {
         variant: 'filled',
@@ -91,14 +110,13 @@ const BUTTON_VARIANTS = cva(
       {
         variant: 'outline',
         color: 'danger',
-        className:
-          'border-error-600 text-error-800 hover:bg-error-100 active:bg-error-200 dark:text-error-600',
+        className: 'border-error-600 text-error-text hover:bg-error-100 active:bg-error-200',
       },
       {
         variant: 'outline',
         color: 'neutral',
         className:
-          'border-neutral-300 text-neutral-900 hover:bg-neutral-200 active:bg-neutral-200 data-disabled:border-neutral-200 dark:hover:bg-neutral-100 dark:active:bg-neutral-100',
+          'border-neutral-300 text-neutral-900 hover:bg-neutral-subtle active:bg-neutral-subtle data-disabled:border-neutral-200',
       },
       {
         variant: 'tonal',
@@ -108,14 +126,13 @@ const BUTTON_VARIANTS = cva(
       {
         variant: 'tonal',
         color: 'danger',
-        className:
-          'bg-error-100 text-error-800 hover:bg-error-200 active:bg-error-300 dark:text-error-600',
+        className: 'bg-error-100 text-error-text hover:bg-error-200 active:bg-error-300',
       },
       {
         variant: 'tonal',
         color: 'neutral',
         className:
-          'bg-neutral-200 text-neutral-900 hover:bg-neutral-300 active:bg-neutral-300 dark:bg-neutral-100 dark:hover:bg-neutral-200 dark:active:bg-neutral-200',
+          'bg-neutral-subtle text-neutral-900 hover:bg-neutral-300 active:bg-neutral-300 dark:hover:bg-neutral-200 dark:active:bg-neutral-200',
       },
       {
         variant: 'text',
@@ -125,67 +142,66 @@ const BUTTON_VARIANTS = cva(
       {
         variant: 'text',
         color: 'danger',
-        className: 'text-error-800 hover:bg-error-100 active:bg-error-200 dark:text-error-600',
+        className: 'text-error-text hover:bg-error-100 active:bg-error-200',
       },
       {
         variant: 'text',
         color: 'neutral',
-        className:
-          'text-neutral-900 hover:bg-neutral-200 active:bg-neutral-200 dark:hover:bg-neutral-100 dark:active:bg-neutral-100',
+        className: 'text-neutral-900 hover:bg-neutral-subtle active:bg-neutral-subtle',
       },
 
       // Regular button sizes
       {
         iconButton: false,
         size: 'xs',
-        className: 'min-h-6 rounded-[0.25rem] px-3 text-xs/4 [&>svg]:size-4.5',
+        className: 'min-h-6 rounded-xs px-3 text-xs/4',
       },
       {
         iconButton: false,
         size: 's',
-        className: 'min-h-8 rounded-[0.5rem] px-3 text-sm/4.5 [&>svg]:size-4.5',
+        className: 'min-h-8 rounded-md px-3 text-sm/4.5',
       },
       {
         iconButton: false,
         size: 'm',
-        className: 'min-h-10 rounded-[0.5rem] px-4 text-base/5 [&>svg]:size-4.5',
+        className: 'min-h-10 rounded-md px-4 text-base/5',
       },
       {
         iconButton: false,
         size: 'l',
-        className: 'min-h-12 rounded-[0.5rem] px-5 text-base/5 [&>svg]:size-4.5',
+        className: 'min-h-12 rounded-md px-5 text-base/5',
       },
       {
         iconButton: false,
         size: 'xl',
-        className: 'min-h-14 rounded-[0.5rem] px-5 text-base/5 [&>svg]:size-4.5',
+        className: 'min-h-14 rounded-md px-5 text-base/5',
       },
 
       // Icon button sizes: square, 14/16/18/20/24px icon, 8px radius
       {
         iconButton: true,
         size: 'xs',
-        className: 'size-6 rounded-[0.5rem] p-0 [&>svg]:size-3.5 [&>svg]:shrink-0',
+        className: 'size-6 rounded-md p-0 [:where(&>svg)]:size-3.5',
       },
       {
         iconButton: true,
         size: 's',
-        className: 'size-8 rounded-[0.5rem] p-0 [&>svg]:size-4 [&>svg]:shrink-0',
+        className: 'size-8 rounded-md p-0 [:where(&>svg)]:size-4',
       },
       {
         iconButton: true,
         size: 'm',
-        className: 'size-10 rounded-[0.5rem] p-0 [&>svg]:size-4.5 [&>svg]:shrink-0',
+        className: 'size-10 rounded-md p-0 [:where(&>svg)]:size-4.5',
       },
       {
         iconButton: true,
         size: 'l',
-        className: 'size-12 rounded-[0.5rem] p-0 [&>svg]:size-5 [&>svg]:shrink-0',
+        className: 'size-12 rounded-md p-0 [:where(&>svg)]:size-5',
       },
       {
         iconButton: true,
         size: 'xl',
-        className: 'size-14 rounded-[0.5rem] p-0 [&>svg]:size-6 [&>svg]:shrink-0',
+        className: 'size-14 rounded-md p-0 [:where(&>svg)]:size-6',
       },
 
       // Icon button: disabled keeps no background except filled/tonal, and the focus
@@ -210,26 +226,20 @@ const BUTTON_VARIANTS = cva(
       { pill: true, className: 'rounded-full' },
     ],
 
-    defaultVariants: {
-      variant: 'filled',
-      color: 'primary',
-      size: 'm',
-      iconButton: false,
-      pill: false,
-    },
+    defaultVariants: BUTTON_DEFAULTS,
   },
 );
 
-/** Undoes Label2's own type so the label keeps the size set on the button. */
-const INHERIT_TYPE = 'text-[length:inherit] leading-[inherit] tracking-normal';
-
-// Spinner colours, 3.4 `spinner-xs` (16px, 3px stroke). Filled buttons use `spinner-inverse`
-// (white 25% to white; dark: neutral-50 to neutral-600 on the raw scale, our 900 and 300).
-// Others use the button colour from strong to soft. 3.4 has no neutral spinner colours, so its
-// `spinner-neutral-full` falls back to primary, as the neutral story shows.
+// Spinner colours, 3.4 `spinner-xs` (16px, 3px stroke, one turn per 0.9s, still under reduced
+// motion). Filled buttons use `spinner-inverse`: white 25% to white in both modes, as in the
+// Spinner. 3.4's dark override of `--ux4g-spinner-light-color-*` sits in `@layer ux4g-semantics`,
+// below the `:root` values in `@layer ux4g-components`, so its rendered dark ring stays white.
+// `--color-white` does not flip in dark, unlike `--color-neutral-0`. Others use the button colour
+// from strong to soft. 3.4 has no neutral spinner colours, so its `spinner-neutral-full` falls
+// back to primary, as the neutral story shows.
 const SPINNER_TONES = {
   inverse:
-    '[--btn-spin-1:color-mix(in_srgb,var(--color-neutral-0)_25%,transparent)] [--btn-spin-2:var(--color-neutral-0)] dark:[--btn-spin-1:var(--color-neutral-900)] dark:[--btn-spin-2:var(--color-neutral-300)]',
+    '[--btn-spin-1:color-mix(in_srgb,var(--color-white)_25%,transparent)] [--btn-spin-2:var(--color-white)]',
   primary: '[--btn-spin-1:var(--color-primary-600)] [--btn-spin-2:var(--color-primary-100)]',
   danger: '[--btn-spin-1:var(--color-error-600)] [--btn-spin-2:var(--color-error-100)]',
 } as const;
@@ -245,7 +255,8 @@ const SPINNER_TONES = {
  * - Pill shape (`pill`) for text and icon-only buttons
  * - Icon-only button mode
  * - Loading state with the 3.4 spinner
- * - Polymorphic rendering via Radix UI Slot
+ * - `asChild`: renders onto its single child (e.g. a link), which receives the classes, the
+ *   icons and the label, via Radix UI Slot
  *
  * @component
  * @example
@@ -259,13 +270,17 @@ const SPINNER_TONES = {
  * </Button>
  *
  * <Button loading>Submitting...</Button>
+ *
+ * <Button asChild>
+ *   <Link href='/docs'>Get started</Link>
+ * </Button>
  * ```
  */
 function Button({
   className,
-  variant = 'filled',
-  color = 'primary',
-  size = 'm',
+  variant = BUTTON_DEFAULTS.variant,
+  color = BUTTON_DEFAULTS.color,
+  size,
   asChild = false,
   disabled,
   loading = false,
@@ -273,8 +288,8 @@ function Button({
   prefixIcon,
   suffixIcon,
   contentContainerClassName,
-  iconButton = false,
-  pill = false,
+  iconButton,
+  pill,
   onClick,
   ...props
 }: IButtonProps) {
@@ -282,20 +297,42 @@ function Button({
   const spinnerTone =
     SPINNER_TONES[variant === 'filled' ? 'inverse' : color === 'danger' ? 'danger' : 'primary'];
 
-  // A loading button stays focusable (so focus is not lost mid-action) but does nothing.
+  // A loading button stays focusable (so focus is not lost mid-action) but does nothing. A
+  // disabled `asChild` element (e.g. a link) has no native `disabled`, so it is blocked here.
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
-    if (loading) {
+    if (loading || (asChild && disabled)) {
       event.preventDefault();
       return;
     }
     onClick?.(event);
   };
 
+  const renderLabel = (content: ReactNode) =>
+    iconButton ? (
+      !loading && content
+    ) : (
+      // eslint-disable-next-line eslint-frontend-rules/enforce-typography-components -- the size variants set the 3.4 button type scale, which the label inherits
+      <span className={cn('text-nowrap', contentContainerClassName)}>{content}</span>
+    );
+
+  // With `asChild`, Slottable marks the child as the element to render; it keeps its own props
+  // and receives the button's classes, with the icons and label placed around its content.
+  const content =
+    asChild && isValidElement<{ children?: ReactNode }>(children) ? (
+      <Slottable>
+        {cloneElement(children, undefined, renderLabel(children.props.children))}
+      </Slottable>
+    ) : asChild ? (
+      <Slottable>{children}</Slottable>
+    ) : (
+      renderLabel(children)
+    );
+
   return (
     <Comp
       data-slot='button'
       className={cn(BUTTON_VARIANTS({ variant, color, size, iconButton, pill }), className)}
-      disabled={disabled}
+      disabled={asChild ? undefined : disabled}
       aria-disabled={disabled || loading || undefined}
       aria-busy={loading || undefined}
       data-disabled={disabled ? '' : undefined}
@@ -303,9 +340,11 @@ function Button({
       {...props}
     >
       {loading ? (
-        <div
+        // eslint-disable-next-line eslint-frontend-rules/enforce-typography-components -- decorative spinner ring, no text
+        <span
+          data-slot='button-spinner'
           className={cn(
-            'inline-block size-4 shrink-0 animate-spin rounded-full border-[3px] border-transparent',
+            'inline-block size-4 shrink-0 rounded-full border-[3px] border-transparent motion-safe:animate-[spin_0.9s_linear_infinite]',
             '[background:conic-gradient(from_180deg_at_50%_50%,var(--btn-spin-1)_0deg,var(--btn-spin-2)_360deg)_border-box]',
             '[mask:linear-gradient(#000_0_0)_padding-box_exclude,linear-gradient(#000_0_0)]',
             spinnerTone,
@@ -315,14 +354,7 @@ function Button({
       ) : (
         prefixIcon
       )}
-      {iconButton ? (
-        !loading && children
-      ) : (
-        <Label2 className={cn(INHERIT_TYPE, 'text-nowrap', contentContainerClassName)}>
-          {children}
-        </Label2>
-      )}
-
+      {content}
       {suffixIcon}
     </Comp>
   );
