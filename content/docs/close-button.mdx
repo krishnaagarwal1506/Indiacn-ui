@@ -7,7 +7,7 @@ description: Dismiss control for modals, toasts and panels, with a guaranteed ac
 
 UX4G specifies the dismiss control as a component in its own right — three sizes, three variants, five states — not as a bare glyph each surface draws for itself.
 
-That distinction is the point of shipping it. Before this existed, Modal, Offcanvas and Toast each drew their own close: three different corner radii, an opacity value that appears nowhere in the spec, and no fixed hit area. All three now use this component.
+That distinction is the point of shipping it. Before this existed, Modal, Drawer and Toast each drew their own close: three different corner radii, an opacity value that appears nowhere in the spec, and no fixed hit area. All three now use this component.
 
 ## Installation
 
@@ -45,7 +45,7 @@ That distinction is the point of shipping it. Before this existed, Modal, Offcan
 
 ## Composing with Radix
 
-Modal and Offcanvas close through Radix's `Dialog.Close`. Pass `asChild` so the primitive uses this button rather than wrapping one:
+Modal and Drawer close through Radix's `Dialog.Close`. Pass `asChild` so the primitive uses this button rather than wrapping one:
 
 <ComponentSource
   collapsible={false}
