@@ -3021,7 +3021,8 @@ export default function Component() {
     description: 'Default divider example with horizontal and vertical lines',
     type: 'registry:example',
     component: DividerDefault,
-    code: `import { Body2, Headline5, Label2 } from '@/components/ui/typography';
+    code: `import { Divider } from '@/components/ui/divider';
+import { Body2, Headline5, Label2 } from '@/components/ui/typography';
 
 export default function Component() {
   return (
@@ -3046,7 +3047,8 @@ export default function Component() {
     description: 'Vertical divider example',
     type: 'registry:example',
     component: DividerVertical,
-    code: `import { Body2 } from '@/components/ui/typography';
+    code: `import { Divider } from '@/components/ui/divider';
+import { Body2 } from '@/components/ui/typography';
 
 export default function Component() {
   return (
@@ -3066,7 +3068,8 @@ export default function Component() {
     description: 'Divider used between list items',
     type: 'registry:example',
     component: DividerInList,
-    code: `import { Body2 } from '@/components/ui/typography';
+    code: `import { Divider } from '@/components/ui/divider';
+import { Body2 } from '@/components/ui/typography';
 
 export default function Component() {
   return (
