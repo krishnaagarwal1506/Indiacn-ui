@@ -1052,18 +1052,15 @@
       ]
     },
     {
-      "name": "switch",
+      "name": "toggle",
       "type": "registry:ui",
-      "title": "Switch",
-      "description": "On/off toggle in default and small sizes; the handle grows on check per UX4G. Built on Radix Switch.",
-      "dependencies": ["@radix-ui/react-switch", "class-variance-authority"],
-      "registryDependencies": [
-        "https://indiacn.in/r/theme.json",
-        "https://indiacn.in/r/label.json"
-      ],
+      "title": "Toggle",
+      "description": "On/off toggle in small, medium and large sizes with label, required marker, helper, error, warning, success and info descriptions, and list rows per UX4G 3.4. Built on Radix Switch.",
+      "dependencies": ["@radix-ui/react-switch", "class-variance-authority", "lucide-react"],
+      "registryDependencies": ["https://indiacn.in/r/theme.json"],
       "files": [
         {
-          "path": "components/ui/switch.tsx",
+          "path": "components/ui/toggle.tsx",
           "type": "registry:ui"
         }
       ]
