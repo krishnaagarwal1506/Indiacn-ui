@@ -676,11 +676,19 @@
       "name": "dropdown",
       "type": "registry:ui",
       "title": "Dropdown",
-      "description": "Dropdown menu with items, checkbox/radio items, sub-menus, separators, and shortcuts.",
-      "dependencies": ["@radix-ui/react-dropdown-menu", "lucide-react"],
+      "description": "UX4G 3.4 dropdown: select (single or multiple with chips), button and overflow triggers, action menu items, and the shared menu, option and chips internals.",
+      "dependencies": [
+        "@radix-ui/react-dropdown-menu",
+        "@radix-ui/react-popover",
+        "class-variance-authority",
+        "lucide-react"
+      ],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
-        "https://indiacn.in/r/typography.json"
+        "https://indiacn.in/r/typography.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/chip.json",
+        "https://indiacn.in/r/list.json"
       ],
       "files": [
         {
