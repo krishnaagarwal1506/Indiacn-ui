@@ -1,80 +1,92 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { ComponentProps } from 'react';
 
-import { Label2 } from '@/components/ui/typography';
+import { Label3 } from '@/components/ui/typography';
 import { cn } from '@/lib/utils';
 
-/* UX4G label-3 type scale: 11px/16px, 0.5px tracking. Padding stays em-based so badges scale with context. */
+/*
+ * UX4G 3.4 badge. With no size (UX4G's base, used in its stories) a dot is 8px
+ * and a digit or icon box is 18px with 9px digits. Digits grow wider with 4px
+ * side padding; icons are 11px. Fully round, with a 2px ring in the page
+ * colour. The size modifiers set dot and box together: s 10px, m and l 12px
+ * (3.4 gives m and l the same value), with the digit font at half the box.
+ * `danger` is UX4G's class name for the error colour; `error` is accepted too,
+ * so Badge and Tag share a colour name. Both render the same.
+ */
 const BADGE_VARIANTS = cva(
-  'inline-flex items-center justify-center whitespace-nowrap align-baseline text-center transition-colors focus:outline-none',
+  'inline-flex shrink-0 items-center justify-center rounded-full text-center align-middle leading-none font-bold tracking-normal whitespace-nowrap shadow-[0_0_0_2px_var(--color-neutral-0)] [--badge-dot:0.5rem] [--badge-fs:0.5625rem] [--badge-sz:1.125rem]',
   {
     variants: {
-      theme: {
-        primary:
-          'text-primary [--badge-bg:var(--color-primary)] [--badge-fg:var(--color-primary-foreground)] [--badge-bg-tonal:var(--color-primary-100)] [--badge-border-color:var(--color-primary)] [--badge-text-color:var(--color-primary)]',
-        secondary:
-          'text-secondary [--badge-bg:var(--color-secondary)] [--badge-fg:var(--color-secondary-foreground)] [--badge-bg-tonal:var(--color-secondary-100)] [--badge-border-color:var(--color-secondary)] [--badge-text-color:var(--color-secondary)]',
-        success:
-          'text-success [--badge-bg:var(--color-success)] [--badge-fg:var(--color-success-foreground)] [--badge-bg-tonal:var(--color-success-100)] [--badge-border-color:var(--color-success)] [--badge-text-color:var(--color-success)]',
-        danger:
-          'text-danger [--badge-bg:var(--color-danger)] [--badge-fg:var(--color-danger-foreground)] [--badge-bg-tonal:var(--color-danger-100)] [--badge-border-color:var(--color-danger)] [--badge-text-color:var(--color-danger)]',
-        warning:
-          'text-warning [--badge-bg:var(--color-warning)] [--badge-fg:var(--color-warning-foreground)] [--badge-bg-tonal:var(--color-warning-100)] [--badge-border-color:var(--color-warning)] [--badge-text-color:var(--color-warning)]',
-        info: 'text-info [--badge-bg:var(--color-info)] [--badge-fg:var(--color-info-foreground)] [--badge-bg-tonal:var(--color-info-100)] [--badge-border-color:var(--color-info)] [--badge-text-color:var(--color-info)]',
-        neutral:
-          'text-neutral [--badge-bg:var(--color-neutral)] [--badge-bg-tonal:var(--color-neutral-100)] [--badge-border-color:var(--color-neutral)] [--badge-text-color:var(--color-neutral)]',
-        light:
-          'text-neutral [--badge-bg:var(--color-neutral-50)] [--badge-bg-tonal:var(--color-neutral-50)] [--badge-border-color:var(--color-neutral-200)] [--badge-text-color:var(--color-neutral)]',
-        dark: 'text-neutral-0 [--badge-bg:var(--color-neutral)] [--badge-bg-tonal:var(--color-neutral-900)] [--badge-border-color:var(--color-neutral)] [--badge-text-color:var(--color-neutral-0)]',
+      type: {
+        dot: 'size-(--badge-dot) min-h-(--badge-dot) min-w-(--badge-dot) p-0',
+        digit: 'h-(--badge-sz) min-w-(--badge-sz) px-1 text-(length:--badge-fs)',
+        icon: 'size-(--badge-sz) min-w-(--badge-sz) p-0 text-(length:--badge-fs) [&>svg]:size-[0.6875rem] [&>svg]:shrink-0',
       },
-      variant: {
-        filled:
-          'bg-(--badge-bg) text-[var(--badge-fg,var(--color-neutral-0))] border border-transparent',
-        outlined: 'bg-transparent border border-(--badge-border-color) text-(--badge-text-color)',
-        tonal: 'bg-(--badge-bg-tonal) text-(--badge-text-color) border border-transparent',
+      color: {
+        primary: 'bg-primary text-primary-foreground',
+        secondary: 'bg-secondary text-secondary-foreground',
+        tertiary: 'bg-tertiary text-tertiary-foreground',
+        success: 'bg-success text-success-foreground',
+        warning: 'bg-warning text-warning-foreground',
+        danger: 'bg-error text-error-foreground',
+        error: 'bg-error text-error-foreground',
+        info: 'bg-info text-info-foreground',
+        neutral: 'bg-neutral-subtle text-neutral',
       },
       size: {
-        sm: 'px-[0.4em] py-[0.2em] text-[10px] leading-[14px]',
-        md: 'px-[0.61em] py-[0.35em] text-[11px] leading-4',
-        lg: 'px-[0.8em] py-[0.45em] text-xs leading-4',
-      },
-      shape: {
-        default: 'rounded-[0.375rem]',
-        pill: 'rounded-full',
+        s: '[--badge-dot:0.625rem] [--badge-fs:0.3125rem] [--badge-sz:0.625rem]',
+        m: '[--badge-dot:0.75rem] [--badge-fs:0.375rem] [--badge-sz:0.75rem]',
+        l: '[--badge-dot:0.75rem] [--badge-fs:0.375rem] [--badge-sz:0.75rem]',
       },
     },
-    compoundVariants: [
-      { theme: 'light', variant: 'filled', className: 'text-neutral' },
-      { theme: 'dark', variant: 'filled', className: 'text-neutral-0' },
-    ],
     defaultVariants: {
-      theme: 'primary',
-      variant: 'filled',
-      size: 'md',
-      shape: 'default',
+      type: 'dot',
+      color: 'primary',
     },
   },
 );
 
 interface IBadgeProps
   extends Omit<ComponentProps<'span'>, 'color'>,
-    VariantProps<typeof BADGE_VARIANTS> {}
+    VariantProps<typeof BADGE_VARIANTS> {
+  /**
+   * Accessible name. A badge has no readable text of its own, so say what it
+   * means, including the number for a digit badge (for example "3 unread messages").
+   * Omit it only when the badge is decorative, because nearby text already says
+   * the same thing: the badge is then hidden from assistive technology.
+   */
+  label?: string;
+}
 
 /**
- * A compact badge component for displaying status, counts, or category labels.
- * Matches the UX4G 2.0 Badge specification.
+ * A dot, digit or icon badge that marks something else as needing attention
+ * (UX4G 3.4 Badge). With a `label` it is exposed to assistive technology as an
+ * image of that name; without one it is decorative and `aria-hidden`.
+ * `children` (the digits or the icon) are visual only.
  *
- * Supports:
- * - Visual variants: filled, outlined, tonal
- * - Theme colors: primary, secondary, success, danger, warning, info, neutral, light, dark
- * - Sizes: sm, md, lg
- * - Shapes: default (rounded), pill (fully rounded)
+ * - `type`: dot, digit, icon
+ * - `color`: primary, secondary, tertiary, success, warning, danger (or error),
+ *   info, neutral
+ * - `size`: s, m, l; omit it for UX4G's base size (8px dot, 18px digit/icon)
  */
-function Badge({ className, variant, theme, size, children, shape, ...props }: IBadgeProps) {
+function Badge({ className, type, color, size, label, children, ...props }: IBadgeProps) {
+  // `?? ` rather than a default parameter, so an explicit null also falls back
+  // instead of dropping every type or colour class.
+  const resolvedType = type ?? 'dot';
+  const isDot = resolvedType === 'dot';
+  const a11y = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true };
+
   return (
-    <Label2 className={cn(BADGE_VARIANTS({ variant, theme, size, shape, className }))} {...props}>
-      {children}
-    </Label2>
+    <Label3
+      {...a11y}
+      className={cn(
+        BADGE_VARIANTS({ type: resolvedType, color: color ?? 'primary', size }),
+        className,
+      )}
+      {...props}
+    >
+      {isDot ? null : children}
+    </Label3>
   );
 }
 

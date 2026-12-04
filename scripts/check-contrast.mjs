@@ -77,7 +77,11 @@ const BRAND = ['primary', 'secondary', 'tertiary'];
 const STATUS = ['success', 'error', 'warning', 'info'];
 const HOVERABLE = [...BRAND, ...STATUS];
 
-/** Every pair that must hold, as [label, backgroundToken, foregroundToken, minRatio]. */
+/**
+ * Every pair that must hold, as [label, backgroundToken, foregroundToken,
+ * minRatio, themes?]. `themes` limits a pair to 'light' or 'dark' when a
+ * component uses a different token per theme.
+ */
 const PAIRS = [
   // Text on a filled surface, at rest, hovered and pressed (UX4G puts
   // text-neutral-inverse on -stronger, so pressed uses inverse-foreground).
@@ -111,6 +115,30 @@ const PAIRS = [
   // Status text sits on the -50 tint (UX4G bg-<status>). Not on -100 (bg-soft):
   // in dark, warning and info text on -100 read at 3.6 and 4.3:1.
   ...STATUS.map(s => [`tint ${s}-50 status`, `${s}-50`, `${s}-text`, AA]),
+  // Tag (UX4G 3.4). Filled tags reuse the `filled` pairs above; outline and
+  // text tags put `-text` on the page, which `text-*-text` covers.
+  // Tonal warning and info swap to the -50 tint in dark: UX4G's bg-soft (800)
+  // under its status text (300) reads at 3.58 and 4.30:1 there.
+  ['tag tonal primary', 'primary-100', 'primary', AA],
+  ...['success', 'error'].map(s => [`tag tonal ${s}`, `${s}-100`, `${s}-text`, AA]),
+  ...['warning', 'info'].flatMap(s => [
+    [`tag tonal ${s}`, `${s}-100`, `${s}-text`, AA, ['light']],
+    [`tag tonal ${s} dark`, `${s}-50`, `${s}-text`, AA, ['dark']],
+  ]),
+  // Warning outline and text: secondary-800 in light (as 3.4), and the 300
+  // step (our mirrored 600) in dark, where 3.4's literal 800 is unreadable.
+  ['tag text warning', 'neutral-0', 'secondary-800', AA, ['light']],
+  ['tag text warning dark', 'neutral-0', 'secondary-600', AA, ['dark']],
+  ['tag tonal neutral', 'neutral-subtle', 'neutral', AA],
+  ['tag filled neutral', 'inverse', 'inverse-foreground', AA],
+  // Badge (UX4G 3.4): digits are 9px bold on the badge fill, so they need 4.5:1.
+  ...[...BRAND, 'success', 'warning', 'error', 'info'].map(s => [
+    `badge digit ${s}`,
+    s,
+    `${s}-foreground`,
+    AA,
+  ]),
+  ['badge digit neutral', 'neutral-subtle', 'neutral', AA],
   // UI boundaries (SC 1.4.11). neutral-500 is the lightest step that outlines
   // a control or an unfilled track; 200–400 are for decoration only.
   ['ui focus ring on gap', 'neutral-50', 'primary', UI],
@@ -150,7 +178,8 @@ let missing = 0;
 
 for (const [themeName, decls] of THEMES) {
   console.log(`\n${themeName}`);
-  for (const [label, bgToken, fgToken, min] of PAIRS) {
+  for (const [label, bgToken, fgToken, min, only] of PAIRS) {
+    if (only && !only.includes(themeName)) continue;
     const bg = resolveToken(bgToken, decls);
     const fg = resolveToken(fgToken, decls);
 
@@ -185,7 +214,11 @@ if (problems > 0) {
   );
   process.exit(1);
 }
-const total = PAIRS.length * THEMES.length;
+const total = THEMES.reduce(
+  (n, [themeName]) =>
+    n + PAIRS.filter(([, , , , only]) => !only || only.includes(themeName)).length,
+  0,
+);
 console.log(
   accepted > 0
     ? `\n${total - accepted} of ${total} pairs clear their minimum; ${accepted} accepted exception(s).`

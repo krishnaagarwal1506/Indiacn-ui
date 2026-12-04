@@ -1,0 +1,108 @@
+---
+title: Tag
+description: A small label for categorising or marking content, in four styles and six colours.
+---
+
+## Introduction
+
+Tags label, categorise or mark content, so people can spot its status or type at a glance. This is UX4G 3.4's **Tag** component ([Storybook](https://web.ux4g.gov.in/?path=/docs/ux4g-components-tags--introduction)). Tags use 12px medium text and a 1px border, in two sizes (`m`: 4px 8px padding, the default; `s`: 2px 8px, UX4G's `tag-s`) and two shapes (`rect`: 4px radius, the default; `pill`: fully round).
+
+For a notification dot, count or icon on top of another element, use [Badge](/docs/badge).
+
+### Migrating from the old Badge
+
+Renamed from Badge in UX4G 3.4: the text label that used to be `Badge` is now `Tag`, and `Badge` is now UX4G's dot, digit or icon marker (formerly Indicator).
+
+| Old `Badge`                              | `Tag`                                                                |
+| ---------------------------------------- | -------------------------------------------------------------------- |
+| `theme`                                  | `color`                                                              |
+| `theme="danger"`                         | `color="error"`                                                      |
+| `theme="secondary"`, `"light"`, `"dark"` | No direct match: use `color="neutral"` (`dark` ≈ `variant="filled"`) |
+| `variant="filled"` / `"tonal"`           | `variant="filled"` / `"tonal"` (default is now `tonal`)              |
+| `variant="outlined"`                     | `variant="outline"`                                                  |
+| `size="sm"` / `"md"` / `"lg"`            | `size="s"` / `"m"` (default); there is no large tag                  |
+| `shape="default"` / `"pill"`             | `shape="rect"` / `"pill"`                                            |
+
+## Installation
+
+<ComponentSource collapsible={false} code={`npx shadcn@latest add https://indiacn.in/r/tag.json`} />
+
+<ComponentSource collapsible={false} code={`import { Tag } from '@/components/ui/tag';`} />
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<Tag>Tag</Tag>
+<Tag variant="filled" color="success">Approved</Tag>
+<Tag variant="outline" color="error">Rejected</Tag>`}
+/>
+
+## Examples
+
+### Default
+
+<ComponentPreview name='TagDefault' />
+
+### Tonal
+
+A soft background with a semantic text colour.
+
+<ComponentPreview name='TagTonal' />
+
+### Filled
+
+A solid background, for higher emphasis.
+
+<ComponentPreview name='TagFilled' />
+
+### Outline
+
+A border and a semantic text colour, for low visual weight.
+
+<ComponentPreview name='TagOutline' />
+
+### Text
+
+No background and no border.
+
+<ComponentPreview name='TagText' />
+
+### Sizes
+
+`m` (the default, 4px 8px padding) and `s` (2px 8px). Both use 12px text.
+
+<ComponentPreview name='TagSizes' />
+
+### Shapes
+
+`rect` (the default, 4px radius) or `pill`, on any variant. The text variant has no fill or border, so its shape does not show.
+
+<ComponentPreview name='TagShapes' />
+
+### With icon
+
+A leading 16px icon, in the tag's text colour. Mark it `aria-hidden` when the text already says the same thing.
+
+<ComponentPreview name='TagWithIcon' />
+
+## Accessibility
+
+- A tag is plain text in a `span`. Its meaning comes from the words, so do not rely on colour alone to tell `success` from `error`; write the status out.
+- Every tag colour passes WCAG 2.1 AA (4.5:1) in both themes, and `npm run check:contrast` checks each pair in CI. IndiaCN departs from UX4G 3.4 in three places to get there (GIGW 3.0 requires AA):
+  - Filled warning and info use dark text (`#171717`) instead of white.
+  - In dark mode, tonal warning and info sit on the `-50` tint instead of UX4G's `bg-*-soft`, where its status text reads at 3.58 and 4.30:1.
+  - In dark mode, outline and text warning use the 300 step: UX4G keeps its light `secondary-800`, which is unreadable on a dark page.
+
+## API Reference
+
+### Tag
+
+| Prop        | Type                                                                    | Default     | Description                          |
+| ----------- | ----------------------------------------------------------------------- | ----------- | ------------------------------------ |
+| `variant`   | `'tonal' \| 'filled' \| 'outline' \| 'text'`                            | `'tonal'`   | Visual style                         |
+| `color`     | `'primary' \| 'success' \| 'warning' \| 'error' \| 'info' \| 'neutral'` | `'primary'` | Colour                               |
+| `size`      | `'m' \| 's'`                                                            | `'m'`       | Vertical padding: 4px (m) or 2px (s) |
+| `shape`     | `'rect' \| 'pill'`                                                      | `'rect'`    | 4px radius or fully round            |
+| `className` | `string`                                                                | —           | Extra Tailwind classes               |
+| `children`  | `ReactNode`                                                             | —           | The label. Icons sit beside the text |

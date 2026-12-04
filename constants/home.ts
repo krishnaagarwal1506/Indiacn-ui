@@ -21,6 +21,7 @@ export const COMPONENTS = [
   'Spinner',
   'Stepper',
   'Tabs',
+  'Tag',
   'Toast',
   'Tooltip',
   'Typography',

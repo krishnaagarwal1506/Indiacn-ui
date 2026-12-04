@@ -1,24 +1,60 @@
 ---
 title: Badge
-description: Small count and labeling component for displaying status, counts, or categories.
+description: A dot, digit or icon that draws attention to something else.
 ---
 
 ## Introduction
 
-Badges are compact elements used to display status indicators, counts, or category labels. They scale relative to their parent and support multiple visual styles.
+A badge shows concise contextual information such as a count, a status or a notification. It attaches to another element (an icon button, an avatar) to draw attention without interrupting the user. This is UX4G 3.4's **Badge** component ([Storybook](https://web.ux4g.gov.in/?path=/docs/ux4g-components-badge--introduction)).
+
+For a text label, use [Tag](/docs/tag).
+
+### Renamed from Indicator in UX4G 3.4
+
+This component was called **Indicator** before UX4G 3.4, and the name **Badge** used to mean a text label. 3.4 swaps the meanings: the old Badge is now [Tag](/docs/tag), and Indicator is now Badge. `/docs/indicator` and `/r/indicator.json` redirect here, so `npx shadcn add https://indiacn.in/r/indicator.json` installs this Badge. If you installed the old text-label Badge, see [migrating to Tag](/docs/tag#migrating-from-the-old-badge) before you re-add `badge.json`.
+
+| Old `Indicator`                     | `Badge`                                                           |
+| ----------------------------------- | ----------------------------------------------------------------- |
+| `theme="primary"` / `"success"`     | `color="primary"` / `"success"`                                   |
+| `theme="danger"`                    | `color="danger"` (or `"error"`)                                   |
+| `variant="dot"`                     | `type="dot"` (now the default)                                    |
+| `variant="count"` (was the default) | `type="digit"`                                                    |
+| `variant="text"`                    | Use [Tag](/docs/tag)                                              |
+| no accessible name                  | `label`, the accessible name; omit it only for a decorative badge |
+
+| Type    | Shape                                           | Use                                 |
+| ------- | ----------------------------------------------- | ----------------------------------- |
+| `dot`   | A circle                                        | Something changed; no number needed |
+| `digit` | A circle that grows into a pill with the digits | A number of pending items           |
+| `icon`  | A circle holding a small icon                   | A status such as done or alert      |
+
+| Size        | Dot  | Digit / icon box |
+| ----------- | ---- | ---------------- |
+| none (base) | 8px  | 18px             |
+| `s`         | 10px | 10px             |
+| `m`         | 12px | 12px             |
+| `l`         | 12px | 12px             |
+
+With no `size`, a badge uses UX4G's base size, which is what UX4G's own stories show. The size modifiers make it smaller, and set the dot and the box to the same value. UX4G 3.4 gives `m` and `l` the same 12px box, and keeps the three names, so IndiaCN does too.
+
+UX4G 3.4 also has `ux4g-badge-profile-{l,xl,2xl,3xl}` (14, 20, 24 and 32px), which only appear on a profile avatar. Badge does not take them as sizes; they come with [Avatar](/docs/avatar)'s `profile` variant (PR 20 in the UX4G 3.4 chain, #113), which sizes its own badge.
 
 ## Installation
 
 <ComponentSource
   collapsible={false}
-  code={`import { Badge } from '@/components/ui/badge';`}
+  code={`npx shadcn@latest add https://indiacn.in/r/badge.json`}
 />
+
+<ComponentSource collapsible={false} code={`import { Badge } from '@/components/ui/badge';`} />
 
 ## Usage
 
 <ComponentSource
   collapsible={false}
-  code={`<Badge>Badge</Badge>`}
+  code={`<Badge type="dot" label="Unread messages" />
+<Badge type="digit" color="danger" label="3 unread notifications">3</Badge>
+<Badge type="icon" color="success" label="Verified"><Check aria-hidden /></Badge>`}
 />
 
 ## Examples
@@ -27,45 +63,45 @@ Badges are compact elements used to display status indicators, counts, or catego
 
 <ComponentPreview name='BadgeDefault' />
 
-### Variants
+### Dot
 
-Use the `variant` prop to change the visual style.
+<ComponentPreview name='BadgeDot' />
 
-<ComponentPreview name='BadgeVariants' />
+### Digit
 
-### Themes
+<ComponentPreview name='BadgeDigit' />
 
-Use the `theme` prop to change the color.
+### Icon
 
-<ComponentPreview name='BadgeThemes' />
-
-### Outlined
-
-<ComponentPreview name='BadgeOutlined' />
-
-### Pill
-
-Use `shape="pill"` for fully rounded badges.
-
-<ComponentPreview name='BadgePill' />
+<ComponentPreview name='BadgeIcon' />
 
 ### Sizes
 
 <ComponentPreview name='BadgeSizes' />
 
-### Headings
+### Attached to an Element
 
-Badges can be placed inside headings to provide additional context.
+Position it with `absolute` on the badge and `relative` on the wrapper.
 
-<ComponentPreview name='BadgeHeadings' />
+<ComponentPreview name='BadgeAttached' />
+
+## Accessibility
+
+- Give a badge a `label`. It renders as `role="img"` with that `aria-label`, because a dot has no text and a digit alone does not say what is being counted.
+- Put the number in a digit badge's label: `label="5 unread notifications"`.
+- Leave `label` out only when the badge is decorative, because text next to it already says the same thing (for example a "3 new" heading beside a digit badge). It then renders with `aria-hidden="true"` and no role.
+- Do not rely on colour alone. `danger` and `success` read identically to a screen reader, so the label must carry the distinction.
+- Every badge colour passes WCAG 2.1 AA (4.5:1) for its 9px bold digits in both themes, and `npm run check:contrast` checks each pair (`badge digit *`) in CI. To get there, warning and info badges use dark digits (`#171717`) instead of UX4G's white, a deliberate departure for GIGW 3.0, which requires AA.
 
 ## API Reference
 
 ### Badge
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `theme` | `primary \| secondary \| success \| danger \| warning \| info \| light \| dark` | `primary` | Color theme |
-| `variant` | `filled \| outlined \| tonal` | `filled` | Visual style |
-| `size` | `sm \| md \| lg` | `md` | Badge size |
-| `shape` | `default \| pill` | `default` | Border radius style |
+| Prop        | Type                                                                                                             | Default     | Description                                             |
+| ----------- | ---------------------------------------------------------------------------------------------------------------- | ----------- | ------------------------------------------------------- |
+| `label`     | `string`                                                                                                         | —           | The accessible name. Omit only for a decorative badge   |
+| `type`      | `'dot' \| 'digit' \| 'icon'`                                                                                     | `'dot'`     | Which form to render. `dot` ignores children            |
+| `color`     | `'primary' \| 'secondary' \| 'tertiary' \| 'success' \| 'warning' \| 'danger' \| 'error' \| 'info' \| 'neutral'` | `'primary'` | Colour. `danger` (UX4G's name) and `error` are the same |
+| `size`      | `'s' \| 'm' \| 'l'`                                                                                              | none (base) | Size; omit for UX4G's base size                         |
+| `children`  | `ReactNode`                                                                                                      | —           | The digits, or the icon. Ignored when `type` is `dot`   |
+| `className` | `string`                                                                                                         | —           | Extra Tailwind classes, typically for positioning       |

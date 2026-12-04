@@ -78,15 +78,21 @@ export function ListGroupWithBadges() {
     <ListGroup className='w-full max-w-sm'>
       <ListGroupItem className='flex justify-between'>
         A list item
-        <Badge shape='pill'>14</Badge>
+        <Badge type='digit' label='14 items'>
+          14
+        </Badge>
       </ListGroupItem>
       <ListGroupItem className='flex justify-between'>
         A second item
-        <Badge shape='pill'>2</Badge>
+        <Badge type='digit' label='2 items'>
+          2
+        </Badge>
       </ListGroupItem>
       <ListGroupItem className='flex justify-between'>
         A third item
-        <Badge shape='pill'>1</Badge>
+        <Badge type='digit' label='1 item'>
+          1
+        </Badge>
       </ListGroupItem>
     </ListGroup>
   );

@@ -640,10 +640,27 @@
       ]
     },
     {
+      "name": "tag",
+      "type": "registry:ui",
+      "title": "Tag",
+      "description": "Small label for categorising or marking content (UX4G 3.4 Tag). 4 variants (tonal, filled, outline, text) \u00d7 6 colours, 2 sizes (m, s), rectangular or pill.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tag.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
-      "description": "Compact label for status, counts, or categories. 9 themes \u00d7 3 variants \u00d7 3 sizes \u00d7 2 shapes.",
+      "description": "Dot, digit or icon badge that marks another element (UX4G 3.4 Badge). 3 types \u00d7 8 colours \u00d7 3 sizes.",
       "dependencies": ["class-variance-authority"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
@@ -1047,23 +1064,6 @@
       "files": [
         {
           "path": "components/ui/switch.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "indicator",
-      "type": "registry:ui",
-      "title": "Indicator",
-      "description": "Notification dot, count, or short status label. UX4G's Badge component.",
-      "dependencies": ["class-variance-authority"],
-      "registryDependencies": [
-        "https://indiacn.in/r/theme.json",
-        "https://indiacn.in/r/typography.json"
-      ],
-      "files": [
-        {
-          "path": "components/ui/indicator.tsx",
           "type": "registry:ui"
         }
       ]
