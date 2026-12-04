@@ -17,6 +17,22 @@ export function TextareaDefault() {
   );
 }
 
+export function TextareaSizes() {
+  return (
+    <div className='flex w-full max-w-[420px] flex-col gap-5'>
+      {(['s', 'm', 'l'] as const).map(size => (
+        <div key={size}>
+          <Label htmlFor={`ta-size-${size}`} className='mb-2'>
+            Size {size}
+          </Label>
+          <Textarea id={`ta-size-${size}`} size={size} placeholder='Type here' />
+          <InputMessage size={size === 'm' ? 'm' : 's'}>Helper text</InputMessage>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function TextareaWithCount() {
   const [value, setValue] = useState('');
   const handleChange = useCallback(
@@ -57,6 +73,19 @@ export function TextareaStates() {
         </Label>
         <Textarea id='ta-success' state='success' defaultValue='Saved as draft.' />
         <InputMessage state='success'>Draft saved.</InputMessage>
+      </div>
+      <div>
+        <Label htmlFor='ta-warning' className='mb-2'>
+          Warning
+        </Label>
+        <Textarea id='ta-warning' state='warning' defaultValue='Draft may be lost.' />
+        <InputMessage state='warning'>Unsaved changes expire in 10 minutes.</InputMessage>
+      </div>
+      <div>
+        <Label htmlFor='ta-disabled' className='mb-2'>
+          Disabled
+        </Label>
+        <Textarea id='ta-disabled' disabled defaultValue='This field is locked.' />
       </div>
     </div>
   );

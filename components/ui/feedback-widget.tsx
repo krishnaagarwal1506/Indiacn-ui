@@ -249,11 +249,14 @@ function FeedbackWidget({
                   onChange={setMessage}
                   maxLength={maxLength}
                   showCount
+                  size='s'
                   state={showErrors && missingMessage ? 'error' : 'default'}
                   placeholder='Tell us what happened'
                 />
                 {showErrors && missingMessage && (
-                  <InputMessage state='error'>Tell us what you would change.</InputMessage>
+                  <InputMessage size='s' state='error'>
+                    Tell us what you would change.
+                  </InputMessage>
                 )}
               </div>
             </form>
