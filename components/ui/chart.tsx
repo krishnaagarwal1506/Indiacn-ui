@@ -67,18 +67,18 @@ function token(name: string, fallback: string) {
  * distinct hues rather than a tint, so stroke types walk the semantic scales.
  */
 function chartPalette(stroke = false) {
-  const primary = token('--primary', '#613af5');
+  const primary = token('--primary', '#4a2bc2');
   const semantic = [
-    token('--info', '#006699'),
-    token('--success', '#107400'),
-    token('--warning', '#a46212'),
-    token('--danger', '#b7131a'),
-    token('--secondary', '#746d96'),
+    token('--info', '#13c2c2'),
+    token('--success', '#128937'),
+    token('--warning', '#fa8c16'),
+    token('--danger', '#db372d'),
+    token('--secondary', '#a46800'),
   ];
 
   return stroke
     ? [primary, ...semantic]
-    : [primary, token('--primary-100', '#ecd0ff'), ...semantic, token('--primary-300', '#c495ff')];
+    : [primary, token('--primary-100', '#dcd4ff'), ...semantic, token('--primary-300', '#a391ff')];
 }
 
 const ARC_TYPES = new Set(['pie', 'doughnut', 'polarArea']);
@@ -101,9 +101,9 @@ function withAlpha(colour: string, alpha: number) {
 
 /** UX4G presentation defaults, merged under whatever the caller passes. */
 function baseOptions(type: ChartType, animate: boolean): ChartOptions {
-  const ink = token('--neutral', '#212121');
-  const muted = token('--neutral-600', '#727272');
-  const grid = token('--neutral-100', '#dddddd');
+  const ink = token('--neutral', '#171717');
+  const muted = token('--neutral-600', '#525252');
+  const grid = token('--neutral-100', '#f5f5f5');
   const surface = token('--neutral-0', '#ffffff');
   const font = { family: 'inherit', size: 12 };
 
