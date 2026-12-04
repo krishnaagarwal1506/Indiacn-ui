@@ -133,9 +133,16 @@ import {
   DrawerStructured,
 } from '@/components/examples/drawer-demo';
 import {
-  DropdownDark,
+  DropdownButtonIcon,
+  DropdownCheckItems,
   DropdownDefault,
   DropdownDisabledItems,
+  DropdownOverflow,
+  DropdownSelectControlled,
+  DropdownSelectMultiple,
+  DropdownSelectSingle,
+  DropdownSelectSizes,
+  DropdownSelectStates,
   DropdownWithShortcuts,
 } from '@/components/examples/dropdown-demo';
 import {
@@ -458,7 +465,7 @@ export const Index: Record<string, IRegistryEntry> = {
   },
   dropdown: {
     name: 'dropdown',
-    description: 'Dropdown menu component',
+    description: 'Select control and action menu with button, overflow and select triggers',
     type: 'registry:ui',
     component: Dropdown,
     files: [{ path: 'components/ui/dropdown.tsx', type: 'registry:ui', target: '' }],
@@ -2779,23 +2786,44 @@ export default function Component() {
   // ── Dropdown examples ─────────────────────────────────────────
   DropdownDefault: {
     name: 'DropdownDefault',
-    description: 'Default dropdown example',
+    description: 'Button trigger action menu',
     type: 'registry:example',
     component: DropdownDefault,
-    code: `import { Button } from '@/components/ui/button';
-import { Dropdown, DropdownTrigger, DropdownContent, DropdownItem, DropdownLabel, DropdownSeparator } from '@/components/ui/dropdown';
+    code: `import { Dropdown, DropdownTrigger, DropdownContent, DropdownItem, DropdownLabel, DropdownSeparator } from '@/components/ui/dropdown';
 
 export default function Component() {
   return (
     <Dropdown>
-      <DropdownTrigger asChild><Button variant="outline">Open Menu</Button></DropdownTrigger>
+      <DropdownTrigger>My account</DropdownTrigger>
       <DropdownContent>
         <DropdownLabel>My Account</DropdownLabel>
         <DropdownSeparator />
         <DropdownItem>Profile</DropdownItem>
         <DropdownItem>Settings</DropdownItem>
-        <DropdownSeparator />
         <DropdownItem>Log out</DropdownItem>
+      </DropdownContent>
+    </Dropdown>
+  );
+}`,
+    files: [
+      { path: 'components/examples/dropdown-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  DropdownButtonIcon: {
+    name: 'DropdownButtonIcon',
+    description: 'Button trigger with a leading icon and tonal style',
+    type: 'registry:example',
+    component: DropdownButtonIcon,
+    code: `import { Settings } from 'lucide-react';
+import { Dropdown, DropdownTrigger, DropdownContent, DropdownItem } from '@/components/ui/dropdown';
+
+export default function Component() {
+  return (
+    <Dropdown size="m">
+      <DropdownTrigger icon={<Settings aria-hidden />} variant="tonal">Settings</DropdownTrigger>
+      <DropdownContent>
+        <DropdownItem>Preferences</DropdownItem>
+        <DropdownItem>Notifications</DropdownItem>
       </DropdownContent>
     </Dropdown>
   );
@@ -2809,13 +2837,12 @@ export default function Component() {
     description: 'Dropdown with keyboard shortcuts',
     type: 'registry:example',
     component: DropdownWithShortcuts,
-    code: `import { Button } from '@/components/ui/button';
-import { Dropdown, DropdownTrigger, DropdownContent, DropdownItem, DropdownShortcut } from '@/components/ui/dropdown';
+    code: `import { Dropdown, DropdownTrigger, DropdownContent, DropdownItem, DropdownShortcut } from '@/components/ui/dropdown';
 
 export default function Component() {
   return (
     <Dropdown>
-      <DropdownTrigger asChild><Button variant="outline">Actions</Button></DropdownTrigger>
+      <DropdownTrigger>Actions</DropdownTrigger>
       <DropdownContent className="w-56">
         <DropdownItem>New Tab <DropdownShortcut>⌘T</DropdownShortcut></DropdownItem>
         <DropdownItem>Copy <DropdownShortcut>⌘C</DropdownShortcut></DropdownItem>
@@ -2832,13 +2859,12 @@ export default function Component() {
     description: 'Dropdown with disabled items',
     type: 'registry:example',
     component: DropdownDisabledItems,
-    code: `import { Button } from '@/components/ui/button';
-import { Dropdown, DropdownTrigger, DropdownContent, DropdownItem, DropdownSeparator } from '@/components/ui/dropdown';
+    code: `import { Dropdown, DropdownTrigger, DropdownContent, DropdownItem, DropdownSeparator } from '@/components/ui/dropdown';
 
 export default function Component() {
   return (
     <Dropdown>
-      <DropdownTrigger asChild><Button variant="outline">Options</Button></DropdownTrigger>
+      <DropdownTrigger>Options</DropdownTrigger>
       <DropdownContent>
         <DropdownItem>Edit</DropdownItem>
         <DropdownSeparator />
@@ -2851,11 +2877,123 @@ export default function Component() {
       { path: 'components/examples/dropdown-demo.tsx', type: 'registry:example', target: '' },
     ],
   },
-  DropdownDark: {
-    name: 'DropdownDark',
-    description: 'Dark themed dropdown menu',
+  DropdownCheckItems: {
+    name: 'DropdownCheckItems',
+    description: 'Dropdown with checkbox and radio items',
     type: 'registry:example',
-    component: DropdownDark,
+    component: DropdownCheckItems,
+    files: [
+      { path: 'components/examples/dropdown-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  DropdownOverflow: {
+    name: 'DropdownOverflow',
+    description: 'Overflow dropdown with an icon-only trigger',
+    type: 'registry:example',
+    component: DropdownOverflow,
+    code: `import { Dropdown, DropdownTrigger, DropdownContent, DropdownItem } from '@/components/ui/dropdown';
+
+export default function Component() {
+  return (
+    <Dropdown trigger="overflow">
+      <DropdownTrigger aria-label="Row actions" />
+      <DropdownContent>
+        <DropdownItem>View details</DropdownItem>
+        <DropdownItem>Delete</DropdownItem>
+      </DropdownContent>
+    </Dropdown>
+  );
+}`,
+    files: [
+      { path: 'components/examples/dropdown-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  DropdownSelectSingle: {
+    name: 'DropdownSelectSingle',
+    description: 'Single select dropdown with help text',
+    type: 'registry:example',
+    component: DropdownSelectSingle,
+    code: `import { Dropdown } from '@/components/ui/dropdown';
+
+export default function Component() {
+  return (
+    <Dropdown
+      trigger="select"
+      aria-label="State"
+      placeholder="Select a state"
+      options={[
+        { value: 'delhi', label: 'Delhi' },
+        { value: 'kerala', label: 'Kerala' },
+      ]}
+      helpText="Choose where you live."
+    />
+  );
+}`,
+    files: [
+      { path: 'components/examples/dropdown-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  DropdownSelectMultiple: {
+    name: 'DropdownSelectMultiple',
+    description: 'Multi select dropdown with chips',
+    type: 'registry:example',
+    component: DropdownSelectMultiple,
+    code: `import { Dropdown } from '@/components/ui/dropdown';
+
+export default function Component() {
+  return (
+    <Dropdown
+      trigger="select"
+      type="multiple"
+      aria-label="States"
+      options={[
+        { value: 'delhi', label: 'Delhi' },
+        { value: 'kerala', label: 'Kerala' },
+      ]}
+      defaultValue={['delhi']}
+    />
+  );
+}`,
+    files: [
+      { path: 'components/examples/dropdown-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  DropdownSelectSizes: {
+    name: 'DropdownSelectSizes',
+    description: 'Select dropdown sizes s, m and l',
+    type: 'registry:example',
+    component: DropdownSelectSizes,
+    files: [
+      { path: 'components/examples/dropdown-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  DropdownSelectStates: {
+    name: 'DropdownSelectStates',
+    description: 'Select dropdown default, error, success, warning and disabled states',
+    type: 'registry:example',
+    component: DropdownSelectStates,
+    code: `import { Dropdown } from '@/components/ui/dropdown';
+
+export default function Component() {
+  return (
+    <Dropdown
+      trigger="select"
+      aria-label="State"
+      status="error"
+      options={[{ value: 'delhi', label: 'Delhi' }]}
+      helpText="Please select a state."
+    />
+  );
+}`,
+    files: [
+      { path: 'components/examples/dropdown-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  DropdownSelectControlled: {
+    name: 'DropdownSelectControlled',
+    description: 'Controlled select dropdown',
+    type: 'registry:example',
+    component: DropdownSelectControlled,
     files: [
       { path: 'components/examples/dropdown-demo.tsx', type: 'registry:example', target: '' },
     ],

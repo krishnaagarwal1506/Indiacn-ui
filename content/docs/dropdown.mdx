@@ -1,11 +1,13 @@
 ---
 title: Dropdown
-description: A menu that appears on trigger interaction, displaying a list of actions or options.
+description: A select control or an action menu, opened from a field, a button or an overflow icon.
 ---
 
 ## Introduction
 
-Dropdowns display a list of actions or options when triggered. Built on Radix UI for accessibility with keyboard navigation, checkbox items, radio groups, and sub-menus.
+A dropdown shows a menu of choices or actions from a trigger. One `Dropdown` has three triggers, as in the [UX4G 3.4 Dropdown](https://web.ux4g.gov.in/?path=/docs/ux4g-components-dropdown--introduction): `select` (a form control with single or multiple choice, where multiple shows removable chips), `button` (a text button) and `overflow` (an icon-only button). Button and overflow menus are built on Radix UI with keyboard navigation, checkbox items, radio groups and sub-menus.
+
+Changed for UX4G 3.4: `DropdownContent` no longer has `variant="dark"` (the menu follows the theme), menu rows use the 3.4 list row sizes, and `DropdownTrigger` renders a text button by default. Use `asChild` to keep your own trigger element.
 
 ## Installation
 
@@ -21,21 +23,33 @@ Dropdowns display a list of actions or options when triggered. Built on Radix UI
 
 <ComponentSource
   collapsible={false}
-  code={`<Dropdown>
-  <DropdownTrigger asChild>
-    <Button variant="outline">Open</Button>
-  </DropdownTrigger>
+  code={`// Action menu
+<Dropdown>
+  <DropdownTrigger>Actions</DropdownTrigger>
   <DropdownContent>
-    <DropdownItem>Action</DropdownItem>
+    <DropdownItem>Edit</DropdownItem>
   </DropdownContent>
-</Dropdown>`}
+</Dropdown>
+
+// Select
+
+<Dropdown
+  trigger='select'
+  aria-label='State'
+  placeholder='Select a state'
+  options={[{ value: 'delhi', label: 'Delhi' }]}
 />
+`} />
 
 ## Examples
 
-### Default
+### Button trigger
 
 <ComponentPreview name='DropdownDefault' />
+
+### Button with icon
+
+<ComponentPreview name='DropdownButtonIcon' />
 
 ### With Shortcuts
 
@@ -45,26 +59,89 @@ Dropdowns display a list of actions or options when triggered. Built on Radix UI
 
 <ComponentPreview name='DropdownDisabledItems' />
 
-### Dark Variant
+### Checkbox and radio items
 
-Use `variant="dark"` on `DropdownContent` for a dark-themed dropdown menu.
+<ComponentPreview name='DropdownCheckItems' />
 
-<ComponentPreview name='DropdownDark' />
+### Overflow
+
+<ComponentPreview name='DropdownOverflow' />
+
+### Select, single
+
+<ComponentPreview name='DropdownSelectSingle' />
+
+### Select, multiple with chips
+
+<ComponentPreview name='DropdownSelectMultiple' />
+
+### Select sizes
+
+<ComponentPreview name='DropdownSelectSizes' />
+
+### Select states
+
+<ComponentPreview name='DropdownSelectStates' />
+
+### Select, controlled
+
+<ComponentPreview name='DropdownSelectControlled' />
 
 ## API Reference
 
+### Dropdown (`trigger='button' | 'overflow'`)
+
+| Prop                   | Type                 | Default  | Description                          |
+| ---------------------- | -------------------- | -------- | ------------------------------------ |
+| `trigger`              | `button \| overflow` | `button` | Text button or icon-only trigger     |
+| `size`                 | `s \| m \| l`        | `m`      | Trigger and row size                 |
+| `open` / `defaultOpen` | `boolean`            | —        | Controlled and uncontrolled state    |
+| `onOpenChange`         | `(open) => void`     | —        | Called when the menu opens or closes |
+
+### Dropdown (`trigger='select'`)
+
+| Prop                                    | Type                                     | Default           | Description                                       |
+| --------------------------------------- | ---------------------------------------- | ----------------- | ------------------------------------------------- |
+| `options`                               | `{ value, label, icon?, disabled? }[]`   | —                 | The choices                                       |
+| `type`                                  | `single \| multiple`                     | `single`          | Multiple shows chips and keeps the menu open      |
+| `value` / `defaultValue`                | `string` or `string[]`                   | —                 | Controlled and uncontrolled selection             |
+| `onValueChange`                         | `(value) => void`                        | —                 | Called with a string (single) or array (multiple) |
+| `size`                                  | `s \| m \| l`                            | `m`               | Control height and text size                      |
+| `status`                                | `default \| error \| success \| warning` | `default`         | Border and help text colour                       |
+| `helpText`                              | `ReactNode`                              | —                 | Supporting text under the control                 |
+| `placeholder`                           | `string`                                 | `Please select..` | Text while nothing is selected                    |
+| `icon`                                  | `ReactNode`                              | —                 | Leading icon                                      |
+| `disabled`                              | `boolean`                                | `false`           | Disables the control                              |
+| `open` / `defaultOpen` / `onOpenChange` | —                                        | —                 | Menu state                                        |
+| `aria-label` / `aria-labelledby`        | `string`                                 | —                 | Accessible name of the control                    |
+
+### DropdownTrigger
+
+| Prop      | Type                                 | Default | Description                              |
+| --------- | ------------------------------------ | ------- | ---------------------------------------- |
+| `variant` | `filled \| outline \| tonal \| text` | `text`  | Button style (`button` trigger)          |
+| `icon`    | `ReactNode`                          | —       | Icon before the label (`button` trigger) |
+| `asChild` | `boolean`                            | `false` | Render your own element                  |
+
+The `overflow` trigger is icon-only; its `aria-label` defaults to "More options".
+
 ### DropdownContent
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `variant` | `default \| dark` | `default` | Color variant |
-| `sideOffset` | `number` | `4` | Distance from trigger |
-| `align` | `start \| center \| end` | `start` | Alignment relative to trigger |
-| `side` | `top \| bottom \| left \| right` | `bottom` | Preferred side |
+| Prop         | Type                             | Default  | Description                   |
+| ------------ | -------------------------------- | -------- | ----------------------------- |
+| `sideOffset` | `number`                         | `6`      | Distance from trigger         |
+| `align`      | `start \| center \| end`         | `start`  | Alignment relative to trigger |
+| `side`       | `top \| bottom \| left \| right` | `bottom` | Preferred side                |
+
+The menu is 200px wide for `button` and 250px for `overflow`.
 
 ### DropdownItem
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `inset` | `boolean` | `false` | Add left padding for alignment |
-| `disabled` | `boolean` | — | Disable the item |
+| Prop       | Type      | Default | Description                    |
+| ---------- | --------- | ------- | ------------------------------ |
+| `inset`    | `boolean` | `false` | Add left padding for alignment |
+| `disabled` | `boolean` | —       | Disable the item               |
+
+### Shared internals
+
+`DropdownMenu` (select-style popup panel), `DropdownOptions` (listbox with `type`, `size`, `value`, `onValueChange`), `DropdownOption` (row with a single check or a checkbox), `DropdownSelectedChips` (removable chips row), `DropdownHelpText` and `DROPDOWN_MENU_CLASSES` are exported for components built on the same menu, such as Select Option and Combobox.
