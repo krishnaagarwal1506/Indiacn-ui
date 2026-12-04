@@ -4420,26 +4420,42 @@ export default function Component() {
   },
   InputSizes: {
     name: 'InputSizes',
-    description: 'The two sizes UX4G defines',
+    description: 'Small, medium, large and extra large, with helper text',
     type: 'registry:example',
     component: InputSizes,
-    code: `import { Input } from '@/components/ui/input';
+    code: `import { Input, InputMessage } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
 export default function Component() {
   return (
     <div className='flex w-full max-w-[360px] flex-col gap-5'>
       <div>
-        <Label htmlFor='size-md' className='mb-2'>
-          Default — 44px
+        <Label htmlFor='size-s' className='mb-2'>
+          Small — 32px
         </Label>
-        <Input id='size-md' placeholder='Placeholder' />
+        <Input id='size-s' size='s' placeholder='Placeholder' />
+        <InputMessage size='s'>Helper text</InputMessage>
       </div>
       <div>
-        <Label htmlFor='size-lg' className='mb-2'>
+        <Label htmlFor='size-m' className='mb-2'>
+          Medium — 40px
+        </Label>
+        <Input id='size-m' size='m' placeholder='Placeholder' />
+        <InputMessage size='m'>Helper text</InputMessage>
+      </div>
+      <div>
+        <Label htmlFor='size-l' className='mb-2'>
           Large — 48px
         </Label>
-        <Input id='size-lg' size='lg' placeholder='Placeholder' />
+        <Input id='size-l' size='l' placeholder='Placeholder' />
+        <InputMessage size='l'>Helper text</InputMessage>
+      </div>
+      <div>
+        <Label htmlFor='size-xl' className='mb-2'>
+          Extra large — 56px
+        </Label>
+        <Input id='size-xl' size='xl' placeholder='Placeholder' />
+        <InputMessage size='xl'>Helper text</InputMessage>
       </div>
     </div>
   );
@@ -4491,17 +4507,19 @@ export default function Component() {
   },
   InputWithIcons: {
     name: 'InputWithIcons',
-    description: 'Leading icon and clear button',
+    description: 'Leading icon, clear button and action buttons',
     type: 'registry:example',
     component: InputWithIcons,
-    code: `import { Mail, Search as SearchIcon } from 'lucide-react';
+    code: `import { Eye, EyeOff, Mail, Search as SearchIcon } from 'lucide-react';
 import { ChangeEvent, useCallback, useState } from 'react';
-import { Input } from '@/components/ui/input';
+import { Input, InputActionButton, InputActions } from '@/components/ui/input';
 
 export default function Component() {
   const [value, setValue] = useState('priya@example.in');
   const handleChange = useCallback((e: ChangeEvent<HTMLInputElement>) => setValue(e.target.value), []);
   const handleClear = useCallback(() => setValue(''), []);
+  const [visible, setVisible] = useState(false);
+  const toggleVisible = useCallback(() => setVisible(v => !v), []);
 
   return (
     <div className='flex w-full max-w-[360px] flex-col gap-5'>
@@ -4512,6 +4530,21 @@ export default function Component() {
         onChange={handleChange}
         onClear={handleClear}
         placeholder='Clearable'
+      />
+      <Input
+        type={visible ? 'text' : 'password'}
+        defaultValue='secret-pass'
+        aria-label='Password'
+        suffix={
+          <InputActions>
+            <InputActionButton
+              aria-label={visible ? 'Hide password' : 'Show password'}
+              onClick={toggleVisible}
+            >
+              {visible ? <EyeOff /> : <Eye />}
+            </InputActionButton>
+          </InputActions>
+        }
       />
     </div>
   );
