@@ -932,11 +932,11 @@
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio Group",
-      "description": "Mutually exclusive options with a 40px state layer and AA focus ring. Built on Radix Radio Group.",
-      "dependencies": ["@radix-ui/react-radio-group"],
+      "description": "Mutually exclusive options in small, medium and large sizes with label, required marker, helper, error, warning, success and info descriptions, and error state, per UX4G 3.4. Built on Radix Radio Group.",
+      "dependencies": ["@radix-ui/react-radio-group", "class-variance-authority", "lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
-        "https://indiacn.in/r/label.json"
+        "https://indiacn.in/r/typography.json"
       ],
       "files": [
         {

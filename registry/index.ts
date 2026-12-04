@@ -201,9 +201,14 @@ import {
   ProgressWithLabel,
 } from '@/components/examples/progress-demo';
 import {
+  RadioGroupControlled,
   RadioGroupDefault,
+  RadioGroupDescriptions,
   RadioGroupDisabled,
   RadioGroupHorizontal,
+  RadioGroupSizes,
+  RadioGroupStates,
+  RadioGroupVariants,
 } from '@/components/examples/radio-group-demo';
 import {
   SearchDefault,
@@ -3668,7 +3673,8 @@ export default function Component() {
   },
   'radio-group': {
     name: 'radio-group',
-    description: 'Mutually exclusive option set',
+    description:
+      'Mutually exclusive option set in three sizes, with label, description, error state and group',
     type: 'registry:ui',
     component: RadioGroup,
     files: [{ path: 'components/ui/radio-group.tsx', type: 'registry:ui', target: '' }],
@@ -3999,25 +4005,121 @@ export default function Component() {
     description: 'Radio group for choosing a language',
     type: 'registry:example',
     component: RadioGroupDefault,
-    code: `import { Label } from '@/components/ui/label';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+    code: `import { RadioGroup, RadioGroupContent, RadioGroupField, RadioGroupItem, RadioGroupLabel } from '@/components/ui/radio-group';
 
 export default function Component() {
   return (
-    <RadioGroup defaultValue='hindi'>
-      <div className='flex items-center gap-3'>
-        <RadioGroupItem value='hindi' id='lang-hindi' />
-        <Label htmlFor='lang-hindi'>हिन्दी</Label>
-      </div>
-      <div className='flex items-center gap-3'>
-        <RadioGroupItem value='english' id='lang-english' />
-        <Label htmlFor='lang-english'>English</Label>
-      </div>
-      <div className='flex items-center gap-3'>
-        <RadioGroupItem value='tamil' id='lang-tamil' />
-        <Label htmlFor='lang-tamil'>தமிழ்</Label>
-      </div>
+    <RadioGroup aria-label='Language' defaultValue='hindi'>
+      <RadioGroupField>
+        <RadioGroupItem value='hindi' />
+        <RadioGroupContent>
+          <RadioGroupLabel>हिन्दी</RadioGroupLabel>
+        </RadioGroupContent>
+      </RadioGroupField>
+      <RadioGroupField>
+        <RadioGroupItem value='english' />
+        <RadioGroupContent>
+          <RadioGroupLabel>English</RadioGroupLabel>
+        </RadioGroupContent>
+      </RadioGroupField>
+      <RadioGroupField>
+        <RadioGroupItem value='tamil' />
+        <RadioGroupContent>
+          <RadioGroupLabel>தமிழ்</RadioGroupLabel>
+        </RadioGroupContent>
+      </RadioGroupField>
     </RadioGroup>
+  );
+}`,
+    files: [
+      { path: 'components/examples/radio-group-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  RadioGroupSizes: {
+    name: 'RadioGroupSizes',
+    description: 'Large, medium and small radios with label, required marker, icon and description',
+    type: 'registry:example',
+    component: RadioGroupSizes,
+    code: `import { Bell } from 'lucide-react';
+import { RadioGroup, RadioGroupContent, RadioGroupDescription, RadioGroupField, RadioGroupItem, RadioGroupLabel } from '@/components/ui/radio-group';
+
+export default function Component() {
+  return (
+    <div className='grid gap-4'>
+      {(['l', 'm', 's'] as const).map(size => (
+        <RadioGroup key={size} aria-label={\`Size \${size}\`} size={size} defaultValue='a'>
+          <RadioGroupField>
+            <RadioGroupItem value='a' />
+            <RadioGroupContent>
+              <RadioGroupLabel required icon={<Bell />}>
+                {size === 'l' ? 'Large' : size === 'm' ? 'Medium' : 'Small'}
+              </RadioGroupLabel>
+              <RadioGroupDescription>Description</RadioGroupDescription>
+            </RadioGroupContent>
+          </RadioGroupField>
+        </RadioGroup>
+      ))}
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/radio-group-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  RadioGroupStates: {
+    name: 'RadioGroupStates',
+    description: 'Unchecked, checked, error and disabled radios',
+    type: 'registry:example',
+    component: RadioGroupStates,
+    code: `import { RadioGroup, RadioGroupContent, RadioGroupDescription, RadioGroupField, RadioGroupItem, RadioGroupLabel } from '@/components/ui/radio-group';
+
+export default function Component() {
+  return (
+    <div className='grid gap-4'>
+      <RadioGroup aria-label='Unchecked'>
+        <RadioGroupField>
+          <RadioGroupItem value='unchecked' />
+          <RadioGroupContent>
+            <RadioGroupLabel>Unchecked</RadioGroupLabel>
+          </RadioGroupContent>
+        </RadioGroupField>
+      </RadioGroup>
+      <RadioGroup aria-label='Checked' defaultValue='checked'>
+        <RadioGroupField>
+          <RadioGroupItem value='checked' />
+          <RadioGroupContent>
+            <RadioGroupLabel>Checked</RadioGroupLabel>
+          </RadioGroupContent>
+        </RadioGroupField>
+      </RadioGroup>
+      <RadioGroup aria-label='Error' error>
+        <RadioGroupField>
+          <RadioGroupItem value='error' />
+          <RadioGroupContent>
+            <RadioGroupLabel required>Error</RadioGroupLabel>
+            <RadioGroupDescription status='error'>
+              Choose an option to continue.
+            </RadioGroupDescription>
+          </RadioGroupContent>
+        </RadioGroupField>
+      </RadioGroup>
+      <RadioGroup aria-label='Disabled' disabled>
+        <RadioGroupField>
+          <RadioGroupItem value='disabled' />
+          <RadioGroupContent>
+            <RadioGroupLabel>Disabled</RadioGroupLabel>
+          </RadioGroupContent>
+        </RadioGroupField>
+      </RadioGroup>
+      <RadioGroup aria-label='Disabled checked' disabled defaultValue='disabled-checked'>
+        <RadioGroupField>
+          <RadioGroupItem value='disabled-checked' />
+          <RadioGroupContent>
+            <RadioGroupLabel>Disabled checked</RadioGroupLabel>
+          </RadioGroupContent>
+        </RadioGroupField>
+      </RadioGroup>
+    </div>
   );
 }`,
     files: [
@@ -4029,24 +4131,29 @@ export default function Component() {
     description: 'Radio group with one option disabled',
     type: 'registry:example',
     component: RadioGroupDisabled,
-    code: `import { Label } from '@/components/ui/label';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+    code: `import { RadioGroup, RadioGroupContent, RadioGroupField, RadioGroupItem, RadioGroupLabel } from '@/components/ui/radio-group';
 
 export default function Component() {
   return (
-    <RadioGroup defaultValue='self'>
-      <div className='flex items-center gap-3'>
-        <RadioGroupItem value='self' id='applicant-self' />
-        <Label htmlFor='applicant-self'>Applying for myself</Label>
-      </div>
-      <div className='flex items-center gap-3'>
-        <RadioGroupItem value='other' id='applicant-other' />
-        <Label htmlFor='applicant-other'>Applying on behalf of someone</Label>
-      </div>
-      <div className='flex items-center gap-3'>
-        <RadioGroupItem value='agent' id='applicant-agent' disabled />
-        <Label htmlFor='applicant-agent'>Applying as an agent (unavailable)</Label>
-      </div>
+    <RadioGroup aria-label='Applicant' defaultValue='self'>
+      <RadioGroupField>
+        <RadioGroupItem value='self' />
+        <RadioGroupContent>
+          <RadioGroupLabel>Applying for myself</RadioGroupLabel>
+        </RadioGroupContent>
+      </RadioGroupField>
+      <RadioGroupField>
+        <RadioGroupItem value='other' />
+        <RadioGroupContent>
+          <RadioGroupLabel>Applying on behalf of someone</RadioGroupLabel>
+        </RadioGroupContent>
+      </RadioGroupField>
+      <RadioGroupField disabled>
+        <RadioGroupItem value='agent' />
+        <RadioGroupContent>
+          <RadioGroupLabel>Applying as an agent (unavailable)</RadioGroupLabel>
+        </RadioGroupContent>
+      </RadioGroupField>
     </RadioGroup>
   );
 }`,
@@ -4059,21 +4166,167 @@ export default function Component() {
     description: 'Radio group laid out horizontally',
     type: 'registry:example',
     component: RadioGroupHorizontal,
-    code: `import { Label } from '@/components/ui/label';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+    code: `import { RadioGroup, RadioGroupContent, RadioGroupField, RadioGroupItem, RadioGroupLabel } from '@/components/ui/radio-group';
 
 export default function Component() {
   return (
-    <RadioGroup defaultValue='yes' className='flex gap-6'>
-      <div className='flex items-center gap-3'>
-        <RadioGroupItem value='yes' id='consent-yes' />
-        <Label htmlFor='consent-yes'>Yes</Label>
-      </div>
-      <div className='flex items-center gap-3'>
-        <RadioGroupItem value='no' id='consent-no' />
-        <Label htmlFor='consent-no'>No</Label>
-      </div>
+    <RadioGroup aria-label='Consent' defaultValue='yes' orientation='horizontal' className='gap-6'>
+      <RadioGroupField className='w-auto'>
+        <RadioGroupItem value='yes' />
+        <RadioGroupContent>
+          <RadioGroupLabel>Yes</RadioGroupLabel>
+        </RadioGroupContent>
+      </RadioGroupField>
+      <RadioGroupField className='w-auto'>
+        <RadioGroupItem value='no' />
+        <RadioGroupContent>
+          <RadioGroupLabel>No</RadioGroupLabel>
+        </RadioGroupContent>
+      </RadioGroupField>
     </RadioGroup>
+  );
+}`,
+    files: [
+      { path: 'components/examples/radio-group-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  RadioGroupVariants: {
+    name: 'RadioGroupVariants',
+    description: 'Radios with label, required marker, icon, description and control-only layouts',
+    type: 'registry:example',
+    component: RadioGroupVariants,
+    code: `import { Bell } from 'lucide-react';
+import { RadioGroup, RadioGroupContent, RadioGroupDescription, RadioGroupField, RadioGroupItem, RadioGroupLabel } from '@/components/ui/radio-group';
+
+export default function Component() {
+  return (
+    <div className='grid gap-4'>
+      <RadioGroup aria-label='Full' defaultValue='full'>
+        <RadioGroupField>
+          <RadioGroupItem value='full' />
+          <RadioGroupContent>
+            <RadioGroupLabel required icon={<Bell />}>
+              Email notifications
+            </RadioGroupLabel>
+            <RadioGroupDescription>Sent to your registered address.</RadioGroupDescription>
+          </RadioGroupContent>
+        </RadioGroupField>
+      </RadioGroup>
+      <RadioGroup aria-label='Required' defaultValue='required'>
+        <RadioGroupField>
+          <RadioGroupItem value='required' />
+          <RadioGroupContent>
+            <RadioGroupLabel required>Accept terms</RadioGroupLabel>
+          </RadioGroupContent>
+        </RadioGroupField>
+      </RadioGroup>
+      <RadioGroup aria-label='Label only' defaultValue='label'>
+        <RadioGroupField>
+          <RadioGroupItem value='label' />
+          <RadioGroupContent>
+            <RadioGroupLabel>Label only</RadioGroupLabel>
+          </RadioGroupContent>
+        </RadioGroupField>
+      </RadioGroup>
+      <RadioGroup aria-label='Control only' defaultValue='control'>
+        <RadioGroupItem value='control' aria-label='Control only' />
+      </RadioGroup>
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/radio-group-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  RadioGroupDescriptions: {
+    name: 'RadioGroupDescriptions',
+    description: 'Helper, error, warning, success and info descriptions',
+    type: 'registry:example',
+    component: RadioGroupDescriptions,
+    code: `import { RadioGroup, RadioGroupContent, RadioGroupDescription, RadioGroupField, RadioGroupItem, RadioGroupLabel } from '@/components/ui/radio-group';
+
+export default function Component() {
+  return (
+    <RadioGroup aria-label='Descriptions' defaultValue='helper' className='gap-4'>
+      <RadioGroupField>
+        <RadioGroupItem value='helper' />
+        <RadioGroupContent>
+          <RadioGroupLabel>Helper text</RadioGroupLabel>
+          <RadioGroupDescription>Get a weekly summary by email.</RadioGroupDescription>
+        </RadioGroupContent>
+      </RadioGroupField>
+      <RadioGroupField error>
+        <RadioGroupItem value='error' />
+        <RadioGroupContent>
+          <RadioGroupLabel required>Error text</RadioGroupLabel>
+          <RadioGroupDescription status='error'>This option is required.</RadioGroupDescription>
+        </RadioGroupContent>
+      </RadioGroupField>
+      <RadioGroupField>
+        <RadioGroupItem value='warning' />
+        <RadioGroupContent>
+          <RadioGroupLabel>Warning text</RadioGroupLabel>
+          <RadioGroupDescription status='warning'>
+            Others can see your activity.
+          </RadioGroupDescription>
+        </RadioGroupContent>
+      </RadioGroupField>
+      <RadioGroupField>
+        <RadioGroupItem value='success' />
+        <RadioGroupContent>
+          <RadioGroupLabel>Success text</RadioGroupLabel>
+          <RadioGroupDescription status='success'>Your preference was saved.</RadioGroupDescription>
+        </RadioGroupContent>
+      </RadioGroupField>
+      <RadioGroupField>
+        <RadioGroupItem value='info' />
+        <RadioGroupContent>
+          <RadioGroupLabel>Info text</RadioGroupLabel>
+          <RadioGroupDescription status='info'>
+            Changes apply from the next login.
+          </RadioGroupDescription>
+        </RadioGroupContent>
+      </RadioGroupField>
+    </RadioGroup>
+  );
+}`,
+    files: [
+      { path: 'components/examples/radio-group-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  RadioGroupControlled: {
+    name: 'RadioGroupControlled',
+    description: 'Controlled radio group showing the selected value',
+    type: 'registry:example',
+    component: RadioGroupControlled,
+    code: `import { useState } from 'react';
+import { RadioGroup, RadioGroupContent, RadioGroupDescription, RadioGroupField, RadioGroupItem, RadioGroupLabel } from '@/components/ui/radio-group';
+import { Body3 } from '@/components/ui/typography';
+
+const PLANS = [
+  { value: 'basic', label: 'Basic', description: 'Free, up to 5 applications a month.' },
+  { value: 'standard', label: 'Standard', description: 'Up to 50 applications a month.' },
+  { value: 'premium', label: 'Premium', description: 'Unlimited applications.' },
+];
+
+export default function Component() {
+  const [plan, setPlan] = useState('standard');
+
+  return (
+    <div className='grid gap-3'>
+      <RadioGroup aria-label='Plan' value={plan} onValueChange={setPlan}>
+        {PLANS.map(item => (
+          <RadioGroupField key={item.value}>
+            <RadioGroupItem value={item.value} />
+            <RadioGroupContent>
+              <RadioGroupLabel>{item.label}</RadioGroupLabel>
+              <RadioGroupDescription>{item.description}</RadioGroupDescription>
+            </RadioGroupContent>
+          </RadioGroupField>
+        ))}
+      </RadioGroup>
+      <Body3 className='text-neutral-500'>Selected: {plan}</Body3>
+    </div>
   );
 }`,
     files: [
