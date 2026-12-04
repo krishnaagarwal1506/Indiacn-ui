@@ -3529,6 +3529,13 @@ export default function Component() {
           <ToggleDescription status='success'>Your preference was saved.</ToggleDescription>
         </ToggleContent>
       </ToggleField>
+      <ToggleField>
+        <Toggle defaultChecked />
+        <ToggleContent>
+          <ToggleLabel>Info text</ToggleLabel>
+          <ToggleDescription status='info'>Changes apply to all your devices.</ToggleDescription>
+        </ToggleContent>
+      </ToggleField>
     </div>
   );
 }`,

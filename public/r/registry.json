@@ -1055,7 +1055,7 @@
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",
-      "description": "On/off toggle in small, medium and large sizes with label, required marker, helper, error, warning and success descriptions, and list rows per UX4G 3.4. Built on Radix Switch.",
+      "description": "On/off toggle in small, medium and large sizes with label, required marker, helper, error, warning, success and info descriptions, and list rows per UX4G 3.4. Built on Radix Switch.",
       "dependencies": ["@radix-ui/react-switch", "class-variance-authority", "lucide-react"],
       "registryDependencies": ["https://indiacn.in/r/theme.json"],
       "files": [
