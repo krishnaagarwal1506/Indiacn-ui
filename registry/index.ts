@@ -97,8 +97,12 @@ import {
 } from '@/components/examples/chart-demo';
 import {
   CheckboxDefault,
-  CheckboxGroup,
+  CheckboxDescriptions,
+  CheckboxGroupExample,
+  CheckboxParentChild,
+  CheckboxSizes,
   CheckboxStates,
+  CheckboxVariants,
 } from '@/components/examples/checkbox-demo';
 import {
   ChipChoice,
@@ -3656,7 +3660,8 @@ export default function Component() {
   },
   checkbox: {
     name: 'checkbox',
-    description: 'Tri-state checkbox with indeterminate support',
+    description:
+      'Tri-state checkbox in three sizes, with label, description, error state and group',
     type: 'registry:ui',
     component: Checkbox,
     files: [{ path: 'components/ui/checkbox.tsx', type: 'registry:ui', target: '' }],
@@ -3680,16 +3685,61 @@ export default function Component() {
     description: 'Checkbox with an associated label',
     type: 'registry:example',
     component: CheckboxDefault,
-    code: `import { useCallback, useState } from 'react';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Label } from '@/components/ui/label';
-import { Body3 } from '@/components/ui/typography';
+    code: `import { Checkbox, CheckboxContent, CheckboxField, CheckboxLabel } from '@/components/ui/checkbox';
 
 export default function Component() {
   return (
-    <div className='flex items-center gap-3'>
-      <Checkbox id='terms' defaultChecked />
-      <Label htmlFor='terms'>Accept terms and conditions</Label>
+    <CheckboxField>
+      <Checkbox defaultChecked />
+      <CheckboxContent>
+        <CheckboxLabel>Accept terms and conditions</CheckboxLabel>
+      </CheckboxContent>
+    </CheckboxField>
+  );
+}`,
+    files: [
+      { path: 'components/examples/checkbox-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  CheckboxSizes: {
+    name: 'CheckboxSizes',
+    description:
+      'Large, medium and small checkboxes with label, required marker, icon and description',
+    type: 'registry:example',
+    component: CheckboxSizes,
+    code: `import { Bell } from 'lucide-react';
+import { Checkbox, CheckboxContent, CheckboxDescription, CheckboxField, CheckboxLabel } from '@/components/ui/checkbox';
+
+export default function Component() {
+  return (
+    <div className='grid gap-4'>
+      <CheckboxField size='l'>
+        <Checkbox defaultChecked />
+        <CheckboxContent>
+          <CheckboxLabel required icon={<Bell />}>
+            Large
+          </CheckboxLabel>
+          <CheckboxDescription>Description</CheckboxDescription>
+        </CheckboxContent>
+      </CheckboxField>
+      <CheckboxField size='m'>
+        <Checkbox defaultChecked />
+        <CheckboxContent>
+          <CheckboxLabel required icon={<Bell />}>
+            Medium
+          </CheckboxLabel>
+          <CheckboxDescription>Description</CheckboxDescription>
+        </CheckboxContent>
+      </CheckboxField>
+      <CheckboxField size='s'>
+        <Checkbox defaultChecked />
+        <CheckboxContent>
+          <CheckboxLabel required icon={<Bell />}>
+            Small
+          </CheckboxLabel>
+          <CheckboxDescription>Description</CheckboxDescription>
+        </CheckboxContent>
+      </CheckboxField>
     </div>
   );
 }`,
@@ -3699,33 +3749,57 @@ export default function Component() {
   },
   CheckboxStates: {
     name: 'CheckboxStates',
-    description: 'Checked, indeterminate, unchecked, and disabled states',
+    description: 'Unchecked, checked, indeterminate, error and disabled checkboxes',
     type: 'registry:example',
     component: CheckboxStates,
-    code: `import { useCallback, useState } from 'react';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Label } from '@/components/ui/label';
-import { Body3 } from '@/components/ui/typography';
+    code: `import { Checkbox, CheckboxContent, CheckboxDescription, CheckboxField, CheckboxLabel } from '@/components/ui/checkbox';
 
 export default function Component() {
   return (
     <div className='grid gap-4'>
-      <div className='flex items-center gap-3'>
-        <Checkbox id='state-checked' defaultChecked />
-        <Label htmlFor='state-checked'>Checked</Label>
-      </div>
-      <div className='flex items-center gap-3'>
-        <Checkbox id='state-indeterminate' checked='indeterminate' />
-        <Label htmlFor='state-indeterminate'>Indeterminate</Label>
-      </div>
-      <div className='flex items-center gap-3'>
-        <Checkbox id='state-unchecked' />
-        <Label htmlFor='state-unchecked'>Unchecked</Label>
-      </div>
-      <div className='flex items-center gap-3'>
-        <Checkbox id='state-disabled' disabled defaultChecked />
-        <Label htmlFor='state-disabled'>Disabled</Label>
-      </div>
+      <CheckboxField>
+        <Checkbox />
+        <CheckboxContent>
+          <CheckboxLabel>Unchecked</CheckboxLabel>
+        </CheckboxContent>
+      </CheckboxField>
+      <CheckboxField>
+        <Checkbox defaultChecked />
+        <CheckboxContent>
+          <CheckboxLabel>Checked</CheckboxLabel>
+        </CheckboxContent>
+      </CheckboxField>
+      <CheckboxField>
+        <Checkbox checked='indeterminate' />
+        <CheckboxContent>
+          <CheckboxLabel>Indeterminate</CheckboxLabel>
+        </CheckboxContent>
+      </CheckboxField>
+      <CheckboxField error>
+        <Checkbox />
+        <CheckboxContent>
+          <CheckboxLabel required>Error</CheckboxLabel>
+          <CheckboxDescription status='error'>You must accept to continue.</CheckboxDescription>
+        </CheckboxContent>
+      </CheckboxField>
+      <CheckboxField disabled>
+        <Checkbox />
+        <CheckboxContent>
+          <CheckboxLabel>Disabled</CheckboxLabel>
+        </CheckboxContent>
+      </CheckboxField>
+      <CheckboxField disabled>
+        <Checkbox defaultChecked />
+        <CheckboxContent>
+          <CheckboxLabel>Disabled checked</CheckboxLabel>
+        </CheckboxContent>
+      </CheckboxField>
+      <CheckboxField disabled>
+        <Checkbox checked='indeterminate' />
+        <CheckboxContent>
+          <CheckboxLabel>Disabled indeterminate</CheckboxLabel>
+        </CheckboxContent>
+      </CheckboxField>
     </div>
   );
 }`,
@@ -3733,60 +3807,186 @@ export default function Component() {
       { path: 'components/examples/checkbox-demo.tsx', type: 'registry:example', target: '' },
     ],
   },
-  CheckboxGroup: {
-    name: 'CheckboxGroup',
+  CheckboxVariants: {
+    name: 'CheckboxVariants',
+    description: 'Checkbox with required marker, icon, reversed layout and no label',
+    type: 'registry:example',
+    component: CheckboxVariants,
+    code: `import { Bell } from 'lucide-react';
+import { Checkbox, CheckboxContent, CheckboxDescription, CheckboxField, CheckboxLabel } from '@/components/ui/checkbox';
+
+export default function Component() {
+  return (
+    <div className='grid gap-4'>
+      <CheckboxField>
+        <Checkbox defaultChecked />
+        <CheckboxContent>
+          <CheckboxLabel required icon={<Bell />}>
+            Email notifications
+          </CheckboxLabel>
+          <CheckboxDescription>Sent to your registered address.</CheckboxDescription>
+        </CheckboxContent>
+      </CheckboxField>
+      <CheckboxField>
+        <Checkbox />
+        <CheckboxContent>
+          <CheckboxLabel required>Accept terms</CheckboxLabel>
+        </CheckboxContent>
+      </CheckboxField>
+      <CheckboxField reverse>
+        <Checkbox defaultChecked />
+        <CheckboxContent>
+          <CheckboxLabel>Control after the text</CheckboxLabel>
+        </CheckboxContent>
+      </CheckboxField>
+      <CheckboxField>
+        <Checkbox defaultChecked />
+        <CheckboxContent>
+          <CheckboxLabel>Label only</CheckboxLabel>
+        </CheckboxContent>
+      </CheckboxField>
+      <Checkbox aria-label='Control only' defaultChecked />
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/checkbox-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  CheckboxDescriptions: {
+    name: 'CheckboxDescriptions',
+    description: 'Helper, error, warning, success and info descriptions',
+    type: 'registry:example',
+    component: CheckboxDescriptions,
+    code: `import { Checkbox, CheckboxContent, CheckboxDescription, CheckboxField, CheckboxLabel } from '@/components/ui/checkbox';
+
+export default function Component() {
+  return (
+    <div className='grid gap-4'>
+      <CheckboxField>
+        <Checkbox defaultChecked />
+        <CheckboxContent>
+          <CheckboxLabel>Helper text</CheckboxLabel>
+          <CheckboxDescription>Get a weekly summary by email.</CheckboxDescription>
+        </CheckboxContent>
+      </CheckboxField>
+      <CheckboxField error>
+        <Checkbox />
+        <CheckboxContent>
+          <CheckboxLabel required>Error text</CheckboxLabel>
+          <CheckboxDescription status='error'>This option is required.</CheckboxDescription>
+        </CheckboxContent>
+      </CheckboxField>
+      <CheckboxField>
+        <Checkbox defaultChecked />
+        <CheckboxContent>
+          <CheckboxLabel>Warning text</CheckboxLabel>
+          <CheckboxDescription status='warning'>Others can see your activity.</CheckboxDescription>
+        </CheckboxContent>
+      </CheckboxField>
+      <CheckboxField>
+        <Checkbox defaultChecked />
+        <CheckboxContent>
+          <CheckboxLabel>Success text</CheckboxLabel>
+          <CheckboxDescription status='success'>Your preference was saved.</CheckboxDescription>
+        </CheckboxContent>
+      </CheckboxField>
+      <CheckboxField>
+        <Checkbox defaultChecked />
+        <CheckboxContent>
+          <CheckboxLabel>Info text</CheckboxLabel>
+          <CheckboxDescription status='info'>
+            Changes apply from the next login.
+          </CheckboxDescription>
+        </CheckboxContent>
+      </CheckboxField>
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/checkbox-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  CheckboxGroupExample: {
+    name: 'CheckboxGroupExample',
     description: 'Controlled multi-select checkbox group',
     type: 'registry:example',
-    component: CheckboxGroup,
-    code: `import { useCallback, useState } from 'react';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Label } from '@/components/ui/label';
+    component: CheckboxGroupExample,
+    code: `import { useState } from 'react';
+import { Checkbox, CheckboxContent, CheckboxField, CheckboxGroup, CheckboxLabel } from '@/components/ui/checkbox';
 import { Body3 } from '@/components/ui/typography';
 
 const DOCUMENTS = ['Aadhaar', 'PAN card', 'Driving licence'];
 
-interface IDocumentOptionProps {
-  document: string;
-  checked: boolean;
-  onToggle: (document: string) => void;
-}
-
-/** Single checkbox row within the controlled group example. */
-function DocumentOption({ document, checked, onToggle }: IDocumentOptionProps) {
-  const handleCheckedChange = useCallback(() => onToggle(document), [document, onToggle]);
-
-  return (
-    <div className='flex items-center gap-3'>
-      <Checkbox id={document} checked={checked} onCheckedChange={handleCheckedChange} />
-      <Label htmlFor={document}>{document}</Label>
-    </div>
-  );
-}
-
 export default function Component() {
   const [selected, setSelected] = useState<string[]>(['Aadhaar']);
 
-  const handleToggle = useCallback((document: string) => {
-    setSelected((current) =>
-      current.includes(document)
-        ? current.filter((entry) => entry !== document)
-        : [...current, document],
-    );
-  }, []);
-
   return (
     <div className='grid gap-3'>
-      {DOCUMENTS.map((document) => (
-        <DocumentOption
-          key={document}
-          document={document}
-          checked={selected.includes(document)}
-          onToggle={handleToggle}
-        />
-      ))}
+      <CheckboxGroup aria-label='Documents' value={selected} onValueChange={setSelected}>
+        {DOCUMENTS.map(document => (
+          <CheckboxField key={document}>
+            <Checkbox value={document} />
+            <CheckboxContent>
+              <CheckboxLabel>{document}</CheckboxLabel>
+            </CheckboxContent>
+          </CheckboxField>
+        ))}
+      </CheckboxGroup>
       <Body3 className='text-neutral-500'>
         {selected.length} document{selected.length === 1 ? '' : 's'} selected
       </Body3>
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/checkbox-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  CheckboxParentChild: {
+    name: 'CheckboxParentChild',
+    description: 'Parent checkbox with indeterminate state over child options',
+    type: 'registry:example',
+    component: CheckboxParentChild,
+    code: `import { useCallback, useState } from 'react';
+import { Checkbox, CheckboxContent, CheckboxField, CheckboxGroup, CheckboxLabel } from '@/components/ui/checkbox';
+
+const CHANNELS = ['Email notifications', 'Push notifications'];
+
+export default function Component() {
+  const [selected, setSelected] = useState<string[]>(['Email notifications']);
+
+  const allSelected = selected.length === CHANNELS.length;
+  const parentChecked = allSelected ? true : selected.length === 0 ? false : 'indeterminate';
+
+  const handleParentChange = useCallback(
+    (checked: boolean | 'indeterminate') => setSelected(checked === true ? CHANNELS : []),
+    [],
+  );
+
+  return (
+    <div className='grid gap-3'>
+      <CheckboxField>
+        <Checkbox checked={parentChecked} onCheckedChange={handleParentChange} />
+        <CheckboxContent>
+          <CheckboxLabel>All notifications</CheckboxLabel>
+        </CheckboxContent>
+      </CheckboxField>
+      <CheckboxGroup
+        aria-label='Notification channels'
+        className='pl-7'
+        value={selected}
+        onValueChange={setSelected}
+      >
+        {CHANNELS.map(channel => (
+          <CheckboxField key={channel}>
+            <Checkbox value={channel} />
+            <CheckboxContent>
+              <CheckboxLabel>{channel}</CheckboxLabel>
+            </CheckboxContent>
+          </CheckboxField>
+        ))}
+      </CheckboxGroup>
     </div>
   );
 }`,
