@@ -5,6 +5,9 @@ import * as axeMatchers from 'vitest-axe/matchers';
 
 import type { AxeMatchers } from 'vitest-axe/matchers';
 
+/* axe runs on jsdom, which has no layout or computed colours, so its
+ * color-contrast rule cannot evaluate anything here. Contrast is covered by
+ * `npm run check:contrast` on the tokens instead. */
 expect.extend(axeMatchers);
 
 /* vitest-axe still augments the old global `Vi` namespace, so teach Vitest's own
