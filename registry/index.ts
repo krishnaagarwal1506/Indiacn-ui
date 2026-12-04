@@ -1436,29 +1436,38 @@ export default function Component() {
 import { Button } from '@/components/ui/button';
 
 function ToastButtons() {
-  const { toast } = useToast();
+  const { toast, update } = useToast();
+
+  const showError = () =>
+    toast({
+      status: 'error',
+      title: 'Upload failed',
+      description: 'The file exceeds the 5 MB limit.',
+      // Toasts with actions stay until dismissed, so keyboard users can reach Retry (F8).
+      actions: <AlertLink href="#">Retry</AlertLink>,
+    });
+
+  const showUpload = () => {
+    const id = toast({ title: 'Uploading documents', progress: 0, duration: 0 });
+    // Later, as the upload reports progress:
+    update(id, { progress: 64 });
+  };
 
   return (
-    <Button
-      variant="outline"
-      onClick={() =>
-        toast({
-          status: 'error',
-          title: 'Upload failed',
-          description: 'The file exceeds the 5 MB limit.',
-          actions: <AlertLink href="#">Retry</AlertLink>,
-          progress: 64,
-        })
-      }
-    >
-      Show toast
-    </Button>
+    <div className="flex gap-2">
+      <Button variant="outline" onClick={showError}>
+        Toast with action
+      </Button>
+      <Button variant="outline" onClick={showUpload}>
+        Toast with progress
+      </Button>
+    </div>
   );
 }
 
 export default function Component() {
   return (
-    <ToastProvider>
+    <ToastProvider position="top-right">
       <ToastButtons />
     </ToastProvider>
   );

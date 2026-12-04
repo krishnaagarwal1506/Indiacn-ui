@@ -5,14 +5,18 @@ import { CircleCheck, CircleX, Info, TriangleAlert, X } from 'lucide-react';
 import {
   ComponentProps,
   createContext,
+  FocusEvent,
+  KeyboardEvent,
+  MouseEvent,
   ReactNode,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
 
-import { Label3 } from '@/components/ui/typography';
 import { cn } from '@/lib/utils';
 
 /*
@@ -24,7 +28,8 @@ import { cn } from '@/lib/utils';
  *   24px status icon, and up to five rows: icon + title + actions + close, message, progress,
  *   footer. 35rem wide (full width from 768 to 1024px), max 50rem. Under 768px the actions drop
  *   below the title.
- * - toast: the context card inside a fixed stack (top right, 24px inset, 16px gap, 31.25rem).
+ * - toast: the context card inside a fixed stack (one of four corners, 24px inset, 16px gap,
+ *   31.25rem). New toasts slide in from their side, behind motion-safe.
  * Title is 16/20 bold, message 14/22 regular (16/24 on a card), link 16/20 medium in primary.
  * The status colour (-600 on the -100 soft fill) only tints the icon; text is neutral.
  */
@@ -33,9 +38,9 @@ const ALERT_VARIANTS = cva('group/alert relative box-border', {
     type: {
       system: 'flex min-h-12 w-full items-center gap-4 px-8 py-3',
       context:
-        'grid w-[min(35rem,100%)] max-w-[50rem] min-w-[min(17.5rem,100%)] grid-cols-[auto_1fr_auto_auto] items-start gap-x-2 gap-y-2 rounded-md bg-neutral-0 px-4 py-6 shadow-[0_8px_16px_0_rgb(0_0_0/0.16),0_4px_8px_0_rgb(0_0_0/0.08)] dark:shadow-[0_8px_16px_0_rgb(0_0_0/0.5),0_4px_8px_0_rgb(0_0_0/0.3)] max-md:w-full max-md:max-w-full max-md:min-w-0 max-md:grid-cols-[auto_1fr] max-md:p-4 min-[768px]:max-[1024px]:w-full min-[768px]:max-[1024px]:max-w-full min-[768px]:max-[1024px]:min-w-full',
+        'grid w-[min(35rem,100%)] max-w-[50rem] min-w-[min(17.5rem,100%)] grid-cols-[auto_1fr_auto_auto] items-start gap-x-2 gap-y-2 rounded-md bg-neutral-0 px-4 py-6 shadow-l3 max-md:w-full max-md:max-w-full max-md:min-w-0 max-md:grid-cols-[auto_1fr] max-md:p-4 min-[768px]:max-[1024px]:w-full min-[768px]:max-[1024px]:max-w-full min-[768px]:max-[1024px]:min-w-full',
       toast:
-        'pointer-events-auto grid w-[min(35rem,100%)] max-w-[50rem] min-w-[min(17.5rem,100%)] grid-cols-[auto_1fr_auto_auto] items-start gap-x-2 gap-y-2 rounded-md bg-neutral-0 px-4 py-6 shadow-[0_8px_16px_0_rgb(0_0_0/0.16),0_4px_8px_0_rgb(0_0_0/0.08)] dark:shadow-[0_8px_16px_0_rgb(0_0_0/0.5),0_4px_8px_0_rgb(0_0_0/0.3)] max-md:w-full max-md:max-w-full max-md:min-w-0 max-md:grid-cols-[auto_1fr] max-md:p-4',
+        'pointer-events-auto grid w-[min(35rem,100%)] max-w-[50rem] min-w-[min(17.5rem,100%)] grid-cols-[auto_1fr_auto_auto] items-start gap-x-2 gap-y-2 rounded-md bg-neutral-0 px-4 py-6 shadow-l3 max-md:w-full max-md:max-w-full max-md:min-w-0 max-md:grid-cols-[auto_1fr] max-md:p-4',
     },
     status: {
       info: 'text-info-600',
@@ -90,13 +95,40 @@ type TAlertType = 'context' | 'toast' | 'system';
 type TAlertStatus = 'info' | 'success' | 'warning' | 'error';
 type TAlertLayout = 'default' | 'center' | 'wide' | 'narrow';
 
-/** UX4G dark keeps the light status hue on icons (-300 in the dark scale); the progress fill stays -600. */
-const ALERT_ICON_DARK = {
-  info: 'dark:text-info-300',
-  success: 'dark:text-success-300',
-  warning: 'dark:text-warning-300',
-  error: 'dark:text-error-300',
+/** UX4G's icon-status role: the -600 hue in both themes. The progress fill keeps the root's -600 step. */
+const ALERT_ICON_COLOR = {
+  info: 'text-info-icon',
+  success: 'text-success-icon',
+  warning: 'text-warning-icon',
+  error: 'text-error-icon',
 } as const;
+
+/** Visually hidden prefix, so the status is not carried by the icon alone. */
+const ALERT_STATUS_LABELS = {
+  info: 'Info',
+  success: 'Success',
+  warning: 'Warning',
+  error: 'Error',
+} as const;
+
+/** Elements focus can move to when a dismissed alert takes the focused close button with it. */
+const TABBABLE =
+  'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
+
+/** The tabbable element after `el` in document order, else the one before it. */
+function findFocusAround(el: HTMLElement): HTMLElement | null {
+  const all = Array.from(document.querySelectorAll<HTMLElement>(TABBABLE)).filter(
+    node => !el.contains(node) && !node.closest('[hidden], [inert]'),
+  );
+  const after = all.find(
+    node => el.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING,
+  );
+  if (after) return after;
+  const before = all.filter(
+    node => el.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_PRECEDING,
+  );
+  return before.at(-1) ?? null;
+}
 
 const ALERT_STATUS_ICONS = {
   info: Info,
@@ -131,6 +163,14 @@ interface IAlertProps extends Omit<ComponentProps<'div'>, 'type'> {
   defaultOpen?: boolean;
   /** Called with `false` when the close button is pressed. */
   onOpenChange?: (open: boolean) => void;
+  /**
+   * Makes the alert a live region. Off by default: an alert on the page at load is not news.
+   * `true` picks by status (`alert` for warning and error, `status` otherwise); `'polite'` and
+   * `'assertive'` force one. A `role` prop overrides this. Toasts are announced by `ToastProvider`.
+   */
+  live?: boolean | 'polite' | 'assertive';
+  /** Visually hidden status prefix read before the content. Defaults to the status name; `false` hides it. */
+  statusLabel?: string | false;
 }
 
 /**
@@ -141,7 +181,7 @@ interface IAlertProps extends Omit<ComponentProps<'div'>, 'type'> {
  * - `layout`: system only. default, center, wide, narrow
  *
  * Compose with `AlertTitle`, `AlertDescription`, `AlertActions`, `AlertLink`, `AlertProgress`
- * and `AlertFooter`.
+ * and `AlertFooter`. Not a live region unless `live` is set.
  */
 function Alert({
   className,
@@ -154,6 +194,8 @@ function Alert({
   open,
   defaultOpen = true,
   onOpenChange,
+  live = false,
+  statusLabel,
   children,
   ...props
 }: IAlertProps) {
@@ -168,15 +210,36 @@ function Alert({
   const StatusIcon = ALERT_STATUS_ICONS[status];
   const leading = icon === undefined ? <StatusIcon aria-hidden /> : icon;
 
-  const handleClose = () => {
+  const liveRole =
+    live === 'assertive' || (live === true && (status === 'warning' || status === 'error'))
+      ? 'alert'
+      : live
+        ? 'status'
+        : undefined;
+  const prefix = statusLabel ?? ALERT_STATUS_LABELS[status];
+
+  const handleClose = (e: MouseEvent<HTMLButtonElement>) => {
+    const button = e.currentTarget;
+    const root = button.closest<HTMLElement>('[data-slot="alert"]');
+    // ToastProvider moves focus for its own toasts.
+    const inStack = !!button.closest('[data-slot="toast-stack"]');
+    const hadFocus = document.activeElement === button;
+    const next = root && hadFocus && !inStack ? findFocusAround(root) : null;
     if (!isControlled) setInternalOpen(false);
     onOpenChange?.(false);
+    // Wait for the re-render, and only move focus if the alert really went away (a controlled
+    // parent may keep it open).
+    if (next) {
+      requestAnimationFrame(() => {
+        if (root && !root.isConnected && next.isConnected) next.focus();
+      });
+    }
   };
 
   return (
     <ALERT_CONTEXT.Provider value={contextValue}>
       <div
-        role={status === 'warning' || status === 'error' ? 'alert' : 'status'}
+        role={liveRole}
         data-slot='alert'
         data-type={type}
         data-status={status}
@@ -188,12 +251,16 @@ function Alert({
             data-slot='alert-icon'
             className={cn(
               'inline-flex shrink-0 items-center justify-center text-inherit',
-              ALERT_ICON_DARK[status],
+              ALERT_ICON_COLOR[status],
               isSystem ? '[&>svg]:size-5' : 'col-start-1 row-start-1 [&>svg]:size-6',
             )}
           >
             {leading}
           </div>
+        )}
+        {prefix !== false && (
+          // eslint-disable-next-line eslint-frontend-rules/enforce-typography-components -- screen-reader-only status prefix
+          <span className='sr-only'>{`${prefix}: `}</span>
         )}
         {children}
         {dismissible && (
@@ -203,7 +270,7 @@ function Alert({
             aria-label={closeLabel}
             onClick={handleClose}
             className={cn(
-              'focus-visible:shadow-focus-ring text-neutral inline-flex shrink-0 cursor-pointer items-center rounded-sm bg-transparent p-0 leading-none outline-none [&>svg]:size-6',
+              'focus-visible:shadow-focus-ring text-neutral inline-flex shrink-0 cursor-pointer items-center rounded-sm bg-transparent p-0 leading-none focus-visible:outline-hidden [&>svg]:size-6',
               isSystem
                 ? cn(
                     'max-md:absolute max-md:top-3 max-md:right-4',
@@ -310,7 +377,7 @@ function AlertLink({ className, ...props }: ComponentProps<'a'>) {
     <a
       data-slot='alert-link'
       className={cn(
-        'focus-visible:shadow-focus-ring text-primary rounded-sm text-base leading-5 font-medium whitespace-nowrap no-underline outline-none',
+        'focus-visible:shadow-focus-ring text-primary rounded-sm text-base leading-5 font-medium whitespace-nowrap no-underline focus-visible:outline-hidden',
         className,
       )}
       {...props}
@@ -356,26 +423,27 @@ function AlertProgress({
         aria-valuemax={100}
         aria-valuenow={clamped}
         className={cn(
-          'relative h-2 overflow-hidden rounded-md bg-neutral-200 dark:bg-neutral-100',
+          'bg-neutral-subtle relative h-2 overflow-hidden rounded-md',
           isCard ? 'w-full shrink-0' : 'flex-1',
         )}
       >
         <div
-          className='h-full min-w-2 rounded-md bg-current transition-[width] duration-300 ease-in-out'
+          className='h-full min-w-2 rounded-md bg-current transition-[width] duration-300 ease-in-out motion-reduce:transition-none'
           style={{ width: `${clamped}%` }}
         />
       </div>
       {label !== false && (
-        <Label3
+        // eslint-disable-next-line eslint-frontend-rules/enforce-typography-components -- 3.4's 11px/14px progress label has no typography component; a plain span avoids the typography dependency
+        <span
           className={cn(
-            'font-normal tracking-normal text-neutral-700',
+            'font-normal text-neutral-700',
             isCard
               ? 'self-end text-end text-[0.6875rem] leading-[14px]'
               : 'min-w-8 text-end text-sm leading-5',
           )}
         >
           {label ?? `${Math.round(clamped)}%`}
-        </Label3>
+        </span>
       )}
     </div>
   );
@@ -403,13 +471,18 @@ function AlertFooter({ className, ...props }: ComponentProps<'div'>) {
 /* Toasts                                                              */
 /* ------------------------------------------------------------------ */
 
+type TToastPosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
+
 interface IToast {
   id: string;
   title?: string;
   description?: string;
   /** Status colour and icon. Defaults to `info`. */
   status?: TAlertStatus;
-  /** Milliseconds before auto-dismiss. Default 5000; `0` keeps the toast until dismissed. */
+  /**
+   * Milliseconds before auto-dismiss; `0` keeps the toast until dismissed. Defaults to the
+   * provider's `duration` (5000), or `0` when the toast has `actions`.
+   */
   duration?: number;
   /** Action links or buttons, rendered in the card's action slot. */
   actions?: ReactNode;
@@ -417,89 +490,359 @@ interface IToast {
   progress?: number;
 }
 
+type TToastOptions = Omit<IToast, 'id'>;
+
 interface IToastContext {
   toasts: IToast[];
-  addToast: (toast: Omit<IToast, 'id'>) => string;
+  addToast: (toast: TToastOptions) => string;
+  updateToast: (id: string, toast: Partial<TToastOptions>) => void;
   removeToast: (id: string) => void;
 }
 
-const TOAST_CONTEXT = createContext<IToastContext>({
-  toasts: [],
-  addToast: () => '',
-  removeToast: () => {},
-});
+const TOAST_CONTEXT = createContext<IToastContext | null>(null);
+
+/** How long an announcement stays in the hidden live region (Radix Toast uses the same). */
+const ANNOUNCE_MS = 1000;
+
+/** UX4G 3.4 `.ux4g-alert-{position}`: 24px from the corner, 12px under 768px. */
+const TOAST_POSITIONS: Record<TToastPosition, string> = {
+  'top-left': 'top-6 left-6 max-md:top-3',
+  'top-right': 'top-6 right-6 max-md:top-3',
+  'bottom-left': 'bottom-6 left-6 max-md:bottom-3',
+  'bottom-right': 'bottom-6 right-6 max-md:bottom-3',
+};
+
+const DEFAULT_HOTKEY = ['F8'];
+
+const MODIFIER_NAMES: Record<string, string> = {
+  altKey: 'Alt',
+  ctrlKey: 'Control',
+  metaKey: 'Meta',
+  shiftKey: 'Shift',
+};
+
+/** `aria-keyshortcuts` text for a hotkey, e.g. `['altKey', 'KeyT']` → `Alt+T`. */
+function hotkeyLabel(keys: string[]) {
+  return keys.map(k => MODIFIER_NAMES[k] ?? k.replace(/^(Key|Digit)/, '')).join('+');
+}
+
+let toastCount = 0;
+
+/** A unique toast id: `crypto.randomUUID()` where available, else a counter. */
+function createToastId() {
+  toastCount += 1;
+  return typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+    ? crypto.randomUUID()
+    : `toast-${toastCount}`;
+}
+
+/** The text a screen reader hears for a toast, status first. */
+function toastAnnouncement({ status = 'info', title, description }: TToastOptions) {
+  return [`${ALERT_STATUS_LABELS[status]}:`, title, description].filter(Boolean).join(' ');
+}
 
 interface IToastItemProps {
   toast: IToast;
+  position: TToastPosition;
+  paused: boolean;
+  defaultDuration: number;
   onDismiss: (id: string) => void;
 }
 
-/** One toast in the stack: an `<Alert type='toast'>` built from the toast's fields. */
-function ToastItem({ toast, onDismiss }: IToastItemProps) {
+/** One toast in the stack: an `<Alert type='toast'>` built from the toast's fields, with its own timer. */
+function ToastItem({ toast, position, paused, defaultDuration, onDismiss }: IToastItemProps) {
   const { id } = toast;
+  const duration = toast.duration ?? (toast.actions ? 0 : defaultDuration);
+  const remaining = useRef(duration);
   const handleOpenChange = useCallback(() => onDismiss(id), [onDismiss, id]);
 
+  const handleKeyDown = (e: KeyboardEvent<HTMLLIElement>) => {
+    if (e.key !== 'Escape') return;
+    e.stopPropagation();
+    onDismiss(id);
+  };
+
+  // A new duration (through update) restarts the countdown.
+  useEffect(() => {
+    remaining.current = duration;
+  }, [duration]);
+
+  // Counts down while not paused. The cleanup keeps the time left, and clears the timer on
+  // dismiss or unmount.
+  useEffect(() => {
+    if (!duration || paused) return;
+    const startedAt = Date.now();
+    const timer = setTimeout(() => onDismiss(id), Math.max(0, remaining.current));
+    return () => {
+      clearTimeout(timer);
+      remaining.current -= Date.now() - startedAt;
+    };
+  }, [duration, paused, id, onDismiss]);
+
   return (
-    <Alert type='toast' status={toast.status} dismissible onOpenChange={handleOpenChange}>
-      {toast.title && <AlertTitle>{toast.title}</AlertTitle>}
-      {toast.actions && <AlertActions>{toast.actions}</AlertActions>}
-      {toast.description && <AlertDescription>{toast.description}</AlertDescription>}
-      {toast.progress !== undefined && <AlertProgress value={toast.progress} />}
-    </Alert>
+    <li
+      data-slot='toast'
+      data-toast-id={id}
+      onKeyDown={handleKeyDown}
+      className={cn(
+        'pointer-events-auto flex max-md:w-full',
+        'motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300 motion-safe:ease-[cubic-bezier(.16,1,.3,1)]',
+        position.endsWith('left')
+          ? 'motion-safe:slide-in-from-left-full'
+          : 'motion-safe:slide-in-from-right-full',
+      )}
+    >
+      <Alert type='toast' status={toast.status} dismissible onOpenChange={handleOpenChange}>
+        {toast.title && <AlertTitle>{toast.title}</AlertTitle>}
+        {toast.actions && <AlertActions>{toast.actions}</AlertActions>}
+        {toast.description && <AlertDescription>{toast.description}</AlertDescription>}
+        {toast.progress !== undefined && <AlertProgress value={toast.progress} />}
+      </Alert>
+    </li>
   );
 }
 
+interface IToastProviderProps {
+  children: ReactNode;
+  /** Corner of the toast stack. UX4G 3.4 positions. */
+  position?: TToastPosition;
+  /** Default auto-dismiss time in milliseconds. */
+  duration?: number;
+  /** Accessible name of the stack's landmark. */
+  label?: string;
+  /** Keys that move focus to the stack (`KeyboardEvent.code` or a modifier such as `altKey`). */
+  hotkey?: string[];
+}
+
 /**
- * Manages toast state and renders the stack: fixed at the top right, newest on top.
- * Each toast is an `<Alert type='toast'>`.
+ * Manages toast state and renders the stack, matching UX4G 3.4's `.ux4g-alert-container`.
+ *
+ * - The stack is a `region` landmark named "Notifications". F8 (`hotkey`) focuses it.
+ * - Toasts pause while the stack is hovered or holds focus. Escape dismisses the focused toast.
+ * - New toasts sit furthest from the corner, as in 3.4: below the others at the top, above them
+ *   at the bottom.
+ * - Two hidden live regions (polite, assertive) are always mounted, so a new toast is announced
+ *   reliably: info and success politely, warning and error at once.
  */
-function ToastProvider({ children }: { children: ReactNode }) {
+function ToastProvider({
+  children,
+  position = 'top-right',
+  duration = 5000,
+  label = 'Notifications',
+  hotkey = DEFAULT_HOTKEY,
+}: IToastProviderProps) {
   const [toasts, setToasts] = useState<IToast[]>([]);
+  const [hovered, setHovered] = useState(false);
+  const [focusWithin, setFocusWithin] = useState(false);
+  const [announcements, setAnnouncements] = useState<
+    { key: string; text: string; assertive: boolean }[]
+  >([]);
+  const stackRef = useRef<HTMLElement>(null);
+  const toastsRef = useRef(toasts);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
+  const announceTimers = useRef(new Set<ReturnType<typeof setTimeout>>());
 
-  const addToast = useCallback((toast: Omit<IToast, 'id'>) => {
-    const id = Math.random().toString(36).slice(2);
-    setToasts(prev => [...prev, { ...toast, id }]);
+  useEffect(() => {
+    toastsRef.current = toasts;
+  }, [toasts]);
 
-    if (toast.duration !== 0) {
-      setTimeout(() => {
-        setToasts(prev => prev.filter(t => t.id !== id));
-      }, toast.duration ?? 5000);
-    }
-
-    return id;
+  useEffect(() => {
+    const timers = announceTimers.current;
+    return () => {
+      timers.forEach(clearTimeout);
+      timers.clear();
+    };
   }, []);
 
+  const announce = useCallback((toast: TToastOptions) => {
+    const key = createToastId();
+    const assertive = toast.status === 'warning' || toast.status === 'error';
+    setAnnouncements(prev => [...prev, { key, text: toastAnnouncement(toast), assertive }]);
+    const timer = setTimeout(() => {
+      announceTimers.current.delete(timer);
+      setAnnouncements(prev => prev.filter(a => a.key !== key));
+    }, ANNOUNCE_MS);
+    announceTimers.current.add(timer);
+  }, []);
+
+  const addToast = useCallback(
+    (toast: TToastOptions) => {
+      const id = createToastId();
+      setToasts(prev => [...prev, { ...toast, id }]);
+      announce(toast);
+      return id;
+    },
+    [announce],
+  );
+
+  const updateToast = useCallback(
+    (id: string, partial: Partial<TToastOptions>) => {
+      const current = toastsRef.current.find(t => t.id === id);
+      if (!current) return;
+      const next = { ...current, ...partial };
+      setToasts(prev => prev.map(t => (t.id === id ? { ...t, ...partial } : t)));
+      // Progress ticks stay quiet; a new title, message or status is announced.
+      if (
+        next.title !== current.title ||
+        next.description !== current.description ||
+        next.status !== current.status
+      ) {
+        announce(next);
+      }
+    },
+    [announce],
+  );
+
   const removeToast = useCallback((id: string) => {
+    const stack = stackRef.current;
+    const items = stack
+      ? Array.from(stack.querySelectorAll<HTMLElement>('[data-slot="toast"]'))
+      : [];
+    const item = items.find(el => el.dataset.toastId === id);
+
+    // If the closing toast holds focus, move it first: to the next toast, else the previous
+    // one, else back to where it was before it entered the stack.
+    if (item && item.contains(document.activeElement)) {
+      const index = items.indexOf(item);
+      const candidates = [...items.slice(index + 1), ...items.slice(0, index).reverse()];
+      const target =
+        candidates.map(el => el.querySelector<HTMLElement>(TABBABLE)).find(Boolean) ??
+        (returnFocusRef.current?.isConnected ? returnFocusRef.current : null);
+      if (target) target.focus();
+      else (document.activeElement as HTMLElement | null)?.blur();
+    }
+
+    if (toastsRef.current.filter(t => t.id !== id).length === 0) setHovered(false);
     setToasts(prev => prev.filter(t => t.id !== id));
   }, []);
 
+  // F8 (or `hotkey`) moves focus to the stack, Radix Toast's convention.
+  const hotkeyId = hotkey.join('+');
+  useEffect(() => {
+    const keys = hotkeyId.split('+').filter(Boolean);
+    const handleKeyDown = (event: globalThis.KeyboardEvent) => {
+      const pressed =
+        keys.length > 0 &&
+        keys.every(
+          key =>
+            (event as unknown as Record<string, unknown>)[key] === true ||
+            event.code === key ||
+            event.key === key,
+        );
+      const stack = stackRef.current;
+      if (!pressed || !stack || toastsRef.current.length === 0) return;
+      event.preventDefault();
+      const active = document.activeElement as HTMLElement | null;
+      if (active && !stack.contains(active)) returnFocusRef.current = active;
+      stack.focus();
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [hotkeyId]);
+
+  const handleFocus = (e: FocusEvent<HTMLElement>) => {
+    const from = e.relatedTarget as HTMLElement | null;
+    if (from && !e.currentTarget.contains(from)) returnFocusRef.current = from;
+    setFocusWithin(true);
+  };
+
+  const handleBlur = (e: FocusEvent<HTMLElement>) => {
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocusWithin(false);
+  };
+
+  const handlePointerEnter = () => setHovered(true);
+  const handlePointerLeave = () => setHovered(false);
+
   const contextValue = useMemo(
-    () => ({ toasts, addToast, removeToast }),
-    [toasts, addToast, removeToast],
+    () => ({ toasts, addToast, updateToast, removeToast }),
+    [toasts, addToast, updateToast, removeToast],
   );
+
+  const paused = hovered || focusWithin;
+  const ordered = position.startsWith('bottom') ? [...toasts].reverse() : toasts;
 
   return (
     <TOAST_CONTEXT.Provider value={contextValue}>
       {children}
-      <div
+      <section
+        ref={stackRef}
         data-slot='toast-stack'
-        className='pointer-events-none fixed top-6 right-6 z-[9999] flex max-w-fit min-w-[31.25rem] flex-col gap-4 max-md:inset-x-3 max-md:top-3 max-md:right-3 max-md:max-w-full max-md:min-w-0'
+        data-position={position}
+        aria-label={label}
+        aria-keyshortcuts={hotkeyLabel(hotkey) || undefined}
+        tabIndex={-1}
+        onFocus={handleFocus}
+        onBlur={handleBlur}
+        onPointerEnter={handlePointerEnter}
+        onPointerLeave={handlePointerLeave}
+        className={cn(
+          'focus-visible:shadow-focus-ring pointer-events-none fixed z-[9999] max-w-fit min-w-[31.25rem] rounded-md focus-visible:outline-hidden max-md:inset-x-3 max-md:max-w-full max-md:min-w-0',
+          TOAST_POSITIONS[position],
+        )}
       >
-        {[...toasts].reverse().map(t => (
-          <ToastItem key={t.id} toast={t} onDismiss={removeToast} />
-        ))}
+        <ol className='m-0 flex list-none flex-col gap-4 p-0'>
+          {ordered.map(t => (
+            <ToastItem
+              key={t.id}
+              toast={t}
+              position={position}
+              paused={paused}
+              defaultDuration={duration}
+              onDismiss={removeToast}
+            />
+          ))}
+        </ol>
+      </section>
+      <div data-slot='toast-announcer' role='status' aria-live='polite' className='sr-only'>
+        {announcements
+          .filter(a => !a.assertive)
+          .map(a => (
+            <div key={a.key}>{a.text}</div>
+          ))}
+      </div>
+      <div data-slot='toast-announcer' role='alert' aria-live='assertive' className='sr-only'>
+        {announcements
+          .filter(a => a.assertive)
+          .map(a => (
+            <div key={a.key}>{a.text}</div>
+          ))}
       </div>
     </TOAST_CONTEXT.Provider>
   );
 }
 
-/** Hook to create and dismiss toast notifications. */
-function useToast() {
-  const context = useContext(TOAST_CONTEXT);
-  return { toast: context.addToast, dismiss: context.removeToast, toasts: context.toasts };
+/** Warns once per call in development when `useToast()` has no `ToastProvider` above it. */
+function warnNoProvider(method: string) {
+  if (process.env.NODE_ENV !== 'production') {
+    console.warn(`useToast().${method}() was called outside a <ToastProvider>; nothing happened.`);
+  }
 }
 
-export type { TAlertStatus, TAlertType, TAlertLayout, IToast };
+const NO_PROVIDER: IToastContext = {
+  toasts: [],
+  addToast: () => {
+    warnNoProvider('toast');
+    return '';
+  },
+  updateToast: () => warnNoProvider('update'),
+  removeToast: () => warnNoProvider('dismiss'),
+};
+
+/**
+ * Hook to create, update and dismiss toasts. Returns `{ toast, update, dismiss, toasts }`.
+ * Must be used inside `ToastProvider`; without one it warns in development and does nothing.
+ */
+function useToast() {
+  const context = useContext(TOAST_CONTEXT) ?? NO_PROVIDER;
+  return {
+    toast: context.addToast,
+    update: context.updateToast,
+    dismiss: context.removeToast,
+    toasts: context.toasts,
+  };
+}
+
+export type { TAlertStatus, TAlertType, TAlertLayout, TToastPosition, IToast };
 
 export {
   Alert,

@@ -674,7 +674,7 @@
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
-      "description": "Alert for status feedback per UX4G 3.4: context, toast and system types, info, success, warning and error statuses, actions, progress and footer, plus the ToastProvider and useToast stack.",
+      "description": "Alert for status feedback per UX4G 3.4: context, toast and system types, info, success, warning and error statuses, actions, progress and footer, plus ToastProvider (four corner positions, a Notifications landmark on F8, announced through live regions) and useToast.",
       "dependencies": ["class-variance-authority", "lucide-react"],
       "registryDependencies": ["https://indiacn.in/r/theme.json"],
       "files": [

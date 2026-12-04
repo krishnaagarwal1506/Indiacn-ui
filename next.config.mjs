@@ -32,6 +32,9 @@ const nextConfig = {
       // Separator became the 3.4 Divider.
       { source: '/docs/separator', destination: '/docs/divider', permanent: false },
       { source: '/r/separator.json', destination: '/r/divider.json', permanent: false },
+      // Toast folded into the 3.4 Alert (type='toast', ToastProvider, useToast).
+      { source: '/docs/toast', destination: '/docs/alert#toast', permanent: false },
+      { source: '/r/toast.json', destination: '/r/alert.json', permanent: false },
     ];
   },
   // Serve the shadcn registry JSON files cross-origin so `npx shadcn add`

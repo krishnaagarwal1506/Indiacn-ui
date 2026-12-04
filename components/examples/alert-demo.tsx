@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import {
   Alert,
@@ -12,6 +12,7 @@ import {
   AlertProgress,
   AlertTitle,
   ToastProvider,
+  TToastPosition,
   useToast,
 } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
@@ -184,8 +185,13 @@ export function AlertSystemLayouts() {
   );
 }
 
-function ToastButtons() {
-  const { toast } = useToast();
+const TOAST_POSITIONS: TToastPosition[] = ['top-left', 'top-right', 'bottom-left', 'bottom-right'];
+
+function ToastButtons({ onPosition }: { onPosition: (position: TToastPosition) => void }) {
+  const { toast, update } = useToast();
+  const uploadTimer = useRef<ReturnType<typeof setInterval>>(undefined);
+
+  useEffect(() => () => clearInterval(uploadTimer.current), []);
 
   const showSuccess = () =>
     toast({
@@ -200,34 +206,67 @@ function ToastButtons() {
       description: 'The file exceeds the 5 MB limit.',
       actions: <AlertLink href='#'>Retry</AlertLink>,
     });
-  const showWithProgress = () =>
-    toast({
+  const showWithProgress = () => {
+    clearInterval(uploadTimer.current);
+    let progress = 0;
+    const id = toast({
       status: 'info',
       title: 'Uploading documents',
       description: 'Please keep this tab open.',
-      progress: 64,
-      duration: 8000,
+      progress,
+      duration: 0,
     });
+    uploadTimer.current = setInterval(() => {
+      progress += 20;
+      if (progress < 100) {
+        update(id, { progress });
+        return;
+      }
+      clearInterval(uploadTimer.current);
+      update(id, {
+        status: 'success',
+        title: 'Upload complete',
+        description: '3 documents uploaded.',
+        progress: 100,
+        duration: 5000,
+      });
+    }, 800);
+  };
+  const showAt = (position: TToastPosition) => () => {
+    onPosition(position);
+    toast({ status: 'info', title: 'Position', description: `Shown at the ${position} corner.` });
+  };
 
   return (
-    <div className='flex flex-wrap gap-2'>
-      <Button variant='outline' onClick={showSuccess}>
-        Success toast
-      </Button>
-      <Button variant='outline' onClick={showWithAction}>
-        Toast with action
-      </Button>
-      <Button variant='outline' onClick={showWithProgress}>
-        Toast with progress
-      </Button>
+    <div className='flex flex-col items-start gap-4'>
+      <div className='flex flex-wrap gap-2'>
+        <Button variant='outline' onClick={showSuccess}>
+          Success toast
+        </Button>
+        <Button variant='outline' onClick={showWithAction}>
+          Toast with action
+        </Button>
+        <Button variant='outline' onClick={showWithProgress}>
+          Toast with progress
+        </Button>
+      </div>
+      <div className='flex flex-wrap gap-2'>
+        {TOAST_POSITIONS.map(position => (
+          <Button key={position} size='s' variant='text' onClick={showAt(position)}>
+            {position}
+          </Button>
+        ))}
+      </div>
     </div>
   );
 }
 
 export function AlertToast() {
+  const [position, setPosition] = useState<TToastPosition>('top-right');
+
   return (
-    <ToastProvider>
-      <ToastButtons />
+    <ToastProvider position={position}>
+      <ToastButtons onPosition={setPosition} />
     </ToastProvider>
   );
 }

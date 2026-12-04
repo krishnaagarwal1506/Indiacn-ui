@@ -8,10 +8,27 @@ description: Status feedback as a context card, a toast or a system banner, matc
 Alerts communicate status, warnings or contextual information. They follow the [UX4G 3.4 Alert](https://web.ux4g.gov.in/?path=/docs/ux4g-components-alert--introduction) specification: four statuses (info, success, warning, error) in three types.
 
 - **Context**: an inline card with a title, message, actions, a progress bar and a footer.
-- **Toast**: the same card, shown in a stack fixed at the top right through `ToastProvider` and `useToast`.
+- **Toast**: the same card, shown in a stack fixed to a corner of the screen through `ToastProvider` and `useToast`.
 - **System**: a full-width page banner with default, centre, wide and narrow layouts.
 
 Toast is part of Alert. There is no separate Toast component.
+
+### Renamed from Toast in UX4G 3.4
+
+UX4G 3.4 draws toasts as context alerts inside an alert container, so the old **Toast** component is now `<Alert type='toast'>` plus `ToastProvider` and `useToast`. `/docs/toast` redirects to [the Toast section](#toast), and `/r/toast.json` redirects to `/r/alert.json`, so `npx shadcn add https://indiacn.in/r/toast.json` installs Alert.
+
+| Old `Toast`                                                   | `Alert`                                                                                                                        |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `import { … } from '@/components/ui/toast'`                   | `import { … } from '@/components/ui/alert'`                                                                                    |
+| `ToastProvider` + your own `ToastContainer` and `Toast` list  | `ToastProvider` renders the stack itself                                                                                       |
+| `ToastContainer position`, 6 values, default `'bottom-right'` | `ToastProvider position`: `'top-left'`, `'top-right'` (default), `'bottom-left'`, `'bottom-right'`. No centre positions in 3.4 |
+| `<Toast status onDismiss>`                                    | `<Alert type='toast' status dismissible onOpenChange>`                                                                         |
+| `ToastTitle`, `ToastDescription`                              | `AlertTitle`, `AlertDescription`                                                                                               |
+| `status='danger'`, `'loading'`                                | `status='error'`. No loading status: use `progress` and `update()`                                                             |
+| `theme` (solid fills)                                         | Removed. 3.4 toasts are white cards; `status` sets the icon                                                                    |
+| `toast({ title, description, theme, duration })` → `void`     | `toast({ title, description, status, duration, actions, progress })` → id                                                      |
+| none                                                          | `update(id, partial)`                                                                                                          |
+| `role='alert'` on every toast                                 | Announced through live regions the provider keeps mounted: polite for info and success, assertive for warning and error        |
 
 ## Installation
 
@@ -99,7 +116,12 @@ Use `open` and `onOpenChange` to control visibility, or `defaultOpen` to start c
 
 ### Toast
 
-Wrap your app in `ToastProvider` and call `toast()` from `useToast()`. The stack is fixed at the top right with the newest toast on top. Each toast is an `<Alert type='toast'>`.
+Wrap your app in `ToastProvider` and call `toast()` from `useToast()`. Each toast is an `<Alert type='toast'>`.
+
+- **Position:** `position` puts the stack in one of 3.4's four corners: `top-left`, `top-right` (default), `bottom-left` or `bottom-right`. It sits 24px from the corner, 12px at full width under 768px.
+- **Order:** as in 3.4, a new toast lands furthest from the corner: below the others at the top, above them at the bottom. It slides in from its side unless the user prefers reduced motion.
+- **Timing:** toasts close after `duration` (5000ms), and pause while the pointer is over the stack or focus is inside it. A toast with `actions` stays until it is dismissed, unless you pass a `duration`.
+- **Updating:** `update(id, partial)` changes a toast in place, for example its `progress`. The progress demo below counts up and then turns into a success toast.
 
 <ComponentPreview name='AlertToast' />
 
@@ -118,6 +140,8 @@ Wrap your app in `ToastProvider` and call `toast()` from `useToast()`. The stack
 | `open`         | `boolean`                                     | —           | Controlled visibility                                |
 | `defaultOpen`  | `boolean`                                     | `true`      | Initial visibility when uncontrolled                 |
 | `onOpenChange` | `(open: boolean) => void`                     | —           | Called with `false` when the close button is pressed |
+| `live`         | `boolean \| 'polite' \| 'assertive'`          | `false`     | Makes the alert a live region (see Accessibility)    |
+| `statusLabel`  | `string \| false`                             | status name | Visually hidden prefix, e.g. `Error:`                |
 
 ### Subcomponents
 
@@ -133,21 +157,34 @@ Wrap your app in `ToastProvider` and call `toast()` from `useToast()`. The stack
 
 ### ToastProvider and useToast
 
-`ToastProvider` renders the toast stack. `useToast()` returns `{ toast, dismiss, toasts }`.
+`ToastProvider` renders the toast stack.
+
+| Prop       | Type                                                           | Default           | Description                           |
+| ---------- | -------------------------------------------------------------- | ----------------- | ------------------------------------- |
+| `position` | `'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'` | `'top-right'`     | Corner of the stack                   |
+| `duration` | `number`                                                       | `5000`            | Default auto-dismiss time in ms       |
+| `label`    | `string`                                                       | `'Notifications'` | Name of the stack's `region` landmark |
+| `hotkey`   | `string[]`                                                     | `['F8']`          | Keys that move focus to the stack     |
+
+`useToast()` returns `{ toast, update, dismiss, toasts }`. Outside a `ToastProvider` it warns in development and does nothing.
 
 `toast(options)` accepts:
 
-| Option        | Type                                          | Default  | Description                                         |
-| ------------- | --------------------------------------------- | -------- | --------------------------------------------------- |
-| `title`       | `string`                                      | —        | Toast title                                         |
-| `description` | `string`                                      | —        | Toast message                                       |
-| `status`      | `'info' \| 'success' \| 'warning' \| 'error'` | `'info'` | Status colour and icon                              |
-| `duration`    | `number`                                      | `5000`   | Milliseconds before auto-dismiss. `0` keeps it open |
-| `actions`     | `ReactNode`                                   | —        | Content for the action slot                         |
-| `progress`    | `number`                                      | —        | Shows a progress bar at this value (0 to 100)       |
+| Option        | Type                                          | Default                       | Description                                         |
+| ------------- | --------------------------------------------- | ----------------------------- | --------------------------------------------------- |
+| `title`       | `string`                                      | —                             | Toast title                                         |
+| `description` | `string`                                      | —                             | Toast message                                       |
+| `status`      | `'info' \| 'success' \| 'warning' \| 'error'` | `'info'`                      | Status colour and icon                              |
+| `duration`    | `number`                                      | `5000`, or `0` with `actions` | Milliseconds before auto-dismiss. `0` keeps it open |
+| `actions`     | `ReactNode`                                   | —                             | Content for the action slot                         |
+| `progress`    | `number`                                      | —                             | Shows a progress bar at this value (0 to 100)       |
 
-`toast()` returns the toast id, which `dismiss(id)` accepts.
+`toast()` returns the toast id, which `update(id, partial)` and `dismiss(id)` accept.
 
 ### Accessibility
 
-Info and success alerts render with `role='status'` (announced politely). Warning and error alerts render with `role='alert'` (announced at once). Pass `role` to override.
+- **Static alerts are not live regions.** Context and system alerts that are on the page when it loads are read in place, not announced. If an alert appears in response to something the user did, set `live`: `true` uses `role='alert'` for warning and error and `role='status'` for info and success, and `'polite'` or `'assertive'` force one. A `role` prop overrides both. Screen readers announce a polite region most reliably when it is already on the page before its text changes, so prefer `role='alert'` for an alert you mount on demand.
+- **Toasts are announced by `ToastProvider`.** It keeps two visually hidden live regions mounted, even with no toasts: a polite one for info and success, an assertive one for warning and error. Each new toast is written into one of them as "Status: title message"; an `update()` that changes the title, message or status is announced again, but progress changes are not.
+- **Status is not carried by the icon alone.** Every alert starts with a visually hidden prefix (`Info:`, `Success:`, `Warning:`, `Error:`). Translate it with `statusLabel`, or pass `false` when the title already says it.
+- **Keyboard.** The stack is a `region` landmark named "Notifications". F8 moves focus to it, as in Radix Toast; Tab then moves through the toasts, and Escape dismisses the focused one. Toasts do not close while focus is inside the stack.
+- **Focus after dismiss.** When the close button of a static alert had focus, focus moves to the next focusable element after the alert, or the one before it. In the toast stack it moves to the next toast, else the previous one, else back to where it was before it entered the stack.
