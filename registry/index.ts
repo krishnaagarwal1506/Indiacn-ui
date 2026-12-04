@@ -120,6 +120,7 @@ import {
   DateTimePickerDefault,
   TimePickerFieldDefault,
 } from '@/components/examples/date-picker-demo';
+import { DividerDefault, DividerInList, DividerVertical } from '@/components/examples/divider-demo';
 import {
   DrawerDefault,
   DrawerNonModal,
@@ -188,11 +189,6 @@ import {
 } from '@/components/examples/radio-group-demo';
 import { SearchDefault, SearchSizes } from '@/components/examples/search-demo';
 import { SearchWithTrailingActions } from '@/components/examples/search-demo';
-import {
-  SeparatorDefault,
-  SeparatorInList,
-  SeparatorVertical,
-} from '@/components/examples/separator-demo';
 import { SkeletonCard, SkeletonDefault, SkeletonList } from '@/components/examples/skeleton-demo';
 import {
   SliderDefault,
@@ -284,6 +280,7 @@ import { Chip } from '@/components/ui/chip';
 import { CloseButton } from '@/components/ui/close-button';
 import { Collapse } from '@/components/ui/collapse';
 import { DatePicker } from '@/components/ui/date-picker';
+import { Divider } from '@/components/ui/divider';
 import { Drawer } from '@/components/ui/drawer';
 import { Dropdown } from '@/components/ui/dropdown';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -300,7 +297,6 @@ import { Progress, ProgressBar } from '@/components/ui/progress';
 import { ProgressCircle } from '@/components/ui/progress-circle';
 import { RadioGroup } from '@/components/ui/radio-group';
 import { Search } from '@/components/ui/search';
-import { Separator } from '@/components/ui/separator';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Slider } from '@/components/ui/slider';
 import { Spinner } from '@/components/ui/spinner';
@@ -528,12 +524,12 @@ export const Index: Record<string, IRegistryEntry> = {
     component: Skeleton,
     files: [{ path: 'components/ui/skeleton.tsx', type: 'registry:ui', target: '' }],
   },
-  separator: {
-    name: 'separator',
+  divider: {
+    name: 'divider',
     description: 'Visual content divider',
     type: 'registry:ui',
-    component: Separator,
-    files: [{ path: 'components/ui/separator.tsx', type: 'registry:ui', target: '' }],
+    component: Divider,
+    files: [{ path: 'components/ui/divider.tsx', type: 'registry:ui', target: '' }],
   },
   button: {
     name: 'button',
@@ -3019,13 +3015,13 @@ export default function Component() {
     files: [{ path: 'components/examples/stepper-demo.tsx', type: 'registry:example', target: '' }],
   },
 
-  // ── Separator examples ────────────────────────────────────────
-  SeparatorDefault: {
-    name: 'SeparatorDefault',
-    description: 'Default separator example with horizontal and vertical lines',
+  // ── Divider examples ────────────────────────────────────────
+  DividerDefault: {
+    name: 'DividerDefault',
+    description: 'Default divider example with horizontal and vertical lines',
     type: 'registry:example',
-    component: SeparatorDefault,
-    code: `import { Separator } from '@/components/ui/separator';
+    component: DividerDefault,
+    code: `import { Divider } from '@/components/ui/divider';
 import { Body2, Headline5, Label2 } from '@/components/ui/typography';
 
 export default function Component() {
@@ -3033,66 +3029,60 @@ export default function Component() {
     <div className="w-full max-w-sm">
       <Headline5>IndiaCN</Headline5>
       <Body2 className="text-neutral-500">An open source design system.</Body2>
-      <Separator className="my-4" />
+      <Divider className="my-4" />
       <div className="flex h-5 items-center gap-4 text-sm">
         <Label2>Docs</Label2>
-        <Separator orientation="vertical" />
+        <Divider orientation="vertical" />
         <Label2>Source</Label2>
-        <Separator orientation="vertical" />
+        <Divider orientation="vertical" />
         <Label2>License</Label2>
       </div>
     </div>
   );
 }`,
-    files: [
-      { path: 'components/examples/separator-demo.tsx', type: 'registry:example', target: '' },
-    ],
+    files: [{ path: 'components/examples/divider-demo.tsx', type: 'registry:example', target: '' }],
   },
-  SeparatorVertical: {
-    name: 'SeparatorVertical',
-    description: 'Vertical separator example',
+  DividerVertical: {
+    name: 'DividerVertical',
+    description: 'Vertical divider example',
     type: 'registry:example',
-    component: SeparatorVertical,
-    code: `import { Separator } from '@/components/ui/separator';
+    component: DividerVertical,
+    code: `import { Divider } from '@/components/ui/divider';
 import { Body2 } from '@/components/ui/typography';
 
 export default function Component() {
   return (
     <div className="flex h-10 items-center gap-4">
       <Body2>Left</Body2>
-      <Separator orientation="vertical" />
+      <Divider orientation="vertical" />
       <Body2>Middle</Body2>
-      <Separator orientation="vertical" />
+      <Divider orientation="vertical" />
       <Body2>Right</Body2>
     </div>
   );
 }`,
-    files: [
-      { path: 'components/examples/separator-demo.tsx', type: 'registry:example', target: '' },
-    ],
+    files: [{ path: 'components/examples/divider-demo.tsx', type: 'registry:example', target: '' }],
   },
-  SeparatorInList: {
-    name: 'SeparatorInList',
-    description: 'Separator used between list items',
+  DividerInList: {
+    name: 'DividerInList',
+    description: 'Divider used between list items',
     type: 'registry:example',
-    component: SeparatorInList,
-    code: `import { Separator } from '@/components/ui/separator';
+    component: DividerInList,
+    code: `import { Divider } from '@/components/ui/divider';
 import { Body2 } from '@/components/ui/typography';
 
 export default function Component() {
   return (
     <div className="bg-neutral-0 w-full max-w-sm rounded-lg border border-neutral-200">
       <div className="p-3"><Body2>Account settings</Body2></div>
-      <Separator />
+      <Divider />
       <div className="p-3"><Body2>Notifications</Body2></div>
-      <Separator />
+      <Divider />
       <div className="p-3"><Body2>Privacy</Body2></div>
     </div>
   );
 }`,
-    files: [
-      { path: 'components/examples/separator-demo.tsx', type: 'registry:example', target: '' },
-    ],
+    files: [{ path: 'components/examples/divider-demo.tsx', type: 'registry:example', target: '' }],
   },
 
   // ── Skeleton examples ─────────────────────────────────────────

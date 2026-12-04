@@ -1,0 +1,62 @@
+---
+title: Divider
+description: A thin line that groups content in lists and containers.
+---
+
+## Introduction
+
+Dividers visually divide content into clear sections. They support horizontal and vertical orientations and are accessible by default (built on Radix UI's Separator primitive).
+
+### Renamed from Separator in UX4G 3.4
+
+This component was called **Separator** before UX4G 3.4. `/docs/separator` and `/r/separator.json` redirect here, so `npx shadcn add https://indiacn.in/r/separator.json` installs Divider.
+
+| Old `Separator`                                         | `Divider`                                                                      |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `import { Separator } from '@/components/ui/separator'` | `import { Divider } from '@/components/ui/divider'`                            |
+| `orientation`, `decorative`, `asChild`, `className`     | Unchanged                                                                      |
+| Vertical line used `h-full`                             | Vertical line uses `self-stretch`: it needs a flex or grid parent, or a height |
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/divider.json`}
+/>
+
+<ComponentSource collapsible={false} code={`import { Divider } from '@/components/ui/divider';`} />
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<Divider />
+<Divider orientation="vertical" className="h-6" />`}
+/>
+
+A vertical divider stretches to the height of its row (`align-self: stretch`, as in UX4G 3.4), so put it inside a flex or grid parent. In a plain block parent it has no height and won't show: give it an explicit height, such as `className="h-6"`.
+
+## Examples
+
+### Default
+
+<ComponentPreview name='DividerDefault' />
+
+### Vertical
+
+<ComponentPreview name='DividerVertical' />
+
+### Inside a List
+
+<ComponentPreview name='DividerInList' />
+
+## API Reference
+
+### Divider
+
+| Prop          | Type                         | Default        | Description                                            |
+| ------------- | ---------------------------- | -------------- | ------------------------------------------------------ |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Direction of the divider line                          |
+| `decorative`  | `boolean`                    | `true`         | When `true`, the element is hidden from assistive tech |
+| `asChild`     | `boolean`                    | `false`        | Render your own child element instead of a `div`       |
+| `className`   | `string`                     | —              | Extra Tailwind classes                                 |

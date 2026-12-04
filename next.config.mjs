@@ -29,6 +29,9 @@ const nextConfig = {
       // Switch became the 3.4 Toggle.
       { source: '/docs/switch', destination: '/docs/toggle', permanent: false },
       { source: '/r/switch.json', destination: '/r/toggle.json', permanent: false },
+      // Separator became the 3.4 Divider.
+      { source: '/docs/separator', destination: '/docs/divider', permanent: false },
+      { source: '/r/separator.json', destination: '/r/divider.json', permanent: false },
     ];
   },
   // Serve the shadcn registry JSON files cross-origin so `npx shadcn add`
