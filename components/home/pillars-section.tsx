@@ -12,8 +12,8 @@ const PILLARS = [
   },
   {
     icon: <Layers className='size-5' />,
-    title: 'UX4G 2.0 themed',
-    body: 'Token-based theme aligned with UX4G 2.0: semantic scales for primary, secondary, success, danger, warning, info, plus neutral and alert.',
+    title: 'UX4G 3.4 themed',
+    body: 'Token-based theme with the exact UX4G 3.4 palette: primary, secondary, tertiary, success, error, warning, info and neutral scales, in light and dark.',
     iconCn: 'bg-primary-50 text-primary-600',
   },
   {

@@ -146,7 +146,7 @@ export const HeroSection = () => (
       <div className='grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16'>
         <div>
           <Body1 className='mb-8 max-w-[540px] text-lg text-neutral-600'>
-            An open-source React component library built on UX4G&nbsp;2.0 — the design language
+            An open-source React component library built on UX4G&nbsp;3.4 — the design language
             behind India&apos;s public digital services. Installed through a shadcn registry, so the
             source lands in your repo instead of your lockfile.
           </Body1>

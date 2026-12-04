@@ -5,13 +5,13 @@ description: An open-source design system for building accessible Indian governm
 
 ## What is IndiaCN?
 
-IndiaCN is an open-source component library built for India's digital ecosystem. It provides production-ready React components based on the **UX4G 2.0 Design System** — the official design guidelines for Indian government and public-service applications.
+IndiaCN is an open-source component library built for India's digital ecosystem. It provides production-ready React components following the **UX4G 3.4 Design System** ([web library v3.4.0](https://web.ux4g.gov.in)) — the official design guidelines for Indian government and public-service applications.
 
 Think of it as [shadcn/ui](https://ui.shadcn.com) but themed and tailored for Indian government digital services.
 
 ## Why IndiaCN?
 
-- **UX4G 2.0 Compliant** — Components follow the official design system used across Indian government websites.
+- **UX4G 3.4 Compliant** — Components follow the official design system used across Indian government websites.
 - **Copy & Paste** — No npm package. Copy the component source directly into your project and own it.
 - **Accessible** — Built on [Radix UI](https://www.radix-ui.com) primitives with proper ARIA attributes, keyboard navigation, and screen reader support.
 - **Tailwind CSS** — Styled with Tailwind CSS 4 using CSS custom properties for easy theming.
@@ -40,7 +40,7 @@ If you don't have shadcn set up yet:
 
 ### 2. Add the IndiaCN theme
 
-The theme preset brings every design token: 8 semantic color scales, focus rings, dark mode variables, radius ladder, and keyframe animations.
+The theme preset brings every design token: 8 semantic color scales, semantic hover and status roles, focus ring, elevation shadows, dark mode variables, radius ladder, the `mobile:` variant and keyframe animations.
 
 <ComponentSource
   collapsible={false}
@@ -89,9 +89,11 @@ npx shadcn@latest add @indiacn/badge @indiacn/card @indiacn/dropdown`}
 
 The `theme` item is a `registry:theme` preset that writes into your `globals.css`:
 
-- 8 semantic color scales (50–900): `primary`, `secondary`, `neutral`, `success`, `danger`, `warning`, `info`
-- Light and dark variants of every scale
-- `--shadow-focus-*` ring utilities (4 px primary-tinted focus halo)
+- 8 semantic color scales (50–900), with the exact UX4G 3.4 values: `primary`, `secondary`, `tertiary`, `neutral`, `success`, `error`, `warning`, `info` (`danger` remains as an alias of `error` for now)
+- Light and dark variants of every scale, plus per-theme semantic roles: `*-hover`, `*-stronger`, status `*-text`, `*-icon`, `*-border` and `neutral-subtle`
+- Foreground tokens that meet WCAG 2.1 AA on every fill
+- `shadow-focus-ring` (2 px gap + 2 px primary ring) and `shadow-l1`–`shadow-l3` elevation levels
+- A `mobile:` variant for UX4G's `max-width: 768px` step-down
 - `--radius-*` ladder derived from a single `--radius` variable
 - Keyframes: `accordion-up/down`, `collapsible-up/down`, `spinner-grow`, `shimmer`
 
