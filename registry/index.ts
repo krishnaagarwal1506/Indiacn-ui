@@ -224,6 +224,8 @@ import {
   TagOutline,
   TagText,
   TagTonal,
+  TagShapes,
+  TagSizes,
   TagWithIcon,
 } from '@/components/examples/tag-demo';
 import {
@@ -1000,6 +1002,42 @@ export default function Component() {
       <Tag variant="text" color="error">Error</Tag>
       <Tag variant="text" color="info">Info</Tag>
       <Tag variant="text" color="neutral">Neutral</Tag>
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/tag-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  TagSizes: {
+    name: 'TagSizes',
+    description: 'Tags in size m (default) and s',
+    type: 'registry:example',
+    component: TagSizes,
+    code: `import { Tag } from '@/components/ui/tag';
+
+export default function Component() {
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <Tag>Medium</Tag>
+      <Tag size="s">Small</Tag>
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/tag-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  TagShapes: {
+    name: 'TagShapes',
+    description: 'Rectangular and pill tags',
+    type: 'registry:example',
+    component: TagShapes,
+    code: `import { Tag } from '@/components/ui/tag';
+
+export default function Component() {
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <Tag>Rectangular</Tag>
+      <Tag shape="pill">Pill</Tag>
+      <Tag shape="pill" variant="filled" color="success">Approved</Tag>
+      <Tag shape="pill" variant="outline" color="info" size="s">Small pill</Tag>
     </div>
   );
 }`,
@@ -2353,14 +2391,14 @@ export default function Component() {
     description: 'List group with badges example',
     type: 'registry:example',
     component: ListGroupWithBadges,
-    code: `import { ListGroup, ListGroupItem } from '@/components/ui/list-group';
-import { Tag } from '@/components/ui/tag';
+    code: `import { Badge } from '@/components/ui/badge';
+import { ListGroup, ListGroupItem } from '@/components/ui/list-group';
 
 export default function Component() {
   return (
     <ListGroup className="w-full max-w-sm">
-      <ListGroupItem className="flex justify-between">A list item<Tag variant="filled">14</Tag></ListGroupItem>
-      <ListGroupItem className="flex justify-between">A second item<Tag variant="filled">2</Tag></ListGroupItem>
+      <ListGroupItem className="flex justify-between">A list item<Badge type="digit" label="14 items">14</Badge></ListGroupItem>
+      <ListGroupItem className="flex justify-between">A second item<Badge type="digit" label="2 items">2</Badge></ListGroupItem>
     </ListGroup>
   );
 }`,
@@ -3519,6 +3557,7 @@ export default function Component() {
     type: 'registry:example',
     component: AvatarWithBadge,
     code: `import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
 import { Body3 } from '@/components/ui/typography';
 
 export default function Component() {

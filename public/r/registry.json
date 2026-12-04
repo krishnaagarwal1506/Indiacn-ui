@@ -643,7 +643,7 @@
       "name": "tag",
       "type": "registry:ui",
       "title": "Tag",
-      "description": "Small label for categorising or marking content (UX4G 3.4 Tag). 4 variants (tonal, filled, outline, text) × 6 colours, one size.",
+      "description": "Small label for categorising or marking content (UX4G 3.4 Tag). 4 variants (tonal, filled, outline, text) \u00d7 6 colours, 2 sizes (m, s), rectangular or pill.",
       "dependencies": ["class-variance-authority"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
