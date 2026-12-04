@@ -238,6 +238,7 @@ import {
 } from '@/components/examples/tag-demo';
 import {
   TextareaDefault,
+  TextareaSizes,
   TextareaStates,
   TextareaWithCount,
 } from '@/components/examples/textarea-demo';
@@ -4573,9 +4574,37 @@ export default function Component() {
       { path: 'components/examples/textarea-demo.tsx', type: 'registry:example', target: '' },
     ],
   },
+  TextareaSizes: {
+    name: 'TextareaSizes',
+    description: 'Sizes s, m and l',
+    type: 'registry:example',
+    component: TextareaSizes,
+    code: `import { InputMessage } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+
+export default function Component() {
+  return (
+    <div className='flex w-full max-w-[420px] flex-col gap-5'>
+      {(['s', 'm', 'l'] as const).map((size) => (
+        <div key={size}>
+          <Label htmlFor={\`ta-size-\${size}\`} className='mb-2'>
+            Size {size}
+          </Label>
+          <Textarea id={\`ta-size-\${size}\`} size={size} placeholder='Type here' />
+          <InputMessage size={size === 'm' ? 'm' : 's'}>Helper text</InputMessage>
+        </div>
+      ))}
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/textarea-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
   TextareaWithCount: {
     name: 'TextareaWithCount',
-    description: 'Character counter beneath the field',
+    description: 'Character counter inside the field',
     type: 'registry:example',
     component: TextareaWithCount,
     code: `import { ChangeEvent, useCallback, useState } from 'react';
@@ -4611,7 +4640,7 @@ export default function Component() {
   },
   TextareaStates: {
     name: 'TextareaStates',
-    description: 'Error and success states',
+    description: 'Error, success, warning and disabled states',
     type: 'registry:example',
     component: TextareaStates,
     code: `import { InputMessage } from '@/components/ui/input';
@@ -4634,6 +4663,19 @@ export default function Component() {
         </Label>
         <Textarea id='ta-success' state='success' defaultValue='Saved as draft.' />
         <InputMessage state='success'>Draft saved.</InputMessage>
+      </div>
+      <div>
+        <Label htmlFor='ta-warning' className='mb-2'>
+          Warning
+        </Label>
+        <Textarea id='ta-warning' state='warning' defaultValue='Draft may be lost.' />
+        <InputMessage state='warning'>Unsaved changes expire in 10 minutes.</InputMessage>
+      </div>
+      <div>
+        <Label htmlFor='ta-disabled' className='mb-2'>
+          Disabled
+        </Label>
+        <Textarea id='ta-disabled' disabled defaultValue='This field is locked.' />
       </div>
     </div>
   );
