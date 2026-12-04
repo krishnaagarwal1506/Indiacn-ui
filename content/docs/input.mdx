@@ -1,6 +1,6 @@
 ---
 title: Input
-description: Text field with sizes, validation states, a leading icon and a clear button.
+description: Text field with four sizes, validation states, helper text, a leading icon and action buttons.
 ---
 
 ## Introduction
@@ -46,25 +46,43 @@ Inputs collect a single line of text. Most government forms are mostly inputs, s
 
 <ComponentPreview name='InputWithIcons' />
 
-## Why there is no small size
+## Sizes
 
-UX4G's Figma kit lists three sizes — Small, Default and Large. Rendering the Small and Default symbols and comparing them pixel by pixel gives **zero differing pixels** across all 32,578: the Small variant is not actually differentiated in the kit.
+UX4G 3.4 defines four sizes, all with 12px padding and an 8px radius:
 
-So this ships the two sizes that exist: `md` at 44px and `lg` at 48px. Pass `className` if you need something smaller, and we will add a real `sm` if UX4G ever defines one.
+| Size | Height | Text | Icon |
+| ---- | ------ | ---- | ---- |
+| `s` | 32px | 14px | 16px |
+| `m` (default) | 40px | 14px | 18px |
+| `l` | 48px | 16px | 20px |
+| `xl` | 56px | 16px | 20px |
+
+Below 768px wide, `m` steps up to 48px with 16px text and a 20px icon, as in UX4G's own CSS. Pass the same `size` to `InputMessage` so the helper text matches: 12px for `s` and `m`, 14px for `l` and `xl`.
+
+## Action buttons
+
+Put `InputActionButton`s inside `InputActions` and pass them as `suffix`. Each button needs an `aria-label`. The built-in clear button (`onClear`) is one of these.
+
+## Disabled
+
+A disabled input gets a filled `neutral-200` background and muted text, icons included, and ignores the pointer. The border stays as it is at rest.
 
 ## Validation colours
 
-Borders come from the `-500` step of each semantic scale, measured off the Figma symbols:
+Borders come from the `-600` step of each semantic scale, as in UX4G 3.4. On focus the border is replaced by a 2px `primary-600` outline, whatever the state.
 
-| State | Token | Value |
-| ----- | ----- | ----- |
-| default | `neutral-200` | `#c6c6c6` |
-| hover | `primary` | `#613af5` |
-| error | `danger-500` | `#ec5042` |
-| success | `success-500` | `#389314` |
-| warning | `warning-500` | `#bb772b` |
+| State | Token | Helper text |
+| ----- | ----- | ----------- |
+| default | `neutral-200` (hover `neutral-300`) | `neutral-500` |
+| error | `error-600` | `error-800` |
+| success | `success-600` | `success-800` |
+| warning | `warning-600` | `warning-800` |
 
-All four state borders clear the 3:1 that WCAG 1.4.11 asks of non-text UI boundaries. The resting `neutral-200` border does not — it measures 1.71:1 on white. That is what UX4G specifies, so it is what ships, but it is worth knowing.
+The helper icon takes the same colour as its text. In dark mode the helper text uses the `-600` step, and `neutral-600` for default.
+
+`state='error'` sets `aria-invalid` on the input unless you pass it yourself. Point `aria-describedby` at the `InputMessage` so screen readers read the message.
+
+The resting `neutral-200` border does not reach the 3:1 that WCAG 1.4.11 asks of non-text UI boundaries. That is what UX4G specifies, so it is what ships, but it is worth knowing.
 
 ## Guidelines
 
@@ -78,8 +96,8 @@ All four state borders clear the 3:1 that WCAG 1.4.11 asks of non-text UI bounda
 
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `size` | `md \| lg` | `md` | 44px or 48px |
-| `state` | `default \| error \| success \| warning` | `default` | Border and focus-ring colour |
+| `size` | `s \| m \| l \| xl` | `m` | 32, 40, 48 or 56px |
+| `state` | `default \| error \| success \| warning` | `default` | Border colour |
 | `prefixIcon` | `ReactNode` | — | Leading icon, sized by the container |
 | `suffix` | `ReactNode` | — | Trailing slot, after the clear button |
 | `onClear` | `() => void` | — | Renders a clear button when `value` is non-empty |
@@ -92,3 +110,12 @@ Any other `input` prop is forwarded.
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `state` | `default \| error \| success \| warning` | `default` | Picks the icon and colour |
+| `size` | `s \| m \| l \| xl` | `m` | Text and icon size, to match the `Input` |
+
+### InputActions
+
+Flex row with an 8px gap for `InputActionButton`s. Accepts `div` props.
+
+### InputActionButton
+
+Round icon button for the end of an input. Needs an `aria-label`. Accepts `button` props; `type` defaults to `button`.
