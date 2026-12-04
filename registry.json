@@ -966,9 +966,12 @@
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
-      "description": "Person or entity avatar with picture, initials, or icon fallback. Four sizes, circular or rectangular.",
+      "description": "Person or entity avatar (UX4G 3.4) with picture, initials, or icon fallback. Seven sizes, primary and neutral colours, status and profile badges, number avatar and groups.",
       "dependencies": ["@radix-ui/react-avatar", "class-variance-authority"],
-      "registryDependencies": ["https://indiacn.in/r/theme.json"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/badge.json"
+      ],
       "files": [
         {
           "path": "components/ui/avatar.tsx",

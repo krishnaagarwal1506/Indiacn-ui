@@ -33,11 +33,13 @@ import {
   AlertWithProgress,
 } from '@/components/examples/alert-demo';
 import {
+  AvatarColors,
   AvatarDefault,
   AvatarGroupDemo,
-  AvatarShapes,
+  AvatarNumberDemo,
+  AvatarProfile,
   AvatarSizes,
-  AvatarWithBadge,
+  AvatarStatus,
 } from '@/components/examples/avatar-demo';
 import {
   BadgeAttached,
@@ -4801,7 +4803,8 @@ export default function Component() {
   // ── Avatar ──────────────────────────────
   avatar: {
     name: 'avatar',
-    description: 'Avatar with picture, initials or icon fallback',
+    description:
+      'Avatar with picture, initials or icon fallback, status and profile badges, and groups',
     type: 'registry:ui',
     component: Avatar,
     files: [{ path: 'components/ui/avatar.tsx', type: 'registry:ui', target: '' }],
@@ -4813,7 +4816,6 @@ export default function Component() {
     component: AvatarDefault,
     code: `import { User } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Body3 } from '@/components/ui/typography';
 
 export default function Component() {
   return (
@@ -4837,96 +4839,186 @@ export default function Component() {
   },
   AvatarSizes: {
     name: 'AvatarSizes',
-    description: 'All four avatar sizes',
+    description: 'All seven avatar sizes, xs to 3xl',
     type: 'registry:example',
     component: AvatarSizes,
-    code: `import { User } from 'lucide-react';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Body3 } from '@/components/ui/typography';
+    code: `import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 
 export default function Component() {
   return (
     <div className='flex items-end gap-4'>
-      <Avatar size='sm'>
-        <AvatarFallback>SM</AvatarFallback>
+      <Avatar size='xs'>
+        <AvatarFallback>XS</AvatarFallback>
       </Avatar>
-      <Avatar size='md'>
-        <AvatarFallback>MD</AvatarFallback>
+      <Avatar size='s'>
+        <AvatarFallback>S</AvatarFallback>
       </Avatar>
-      <Avatar size='lg'>
-        <AvatarFallback>LG</AvatarFallback>
+      <Avatar size='m'>
+        <AvatarFallback>M</AvatarFallback>
+      </Avatar>
+      <Avatar size='l'>
+        <AvatarFallback>L</AvatarFallback>
       </Avatar>
       <Avatar size='xl'>
         <AvatarFallback>XL</AvatarFallback>
       </Avatar>
+      <Avatar size='2xl'>
+        <AvatarFallback>2XL</AvatarFallback>
+      </Avatar>
+      <Avatar size='3xl'>
+        <AvatarFallback>3XL</AvatarFallback>
+      </Avatar>
     </div>
   );
 }`,
     files: [{ path: 'components/examples/avatar-demo.tsx', type: 'registry:example', target: '' }],
   },
-  AvatarShapes: {
-    name: 'AvatarShapes',
-    description: 'Circular and rectangular avatars',
+  AvatarColors: {
+    name: 'AvatarColors',
+    description: 'Primary and neutral avatars',
     type: 'registry:example',
-    component: AvatarShapes,
-    code: `import { User } from 'lucide-react';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Body3 } from '@/components/ui/typography';
+    component: AvatarColors,
+    code: `import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 
 export default function Component() {
   return (
     <div className='flex items-center gap-4'>
-      <Avatar shape='circular' size='lg'>
-        <AvatarFallback>CI</AvatarFallback>
+      <Avatar color='primary' size='l'>
+        <AvatarFallback>PR</AvatarFallback>
       </Avatar>
-      <Avatar shape='rectangular' size='lg'>
-        <AvatarFallback>RE</AvatarFallback>
+      <Avatar color='neutral' size='l'>
+        <AvatarFallback>NE</AvatarFallback>
       </Avatar>
     </div>
   );
 }`,
     files: [{ path: 'components/examples/avatar-demo.tsx', type: 'registry:example', target: '' }],
   },
-  AvatarWithBadge: {
-    name: 'AvatarWithBadge',
-    description: 'Avatar composed with a status dot and a count Badge',
+  AvatarStatus: {
+    name: 'AvatarStatus',
+    description: 'Status avatars with a dot or icon badge',
     type: 'registry:example',
-    component: AvatarWithBadge,
-    code: `import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Body3 } from '@/components/ui/typography';
+    component: AvatarStatus,
+    code: `import { Check, CircleMinus, TriangleAlert, X } from 'lucide-react';
+import { Avatar, AvatarBadge, AvatarFallback } from '@/components/ui/avatar';
 
 export default function Component() {
   return (
-    <div className='flex items-center gap-8'>
-      <div className='relative inline-flex'>
-        <Avatar size='lg'>
+    <div className='flex flex-col items-start gap-6'>
+      <div className='flex items-center gap-4'>
+        <Avatar variant='status'>
           <AvatarFallback>AS</AvatarFallback>
+          <AvatarBadge type='dot' color='success' label='Online' />
         </Avatar>
-        <Badge
-          type='dot'
-          color='success'
-          size='s'
-          label='Online'
-          className='absolute right-[3px] bottom-[3px]'
-        />
-      </div>
-      <div className='relative inline-flex'>
-        <Avatar size='lg'>
+        <Avatar variant='status'>
           <AvatarFallback>RK</AvatarFallback>
+          <AvatarBadge type='dot' color='neutral' label='Offline' />
         </Avatar>
-        <Badge
-          type='digit'
-          color='danger'
-          label='3 unread notifications'
-          className='absolute -top-1 -right-1'
-        >
-          3
-        </Badge>
+        <Avatar variant='status'>
+          <AvatarFallback>PM</AvatarFallback>
+          <AvatarBadge type='icon' color='warning' label='Busy'>
+            <CircleMinus aria-hidden />
+          </AvatarBadge>
+        </Avatar>
+        <Avatar variant='status'>
+          <AvatarFallback>DU</AvatarFallback>
+          <AvatarBadge type='icon' color='success' label='Available'>
+            <Check aria-hidden />
+          </AvatarBadge>
+        </Avatar>
+        <Avatar variant='status'>
+          <AvatarFallback>VN</AvatarFallback>
+          <AvatarBadge type='icon' color='danger' label='Unavailable'>
+            <X aria-hidden />
+          </AvatarBadge>
+        </Avatar>
+        <Avatar variant='status'>
+          <AvatarFallback>KS</AvatarFallback>
+          <AvatarBadge type='icon' color='warning' label='Needs attention'>
+            <TriangleAlert aria-hidden />
+          </AvatarBadge>
+        </Avatar>
       </div>
-      <Body3 className='max-w-[26rem] text-neutral-600'>
-        Badges are positioned by the consumer. A status dot sits on the circle&apos;s
-        bottom-right edge; a count overhangs the top-right corner.
-      </Body3>
+      <div className='flex items-center gap-4'>
+        {(['s', 'm', 'l'] as const).map((size) => (
+          <Avatar key={size} variant='status' size={size}>
+            <AvatarFallback>AS</AvatarFallback>
+            <AvatarBadge type='icon' color='success' label='Available'>
+              <Check aria-hidden />
+            </AvatarBadge>
+          </Avatar>
+        ))}
+      </div>
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/avatar-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  AvatarProfile: {
+    name: 'AvatarProfile',
+    description: 'Profile avatars with a larger badge',
+    type: 'registry:example',
+    component: AvatarProfile,
+    code: `import { Camera, Minus, Pencil, Shield } from 'lucide-react';
+import { Avatar, AvatarBadge, AvatarFallback } from '@/components/ui/avatar';
+
+export default function Component() {
+  return (
+    <div className='flex flex-col items-start gap-6'>
+      <div className='flex items-center gap-4'>
+        <Avatar variant='profile'>
+          <AvatarFallback>AS</AvatarFallback>
+          <AvatarBadge type='icon' color='primary' label='Verified'>
+            <Shield aria-hidden />
+          </AvatarBadge>
+        </Avatar>
+        <Avatar variant='profile'>
+          <AvatarFallback>RK</AvatarFallback>
+          <AvatarBadge type='icon' color='primary' label='Edit picture'>
+            <Pencil aria-hidden />
+          </AvatarBadge>
+        </Avatar>
+        <Avatar variant='profile'>
+          <AvatarFallback>PM</AvatarFallback>
+          <AvatarBadge type='icon' color='primary' label='Change photo'>
+            <Camera aria-hidden />
+          </AvatarBadge>
+        </Avatar>
+        <Avatar variant='profile'>
+          <AvatarFallback>DU</AvatarFallback>
+          <AvatarBadge type='icon' color='danger' label='Remove picture'>
+            <Minus aria-hidden />
+          </AvatarBadge>
+        </Avatar>
+      </div>
+      <div className='flex items-end gap-6'>
+        {(['l', 'xl', '2xl', '3xl'] as const).map((size) => (
+          <Avatar key={size} variant='profile' size={size}>
+            <AvatarFallback>AS</AvatarFallback>
+            <AvatarBadge type='icon' color='primary' label='Edit picture'>
+              <Pencil aria-hidden />
+            </AvatarBadge>
+          </Avatar>
+        ))}
+      </div>
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/avatar-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  AvatarNumberDemo: {
+    name: 'AvatarNumberDemo',
+    description: 'Number avatars',
+    type: 'registry:example',
+    component: AvatarNumberDemo,
+    code: `import { AvatarNumber } from '@/components/ui/avatar';
+
+export default function Component() {
+  return (
+    <div className='flex items-center gap-4'>
+      <AvatarNumber size='s'>+4</AvatarNumber>
+      <AvatarNumber size='m'>+12</AvatarNumber>
+      <AvatarNumber size='l'>+99</AvatarNumber>
     </div>
   );
 }`,
@@ -4934,15 +5026,15 @@ export default function Component() {
   },
   AvatarGroupDemo: {
     name: 'AvatarGroupDemo',
-    description: 'Stacked avatar group with overflow badge',
+    description: 'Stacked avatar groups with overflow count',
     type: 'registry:example',
     component: AvatarGroupDemo,
-    code: `import { Avatar, AvatarFallback, AvatarImage, AvatarGroup } from '@/components/ui/avatar';
+    code: `import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from '@/components/ui/avatar';
 
 export default function Component() {
   return (
-    <div className='flex flex-col gap-6'>
-      <AvatarGroup>
+    <div className='flex flex-col items-start gap-6'>
+      <AvatarGroup size='xs'>
         <Avatar>
           <AvatarFallback>AS</AvatarFallback>
         </Avatar>
@@ -4952,12 +5044,20 @@ export default function Component() {
         <Avatar>
           <AvatarFallback>PM</AvatarFallback>
         </Avatar>
+      </AvatarGroup>
+      <AvatarGroup size='s'>
+        <Avatar>
+          <AvatarFallback>AS</AvatarFallback>
+        </Avatar>
+        <Avatar>
+          <AvatarFallback>RK</AvatarFallback>
+        </Avatar>
         <Avatar>
           <AvatarImage src='/icon.svg' alt='Dev User' />
           <AvatarFallback>DU</AvatarFallback>
         </Avatar>
       </AvatarGroup>
-      <AvatarGroup max={3}>
+      <AvatarGroup size='m' max={3}>
         <Avatar>
           <AvatarFallback>AS</AvatarFallback>
         </Avatar>

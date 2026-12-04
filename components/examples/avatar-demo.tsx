@@ -1,8 +1,23 @@
-import { User } from 'lucide-react';
+import {
+  Camera,
+  Check,
+  CircleMinus,
+  Minus,
+  Pencil,
+  Shield,
+  TriangleAlert,
+  User,
+  X,
+} from 'lucide-react';
 
-import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
-import { Body3 } from '@/components/ui/typography';
+import {
+  Avatar,
+  AvatarBadge,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarImage,
+  AvatarNumber,
+} from '@/components/ui/avatar';
 
 export function AvatarDefault() {
   return (
@@ -26,39 +41,152 @@ export function AvatarDefault() {
 export function AvatarSizes() {
   return (
     <div className='flex items-end gap-4'>
-      <Avatar size='sm'>
-        <AvatarFallback>SM</AvatarFallback>
+      <Avatar size='xs'>
+        <AvatarFallback>XS</AvatarFallback>
       </Avatar>
-      <Avatar size='md'>
-        <AvatarFallback>MD</AvatarFallback>
+      <Avatar size='s'>
+        <AvatarFallback>S</AvatarFallback>
       </Avatar>
-      <Avatar size='lg'>
-        <AvatarFallback>LG</AvatarFallback>
+      <Avatar size='m'>
+        <AvatarFallback>M</AvatarFallback>
+      </Avatar>
+      <Avatar size='l'>
+        <AvatarFallback>L</AvatarFallback>
       </Avatar>
       <Avatar size='xl'>
         <AvatarFallback>XL</AvatarFallback>
+      </Avatar>
+      <Avatar size='2xl'>
+        <AvatarFallback>2XL</AvatarFallback>
+      </Avatar>
+      <Avatar size='3xl'>
+        <AvatarFallback>3XL</AvatarFallback>
       </Avatar>
     </div>
   );
 }
 
-export function AvatarShapes() {
+export function AvatarColors() {
   return (
     <div className='flex items-center gap-4'>
-      <Avatar shape='circular' size='lg'>
-        <AvatarFallback>CI</AvatarFallback>
+      <Avatar color='primary' size='l'>
+        <AvatarFallback>PR</AvatarFallback>
       </Avatar>
-      <Avatar shape='rectangular' size='lg'>
-        <AvatarFallback>RE</AvatarFallback>
+      <Avatar color='neutral' size='l'>
+        <AvatarFallback>NE</AvatarFallback>
       </Avatar>
+    </div>
+  );
+}
+
+export function AvatarStatus() {
+  return (
+    <div className='flex flex-col items-start gap-6'>
+      <div className='flex items-center gap-4'>
+        <Avatar variant='status'>
+          <AvatarFallback>AS</AvatarFallback>
+          <AvatarBadge type='dot' color='success' label='Online' />
+        </Avatar>
+        <Avatar variant='status'>
+          <AvatarFallback>RK</AvatarFallback>
+          <AvatarBadge type='dot' color='neutral' label='Offline' />
+        </Avatar>
+        <Avatar variant='status'>
+          <AvatarFallback>PM</AvatarFallback>
+          <AvatarBadge type='icon' color='warning' label='Busy'>
+            <CircleMinus aria-hidden />
+          </AvatarBadge>
+        </Avatar>
+        <Avatar variant='status'>
+          <AvatarFallback>DU</AvatarFallback>
+          <AvatarBadge type='icon' color='success' label='Available'>
+            <Check aria-hidden />
+          </AvatarBadge>
+        </Avatar>
+        <Avatar variant='status'>
+          <AvatarFallback>VN</AvatarFallback>
+          <AvatarBadge type='icon' color='danger' label='Unavailable'>
+            <X aria-hidden />
+          </AvatarBadge>
+        </Avatar>
+        <Avatar variant='status'>
+          <AvatarFallback>KS</AvatarFallback>
+          <AvatarBadge type='icon' color='warning' label='Needs attention'>
+            <TriangleAlert aria-hidden />
+          </AvatarBadge>
+        </Avatar>
+      </div>
+      <div className='flex items-center gap-4'>
+        {(['s', 'm', 'l'] as const).map(size => (
+          <Avatar key={size} variant='status' size={size}>
+            <AvatarFallback>AS</AvatarFallback>
+            <AvatarBadge type='icon' color='success' label='Available'>
+              <Check aria-hidden />
+            </AvatarBadge>
+          </Avatar>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function AvatarProfile() {
+  return (
+    <div className='flex flex-col items-start gap-6'>
+      <div className='flex items-center gap-4'>
+        <Avatar variant='profile'>
+          <AvatarFallback>AS</AvatarFallback>
+          <AvatarBadge type='icon' color='primary' label='Verified'>
+            <Shield aria-hidden />
+          </AvatarBadge>
+        </Avatar>
+        <Avatar variant='profile'>
+          <AvatarFallback>RK</AvatarFallback>
+          <AvatarBadge type='icon' color='primary' label='Edit picture'>
+            <Pencil aria-hidden />
+          </AvatarBadge>
+        </Avatar>
+        <Avatar variant='profile'>
+          <AvatarFallback>PM</AvatarFallback>
+          <AvatarBadge type='icon' color='primary' label='Change photo'>
+            <Camera aria-hidden />
+          </AvatarBadge>
+        </Avatar>
+        <Avatar variant='profile'>
+          <AvatarFallback>DU</AvatarFallback>
+          <AvatarBadge type='icon' color='danger' label='Remove picture'>
+            <Minus aria-hidden />
+          </AvatarBadge>
+        </Avatar>
+      </div>
+      <div className='flex items-end gap-6'>
+        {(['l', 'xl', '2xl', '3xl'] as const).map(size => (
+          <Avatar key={size} variant='profile' size={size}>
+            <AvatarFallback>AS</AvatarFallback>
+            <AvatarBadge type='icon' color='primary' label='Edit picture'>
+              <Pencil aria-hidden />
+            </AvatarBadge>
+          </Avatar>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function AvatarNumberDemo() {
+  return (
+    <div className='flex items-center gap-4'>
+      <AvatarNumber size='s'>+4</AvatarNumber>
+      <AvatarNumber size='m'>+12</AvatarNumber>
+      <AvatarNumber size='l'>+99</AvatarNumber>
     </div>
   );
 }
 
 export function AvatarGroupDemo() {
   return (
-    <div className='flex flex-col gap-6'>
-      <AvatarGroup>
+    <div className='flex flex-col items-start gap-6'>
+      <AvatarGroup size='xs'>
         <Avatar>
           <AvatarFallback>AS</AvatarFallback>
         </Avatar>
@@ -68,12 +196,20 @@ export function AvatarGroupDemo() {
         <Avatar>
           <AvatarFallback>PM</AvatarFallback>
         </Avatar>
+      </AvatarGroup>
+      <AvatarGroup size='s'>
+        <Avatar>
+          <AvatarFallback>AS</AvatarFallback>
+        </Avatar>
+        <Avatar>
+          <AvatarFallback>RK</AvatarFallback>
+        </Avatar>
         <Avatar>
           <AvatarImage src='/icon.svg' alt='Dev User' />
           <AvatarFallback>DU</AvatarFallback>
         </Avatar>
       </AvatarGroup>
-      <AvatarGroup max={3}>
+      <AvatarGroup size='m' max={3}>
         <Avatar>
           <AvatarFallback>AS</AvatarFallback>
         </Avatar>
@@ -90,42 +226,6 @@ export function AvatarGroupDemo() {
           <AvatarFallback>VN</AvatarFallback>
         </Avatar>
       </AvatarGroup>
-    </div>
-  );
-}
-
-export function AvatarWithBadge() {
-  return (
-    <div className='flex items-center gap-8'>
-      <div className='relative inline-flex'>
-        <Avatar size='lg'>
-          <AvatarFallback>AS</AvatarFallback>
-        </Avatar>
-        <Badge
-          type='dot'
-          color='success'
-          size='s'
-          label='Online'
-          className='absolute right-[3px] bottom-[3px]'
-        />
-      </div>
-      <div className='relative inline-flex'>
-        <Avatar size='lg'>
-          <AvatarFallback>RK</AvatarFallback>
-        </Avatar>
-        <Badge
-          type='digit'
-          color='danger'
-          label='3 unread notifications'
-          className='absolute -top-1 -right-1'
-        >
-          3
-        </Badge>
-      </div>
-      <Body3 className='max-w-[26rem] text-neutral-600'>
-        Badges are positioned by the consumer. A status dot sits on the circle&apos;s bottom-right
-        edge; a count overhangs the top-right corner.
-      </Body3>
     </div>
   );
 }
