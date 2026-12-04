@@ -1,21 +1,28 @@
 ---
 title: Search
-description: An input component with search icon and clear functionality.
+description: A search field with filter modes, a results list and a loading spinner, following UX4G 3.4.
 ---
 
 ## Introduction
 
-The Search component provides a styled search input with a leading search icon, clear button, and multiple size variants.
+The Search component follows the [UX4G 3.4 search](https://web.ux4g.gov.in/?path=/story/ux4g-components-search--sizing): a search input with an optional label, a leading icon, a loading spinner, action buttons, a clear button, a search button and an optional results list that filters as you type. It comes in sizes `s`, `m` and `l` (32, 40 and 48px).
 
 ## Installation
 
-<ComponentSource collapsible={false} code={`import { Search } from '@/components/ui/search';`} />
+<ComponentSource
+  collapsible={false}
+  code={`import {
+  Search,
+  SearchActionButton,
+  SearchButton,
+} from '@/components/ui/search';`}
+/>
 
 ## Usage
 
 <ComponentSource
   collapsible={false}
-  code={`<Search placeholder="Search..." value={value} onChange={handleChange} onClear={handleClear} />`}
+  code={`<Search label="Search" placeholder="Search for..." value={value} onChange={handleChange} onClear={handleClear} />`}
 />
 
 ## Examples
@@ -28,18 +35,62 @@ The Search component provides a styled search input with a leading search icon, 
 
 <ComponentPreview name='SearchSizes' />
 
-### Trailing Actions
+### Loading
 
-UX4G's search is 56px tall (`size='xl'`) and carries voice-search and assistant actions on the right. The `trailing` slot takes any node.
+`loading` shows a spinner at the start of the actions, before the action and clear buttons.
+
+<ComponentPreview name='SearchLoading' />
+
+### Results and filter modes
+
+Pass `options` to list results under the field while it has text. `filter` sets how the text matches each label: `contains`, `starts-with` or `starts-with-term` (every word you type starts a word of the label). The matched text is bold, and "No results found" shows when nothing matches. Use `none` when you filter the results yourself. The results list is the Dropdown's menu and option rows.
+
+<ComponentPreview name='SearchFilterModes' />
+
+With a controlled `value`, set it in `onSelect` to show the chosen result in the field.
+
+<ComponentPreview name='SearchResults' />
+
+### Actions and search button
+
+`actions` takes `SearchActionButton`s (voice search, assistant), shown before the clear button. `trailing` takes a `SearchButton`, the primary submit button, which sits flush with the right edge.
 
 <ComponentPreview name='SearchWithTrailingActions' />
+
+## Accessibility
+
+- Give the field an accessible name with `label` (a visible label tied to the input) or `aria-label`.
+- With `options` the input is a combobox (`aria-expanded`, `aria-controls`). ArrowDown moves into the results, ArrowUp on the first result returns to the field, Enter picks a result and Escape closes the list.
+- `SearchActionButton` and `SearchButton` need `aria-label`; the clear button is labelled "Clear search". The spinner announces "Searching..." as a status, and "No results found" is a status too.
 
 ## API Reference
 
 ### Search
 
-| Prop                 | Type             | Default | Description                 |
-| -------------------- | ---------------- | ------- | --------------------------- |
-| `size`               | `sm \| md \| lg` | `md`    | Input size                  |
-| `onClear`            | `() => void`     | —       | Clear button callback       |
-| `containerClassName` | `string`         | —       | Class for the outer wrapper |
+Accepts every `input` prop except `size`.
+
+| Prop                 | Type                                                  | Default    | Description                                         |
+| -------------------- | ----------------------------------------------------- | ---------- | --------------------------------------------------- |
+| `size`               | `s \| m \| l`                                         | `m`        | Field height: 32, 40 or 48px                        |
+| `label`              | `ReactNode`                                           | -          | Visible label above the field                       |
+| `value`              | `string`                                              | -          | Controlled value                                    |
+| `defaultValue`       | `string`                                              | -          | Initial value when uncontrolled                     |
+| `onClear`            | `() => void`                                          | -          | Called by the clear button (needed when controlled) |
+| `loading`            | `boolean`                                             | `false`    | Shows a spinner in the field                        |
+| `actions`            | `ReactNode`                                           | -          | `SearchActionButton`s before the clear button       |
+| `trailing`           | `ReactNode`                                           | -          | A `SearchButton`, flush with the right edge         |
+| `options`            | `ISearchOption[]`                                     | -          | Results to list while the field has text            |
+| `filter`             | `contains \| starts-with \| starts-with-term \| none` | `contains` | How the text filters `options`                      |
+| `onSelect`           | `(option: ISearchOption) => void`                     | -          | Called with the chosen result                       |
+| `open`               | `boolean`                                             | -          | Controlled open state of the results list           |
+| `defaultOpen`        | `boolean`                                             | `false`    | Initial open state when uncontrolled                |
+| `onOpenChange`       | `(open: boolean) => void`                             | -          | Called when the results list opens or closes        |
+| `containerClassName` | `string`                                              | -          | Class for the bordered field                        |
+
+`ISearchOption` is `{ value: string; label: string; icon?: ReactNode; disabled?: boolean }`.
+
+### SearchActionButton, SearchButton
+
+`SearchActionButton` is a round icon button as big as its icon (16, 18 or 20px). `SearchButton` is the primary submit button and shows a search icon unless you pass children. Both take their element's props.
+
+`matchesSearch(label, query, filter)` is the filter the results list uses, exported for your own lists.
