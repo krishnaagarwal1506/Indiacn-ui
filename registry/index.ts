@@ -224,6 +224,12 @@ import {
   SliderDisabled,
   SliderFormatted,
   SliderRange,
+  SliderRangeField,
+  SliderRangeValue,
+  SliderSizes,
+  SliderWithInput,
+  SliderWithLabel,
+  SliderWithSteps,
 } from '@/components/examples/slider-demo';
 import {
   SpinnerColors,
@@ -6523,7 +6529,8 @@ export default function Component() {
   },
   slider: {
     name: 'slider',
-    description: 'Single or range slider with optional value labels',
+    description:
+      'Single or range slider in small and medium sizes with label row, value, description, min and max inputs and step marks',
     type: 'registry:ui',
     component: Slider,
     files: [{ path: 'components/ui/slider.tsx', type: 'registry:ui', target: '' }],
@@ -6625,6 +6632,191 @@ export default function Component() {
       <Label className='mb-3 block'>Locked after submission</Label>
       <Slider defaultValue={[30, 60]} showLabels disabled />
     </div>
+  );
+}`,
+    files: [{ path: 'components/examples/slider-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  SliderSizes: {
+    name: 'SliderSizes',
+    description: 'Small and medium sizes',
+    type: 'registry:example',
+    component: SliderSizes,
+    code: `'use client';
+
+import {
+  Slider,
+  SliderField,
+  SliderHeader,
+  SliderLabel,
+  SliderValue,
+} from '@/components/ui/slider';
+
+export default function Component() {
+  return (
+    <div className='grid w-full max-w-[360px] gap-8'>
+      <SliderField size='s' defaultValue={[40]}>
+        <SliderHeader>
+          <SliderLabel>Small</SliderLabel>
+          <SliderValue />
+        </SliderHeader>
+        <Slider />
+      </SliderField>
+      <SliderField size='m' defaultValue={[40]}>
+        <SliderHeader>
+          <SliderLabel>Medium</SliderLabel>
+          <SliderValue />
+        </SliderHeader>
+        <Slider />
+      </SliderField>
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/slider-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  SliderWithLabel: {
+    name: 'SliderWithLabel',
+    description: 'Label row with required marker, icon, value and description',
+    type: 'registry:example',
+    component: SliderWithLabel,
+    code: `'use client';
+
+import { Info } from 'lucide-react';
+
+import {
+  Slider,
+  SliderDescription,
+  SliderField,
+  SliderHeader,
+  SliderLabel,
+  SliderValue,
+} from '@/components/ui/slider';
+
+export default function Component() {
+  return (
+    <SliderField className='max-w-[360px]' defaultValue={[60]}>
+      <SliderHeader>
+        <SliderLabel required icon={<Info />}>
+          Processing priority
+        </SliderLabel>
+        <SliderValue />
+      </SliderHeader>
+      <Slider />
+      <SliderDescription icon={<Info />}>Higher priority applications are reviewed first.</SliderDescription>
+    </SliderField>
+  );
+}`,
+    files: [{ path: 'components/examples/slider-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  SliderWithInput: {
+    name: 'SliderWithInput',
+    description: 'Slider with an editable value box',
+    type: 'registry:example',
+    component: SliderWithInput,
+    code: `'use client';
+
+import { Slider, SliderField, SliderHeader, SliderInputs, SliderLabel } from '@/components/ui/slider';
+
+export default function Component() {
+  return (
+    <SliderField className='max-w-[360px]' size='m' defaultValue={[50]}>
+      <SliderHeader>
+        <SliderLabel>Volume</SliderLabel>
+        <SliderInputs />
+      </SliderHeader>
+      <Slider />
+    </SliderField>
+  );
+}`,
+    files: [{ path: 'components/examples/slider-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  SliderWithSteps: {
+    name: 'SliderWithSteps',
+    description: 'Step marks under the track',
+    type: 'registry:example',
+    component: SliderWithSteps,
+    code: `'use client';
+
+import {
+  Slider,
+  SliderField,
+  SliderHeader,
+  SliderLabel,
+  SliderValue,
+} from '@/components/ui/slider';
+
+export default function Component() {
+  return (
+    <SliderField className='max-w-[360px]' defaultValue={[40]} step={10}>
+      <SliderHeader>
+        <SliderLabel>Satisfaction</SliderLabel>
+        <SliderValue />
+      </SliderHeader>
+      <Slider showSteps />
+    </SliderField>
+  );
+}`,
+    files: [{ path: 'components/examples/slider-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  SliderRangeValue: {
+    name: 'SliderRangeValue',
+    description: 'Dual slider with minimum and maximum value badges',
+    type: 'registry:example',
+    component: SliderRangeValue,
+    code: `'use client';
+
+import {
+  Slider,
+  SliderDescription,
+  SliderField,
+  SliderHeader,
+  SliderLabel,
+  SliderValue,
+} from '@/components/ui/slider';
+
+export default function Component() {
+  return (
+    <SliderField className='max-w-[360px]' defaultValue={[20, 70]} step={10}>
+      <SliderHeader>
+        <SliderLabel>Budget share</SliderLabel>
+      </SliderHeader>
+      <SliderValue />
+      <Slider showSteps />
+      <SliderDescription>The minimum and maximum show at the ends of the row.</SliderDescription>
+    </SliderField>
+  );
+}`,
+    files: [{ path: 'components/examples/slider-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  SliderRangeField: {
+    name: 'SliderRangeField',
+    description: 'Dual slider with step marks, min and max inputs',
+    type: 'registry:example',
+    component: SliderRangeField,
+    code: `'use client';
+
+import { Info } from 'lucide-react';
+
+import {
+  Slider,
+  SliderDescription,
+  SliderField,
+  SliderHeader,
+  SliderInputs,
+  SliderLabel,
+} from '@/components/ui/slider';
+
+export default function Component() {
+  return (
+    <SliderField className='max-w-[360px]' defaultValue={[20, 70]} step={10}>
+      <SliderHeader>
+        <SliderLabel required icon={<Info />}>
+          Age range
+        </SliderLabel>
+      </SliderHeader>
+      <SliderInputs />
+      <Slider showSteps />
+      <SliderDescription>Drag the thumbs or type a minimum and maximum.</SliderDescription>
+    </SliderField>
   );
 }`,
     files: [{ path: 'components/examples/slider-demo.tsx', type: 'registry:example', target: '' }],

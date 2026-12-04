@@ -1237,10 +1237,11 @@
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",
-      "description": "Single or range slider with optional value labels.",
-      "dependencies": ["@radix-ui/react-slider"],
+      "description": "Single or range slider in small and medium sizes with a label row (required marker and icon), value, description, min and max inputs and step marks, per UX4G 3.4. Built on Radix Slider.",
+      "dependencies": ["@radix-ui/react-slider", "class-variance-authority"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/input.json",
         "https://indiacn.in/r/typography.json"
       ],
       "files": [
