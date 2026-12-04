@@ -770,6 +770,24 @@
       ]
     },
     {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Slide-in panel from any side, modal or non-modal.",
+      "dependencies": ["@radix-ui/react-dialog"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/typography.json",
+        "https://indiacn.in/r/close-button.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "dropdown",
       "type": "registry:ui",
       "title": "Dropdown",
@@ -814,24 +832,6 @@
       "files": [
         {
           "path": "components/ui/modal.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "drawer",
-      "type": "registry:ui",
-      "title": "Drawer",
-      "description": "Slide-in panel from any side with optional body-scroll mode.",
-      "dependencies": ["@radix-ui/react-dialog", "lucide-react"],
-      "registryDependencies": [
-        "https://indiacn.in/r/theme.json",
-        "https://indiacn.in/r/typography.json",
-        "https://indiacn.in/r/close-button.json"
-      ],
-      "files": [
-        {
-          "path": "components/ui/drawer.tsx",
           "type": "registry:ui"
         }
       ]

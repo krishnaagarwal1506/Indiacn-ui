@@ -121,8 +121,8 @@ import {
   TimePickerFieldDefault,
 } from '@/components/examples/date-picker-demo';
 import {
-  DrawerBodyScroll,
   DrawerDefault,
+  DrawerNonModal,
   DrawerSides,
   DrawerStructured,
 } from '@/components/examples/drawer-demo';
@@ -2846,7 +2846,7 @@ export default function Component() {
   return (
     <Drawer>
       <DrawerTrigger asChild><Button variant="outlined">Open Drawer</Button></DrawerTrigger>
-      <DrawerContent>
+      <DrawerContent aria-describedby={undefined}>
         <DrawerHeader><DrawerTitle>Drawer</DrawerTitle></DrawerHeader>
         <DrawerBody><p>Drawer content here.</p></DrawerBody>
       </DrawerContent>
@@ -2869,7 +2869,7 @@ export default function Component() {
       {(['left', 'right', 'top', 'bottom'] as const).map((side) => (
         <Drawer key={side}>
           <DrawerTrigger asChild><Button variant="outlined" size="sm">{side}</Button></DrawerTrigger>
-          <DrawerContent side={side}>
+          <DrawerContent side={side} aria-describedby={undefined}>
             <DrawerHeader><DrawerTitle>Drawer {side}</DrawerTitle></DrawerHeader>
             <DrawerBody><p>Slides from {side}.</p></DrawerBody>
           </DrawerContent>
@@ -2882,13 +2882,13 @@ export default function Component() {
   },
   DrawerStructured: {
     name: 'DrawerStructured',
-    description: 'Drawer with icon title, subtitle and footer',
+    description: 'Drawer with icon title, description and footer',
     type: 'registry:example',
     component: DrawerStructured,
     code: `import { Info } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
-import { Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, DrawerSubtitle, DrawerBody, DrawerFooter, DrawerClose } from '@/components/ui/drawer';
+import { Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerBody, DrawerFooter, DrawerClose } from '@/components/ui/drawer';
 
 export default function Component() {
   return (
@@ -2897,7 +2897,7 @@ export default function Component() {
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle icon={<Info />}>Application details</DrawerTitle>
-          <DrawerSubtitle>Review the information before you continue.</DrawerSubtitle>
+          <DrawerDescription>Review the information before you continue.</DrawerDescription>
         </DrawerHeader>
         <DrawerBody><p>Drawer content here.</p></DrawerBody>
         <DrawerFooter>
@@ -2910,11 +2910,25 @@ export default function Component() {
 }`,
     files: [{ path: 'components/examples/drawer-demo.tsx', type: 'registry:example', target: '' }],
   },
-  DrawerBodyScroll: {
-    name: 'DrawerBodyScroll',
-    description: 'Drawer with body scroll enabled',
+  DrawerNonModal: {
+    name: 'DrawerNonModal',
+    description: 'Non-modal drawer that keeps the page usable',
     type: 'registry:example',
-    component: DrawerBodyScroll,
+    component: DrawerNonModal,
+    code: `import { Button } from '@/components/ui/button';
+import { Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, DrawerBody } from '@/components/ui/drawer';
+
+export default function Component() {
+  return (
+    <Drawer modal={false}>
+      <DrawerTrigger asChild><Button variant="outlined">Open non-modal drawer</Button></DrawerTrigger>
+      <DrawerContent aria-describedby={undefined}>
+        <DrawerHeader><DrawerTitle>Filters</DrawerTitle></DrawerHeader>
+        <DrawerBody><p>The page stays scrollable and usable.</p></DrawerBody>
+      </DrawerContent>
+    </Drawer>
+  );
+}`,
     files: [{ path: 'components/examples/drawer-demo.tsx', type: 'registry:example', target: '' }],
   },
 
