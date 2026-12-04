@@ -9,12 +9,17 @@ Avatars identify a person or organisation in lists, headers and comment threads.
 
 Built on Radix UI's Avatar primitive, so a broken or slow image resolves to the fallback rather than showing a torn image.
 
-| Size | Box  | Initials |
-| ---- | ---- | -------- |
-| `sm` | 24px | 11px     |
-| `md` | 32px | 12px     |
-| `lg` | 40px | 14px     |
-| `xl` | 48px | 16px     |
+Follows [UX4G 3.4 Avatar](https://web.ux4g.gov.in/?path=/docs/ux4g-components-avatar--introduction). With no `size` an avatar is the 40px base (`m`).
+
+| Size  | Box   | Initials | Icon |
+| ----- | ----- | -------- | ---- |
+| `xs`  | 24px  | 11px     | 12px |
+| `s`   | 32px  | 11px     | 14px |
+| `m`   | 40px  | 12px     | 18px |
+| `l`   | 48px  | 14px     | 20px |
+| `xl`  | 64px  | 16px     | 24px |
+| `2xl` | 80px  | 18px     | 32px |
+| `3xl` | 120px | 24px     | 48px |
 
 ## Installation
 
@@ -25,7 +30,14 @@ Built on Radix UI's Avatar primitive, so a broken or slow image resolves to the 
 
 <ComponentSource
   collapsible={false}
-  code={`import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';`}
+  code={`import {
+  Avatar,
+  AvatarImage,
+  AvatarFallback,
+  AvatarBadge,
+  AvatarNumber,
+  AvatarGroup,
+} from '@/components/ui/avatar';`}
 />
 
 ## Usage
@@ -50,19 +62,33 @@ Picture, initials, and icon fallbacks.
 
 <ComponentPreview name='AvatarSizes' />
 
-### Shapes
+### Colours
 
-<ComponentPreview name='AvatarShapes' />
+`primary` (the default) and `neutral`. UX4G 3.4 has no separate rule for its neutral class, so `neutral` uses the number avatar's neutral colours.
 
-### With a Status Dot
+<ComponentPreview name='AvatarColors' />
 
-UX4G's avatar has an optional status badge. Compose it with [Badge](/docs/badge) rather than duplicating the dot.
+### Status
 
-<ComponentPreview name='AvatarWithBadge' />
+`variant='status'` is for avatars with a status dot or icon. It comes in `s`, `m` and `l`; other sizes snap to `m`. Compose the dot with `AvatarBadge`, which wraps [Badge](/docs/badge).
+
+<ComponentPreview name='AvatarStatus' />
+
+### Profile
+
+`variant='profile'` carries a larger profile badge (14, 20, 24 or 32px). Icons inside stay 11px, as in UX4G. It comes in `l`, `xl`, `2xl` and `3xl`; smaller sizes snap to `l`.
+
+<ComponentPreview name='AvatarProfile' />
+
+### Number
+
+An avatar that holds a count.
+
+<ComponentPreview name='AvatarNumberDemo' />
 
 ### Group
 
-Stack multiple avatars with automatic overlap. Excess avatars beyond `max` collapse into a `+N` badge.
+Stack avatars with an 8px overlap. Groups come in `xs`, `s` and `m`; larger sizes snap to `m`. Avatars beyond `max` collapse into a `+N` number avatar.
 
 <ComponentPreview name='AvatarGroupDemo' />
 
@@ -70,17 +96,18 @@ Stack multiple avatars with automatic overlap. Excess avatars beyond `max` colla
 
 - Always give `AvatarImage` a meaningful `alt`. If the avatar sits beside the person's name, `alt=""` is correct — repeating the name makes screen readers announce it twice.
 - Initials are decorative to a screen reader. Make sure the name appears in nearby text, or label the container.
-- A status dot carries no text. State what it means in the surrounding markup, not by colour alone.
+- `AvatarBadge` gives its Badge a required `label`, which is what a screen reader announces. A status dot carries no text. State what it means in the surrounding markup, not by colour alone.
 
 ## API Reference
 
 ### Avatar
 
-| Prop        | Type                           | Default      | Description                                |
-| ----------- | ------------------------------ | ------------ | ------------------------------------------ |
-| `size`      | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'`       | 24, 32, 40 or 48px. Initials scale with it |
-| `shape`     | `'circular' \| 'rectangular'`  | `'circular'` | Fully rounded, or 8px corners              |
-| `className` | `string`                       | —            | Extra Tailwind classes                     |
+| Prop        | Type                                                  | Default     | Description                                                     |
+| ----------- | ----------------------------------------------------- | ----------- | --------------------------------------------------------------- |
+| `size`      | `'xs' \| 's' \| 'm' \| 'l' \| 'xl' \| '2xl' \| '3xl'` | `'m'`       | 24 to 120px. Initials and icons scale with it                   |
+| `color`     | `'primary' \| 'neutral'`                              | `'primary'` | Background and text colour                                      |
+| `variant`   | `'default' \| 'status' \| 'profile'`                  | `'default'` | `status` allows s, m, l; `profile` allows l to 3xl. Others snap |
+| `className` | `string`                                              | —           | Extra Tailwind classes                                          |
 
 ### AvatarImage
 
@@ -97,11 +124,26 @@ Stack multiple avatars with automatic overlap. Excess avatars beyond `max` colla
 | `delayMs`  | `number`    | —       | Wait before showing, to avoid a flash on fast connections        |
 | `children` | `ReactNode` | —       | Initials or an icon. Icons are sized to the avatar automatically |
 
+### AvatarBadge
+
+Takes every [Badge](/docs/badge) prop except `size`, which follows the avatar. Pinned to the bottom-right of the avatar.
+
+| Prop    | Type                         | Default | Description                                 |
+| ------- | ---------------------------- | ------- | ------------------------------------------- |
+| `type`  | `'dot' \| 'digit' \| 'icon'` | `'dot'` | Kind of badge                               |
+| `color` | Badge colours                | —       | Primary, secondary, tertiary, success, etc. |
+| `label` | `string`                     | —       | Required accessible name                    |
+
+### AvatarNumber
+
+| Prop   | Type                                                  | Default                       | Description          |
+| ------ | ----------------------------------------------------- | ----------------------------- | -------------------- |
+| `size` | `'xs' \| 's' \| 'm' \| 'l' \| 'xl' \| '2xl' \| '3xl'` | `'m'` (the group's in groups) | Same sizes as Avatar |
+
 ### AvatarGroup
 
-| Prop        | Type                           | Default      | Description                                           |
-| ----------- | ------------------------------ | ------------ | ----------------------------------------------------- |
-| `size`      | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'`       | Inherited by all child avatars                        |
-| `shape`     | `'circular' \| 'rectangular'`  | `'circular'` | Inherited by all child avatars                        |
-| `max`       | `number`                       | `5`          | Maximum avatars shown; excess renders as a `+N` badge |
-| `className` | `string`                       | —            | Extra Tailwind classes on the wrapper `div`           |
+| Prop        | Type                                      | Default | Description                                            |
+| ----------- | ----------------------------------------- | ------- | ------------------------------------------------------ |
+| `size`      | `'xs' \| 's' \| 'm'` (larger snap to `m`) | `'m'`   | Inherited by all child avatars                         |
+| `max`       | `number`                                  | all     | Maximum avatars shown; excess renders as a `+N` avatar |
+| `className` | `string`                                  | —       | Extra Tailwind classes on the wrapper                  |
