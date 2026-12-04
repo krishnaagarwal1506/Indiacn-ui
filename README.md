@@ -2,10 +2,10 @@
 
 IndiaCN is an **open-source design system** built for India's digital services — especially government and public-service applications. Following the [UX4G 3.4 design system](https://web.ux4g.gov.in) (web library v3.4.0), it ships as a **shadcn-compatible registry** with 47 production-ready components.
 
-- **Accessibility-first** — WCAG 2.1 AA text contrast, checked in CI; built on Radix UI primitives
+- **Accessibility-first** — WCAG 2.1 AA contrast for text (4.5:1) and UI boundaries (3:1), checked in CI on every pull request; built on Radix UI primitives
 - **Copy-pasteable** — source lands directly in your repo; no runtime dependency, no version lock
 - **shadcn-compatible** — install any component with a single `npx shadcn add <url>`
-- **Dark mode** — every component themes from mirrored token ramps, with no `dark:` overrides to maintain
+- **Dark mode** — mirrored token ramps plus a thin per-theme semantic layer (hover, pressed, status text, icon and border) that follows UX4G's own dark mapping, so components need no hand-written `dark:` overrides
 
 > This project is **not affiliated with the Government of India** — it is a community initiative inspired by UX4G design principles.
 
@@ -15,9 +15,9 @@ IndiaCN is an **open-source design system** built for India's digital services �
 
 🟢 **Active development**
 
-- **47 components**, each measured against the UX4G Figma kit rather than approximated
+- **47 components**, each measured against UX4G rather than approximated
 - **59 documentation pages** at [indiacn.in/docs](https://indiacn.in/docs)
-- UX4G 3.4 theme: 9 semantic colour scales, mirrored light/dark ramps, focus rings
+- UX4G 3.4 theme: 8 semantic colour scales, light/dark ramps with a per-theme semantic layer, focus ring, elevation shadows
 - Installable today by registry URL. A listing in the public
   [shadcn registry directory](https://ui.shadcn.com/registry) has been submitted and is not yet accepted — the URL install works regardless.
 
@@ -52,7 +52,7 @@ npx shadcn@latest init
 
 ### 2. Add the IndiaCN theme
 
-Installs all design tokens: 9 semantic colour scales, focus rings, dark mode variables, radius ladder, and keyframe animations.
+Installs all design tokens: 8 semantic colour scales, semantic hover and status roles, focus ring, elevation shadows, dark mode variables, radius ladder, the `mobile:` variant and keyframe animations.
 
 ```bash
 npx shadcn@latest add https://indiacn.in/r/theme.json
@@ -94,10 +94,12 @@ npx shadcn@latest add @indiacn/input @indiacn/card @indiacn/dropdown
 
 The `theme` item is a `registry:theme` preset that writes into your `globals.css`:
 
-- **9 semantic colour scales** (50–900), with the exact UX4G 3.4 values: `primary`, `secondary`, `tertiary`, `neutral`, `success`, `error`, `danger`, `warning`, `info`. `danger` is the pre-3.4 name and aliases `error` until it is removed. A one-off `inverse` pair covers text on filled surfaces
-- Light and dark variants of every scale, **mirrored** so `light-50` maps to `dark-900`. That is why components need no `dark:` overrides
-- A `-foreground` pair for every semantic base, so text on a filled surface is never a guess
-- `--shadow-focus-*` ring utilities (4px, 48% tint — the value measured off the Figma symbols)
+- **8 semantic colour scales** (50–900), with the exact UX4G 3.4 values: `primary`, `secondary`, `tertiary`, `neutral`, `success`, `error`, `warning`, `info`. `danger` is the pre-3.4 name for `error` and stays as an alias until it is removed. A one-off `inverse` pair covers text on filled surfaces
+- Light and dark variants of every scale. The ramps are **mirrored** (`light-50` holds the value `dark-900` does), which gives the right dark value for the base, tint and surface steps
+- A **per-theme semantic layer** for the roles where UX4G's dark mode is not a mirror: `*-hover`, `*-stronger`, status `*-text`, `*-icon`, `*-border` and `neutral-subtle`. See [docs/theming.md](./docs/theming.md)
+- A `-foreground` pair for every semantic base, so text on a filled surface is never a guess. Foregrounds meet WCAG 2.1 AA, which departs from UX4G 3.4 on five fills (see docs/theming.md)
+- `shadow-focus-ring` (UX4G's 2px gap + 2px primary ring) and `shadow-l1`–`shadow-l3` elevation levels
+- A `mobile:` variant for UX4G's `max-width: 768px` step-down
 - `--radius-*` ladder derived from a single `--radius`
 - The national tricolour, fixed in both themes because a flag is not a palette
 - Keyframes: `accordion-up/down`, `collapsible-up/down`, `spinner-border`, `spinner-grow`, `progress-bar-stripes`, `shimmer`
@@ -125,18 +127,21 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for the full contribution guide, and th
 
 ## ✅ Checks
 
-Four guards exist because each one was added after something slipped through:
+Each guard exists because something slipped through without it. CI (`.github/workflows/ci.yml`) runs all of them, plus `tsc`, `npm test` and the build, on every pull request and on pushes to `main`:
 
 ```bash
 npm run lint            # eslint, including the frontend-rules plugin
+npm test                # vitest + Testing Library + axe
 npm run check:contrast  # every token pair against WCAG 2.1 AA
 npm run check:facts     # figures quoted on the site vs their real sources
 npm run theme:check     # globals.css tokens vs the published theme
+npm run check:registry  # registry items install and snippets compile
 ```
 
-- **`check:contrast`** resolves `var()` chains and computes contrast for filled pairs, text-on-page pairs, alert pairs and body text in both themes. It exists because 8 of 12 base-as-text pairs were failing AA before the `-foreground` tokens were added.
+- **`check:contrast`** resolves `var()` chains and computes contrast for filled pairs (at rest, hover and pressed), text-on-page pairs, status text, alert pairs, body text and UI boundaries (3:1) in both themes. It has no exceptions; any future one must record the minimum ratio it may not drop below. It exists because 8 of 12 base-as-text pairs were failing AA before the `-foreground` tokens were added.
 - **`check:facts`** verifies the component count, page count, type-style count and scale count against `registry.json`, `content/docs`, `typography.tsx` and the token ramps. It exists because the homepage advertised 25 components long after there were more.
 - **`theme:check`** catches the theme drifting from what consumers install. `npm run theme:sync` fixes it.
+- **`check:registry`** fails if a registry item imports another `@/components/ui/*` file without listing it in `registryDependencies`, or if a docs snippet renders a component it never imports. Both produce code that does not compile after `shadcn add`.
 
 ### What the audits found
 

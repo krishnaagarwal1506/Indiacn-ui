@@ -65,6 +65,30 @@ export function TagText() {
   );
 }
 
+export function TagSizes() {
+  return (
+    <div className='flex flex-wrap items-center gap-2'>
+      <Tag>Medium</Tag>
+      <Tag size='s'>Small</Tag>
+    </div>
+  );
+}
+
+export function TagShapes() {
+  return (
+    <div className='flex flex-wrap items-center gap-2'>
+      <Tag>Rectangular</Tag>
+      <Tag shape='pill'>Pill</Tag>
+      <Tag shape='pill' variant='filled' color='success'>
+        Approved
+      </Tag>
+      <Tag shape='pill' variant='outline' color='info' size='s'>
+        Small pill
+      </Tag>
+    </div>
+  );
+}
+
 export function TagWithIcon() {
   return (
     <div className='flex flex-wrap gap-2'>

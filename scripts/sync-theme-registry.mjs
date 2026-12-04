@@ -5,7 +5,9 @@ import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const CSS = readFileSync(resolve(ROOT, 'app/globals.css'), 'utf8');
+// Strip comments first: a comment that mentions `--token: value;` would otherwise
+// be read as a declaration and swallow the real one that follows it.
+const CSS = readFileSync(resolve(ROOT, 'app/globals.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 const REGISTRY_PATH = resolve(ROOT, 'registry.json');
 
 const CHECK = process.argv.includes('--check');
@@ -21,6 +23,28 @@ function readBlock(opening) {
   // Values may span multiple lines (multi-part shadows), so match across newlines.
   for (const [, name, value] of body.matchAll(/--([\w-]+):\s*([^;]+);/g)) {
     out[name] = value.replace(/\s+/g, ' ').trim();
+  }
+  assertSane(opening, out);
+  return out;
+}
+
+/** Fail loudly if anything that is not a plain token slipped through. */
+function assertSane(where, tokens) {
+  for (const [name, value] of Object.entries(tokens)) {
+    if (!/^[\w-]+$/.test(name)) throw new Error(`${where}: bad token name --${name}`);
+    if (!value || /\/\*|\*\/|--[\w-]+:/.test(value)) {
+      throw new Error(`${where}: --${name} has a suspicious value: ${value}`);
+    }
+  }
+}
+
+/** `dark` is set up by `shadcn init`; every other @custom-variant ships with the theme. */
+function readCustomVariants() {
+  const out = {};
+  for (const [, name, params] of CSS.matchAll(/^@custom-variant ([\w-]+) (.+);$/gm)) {
+    if (name === 'dark') continue;
+    // An empty object makes the shadcn CLI write a bodiless `@custom-variant name (...);`.
+    out[`@custom-variant ${name} ${params}`] = {};
   }
   return out;
 }
@@ -75,18 +99,19 @@ for (const [section, tokens] of Object.entries(sections)) {
   theme.cssVars[section] = wanted;
 }
 
-// Keyframes live outside @theme, so components referencing --animate-* tokens
-// break for consumers if these drift out of the published theme.
-const keyframes = readKeyframes();
+// Keyframes and custom variants live outside @theme. Components that use
+// --animate-* tokens or a variant like mobile: break for consumers if these
+// drift out of the published theme.
+const extraCss = { ...readCustomVariants(), ...readKeyframes() };
 const currentCss = theme.css ?? {};
-for (const [key, value] of Object.entries(keyframes)) {
+for (const [key, value] of Object.entries(extraCss)) {
   if (!(key in currentCss)) changes.push(`+ css.${key}`);
   else if (JSON.stringify(currentCss[key]) !== JSON.stringify(value)) changes.push(`~ css.${key}`);
 }
 for (const key of Object.keys(currentCss)) {
-  if (!(key in keyframes)) changes.push(`- css.${key}`);
+  if (!(key in extraCss)) changes.push(`- css.${key}`);
 }
-theme.css = keyframes;
+theme.css = extraCss;
 
 if (changes.length === 0) {
   console.log('registry.json theme tokens already match app/globals.css');
@@ -100,5 +125,11 @@ if (CHECK) {
   process.exit(1);
 }
 
-writeFileSync(REGISTRY_PATH, `${JSON.stringify(registry, null, 2)}\n`);
+// Keep non-ASCII characters (×, —) as \u escapes, as the hand-written file has
+// them, so a sync does not churn unrelated descriptions.
+const json = JSON.stringify(registry, null, 2).replace(
+  /[\u007f-\uffff]/g,
+  c => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`,
+);
+writeFileSync(REGISTRY_PATH, `${json}\n`);
 console.log(`\nsynced ${changes.length} token(s) into registry.json`);
