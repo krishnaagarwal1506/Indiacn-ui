@@ -918,12 +918,9 @@
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
-      "description": "Tri-state checkbox with checked, indeterminate, and unchecked types across five states. Built on Radix Checkbox.",
-      "dependencies": ["@radix-ui/react-checkbox", "lucide-react"],
-      "registryDependencies": [
-        "https://indiacn.in/r/theme.json",
-        "https://indiacn.in/r/label.json"
-      ],
+      "description": "Tri-state checkbox in small, medium and large sizes with label, required marker, helper, error, warning, success and info descriptions, error state and group, per UX4G 3.4. Built on Radix Checkbox.",
+      "dependencies": ["@radix-ui/react-checkbox", "class-variance-authority", "lucide-react"],
+      "registryDependencies": ["https://indiacn.in/r/theme.json"],
       "files": [
         {
           "path": "components/ui/checkbox.tsx",

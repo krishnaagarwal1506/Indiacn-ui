@@ -5,7 +5,7 @@ description: A tri-state checkbox for opting in, out, or partially selecting.
 
 ## Introduction
 
-Checkboxes let people select one or more options, or confirm a single choice. Alongside checked and unchecked, they support an `indeterminate` state for parent options whose children are partially selected. Built on Radix UI's Checkbox primitive, so keyboard interaction and ARIA state are handled for you.
+Checkboxes let people select one or more options, or confirm a single choice. Alongside checked and unchecked, they support an `indeterminate` state for parent options whose children are partially selected. Built on Radix UI's Checkbox primitive, so keyboard interaction and ARIA state are handled for you, and aligned with the [UX4G 3.4 Checkbox](https://web.ux4g.gov.in/?path=/docs/ux4g-components-checkbox--introduction).
 
 ## Installation
 
@@ -16,18 +16,29 @@ Checkboxes let people select one or more options, or confirm a single choice. Al
 
 <ComponentSource
   collapsible={false}
-  code={`import { Checkbox } from '@/components/ui/checkbox';`}
+  code={`import {
+  Checkbox,
+  CheckboxContent,
+  CheckboxDescription,
+  CheckboxField,
+  CheckboxGroup,
+  CheckboxLabel,
+} from '@/components/ui/checkbox';`}
 />
 
 ## Usage
 
 <ComponentSource
   collapsible={false}
-  code={`<div className="flex items-center gap-3">
-  <Checkbox id="terms" defaultChecked />
-  <Label htmlFor="terms">Accept terms and conditions</Label>
-</div>`}
+  code={`<CheckboxField>
+  <Checkbox defaultChecked />
+  <CheckboxContent>
+    <CheckboxLabel>Accept terms and conditions</CheckboxLabel>
+  </CheckboxContent>
+</CheckboxField>`}
 />
+
+`Checkbox` is the bare control. `CheckboxField` lays it out beside a `CheckboxContent` block holding the label and description, and links them: clicking the label toggles the control, and the description is announced with it.
 
 ## Examples
 
@@ -35,33 +46,108 @@ Checkboxes let people select one or more options, or confirm a single choice. Al
 
 <ComponentPreview name='CheckboxDefault' />
 
+### Sizes
+
+Small, medium and large boxes are 16, 20 and 24px. Medium is the default. As in UX4G, medium grows to the large size on screens 768px wide or narrower, to give a bigger touch target.
+
+<ComponentPreview name='CheckboxSizes' />
+
 ### States
 
-All three types across enabled and disabled.
+Unchecked, checked, indeterminate, error and disabled. The error state recolours the border of the unchecked box.
 
 <ComponentPreview name='CheckboxStates' />
 
-### Controlled Group
+### Label, required marker and icon
 
-<ComponentPreview name='CheckboxGroup' />
+The label can carry a required marker and an icon, and the control can sit after the text with `reverse`. A checkbox with no visible label, such as the last one here, needs an `aria-label`.
+
+<ComponentPreview name='CheckboxVariants' />
+
+### Descriptions
+
+A description sits under the label as helper, error, warning, success or info text, each with its own icon.
+
+<ComponentPreview name='CheckboxDescriptions' />
+
+### Group
+
+`CheckboxGroup` keeps the list of checked values. Give each `Checkbox` a `value`. It works controlled (`value`, `onValueChange`) or uncontrolled (`defaultValue`).
+
+<ComponentPreview name='CheckboxGroupExample' />
+
+### Parent and child (indeterminate)
+
+A parent checkbox shows `indeterminate` while only some of its children are checked. Checking the parent selects every child, and unchecking it clears them.
+
+<ComponentPreview name='CheckboxParentChild' />
 
 ## Accessibility
 
 - Toggles with <kbd>Space</kbd> and is reachable with <kbd>Tab</kbd>.
-- Pair every checkbox with a `Label` whose `htmlFor` matches the checkbox `id`, so the label is a click target and is announced by screen readers.
-- The focus ring is `4px` at 48% primary, which clears WCAG AA against both themes.
+- `CheckboxLabel` is a real `<label>` tied to the control, and `CheckboxDescription` is linked through `aria-describedby`. A checkbox with no visible label needs an `aria-label`.
+- The required marker is decorative, so say a field is required in the label text or set `required` on the `Checkbox`.
+- The error state sets `aria-invalid`. Pair it with an error `CheckboxDescription` so the reason is not shown by colour alone.
+- `CheckboxGroup` has the `group` role. Name it with `aria-labelledby` or `aria-label`.
+- The focus ring is a `2px` gap and a `2px` primary ring.
+
+## Breaking changes
+
+The box is now 20px (was 18px) and the 40px hover and pressed layer is replaced by UX4G's hover and pressed fills on the box. The `CheckboxGroup` demo (registry example) is now `CheckboxGroupExample`, because `CheckboxGroup` is a component export.
 
 ## API Reference
 
 ### Checkbox
 
-| Prop              | Type                                            | Default | Description                                                      |
-| ----------------- | ----------------------------------------------- | ------- | ---------------------------------------------------------------- |
-| `checked`         | `boolean \| 'indeterminate'`                    | —       | Controlled state. Pass `'indeterminate'` for a partial selection |
-| `defaultChecked`  | `boolean`                                       | `false` | Initial state when uncontrolled                                  |
-| `onCheckedChange` | `(checked: boolean \| 'indeterminate') => void` | —       | Fires when the state changes                                     |
-| `disabled`        | `boolean`                                       | `false` | Prevents interaction and dims to 38%                             |
-| `required`        | `boolean`                                       | `false` | Marks the field as required in a form                            |
-| `name`            | `string`                                        | —       | Name submitted with the parent form                              |
-| `value`           | `string`                                        | `'on'`  | Value submitted when checked                                     |
-| `className`       | `string`                                        | —       | Extra Tailwind classes                                           |
+| Prop              | Type                                            | Default                     | Description                                                          |
+| ----------------- | ----------------------------------------------- | --------------------------- | -------------------------------------------------------------------- |
+| `size`            | `'s' \| 'm' \| 'l'`                             | `'m'` (or the field's size) | Box size: 16, 20 or 24px                                             |
+| `error`           | `boolean`                                       | `false` (or the field's)    | Error border on the unchecked box, and `aria-invalid`                |
+| `checked`         | `boolean \| 'indeterminate'`                    | -                           | Controlled state. Pass `'indeterminate'` for a partial selection     |
+| `defaultChecked`  | `boolean`                                       | `false`                     | Initial state when uncontrolled                                      |
+| `onCheckedChange` | `(checked: boolean \| 'indeterminate') => void` | -                           | Fires when the state changes                                         |
+| `disabled`        | `boolean`                                       | `false` (or the field's)    | Prevents interaction                                                 |
+| `required`        | `boolean`                                       | `false`                     | Marks the field as required in a form                                |
+| `name`            | `string`                                        | -                           | Name submitted with the parent form                                  |
+| `value`           | `string`                                        | `'on'`                      | Value submitted when checked. Inside a `CheckboxGroup`, its identity |
+| `className`       | `string`                                        | -                           | Extra Tailwind classes                                               |
+
+### CheckboxField
+
+| Prop        | Type                | Default   | Description                                            |
+| ----------- | ------------------- | --------- | ------------------------------------------------------ |
+| `size`      | `'s' \| 'm' \| 'l'` | `'m'`     | Size of the control and text, shared with its children |
+| `id`        | `string`            | generated | Id given to the checkbox and used by `CheckboxLabel`   |
+| `disabled`  | `boolean`           | `false`   | Disables the checkbox and dims the label block to 60%  |
+| `error`     | `boolean`           | `false`   | Error state for the checkbox inside                    |
+| `reverse`   | `boolean`           | `false`   | Puts the control after the text                        |
+| `className` | `string`            | -         | Extra Tailwind classes                                 |
+
+### CheckboxContent
+
+Wrapper for the label and description. Accepts `div` props.
+
+### CheckboxLabel
+
+| Prop       | Type        | Default | Description                     |
+| ---------- | ----------- | ------- | ------------------------------- |
+| `required` | `boolean`   | `false` | Shows the required marker       |
+| `icon`     | `ReactNode` | -       | Icon shown after the label text |
+
+### CheckboxDescription
+
+| Prop     | Type                                                      | Default    | Description                   |
+| -------- | --------------------------------------------------------- | ---------- | ----------------------------- |
+| `status` | `'helper' \| 'error' \| 'warning' \| 'success' \| 'info'` | `'helper'` | Tone of the text and its icon |
+
+### CheckboxGroup
+
+| Prop            | Type                         | Default      | Description                                      |
+| --------------- | ---------------------------- | ------------ | ------------------------------------------------ |
+| `value`         | `string[]`                   | -            | Controlled list of checked values                |
+| `defaultValue`  | `string[]`                   | `[]`         | Initial list when uncontrolled                   |
+| `onValueChange` | `(value: string[]) => void`  | -            | Fires with the new list                          |
+| `size`          | `'s' \| 'm' \| 'l'`          | -            | Size shared with every checkbox and field inside |
+| `disabled`      | `boolean`                    | `false`      | Disables every checkbox inside                   |
+| `error`         | `boolean`                    | `false`      | Error state shared with every checkbox inside    |
+| `orientation`   | `'vertical' \| 'horizontal'` | `'vertical'` | Stack the options or lay them in a row           |
