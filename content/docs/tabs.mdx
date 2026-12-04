@@ -5,7 +5,7 @@ description: A set of layered sections of content displayed one at a time.
 
 ## Introduction
 
-Tabs organize and allow navigation between groups of content that are related and at the same level of hierarchy. Built on Radix UI for full keyboard navigation and accessibility.
+Tabs organize and allow navigation between groups of content that are related and at the same level of hierarchy. Built on Radix UI for full keyboard navigation and accessibility. Follows the [UX4G 3.4 tab](https://web.ux4g.gov.in/?path=/docs/ux4g-components-tab--introduction) component.
 
 ## Installation
 
@@ -30,17 +30,35 @@ Tabs organize and allow navigation between groups of content that are related an
 
 ## Examples
 
-### Default
+### Underline
+
+The default style.
 
 <ComponentPreview name='TabsDefault' />
 
-### Pills
+### Pill
 
-<ComponentPreview name='TabsPills' />
+<ComponentPreview name='TabsPill' />
 
-### Underline
+### Sizes
 
-<ComponentPreview name='TabsUnderline' />
+<ComponentPreview name='TabsSizes' />
+
+### Vertical
+
+<ComponentPreview name='TabsVertical' />
+
+### Vertical pill
+
+<ComponentPreview name='TabsVerticalPill' />
+
+### More menu
+
+`TabsMore` adds an overflow item that opens a menu of further tabs. Each `TabsMoreItem` selects the `TabsContent` with the same `value`, and the trigger is active while one of them is selected. Put `TabsMore` last in `TabsList` and pass `TabsMoreItem` elements as its direct children.
+
+For assistive technology, More is a menu button placed right after the tablist (below it when vertical): Tab moves from the active tab to More, and Enter, Space or Arrow Down opens the menu. The tablist itself keeps only real tabs.
+
+<ComponentPreview name='TabsMoreMenu' />
 
 ### Disabled Tab
 
@@ -50,16 +68,32 @@ Tabs organize and allow navigation between groups of content that are related an
 
 ### Tabs
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `defaultValue` | `string` | — | Initially active tab |
-| `value` | `string` | — | Controlled active tab |
-| `onValueChange` | `(value: string) => void` | — | Change handler |
-| `variant` | `'tabs' \| 'pills' \| 'underline'` | `'tabs'` | Visual style — passed to children via context |
+| Prop            | Type                         | Default        | Description                                  |
+| --------------- | ---------------------------- | -------------- | -------------------------------------------- |
+| `defaultValue`  | `string`                     | —              | Initially active tab                         |
+| `value`         | `string`                     | —              | Controlled active tab                        |
+| `onValueChange` | `(value: string) => void`    | —              | Change handler                               |
+| `variant`       | `'underline' \| 'pill'`      | `'underline'`  | Visual style, passed to children via context |
+| `size`          | `'s' \| 'm' \| 'l'`          | `'m'`          | Tab height: 32, 40 or 48px                   |
+| `orientation`   | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout and arrow-key axis                    |
 
 ### TabsTrigger
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `value` | `string` | — | Tab identifier |
+| Prop       | Type      | Default | Description     |
+| ---------- | --------- | ------- | --------------- |
+| `value`    | `string`  | —       | Tab identifier  |
 | `disabled` | `boolean` | `false` | Disable the tab |
+
+### TabsMore
+
+| Prop       | Type             | Default  | Description                       |
+| ---------- | ---------------- | -------- | --------------------------------- |
+| `label`    | `string`         | `'More'` | Label of the overflow menu button |
+| `children` | `TabsMoreItem[]` | —        | The tabs listed in the menu       |
+
+### TabsMoreItem
+
+| Prop       | Type      | Default | Description                           |
+| ---------- | --------- | ------- | ------------------------------------- |
+| `value`    | `string`  | —       | Value of the `TabsContent` it selects |
+| `disabled` | `boolean` | `false` | Disable the item                      |

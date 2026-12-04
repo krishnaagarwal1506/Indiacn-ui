@@ -246,8 +246,11 @@ import { TableDefault, TableRichCells, TableSelectable } from '@/components/exam
 import {
   TabsDefault,
   TabsDisabled,
-  TabsPills,
-  TabsUnderline,
+  TabsMoreMenu,
+  TabsPill,
+  TabsSizes,
+  TabsVertical,
+  TabsVerticalPill,
 } from '@/components/examples/tabs-demo';
 import {
   TagDefault,
@@ -494,7 +497,7 @@ export const Index: Record<string, IRegistryEntry> = {
   },
   tabs: {
     name: 'tabs',
-    description: 'Tabbed content component',
+    description: 'Tabs with underline and pill styles, sizes, vertical orientation and a more menu',
     type: 'registry:ui',
     component: Tabs,
     files: [{ path: 'components/ui/tabs.tsx', type: 'registry:ui', target: '' }],
@@ -3024,20 +3027,146 @@ export default function Component() {
   // ── Tabs examples ─────────────────────────────────────────────
   TabsDefault: {
     name: 'TabsDefault',
-    description: 'Default tabs example',
+    description: 'Underline tabs, the default style',
     type: 'registry:example',
     component: TabsDefault,
     code: `import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 
 export default function Component() {
   return (
-    <Tabs defaultValue="account" className="w-full max-w-md">
+    <Tabs defaultValue="overview" className="w-full max-w-md">
       <TabsList>
-        <TabsTrigger value="account">Account</TabsTrigger>
-        <TabsTrigger value="password">Password</TabsTrigger>
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsTrigger value="details">Details</TabsTrigger>
+        <TabsTrigger value="settings">Settings</TabsTrigger>
       </TabsList>
-      <TabsContent value="account"><p className="text-sm">Account settings.</p></TabsContent>
-      <TabsContent value="password"><p className="text-sm">Password settings.</p></TabsContent>
+      <TabsContent value="overview">Overview content.</TabsContent>
+      <TabsContent value="details">Details content.</TabsContent>
+      <TabsContent value="settings">Settings content.</TabsContent>
+    </Tabs>
+  );
+}`,
+    files: [{ path: 'components/examples/tabs-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  TabsPill: {
+    name: 'TabsPill',
+    description: 'Pill tabs, the active tab has a soft primary fill',
+    type: 'registry:example',
+    component: TabsPill,
+    code: `import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
+
+export default function Component() {
+  return (
+    <Tabs variant="pill" defaultValue="overview" className="w-full max-w-md">
+      <TabsList>
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsTrigger value="details">Details</TabsTrigger>
+        <TabsTrigger value="settings">Settings</TabsTrigger>
+      </TabsList>
+      <TabsContent value="overview">Overview content.</TabsContent>
+      <TabsContent value="details">Details content.</TabsContent>
+      <TabsContent value="settings">Settings content.</TabsContent>
+    </Tabs>
+  );
+}`,
+    files: [{ path: 'components/examples/tabs-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  TabsSizes: {
+    name: 'TabsSizes',
+    description: 'Tabs in sizes s, m and l',
+    type: 'registry:example',
+    component: TabsSizes,
+    code: `import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
+
+export default function Component() {
+  return (
+    <Tabs size="s" defaultValue="overview" className="w-full max-w-md">
+      <TabsList>
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsTrigger value="details">Details</TabsTrigger>
+        <TabsTrigger value="settings">Settings</TabsTrigger>
+      </TabsList>
+      <TabsContent value="overview">Overview content.</TabsContent>
+      <TabsContent value="details">Details content.</TabsContent>
+      <TabsContent value="settings">Settings content.</TabsContent>
+    </Tabs>
+  );
+}`,
+    files: [{ path: 'components/examples/tabs-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  TabsVertical: {
+    name: 'TabsVertical',
+    description: 'Vertical underline tabs',
+    type: 'registry:example',
+    component: TabsVertical,
+    code: `import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
+
+export default function Component() {
+  return (
+    <Tabs orientation="vertical" defaultValue="overview" className="w-full max-w-md">
+      <TabsList>
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsTrigger value="details">Details</TabsTrigger>
+        <TabsTrigger value="settings">Settings</TabsTrigger>
+      </TabsList>
+      <TabsContent value="overview">Overview content.</TabsContent>
+      <TabsContent value="details">Details content.</TabsContent>
+      <TabsContent value="settings">Settings content.</TabsContent>
+    </Tabs>
+  );
+}`,
+    files: [{ path: 'components/examples/tabs-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  TabsVerticalPill: {
+    name: 'TabsVerticalPill',
+    description: 'Vertical pill tabs',
+    type: 'registry:example',
+    component: TabsVerticalPill,
+    code: `import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
+
+export default function Component() {
+  return (
+    <Tabs variant="pill" orientation="vertical" defaultValue="overview" className="w-full max-w-md">
+      <TabsList>
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsTrigger value="details">Details</TabsTrigger>
+        <TabsTrigger value="settings">Settings</TabsTrigger>
+      </TabsList>
+      <TabsContent value="overview">Overview content.</TabsContent>
+      <TabsContent value="details">Details content.</TabsContent>
+      <TabsContent value="settings">Settings content.</TabsContent>
+    </Tabs>
+  );
+}`,
+    files: [{ path: 'components/examples/tabs-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  TabsMoreMenu: {
+    name: 'TabsMoreMenu',
+    description: 'Overflow tab that opens a menu of further tabs',
+    type: 'registry:example',
+    component: TabsMoreMenu,
+    code: `import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsMore,
+  TabsMoreItem,
+  TabsTrigger,
+} from '@/components/ui/tabs';
+
+export default function Component() {
+  return (
+    <Tabs defaultValue="overview" className="w-full max-w-md">
+      <TabsList>
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsMore>
+          <TabsMoreItem value="analytics">Analytics</TabsMoreItem>
+          <TabsMoreItem value="reports">Reports</TabsMoreItem>
+        </TabsMore>
+      </TabsList>
+      <TabsContent value="overview">Overview content.</TabsContent>
+      <TabsContent value="analytics">Analytics content.</TabsContent>
+      <TabsContent value="reports">Reports content.</TabsContent>
     </Tabs>
   );
 }`,
@@ -3045,7 +3174,7 @@ export default function Component() {
   },
   TabsDisabled: {
     name: 'TabsDisabled',
-    description: 'Tabs with disabled tab',
+    description: 'Tabs with a disabled tab',
     type: 'registry:example',
     component: TabsDisabled,
     code: `import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
@@ -3058,54 +3187,8 @@ export default function Component() {
         <TabsTrigger value="disabled" disabled>Disabled</TabsTrigger>
         <TabsTrigger value="another">Another</TabsTrigger>
       </TabsList>
-      <TabsContent value="active"><p className="text-sm">Active tab content.</p></TabsContent>
-      <TabsContent value="another"><p className="text-sm">Another tab content.</p></TabsContent>
-    </Tabs>
-  );
-}`,
-    files: [{ path: 'components/examples/tabs-demo.tsx', type: 'registry:example', target: '' }],
-  },
-  TabsPills: {
-    name: 'TabsPills',
-    description: 'Pills tabs variant — active tab fills with primary',
-    type: 'registry:example',
-    component: TabsPills,
-    code: `import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
-
-export default function Component() {
-  return (
-    <Tabs variant="pills" defaultValue="overview" className="w-full max-w-md">
-      <TabsList>
-        <TabsTrigger value="overview">Overview</TabsTrigger>
-        <TabsTrigger value="analytics">Analytics</TabsTrigger>
-        <TabsTrigger value="reports">Reports</TabsTrigger>
-      </TabsList>
-      <TabsContent value="overview"><p className="text-sm">Overview content.</p></TabsContent>
-      <TabsContent value="analytics"><p className="text-sm">Analytics content.</p></TabsContent>
-      <TabsContent value="reports"><p className="text-sm">Reports content.</p></TabsContent>
-    </Tabs>
-  );
-}`,
-    files: [{ path: 'components/examples/tabs-demo.tsx', type: 'registry:example', target: '' }],
-  },
-  TabsUnderline: {
-    name: 'TabsUnderline',
-    description: 'Underline tabs variant — active tab gets a primary underline',
-    type: 'registry:example',
-    component: TabsUnderline,
-    code: `import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
-
-export default function Component() {
-  return (
-    <Tabs variant="underline" defaultValue="general" className="w-full max-w-md">
-      <TabsList>
-        <TabsTrigger value="general">General</TabsTrigger>
-        <TabsTrigger value="security">Security</TabsTrigger>
-        <TabsTrigger value="billing">Billing</TabsTrigger>
-      </TabsList>
-      <TabsContent value="general"><p className="text-sm">General settings.</p></TabsContent>
-      <TabsContent value="security"><p className="text-sm">Security settings.</p></TabsContent>
-      <TabsContent value="billing"><p className="text-sm">Billing settings.</p></TabsContent>
+      <TabsContent value="active">Active tab content.</TabsContent>
+      <TabsContent value="another">Another tab content.</TabsContent>
     </Tabs>
   );
 }`,
