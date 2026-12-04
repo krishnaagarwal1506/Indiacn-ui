@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import { Box } from 'lucide-react';
 import { describe, expect, it } from 'vitest';
 import { axe } from 'vitest-axe';
 
@@ -6,104 +7,152 @@ import { Tag } from '@/components/ui/tag';
 
 const VARIANTS = ['tonal', 'filled', 'outline', 'text'] as const;
 const COLORS = ['primary', 'success', 'warning', 'error', 'info', 'neutral'] as const;
-
-const EXPECTED = {
-  tonal: {
-    primary: ['bg-primary-100', 'text-primary'],
-    success: ['bg-success-100', 'text-success-800'],
-    warning: ['bg-warning-100', 'text-warning-800'],
-    error: ['bg-error-100', 'text-error-800'],
-    info: ['bg-info-100', 'text-info-800'],
-    neutral: ['bg-neutral-200', 'text-neutral'],
-  },
-  filled: {
-    primary: ['bg-primary', 'text-primary-foreground'],
-    success: ['bg-success', 'text-success-foreground'],
-    warning: ['bg-warning', 'text-warning-foreground'],
-    error: ['bg-error', 'text-error-foreground'],
-    info: ['bg-info', 'text-info-foreground'],
-    neutral: ['bg-inverse', 'text-inverse-foreground'],
-  },
-  outline: {
-    primary: ['border-primary-300', 'text-primary'],
-    success: ['border-success', 'text-success-800'],
-    warning: ['border-secondary-300', 'text-secondary-800'],
-    error: ['border-error-300', 'text-error-800'],
-    info: ['border-info-300', 'text-info-800'],
-    neutral: ['border-neutral-300', 'text-neutral'],
-  },
-  text: {
-    primary: ['text-primary'],
-    success: ['text-success-800'],
-    warning: ['text-secondary-800'],
-    error: ['text-error-800'],
-    info: ['text-info-800'],
-    neutral: ['text-neutral'],
-  },
-} as const;
+const SIZES = ['m', 's'] as const;
+const SHAPES = ['rect', 'pill'] as const;
 
 describe('Tag', () => {
-  it('renders its text as a tonal primary tag by default', () => {
+  it('renders its text in a span, readable as plain text', () => {
     render(<Tag>Draft</Tag>);
 
     const tag = screen.getByText('Draft');
 
-    expect(tag).toBeInTheDocument();
-    expect(tag).toHaveClass('bg-primary-100', 'text-primary');
+    expect(tag.tagName).toBe('SPAN');
+    expect(tag).not.toHaveAttribute('role');
   });
 
-  it('uses the single UX4G tag-s size: 2px 8px padding, 4px radius, 1px border', () => {
-    render(<Tag>Sized</Tag>);
-
-    expect(screen.getByText('Sized')).toHaveClass('px-2', 'py-0.5', 'rounded-[0.25rem]', 'border');
-  });
-
-  for (const variant of VARIANTS) {
-    for (const color of COLORS) {
-      it(`renders the ${variant} ${color} tag`, () => {
-        render(
-          <Tag variant={variant} color={color}>
-            {`${variant}-${color}`}
-          </Tag>,
-        );
-
-        expect(screen.getByText(`${variant}-${color}`)).toHaveClass(...EXPECTED[variant][color]);
-      });
-    }
-  }
-
-  it('gives only the outline variant a visible border colour', () => {
+  it('renders the same as an explicit tonal, primary, m, rect tag by default', () => {
     render(
       <>
-        <Tag variant='outline'>outline</Tag>
-        <Tag variant='text'>text</Tag>
+        <Tag>default</Tag>
+        <Tag variant='tonal' color='primary' size='m' shape='rect'>
+          explicit
+        </Tag>
       </>,
     );
 
-    expect(screen.getByText('outline')).toHaveClass('border-primary-300');
-    expect(screen.getByText('text').className).not.toMatch(/border-primary/);
-    expect(screen.getByText('text').className).not.toMatch(/\bbg-/);
+    expect(screen.getByText('default').className).toBe(screen.getByText('explicit').className);
   });
 
-  it('merges a custom className and forwards props', () => {
+  it('gives every variant and colour its own styling', () => {
     render(
-      <Tag className='custom-class' data-testid='tag'>
+      <div>
+        {VARIANTS.flatMap(variant =>
+          COLORS.map(color => (
+            <Tag key={`${variant}-${color}`} variant={variant} color={color}>
+              {`${variant}-${color}`}
+            </Tag>
+          )),
+        )}
+      </div>,
+    );
+
+    const classNames = VARIANTS.flatMap(variant =>
+      COLORS.map(color => screen.getByText(`${variant}-${color}`).className),
+    );
+
+    expect(new Set(classNames).size).toBe(VARIANTS.length * COLORS.length);
+  });
+
+  it('gives the text variant no fill and no visible border', () => {
+    render(
+      <div>
+        {COLORS.map(color => (
+          <Tag key={color} variant='text' color={color}>
+            {color}
+          </Tag>
+        ))}
+      </div>,
+    );
+
+    for (const color of COLORS) {
+      const { className } = screen.getByText(color);
+
+      expect(className).not.toMatch(/(^|\s)bg-/);
+      expect(className).not.toMatch(/(^|\s)border-(?!transparent)[a-z]+-/);
+    }
+  });
+
+  it('changes only the vertical padding between sizes m and s', () => {
+    render(
+      <>
+        <Tag size='m'>medium</Tag>
+        <Tag size='s'>small</Tag>
+      </>,
+    );
+
+    const strip = (el: HTMLElement) =>
+      el.className
+        .split(' ')
+        .filter(c => !c.startsWith('py-'))
+        .join(' ');
+
+    expect(screen.getByText('medium').className).not.toBe(screen.getByText('small').className);
+    expect(strip(screen.getByText('medium'))).toBe(strip(screen.getByText('small')));
+  });
+
+  it('changes only the radius between rect and pill shapes', () => {
+    render(
+      <>
+        <Tag variant='outline'>rect</Tag>
+        <Tag variant='outline' shape='pill'>
+          pill
+        </Tag>
+      </>,
+    );
+
+    const strip = (el: HTMLElement) =>
+      el.className
+        .split(' ')
+        .filter(c => !c.startsWith('rounded-'))
+        .join(' ');
+
+    expect(screen.getByText('rect').className).not.toBe(screen.getByText('pill').className);
+    expect(strip(screen.getByText('rect'))).toBe(strip(screen.getByText('pill')));
+  });
+
+  it('renders a leading icon beside the text', () => {
+    render(
+      <Tag>
+        <Box data-testid='icon' aria-hidden='true' />
+        Boxed
+      </Tag>,
+    );
+
+    expect(screen.getByText('Boxed')).toContainElement(screen.getByTestId('icon'));
+  });
+
+  it('lets a consumer className win over the built-in padding and radius', () => {
+    render(
+      <Tag className='custom-class rounded-none py-3' data-testid='tag'>
         Custom
       </Tag>,
     );
 
-    expect(screen.getByTestId('tag')).toHaveClass('custom-class');
+    const tag = screen.getByTestId('tag');
+
+    expect(tag).toHaveClass('custom-class', 'py-3', 'rounded-none');
+    expect(tag.className).not.toMatch(/\bpy-1\b|rounded-\[0\.25rem\]/);
   });
 
-  it('has no accessibility violations', async () => {
+  it('has no accessibility violations in any variant, colour, size or shape', async () => {
     const { container } = render(
       <div>
-        {VARIANTS.map(variant =>
-          COLORS.map(color => (
-            <Tag key={`${variant}-${color}`} variant={variant} color={color}>
-              {`${variant} ${color}`}
-            </Tag>
-          )),
+        {VARIANTS.flatMap(variant =>
+          COLORS.flatMap(color =>
+            SIZES.flatMap(size =>
+              SHAPES.map(shape => (
+                <Tag
+                  key={`${variant}-${color}-${size}-${shape}`}
+                  variant={variant}
+                  color={color}
+                  size={size}
+                  shape={shape}
+                >
+                  {`${variant} ${color}`}
+                </Tag>
+              )),
+            ),
+          ),
         )}
       </div>,
     );

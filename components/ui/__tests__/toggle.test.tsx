@@ -20,7 +20,11 @@ const SIZES = [
   { size: 'l', track: ['h-7', 'w-12'], thumb: 'size-[22px]' },
 ] as const;
 
-const STATUSES = ['helper', 'error', 'warning', 'success'] as const;
+const STATUSES = ['helper', 'error', 'warning', 'success', 'info'] as const;
+
+/** Classes a size adds under the `mobile:` variant (max-width 768px), without the prefix. */
+const mobileClasses = (el: Element) =>
+  [...el.classList].filter(c => c.startsWith('mobile:')).map(c => c.slice('mobile:'.length));
 
 /** Toggle whose state lives in the parent, for the controlled-use test. */
 function ControlledToggle({ onChange }: { onChange: (checked: boolean) => void }) {
@@ -123,12 +127,77 @@ describe('Toggle', () => {
     expect(toggle.firstElementChild).toHaveClass(thumb);
   });
 
-  it('defaults to the m size and a focus ring', () => {
+  it('steps m up to the l track and thumb at 768px and below, and leaves s and l alone', () => {
+    render(
+      <>
+        <Toggle aria-label='s' size='s' />
+        <Toggle aria-label='m' size='m' />
+        <Toggle aria-label='l' size='l' />
+      </>,
+    );
+    const [s, m, l] = screen.getAllByRole('switch');
+    const lThumb = l.firstElementChild!;
+
+    // m's mobile: classes are exactly l's track size and thumb size/offset.
+    expect(mobileClasses(m)).toEqual(['h-7', 'w-12']);
+    expect(l).toHaveClass('h-7', 'w-12');
+    expect(mobileClasses(m.firstElementChild!)).toEqual([
+      'size-[22px]',
+      'left-[3px]',
+      'data-[state=checked]:translate-x-5',
+    ]);
+    expect(lThumb).toHaveClass('size-[22px]', 'left-[3px]', 'data-[state=checked]:translate-x-5');
+    expect(mobileClasses(s)).toEqual([]);
+    expect(mobileClasses(l)).toEqual([]);
+  });
+
+  it('steps the m field gap, label and description type up to l at 768px and below', () => {
+    const { container } = render(
+      <ToggleField size='m'>
+        <Toggle />
+        <ToggleContent>
+          <ToggleLabel>Label</ToggleLabel>
+          <ToggleDescription>Description</ToggleDescription>
+        </ToggleContent>
+      </ToggleField>,
+    );
+
+    expect(mobileClasses(container.firstElementChild!)).toEqual(['gap-3']);
+    expect(mobileClasses(screen.getByText('Label'))).toEqual(['text-base', 'leading-5']);
+    expect(mobileClasses(screen.getByText('Description'))).toEqual([
+      'text-sm',
+      'leading-[18px]',
+      '[&>svg]:size-[18px]',
+    ]);
+  });
+
+  it('pairs the focus ring with outline-hidden so forced-colors mode still shows focus', () => {
     render(<Toggle aria-label='Default size' />);
     const toggle = screen.getByRole('switch');
 
-    expect(toggle).toHaveClass('h-[22px]', 'w-10', 'focus-visible:outline-none');
+    expect(toggle).toHaveClass('h-[22px]', 'w-10', 'focus-visible:outline-hidden');
+    expect(toggle).not.toHaveClass('focus-visible:outline-none');
     expect(toggle.className).toContain('focus-visible:shadow-');
+  });
+
+  it('keeps the off track at neutral-500 for a 3:1 boundary', () => {
+    render(<Toggle aria-label='Off' />);
+
+    expect(screen.getByRole('switch')).toHaveClass('bg-neutral-500');
+  });
+
+  it('turns transitions off under prefers-reduced-motion', () => {
+    render(<Toggle aria-label='Motion' />);
+    const toggle = screen.getByRole('switch');
+
+    expect(toggle).toHaveClass('motion-reduce:transition-none');
+    expect(toggle.firstElementChild).toHaveClass('motion-reduce:transition-none');
+  });
+
+  it('sets aria-required when required', () => {
+    render(<Toggle aria-label='Consent' required />);
+
+    expect(screen.getByRole('switch')).toHaveAttribute('aria-required', 'true');
   });
 
   it('merges a custom className', () => {
@@ -201,6 +270,93 @@ describe('ToggleField', () => {
       </ToggleField>,
     );
     expect(screen.getByRole('switch')).not.toHaveAttribute('aria-describedby');
+  });
+
+  it('describes the toggle with every description, in order', () => {
+    render(
+      <ToggleField>
+        <Toggle />
+        <ToggleContent>
+          <ToggleLabel>Location</ToggleLabel>
+          <ToggleDescription>Used for nearby offices.</ToggleDescription>
+          <ToggleDescription status='warning'>Shared with your department.</ToggleDescription>
+        </ToggleContent>
+      </ToggleField>,
+    );
+
+    expect(screen.getByRole('switch')).toHaveAccessibleDescription(
+      'Used for nearby offices. Shared with your department.',
+    );
+  });
+
+  it('keeps the remaining description when another unmounts', () => {
+    const { rerender } = render(
+      <ToggleField>
+        <Toggle />
+        <ToggleLabel>Location</ToggleLabel>
+        <ToggleDescription>First</ToggleDescription>
+        <ToggleDescription>Second</ToggleDescription>
+      </ToggleField>,
+    );
+
+    rerender(
+      <ToggleField>
+        <Toggle />
+        <ToggleLabel>Location</ToggleLabel>
+        <ToggleDescription>First</ToggleDescription>
+      </ToggleField>,
+    );
+    expect(screen.getByRole('switch')).toHaveAccessibleDescription('First');
+  });
+
+  it("merges the caller's aria-describedby with the field's descriptions", () => {
+    render(
+      <>
+        {/* eslint-disable-next-line eslint-frontend-rules/enforce-typography-components -- plain external description for the test */}
+        <p id='policy'>See the data policy.</p>
+        <ToggleField>
+          <Toggle aria-describedby='policy' />
+          <ToggleLabel>Analytics</ToggleLabel>
+          <ToggleDescription>Helps improve the service.</ToggleDescription>
+        </ToggleField>
+      </>,
+    );
+
+    expect(screen.getByRole('switch')).toHaveAccessibleDescription(
+      'See the data policy. Helps improve the service.',
+    );
+  });
+
+  it('makes the toggle required (aria-required) when the label is required', () => {
+    const { rerender } = render(
+      <ToggleField>
+        <Toggle />
+        <ToggleLabel required>Accept terms</ToggleLabel>
+      </ToggleField>,
+    );
+    expect(screen.getByRole('switch', { name: 'Accept terms' })).toHaveAttribute(
+      'aria-required',
+      'true',
+    );
+
+    rerender(
+      <ToggleField>
+        <Toggle />
+        <ToggleLabel>Accept terms</ToggleLabel>
+      </ToggleField>,
+    );
+    expect(screen.getByRole('switch')).not.toHaveAttribute('aria-required', 'true');
+  });
+
+  it('makes the toggle required from ToggleField required', () => {
+    render(
+      <ToggleField required>
+        <Toggle />
+        <ToggleLabel>Accept terms</ToggleLabel>
+      </ToggleField>,
+    );
+
+    expect(screen.getByRole('switch')).toHaveAttribute('aria-required', 'true');
   });
 
   it.each(STATUSES)('renders the %s description with its icon hidden', status => {
@@ -324,6 +480,21 @@ describe('ToggleListItem', () => {
     expect(onCheckedChange).not.toHaveBeenCalled();
   });
 
+  it('blocks pointer input on a disabled row and greys its text', () => {
+    render(
+      <ToggleList>
+        <ToggleListItem label='Sync' toggleProps={{ disabled: true }} />
+        <ToggleListItem label='Backup' />
+      </ToggleList>,
+    );
+    const disabledRow = screen.getByText('Sync').closest('label')!;
+    const row = screen.getByText('Backup').closest('label')!;
+
+    expect(disabledRow).toHaveClass('pointer-events-none', 'text-neutral/25');
+    expect(disabledRow).not.toHaveClass('opacity-60');
+    expect(row).toHaveClass('cursor-auto', 'hover:bg-neutral-subtle', 'active:bg-neutral-300');
+  });
+
   it('renders rows as list items reachable with Tab and Space', async () => {
     const user = userEvent.setup();
     render(
@@ -368,6 +539,14 @@ describe('Toggle accessibility', () => {
         <ToggleField disabled>
           <Toggle />
           <ToggleLabel>Disabled</ToggleLabel>
+        </ToggleField>
+        <ToggleField>
+          <Toggle />
+          <ToggleContent>
+            <ToggleLabel required>Two descriptions</ToggleLabel>
+            <ToggleDescription>First</ToggleDescription>
+            <ToggleDescription status='info'>Second</ToggleDescription>
+          </ToggleContent>
         </ToggleField>
         <Toggle aria-label='Bare control' />
         <ToggleList aria-label='Settings'>

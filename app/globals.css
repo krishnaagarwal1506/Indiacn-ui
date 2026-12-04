@@ -5,6 +5,10 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* UX4G 3.4 steps sizes down at max-width: 768px (inclusive). Tailwind's own
+ * max-md: is width < 768px, which misses 768 itself, so components use this. */
+@custom-variant mobile (@media (max-width: 768px));
+
 @theme inline {
   --shadow-xs: 0px 2px 3px 1px rgb(from var(--neutral) r g b / 0.12);
   --shadow-sm:
@@ -20,8 +24,16 @@
   --shadow-2xl: 0px 32px 64px -12px rgb(from var(--neutral) r g b / 0.14);
   --shadow-card: 0px 4px 15px 0px rgb(from var(--neutral) r g b / 0.15);
 
-  /* UX4G 3.4 --ux4g-shadow-focus-ring: a 2px page-colour gap, then a 2px primary
-   * ring. The older per-colour shadow-focus-* below stay until the cleanup PR. */
+  /* UX4G 3.4 elevation levels (--ux4g-shadow-l1..l3). The colours change per
+   * theme, so they live in :root and .dark as --elevation-*. */
+  --shadow-l1: 0px 1px 2px 0px var(--elevation-1), 0px 1px 2px 0px var(--elevation-1);
+  --shadow-l2: 0px 4px 8px 0px var(--elevation-2), 0px 1px 2px 0px var(--elevation-1);
+  --shadow-l3: 0px 8px 16px 0px var(--elevation-4), 0px 4px 8px 0px var(--elevation-2);
+
+  /* UX4G 3.4 --ux4g-shadow-focus-ring: a 2px gap in UX4G's bg-neutral (--neutral-50),
+   * then a 2px primary ring. A box-shadow vanishes in forced-colors mode, so pair
+   * it with outline-hidden (see docs/theming.md). The older per-colour
+   * shadow-focus-* below stay until the cleanup PR. */
   --shadow-focus-ring: 0px 0px 0px 2px var(--neutral-50), 0px 0px 0px 4px var(--primary);
 
   --shadow-focus-primary: 0px 0px 0px 4px rgb(from var(--primary) r g b / 0.48);
@@ -176,6 +188,35 @@
   --color-danger-foreground: var(--danger-foreground);
   --color-warning-foreground: var(--warning-foreground);
   --color-info-foreground: var(--info-foreground);
+
+  /* Per-theme semantic roles (docs/theming.md, section 2). */
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-stronger: var(--primary-stronger);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-stronger: var(--secondary-stronger);
+  --color-tertiary-hover: var(--tertiary-hover);
+  --color-tertiary-stronger: var(--tertiary-stronger);
+  --color-success-hover: var(--success-hover);
+  --color-success-stronger: var(--success-stronger);
+  --color-error-hover: var(--error-hover);
+  --color-error-stronger: var(--error-stronger);
+  --color-warning-hover: var(--warning-hover);
+  --color-warning-stronger: var(--warning-stronger);
+  --color-info-hover: var(--info-hover);
+  --color-info-stronger: var(--info-stronger);
+  --color-success-text: var(--success-text);
+  --color-success-icon: var(--success-icon);
+  --color-success-border: var(--success-border);
+  --color-error-text: var(--error-text);
+  --color-error-icon: var(--error-icon);
+  --color-error-border: var(--error-border);
+  --color-warning-text: var(--warning-text);
+  --color-warning-icon: var(--warning-icon);
+  --color-warning-border: var(--warning-border);
+  --color-info-text: var(--info-text);
+  --color-info-icon: var(--info-icon);
+  --color-info-border: var(--info-border);
+  --color-neutral-subtle: var(--neutral-subtle);
 
   --color-fd-background: var(--fd-background);
   --color-fd-foreground: var(--fd-foreground);
@@ -361,15 +402,55 @@
   --fd-input: var(--neutral-900);
   --fd-ring: var(--primary);
 
-  /* UX4G 3.4 puts text-neutral-inverse on every filled -strong surface. */
+  /* UX4G 3.4 puts text-neutral-inverse (#fafafa) on every filled -strong surface.
+   * IndiaCN departs from that where it misses WCAG 2.1 AA, which GIGW 3.0
+   * requires: secondary, success and error take pure white (4.5:1 and up), and
+   * warning and info take dark text, as their 600 steps are too light for any
+   * white. Palette hexes are unchanged. */
   --primary-foreground: var(--inverse-foreground);
-  --secondary-foreground: var(--inverse-foreground);
+  --secondary-foreground: var(--neutral-0);
   --tertiary-foreground: var(--inverse-foreground);
-  --success-foreground: var(--inverse-foreground);
-  --error-foreground: var(--inverse-foreground);
+  --success-foreground: var(--neutral-0);
+  --error-foreground: var(--neutral-0);
   --danger-foreground: var(--error-foreground);
-  --warning-foreground: var(--inverse-foreground);
-  --info-foreground: var(--inverse-foreground);
+  --warning-foreground: var(--neutral-900);
+  --info-foreground: var(--neutral-900);
+
+  /* UX4G elevation colours: black at 4/8/16% in light. */
+  --elevation-1: rgb(0 0 0 / 0.04);
+  --elevation-2: rgb(0 0 0 / 0.08);
+  --elevation-4: rgb(0 0 0 / 0.16);
+
+  /* Semantic roles that UX4G 3.4 maps per theme rather than by mirroring the
+   * ramp. Light uses UX4G's light step; .dark points at the dark-ramp step that
+   * holds UX4G's dark value. Table in docs/theming.md, section 2. */
+  --primary-hover: var(--primary-700);
+  --primary-stronger: var(--primary-800);
+  --secondary-hover: var(--secondary-700);
+  --secondary-stronger: var(--secondary-800);
+  --tertiary-hover: var(--tertiary-700);
+  --tertiary-stronger: var(--tertiary-800);
+  --success-hover: var(--success-700);
+  --success-stronger: var(--success-800);
+  --error-hover: var(--error-700);
+  --error-stronger: var(--error-800);
+  --warning-hover: var(--warning-700);
+  --warning-stronger: var(--warning-800);
+  --info-hover: var(--info-700);
+  --info-stronger: var(--info-800);
+  --success-text: var(--success-800);
+  --success-icon: var(--success-600);
+  --success-border: var(--success-300);
+  --error-text: var(--error-800);
+  --error-icon: var(--error-600);
+  --error-border: var(--error-300);
+  --warning-text: var(--warning-800);
+  --warning-icon: var(--warning-600);
+  --warning-border: var(--warning-300);
+  --info-text: var(--info-800);
+  --info-icon: var(--info-600);
+  --info-border: var(--info-300);
+  --neutral-subtle: var(--neutral-200);
 }
 
 .dark {
@@ -495,6 +576,41 @@
   --danger-foreground: var(--error-foreground);
   --warning-foreground: var(--inverse-foreground);
   --info-foreground: var(--inverse-foreground);
+
+  /* UX4G elevation colours: neutral-1000 (#000) at 20/30/50% in dark. */
+  --elevation-1: rgb(0 0 0 / 0.2);
+  --elevation-2: rgb(0 0 0 / 0.3);
+  --elevation-4: rgb(0 0 0 / 0.5);
+
+  /* Semantic roles. The dark ramp is reversed, so dark step N holds the
+   * UX4G palette step noted on the right. */
+  --primary-hover: var(--primary-500); /* 400 */
+  --primary-stronger: var(--primary-700); /* 200 */
+  --secondary-hover: var(--secondary-500); /* 400 */
+  --secondary-stronger: var(--secondary-700); /* 200 */
+  --tertiary-hover: var(--tertiary-500); /* 400 */
+  --tertiary-stronger: var(--tertiary-700); /* 200 */
+  --success-hover: var(--success-500); /* 400 */
+  --success-stronger: var(--success-700); /* 200 */
+  --error-hover: var(--error-500); /* 400 */
+  --error-stronger: var(--error-700); /* 200 */
+  --warning-hover: var(--warning-500); /* 400 */
+  --warning-stronger: var(--warning-700); /* 200 */
+  --info-hover: var(--info-500); /* 400 */
+  --info-stronger: var(--info-700); /* 200 */
+  --success-text: var(--success-600); /* 300 */
+  --success-icon: var(--success-300); /* 600 */
+  --success-border: var(--success-200); /* 700 */
+  --error-text: var(--error-600); /* 300 */
+  --error-icon: var(--error-300); /* 600 */
+  --error-border: var(--error-200); /* 700 */
+  --warning-text: var(--warning-600); /* 300 */
+  --warning-icon: var(--warning-300); /* 600 */
+  --warning-border: var(--warning-200); /* 700 */
+  --info-text: var(--info-600); /* 300 */
+  --info-icon: var(--info-300); /* 600 */
+  --info-border: var(--info-200); /* 700 */
+  --neutral-subtle: var(--neutral-100); /* 800, #262626 */
 
   --alert-primary-color: #b5c9ee;
   --alert-primary-bg: #213150;

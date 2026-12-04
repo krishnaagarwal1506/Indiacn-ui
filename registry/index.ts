@@ -122,8 +122,8 @@ import {
 } from '@/components/examples/date-picker-demo';
 import { DividerDefault, DividerInList, DividerVertical } from '@/components/examples/divider-demo';
 import {
-  DrawerBodyScroll,
   DrawerDefault,
+  DrawerNonModal,
   DrawerSides,
   DrawerStructured,
 } from '@/components/examples/drawer-demo';
@@ -220,6 +220,8 @@ import {
   TagOutline,
   TagText,
   TagTonal,
+  TagShapes,
+  TagSizes,
   TagWithIcon,
 } from '@/components/examples/tag-demo';
 import {
@@ -1004,6 +1006,42 @@ export default function Component() {
       <Tag variant="text" color="error">Error</Tag>
       <Tag variant="text" color="info">Info</Tag>
       <Tag variant="text" color="neutral">Neutral</Tag>
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/tag-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  TagSizes: {
+    name: 'TagSizes',
+    description: 'Tags in size m (default) and s',
+    type: 'registry:example',
+    component: TagSizes,
+    code: `import { Tag } from '@/components/ui/tag';
+
+export default function Component() {
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <Tag>Medium</Tag>
+      <Tag size="s">Small</Tag>
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/tag-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  TagShapes: {
+    name: 'TagShapes',
+    description: 'Rectangular and pill tags',
+    type: 'registry:example',
+    component: TagShapes,
+    code: `import { Tag } from '@/components/ui/tag';
+
+export default function Component() {
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <Tag>Rectangular</Tag>
+      <Tag shape="pill">Pill</Tag>
+      <Tag shape="pill" variant="filled" color="success">Approved</Tag>
+      <Tag shape="pill" variant="outline" color="info" size="s">Small pill</Tag>
     </div>
   );
 }`,
@@ -1860,7 +1898,7 @@ export default function Component() {
     description: 'Default pagination example',
     type: 'registry:example',
     component: PaginationDefault,
-    code: `import {
+    code: `import { Pagination, PaginationContent, PaginationItem, PaginationPrevious, PaginationLink, PaginationNext } from '@/components/ui/pagination';
 import { Label1 } from '@/components/ui/typography';
 
 export default function Component() {
@@ -1897,7 +1935,7 @@ export default function Component() {
     description: 'Pagination with ellipsis',
     type: 'registry:example',
     component: PaginationWithEllipsis,
-    code: `import {
+    code: `import { Pagination, PaginationContent, PaginationItem, PaginationPrevious, PaginationLink, PaginationEllipsis, PaginationNext } from '@/components/ui/pagination';
 import { Label1 } from '@/components/ui/typography';
 
 export default function Component() {
@@ -1940,7 +1978,7 @@ export default function Component() {
     description: 'Pagination sizes example',
     type: 'registry:example',
     component: PaginationSizes,
-    code: `import {
+    code: `import { Pagination, PaginationContent, PaginationItem, PaginationLink } from '@/components/ui/pagination';
 import { Label1 } from '@/components/ui/typography';
 
 export default function Component() {
@@ -2357,14 +2395,14 @@ export default function Component() {
     description: 'List group with badges example',
     type: 'registry:example',
     component: ListGroupWithBadges,
-    code: `import { ListGroup, ListGroupItem } from '@/components/ui/list-group';
-import { Tag } from '@/components/ui/tag';
+    code: `import { Badge } from '@/components/ui/badge';
+import { ListGroup, ListGroupItem } from '@/components/ui/list-group';
 
 export default function Component() {
   return (
     <ListGroup className="w-full max-w-sm">
-      <ListGroupItem className="flex justify-between">A list item<Tag variant="filled">14</Tag></ListGroupItem>
-      <ListGroupItem className="flex justify-between">A second item<Tag variant="filled">2</Tag></ListGroupItem>
+      <ListGroupItem className="flex justify-between">A list item<Badge type="digit" label="14 items">14</Badge></ListGroupItem>
+      <ListGroupItem className="flex justify-between">A second item<Badge type="digit" label="2 items">2</Badge></ListGroupItem>
     </ListGroup>
   );
 }`,
@@ -2811,7 +2849,7 @@ export default function Component() {
   return (
     <Drawer>
       <DrawerTrigger asChild><Button variant="outlined">Open Drawer</Button></DrawerTrigger>
-      <DrawerContent>
+      <DrawerContent aria-describedby={undefined}>
         <DrawerHeader><DrawerTitle>Drawer</DrawerTitle></DrawerHeader>
         <DrawerBody><p>Drawer content here.</p></DrawerBody>
       </DrawerContent>
@@ -2834,7 +2872,7 @@ export default function Component() {
       {(['left', 'right', 'top', 'bottom'] as const).map((side) => (
         <Drawer key={side}>
           <DrawerTrigger asChild><Button variant="outlined" size="sm">{side}</Button></DrawerTrigger>
-          <DrawerContent side={side}>
+          <DrawerContent side={side} aria-describedby={undefined}>
             <DrawerHeader><DrawerTitle>Drawer {side}</DrawerTitle></DrawerHeader>
             <DrawerBody><p>Slides from {side}.</p></DrawerBody>
           </DrawerContent>
@@ -2847,13 +2885,13 @@ export default function Component() {
   },
   DrawerStructured: {
     name: 'DrawerStructured',
-    description: 'Drawer with icon title, subtitle and footer',
+    description: 'Drawer with icon title, description and footer',
     type: 'registry:example',
     component: DrawerStructured,
     code: `import { Info } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
-import { Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, DrawerSubtitle, DrawerBody, DrawerFooter, DrawerClose } from '@/components/ui/drawer';
+import { Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerBody, DrawerFooter, DrawerClose } from '@/components/ui/drawer';
 
 export default function Component() {
   return (
@@ -2862,7 +2900,7 @@ export default function Component() {
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle icon={<Info />}>Application details</DrawerTitle>
-          <DrawerSubtitle>Review the information before you continue.</DrawerSubtitle>
+          <DrawerDescription>Review the information before you continue.</DrawerDescription>
         </DrawerHeader>
         <DrawerBody><p>Drawer content here.</p></DrawerBody>
         <DrawerFooter>
@@ -2875,11 +2913,25 @@ export default function Component() {
 }`,
     files: [{ path: 'components/examples/drawer-demo.tsx', type: 'registry:example', target: '' }],
   },
-  DrawerBodyScroll: {
-    name: 'DrawerBodyScroll',
-    description: 'Drawer with body scroll enabled',
+  DrawerNonModal: {
+    name: 'DrawerNonModal',
+    description: 'Non-modal drawer that keeps the page usable',
     type: 'registry:example',
-    component: DrawerBodyScroll,
+    component: DrawerNonModal,
+    code: `import { Button } from '@/components/ui/button';
+import { Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, DrawerBody } from '@/components/ui/drawer';
+
+export default function Component() {
+  return (
+    <Drawer modal={false}>
+      <DrawerTrigger asChild><Button variant="outlined">Open non-modal drawer</Button></DrawerTrigger>
+      <DrawerContent aria-describedby={undefined}>
+        <DrawerHeader><DrawerTitle>Filters</DrawerTitle></DrawerHeader>
+        <DrawerBody><p>The page stays scrollable and usable.</p></DrawerBody>
+      </DrawerContent>
+    </Drawer>
+  );
+}`,
     files: [{ path: 'components/examples/drawer-demo.tsx', type: 'registry:example', target: '' }],
   },
 
@@ -3464,6 +3516,13 @@ export default function Component() {
           <ToggleDescription status='success'>Your preference was saved.</ToggleDescription>
         </ToggleContent>
       </ToggleField>
+      <ToggleField>
+        <Toggle defaultChecked />
+        <ToggleContent>
+          <ToggleLabel>Info text</ToggleLabel>
+          <ToggleDescription status='info'>Changes apply to all your devices.</ToggleDescription>
+        </ToggleContent>
+      </ToggleField>
     </div>
   );
 }`,
@@ -3532,7 +3591,7 @@ export default function Component() {
     type: 'registry:example',
     component: CardElevated,
     code: `import { Button } from '@/components/ui/button';
-import {
+import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Body2 } from '@/components/ui/typography';
 
 export default function Component() {
@@ -3654,6 +3713,7 @@ export default function Component() {
     type: 'registry:example',
     component: AvatarWithBadge,
     code: `import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
 import { Body3 } from '@/components/ui/typography';
 
 export default function Component() {
@@ -3782,7 +3842,7 @@ export default function Component() {
     description: 'Accordion without dividers',
     type: 'registry:example',
     component: AccordionBorderless,
-    code: `import {
+    code: `import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion';
 
 export default function Component() {
   return (
@@ -3921,9 +3981,12 @@ export default function Component() {
     description: 'Empty state with a primary action',
     type: 'registry:example',
     component: EmptyStateWithAction,
-    code: `import { FileSearch } from 'lucide-react';
+    code: `import { Plus } from 'lucide-react';
+
+import { Button } from '@/components/ui/button';
 import {
   EmptyState,
+  EmptyStateActions,
   EmptyStateDescription,
   EmptyStateMedia,
   EmptyStateTitle,
