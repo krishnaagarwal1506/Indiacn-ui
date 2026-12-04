@@ -26,6 +26,9 @@ const nextConfig = {
       // Offcanvas became the 3.4 Drawer.
       { source: '/docs/offcanvas', destination: '/docs/drawer', permanent: false },
       { source: '/r/offcanvas.json', destination: '/r/drawer.json', permanent: false },
+      // Switch became the 3.4 Toggle.
+      { source: '/docs/switch', destination: '/docs/toggle', permanent: false },
+      { source: '/r/switch.json', destination: '/r/toggle.json', permanent: false },
     ];
   },
   // Serve the shadcn registry JSON files cross-origin so `npx shadcn add`
