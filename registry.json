@@ -876,9 +876,12 @@
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
-      "description": "Tab list with tabs, pills, and underline variants. Built on Radix Tabs.",
-      "dependencies": ["@radix-ui/react-tabs"],
-      "registryDependencies": ["https://indiacn.in/r/theme.json"],
+      "description": "UX4G 3.4 tabs: underline and pill styles, sizes s, m and l, horizontal and vertical, and an overflow more menu. Built on Radix Tabs.",
+      "dependencies": ["@radix-ui/react-tabs", "lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/dropdown.json"
+      ],
       "files": [
         {
           "path": "components/ui/tabs.tsx",

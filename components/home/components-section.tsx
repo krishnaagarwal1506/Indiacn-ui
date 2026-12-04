@@ -85,7 +85,7 @@ const InputTile = () => (
 /** Homepage preview tile showing the tabs component. */
 const TabsTile = () => (
   <div className='w-full max-w-[260px]'>
-    <Tabs defaultValue='application' variant='underline'>
+    <Tabs defaultValue='application' size='s'>
       <TabsList>
         <TabsTrigger value='application'>Application</TabsTrigger>
         <TabsTrigger value='status'>Status</TabsTrigger>
