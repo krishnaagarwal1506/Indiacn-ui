@@ -1,6 +1,10 @@
 /**
- * Fails if any themed fg/bg token pair drops below WCAG AA 4.5:1 in either theme,
- * except the pairs listed in UX4G_EXCEPTIONS, which are reported but accepted.
+ * Fails if any themed token pair drops below its WCAG 2.1 AA minimum in either
+ * theme: 4.5:1 for text (SC 1.4.3) and 3:1 for UI boundaries such as control
+ * borders, tracks and the focus ring (SC 1.4.11).
+ *
+ * EXCEPTIONS is empty on purpose. An entry has to name the ratio it may not drop
+ * below, so a later palette change cannot quietly make an accepted pair worse.
  */
 
 import { readFileSync } from 'node:fs';
@@ -8,8 +12,10 @@ import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
 const AA = 4.5;
+const UI = 3;
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const CSS = readFileSync(resolve(ROOT, 'app/globals.css'), 'utf8');
+// Strip comments so a comment quoting `--token: value;` cannot shadow a real token.
+const CSS = readFileSync(resolve(ROOT, 'app/globals.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
 /** Pull a top-level `selector { ... }` block's custom properties. */
 function readBlock(selector) {
@@ -19,6 +25,7 @@ function readBlock(selector) {
   const body = CSS.slice(start, end);
   const decls = {};
   for (const [, name, value] of body.matchAll(/--([\w-]+):\s*([^;]+);/g)) {
+    if (!/^[\w-]+$/.test(name)) throw new Error(`${selector}: bad token name --${name}`);
     decls[name] = value.trim();
   }
   return decls;
@@ -66,49 +73,71 @@ const SEMANTICS = [
   'warning',
   'info',
 ];
+const BRAND = ['primary', 'secondary', 'tertiary'];
+const STATUS = ['success', 'error', 'warning', 'info'];
+const HOVERABLE = [...BRAND, ...STATUS];
 
-/** Every pair that must hold, as [label, backgroundToken, foregroundToken]. */
+/** Every pair that must hold, as [label, backgroundToken, foregroundToken, minRatio]. */
 const PAIRS = [
-  ...SEMANTICS.map(s => [`filled ${s}`, s, `${s}-foreground`]),
-  ...SEMANTICS.map(s => [`text-${s}`, 'neutral-0', s]),
+  // Text on a filled surface, at rest, hovered and pressed (UX4G puts
+  // text-neutral-inverse on -stronger, so pressed uses inverse-foreground).
+  ...SEMANTICS.map(s => [`filled ${s}`, s, `${s}-foreground`, AA]),
+  ...HOVERABLE.map(s => [`filled ${s}-hover`, `${s}-hover`, `${s}-foreground`, AA]),
+  ...HOVERABLE.map(s => [`filled ${s}-stronger`, `${s}-stronger`, 'inverse-foreground', AA]),
+  // Brand colours double as text colours. Status colours do not: their base is
+  // the fill, and status text uses the -text role (UX4G text-status-*, 800/300).
+  ...[...BRAND, 'danger'].map(s => [`text-${s}`, 'neutral-0', s, AA]),
+  ...STATUS.map(s => [`text-${s}-text`, 'neutral-0', `${s}-text`, AA]),
   // The alert tokens are the pre-3.4 set and are replaced when Alert is rebuilt,
   // so the new `tertiary` and `error` scales have no alert pair yet.
   ...['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark'].map(s => [
     `alert ${s}`,
     `alert-${s}-bg`,
     `alert-${s}-color`,
+    AA,
   ]),
-  ['inverse text', 'inverse', 'inverse-foreground'],
-  ['body text', 'neutral-0', 'neutral'],
+  ['inverse text', 'inverse', 'inverse-foreground', AA],
+  ['body text', 'neutral-0', 'neutral', AA],
+  ['body text subtle', 'neutral-subtle', 'neutral', AA],
   // Tinted surfaces: a -50 or -100 fill with text on top. The ramps mirror
   // between themes, so the only step that holds in both directions is -800 —
   // `text-primary` on `bg-primary-50` reads at 5.5:1 in light and 3.85:1 in
   // dark, which is exactly the pair this list exists to catch.
   ...SEMANTICS.flatMap(s => [
-    [`tint ${s}-50`, `${s}-50`, `${s}-800`],
-    [`tint ${s}-100`, `${s}-100`, `${s}-800`],
-    [`tint ${s}-50 body`, `${s}-50`, 'neutral'],
+    [`tint ${s}-50`, `${s}-50`, `${s}-800`, AA],
+    [`tint ${s}-100`, `${s}-100`, `${s}-800`, AA],
+    [`tint ${s}-50 body`, `${s}-50`, 'neutral', AA],
   ]),
+  // Status text sits on the -50 tint (UX4G bg-<status>). Not on -100 (bg-soft):
+  // in dark, warning and info text on -100 read at 3.6 and 4.3:1.
+  ...STATUS.map(s => [`tint ${s}-50 status`, `${s}-50`, `${s}-text`, AA]),
+  // UI boundaries (SC 1.4.11). neutral-500 is the lightest step that outlines
+  // a control or an unfilled track; 200–400 are for decoration only.
+  ['ui focus ring on gap', 'neutral-50', 'primary', UI],
+  ['ui focus ring on page', 'neutral-0', 'primary', UI],
+  ['ui control border', 'neutral-0', 'neutral-500', UI],
+  ['ui control border raised', 'neutral-50', 'neutral-500', UI],
+  ['ui track unfilled', 'neutral-0', 'neutral-500', UI],
+  ['ui track filled', 'neutral-subtle', 'primary', UI],
+  ['ui error border', 'neutral-0', 'error', UI],
 ];
 
 /**
- * Pairs that fail AA with the exact UX4G 3.4 colours. IndiaCN follows UX4G 3.4
- * to the hex, so these are accepted and reported rather than failed. Each entry
- * is [theme, label] and must match a label in PAIRS. Anything not listed here
- * still fails the check. UX4G 3.4 itself does not meet AA for these; revisit
- * them if a later UX4G release changes the palette.
+ * Pairs accepted below their minimum, as [theme, label, minRatio]. Each label
+ * must match one in PAIRS, and the pair still fails if it drops below minRatio.
+ * Keep this empty: IndiaCN meets WCAG 2.1 AA (GIGW 3.0) by changing foreground
+ * tokens, not by accepting failures.
  */
-const UX4G_EXCEPTIONS = [
-  ['light', 'filled secondary'],
-  ['light', 'filled success'],
-  ['light', 'filled error'],
-  ['light', 'filled danger'],
-  ['light', 'filled warning'],
-  ['light', 'filled info'],
-  ['light', 'text-warning'],
-  ['light', 'text-info'],
-];
-const isException = (theme, label) => UX4G_EXCEPTIONS.some(([t, l]) => t === theme && l === label);
+const EXCEPTIONS = [];
+const exceptionFor = (theme, label) => EXCEPTIONS.find(([t, l]) => t === theme && l === label);
+
+for (const [theme, label, minRatio] of EXCEPTIONS) {
+  if (!PAIRS.some(([l]) => l === label) || typeof minRatio !== 'number') {
+    throw new Error(
+      `bad exception [${theme}, ${label}, ${minRatio}]: unknown label or no minRatio`,
+    );
+  }
+}
 
 const THEMES = [
   ['light', readBlock(':root')],
@@ -121,28 +150,30 @@ let missing = 0;
 
 for (const [themeName, decls] of THEMES) {
   console.log(`\n${themeName}`);
-  for (const [label, bgToken, fgToken] of PAIRS) {
+  for (const [label, bgToken, fgToken, min] of PAIRS) {
     const bg = resolveToken(bgToken, decls);
     const fg = resolveToken(fgToken, decls);
 
     if (!bg || !fg) {
       const which = !bg ? bgToken : fgToken;
-      console.log(`  MISSING  ${label.padEnd(18)} --${which} has no value in ${themeName}`);
+      console.log(`  MISSING  ${label.padEnd(26)} --${which} has no value in ${themeName}`);
       missing += 1;
       continue;
     }
 
     const ratio = contrast(bg, fg);
-    const ok = ratio >= AA;
-    const excepted = !ok && isException(themeName, label);
+    const ok = ratio >= min;
+    const exception = exceptionFor(themeName, label);
+    const excepted = !ok && exception && ratio >= exception[2];
     if (!ok && !excepted) failed += 1;
     if (excepted) accepted += 1;
-    if (ok && isException(themeName, label)) {
-      console.log(`  NOTE     ${label} now passes; remove it from UX4G_EXCEPTIONS`);
+    if (ok && exception) {
+      console.log(`  NOTE     ${label} now passes; remove it from EXCEPTIONS`);
     }
-    const status = ok ? 'pass' : excepted ? 'UX4G' : 'FAIL';
+    const status = ok ? 'pass' : excepted ? 'EXCEPT' : 'FAIL';
     console.log(
-      `  ${status.padEnd(8)} ${label.padEnd(18)} ` + `${bg} on ${fg}  ${ratio.toFixed(2)}:1`,
+      `  ${status.padEnd(8)} ${label.padEnd(26)} ` +
+        `${bg} on ${fg}  ${ratio.toFixed(2)}:1 (min ${min})`,
     );
   }
 }
@@ -150,13 +181,13 @@ for (const [themeName, decls] of THEMES) {
 const problems = failed + missing;
 if (problems > 0) {
   console.error(
-    `\n${problems} problem(s): ${failed} below ${AA}:1, ${missing} token(s) missing a theme value.`,
+    `\n${problems} problem(s): ${failed} below their minimum, ${missing} token(s) missing a theme value.`,
   );
   process.exit(1);
 }
 const total = PAIRS.length * THEMES.length;
 console.log(
   accepted > 0
-    ? `\n${total - accepted} of ${total} pairs clear ${AA}:1; ${accepted} accepted UX4G 3.4 exception(s) (marked UX4G above).`
-    : `\nAll ${total} pairs clear ${AA}:1.`,
+    ? `\n${total - accepted} of ${total} pairs clear their minimum; ${accepted} accepted exception(s).`
+    : `\nAll ${total} pairs clear their minimum (${AA}:1 text, ${UI}:1 UI).`,
 );

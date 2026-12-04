@@ -6,6 +6,7 @@
   "dependencies": ["class-variance-authority", "lucide-react"],
   "registryDependencies": [
     "https://indiacn.in/r/theme.json",
+    "https://indiacn.in/r/typography.json",
     "https://indiacn.in/r/close-button.json"
   ],
   "files": [
