@@ -3,17 +3,7 @@
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
 import * as PopoverPrimitive from '@radix-ui/react-popover';
 import { cva } from 'class-variance-authority';
-import {
-  Check,
-  ChevronDown,
-  ChevronRight,
-  CircleAlert,
-  CircleCheck,
-  EllipsisVertical,
-  Info,
-  Minus,
-  TriangleAlert,
-} from 'lucide-react';
+import { Check, ChevronDown, ChevronRight, EllipsisVertical, Minus } from 'lucide-react';
 import {
   ComponentProps,
   createContext,
@@ -30,6 +20,7 @@ import {
 
 import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
+import { InputMessage, type TInputStatus } from '@/components/ui/input';
 import {
   List,
   ListItem,
@@ -58,7 +49,7 @@ import { cn } from '@/lib/utils';
  * with a checkbox, 14/18 text and 4px between rows; selected rows are primary-50 with
  * primary-600 text. The control text is neutral-700. Default, error, success and warning set
  * the border (and hover and focus border) to neutral-200/300/primary-600 or the status 600 step;
- * the help text uses the status 800 step (600 in dark). Placeholder and default help text are neutral-500 (600 in dark).
+ * the help text is the shared InputMessage. Placeholder and default help text are neutral-500 (600 in dark).
  * Disabled is neutral-200 (25% neutral in dark) with 25% neutral text.
  * Help text is 12/16 at every size (the 3.4 stories nest it inside the dropdown, so the
  * 14/20 rule for l, a sibling selector, never applies) and hidden while the menu is open.
@@ -70,7 +61,8 @@ import { cn } from '@/lib/utils';
  */
 
 type TDropdownSize = 's' | 'm' | 'l';
-type TDropdownStatus = 'default' | 'error' | 'success' | 'warning';
+/** Same `status` values as Input and Textarea. */
+type TDropdownStatus = TInputStatus;
 
 const MENU_ANIMATION =
   'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95';
@@ -500,7 +492,7 @@ function DropdownShortcut({ className, children, ...props }: ComponentProps<'spa
   );
 }
 
-/* ── Select internals: panel, option rows, selected chips, help text ────────── */
+/* ── Select internals: panel, option rows, selected chips ─────────────────── */
 
 /**
  * The menu panel of a select-style dropdown: a Radix Popover portal and content, as wide as
@@ -743,58 +735,6 @@ function DropdownSelectedChips({
         />
       ))}
     </div>
-  );
-}
-
-const HELP_ICONS = {
-  default: Info,
-  error: CircleAlert,
-  success: CircleCheck,
-  warning: TriangleAlert,
-} as const;
-
-/** 3.4 `--ux4g-dropdown-state-text`: neutral tertiary, or the status text role (800). */
-const HELP_TEXT_COLORS = {
-  default: 'text-neutral-500 dark:text-neutral-600',
-  error: 'text-error-text',
-  success: 'text-success-text',
-  warning: 'text-warning-text',
-} as const;
-
-/** 3.4 `--ux4g-dropdown-state-icon`: neutral tertiary, or the status icon role (600). */
-const HELP_ICON_COLORS = {
-  default: 'text-neutral-500 dark:text-neutral-600',
-  error: 'text-error-icon',
-  success: 'text-success-icon',
-  warning: 'text-warning-icon',
-} as const;
-
-interface IDropdownHelpTextProps extends ComponentProps<'span'> {
-  status?: TDropdownStatus;
-}
-
-/** Supporting text under the select control, 12/16 with a 12px status icon. */
-function DropdownHelpText({
-  className,
-  status = 'default',
-  children,
-  ...props
-}: IDropdownHelpTextProps) {
-  const Icon = HELP_ICONS[status];
-
-  return (
-    // eslint-disable-next-line eslint-frontend-rules/enforce-typography-components -- 3.4's 12/16 regular help text; a plain span avoids the typography dependency
-    <span
-      className={cn(
-        'inline-flex items-center gap-0.5 text-xs leading-4 font-normal tracking-normal',
-        HELP_TEXT_COLORS[status],
-        className,
-      )}
-      {...props}
-    >
-      <Icon aria-hidden className={cn('size-3 shrink-0', HELP_ICON_COLORS[status])} />
-      {children}
-    </span>
   );
 }
 
@@ -1070,13 +1010,16 @@ function DropdownSelect(props: TDropdownSelectProps) {
         )}
 
         {showHelp && (
-          <DropdownHelpText
+          // 3.4's dropdown help is 12/16 with a 12px icon and a 2px gap at every size,
+          // and hides while the menu is open.
+          <InputMessage
             id={helpId}
+            size='s'
             status={status}
-            className='group-data-[open]/dropdown:hidden'
+            className='mt-0 gap-0.5 group-data-[open]/dropdown:hidden [&>svg]:size-3'
           >
             {helpText}
-          </DropdownHelpText>
+          </InputMessage>
         )}
 
         {(name !== undefined || required) && (

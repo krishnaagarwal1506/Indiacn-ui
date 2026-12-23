@@ -1,9 +1,9 @@
 'use client';
 
-import { Mail, Search as SearchIcon } from 'lucide-react';
+import { Eye, EyeOff, Mail, Search as SearchIcon } from 'lucide-react';
 import { ChangeEvent, useCallback, useState } from 'react';
 
-import { Input, InputMessage } from '@/components/ui/input';
+import { Input, InputActionButton, InputActions, InputMessage } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
 export function InputDefault() {
@@ -12,8 +12,8 @@ export function InputDefault() {
       <Label htmlFor='aadhaar' className='mb-2'>
         Aadhaar number
       </Label>
-      <Input id='aadhaar' placeholder='XXXX XXXX XXXX' />
-      <InputMessage>Twelve digits, as printed on your card.</InputMessage>
+      <Input id='aadhaar' placeholder='XXXX XXXX XXXX' aria-describedby='aadhaar-help' />
+      <InputMessage id='aadhaar-help'>Twelve digits, as printed on your card.</InputMessage>
     </div>
   );
 }
@@ -22,16 +22,40 @@ export function InputSizes() {
   return (
     <div className='flex w-full max-w-[360px] flex-col gap-5'>
       <div>
-        <Label htmlFor='size-md' className='mb-2'>
-          Default — 44px
+        <Label htmlFor='size-s' className='mb-2'>
+          Small — 32px
         </Label>
-        <Input id='size-md' placeholder='Placeholder' />
+        <Input id='size-s' size='s' placeholder='Placeholder' aria-describedby='size-s-help' />
+        <InputMessage id='size-s-help' size='s'>
+          Helper text
+        </InputMessage>
       </div>
       <div>
-        <Label htmlFor='size-lg' className='mb-2'>
+        <Label htmlFor='size-m' className='mb-2'>
+          Medium — 40px
+        </Label>
+        <Input id='size-m' size='m' placeholder='Placeholder' aria-describedby='size-m-help' />
+        <InputMessage id='size-m-help' size='m'>
+          Helper text
+        </InputMessage>
+      </div>
+      <div>
+        <Label htmlFor='size-l' className='mb-2'>
           Large — 48px
         </Label>
-        <Input id='size-lg' size='lg' placeholder='Placeholder' />
+        <Input id='size-l' size='l' placeholder='Placeholder' aria-describedby='size-l-help' />
+        <InputMessage id='size-l-help' size='l'>
+          Helper text
+        </InputMessage>
+      </div>
+      <div>
+        <Label htmlFor='size-xl' className='mb-2'>
+          Extra large — 56px
+        </Label>
+        <Input id='size-xl' size='xl' placeholder='Placeholder' aria-describedby='size-xl-help' />
+        <InputMessage id='size-xl-help' size='xl'>
+          Helper text
+        </InputMessage>
       </div>
     </div>
   );
@@ -44,22 +68,38 @@ export function InputStates() {
         <Label htmlFor='st-error' className='mb-2'>
           Error
         </Label>
-        <Input id='st-error' state='error' defaultValue='1234' />
-        <InputMessage state='error'>Enter all twelve digits.</InputMessage>
+        <Input id='st-error' status='error' defaultValue='1234' aria-describedby='st-error-help' />
+        <InputMessage id='st-error-help' status='error'>
+          Enter all twelve digits.
+        </InputMessage>
       </div>
       <div>
         <Label htmlFor='st-success' className='mb-2'>
           Success
         </Label>
-        <Input id='st-success' state='success' defaultValue='2345 6789 0123' />
-        <InputMessage state='success'>Verified with UIDAI.</InputMessage>
+        <Input
+          id='st-success'
+          status='success'
+          defaultValue='2345 6789 0123'
+          aria-describedby='st-success-help'
+        />
+        <InputMessage id='st-success-help' status='success'>
+          Verified with UIDAI.
+        </InputMessage>
       </div>
       <div>
         <Label htmlFor='st-warning' className='mb-2'>
           Warning
         </Label>
-        <Input id='st-warning' state='warning' defaultValue='2345 6789 0123' />
-        <InputMessage state='warning'>This number is already linked to a claim.</InputMessage>
+        <Input
+          id='st-warning'
+          status='warning'
+          defaultValue='2345 6789 0123'
+          aria-describedby='st-warning-help'
+        />
+        <InputMessage id='st-warning-help' status='warning'>
+          This number is already linked to a claim.
+        </InputMessage>
       </div>
       <div>
         <Label htmlFor='st-disabled' className='mb-2'>
@@ -72,20 +112,55 @@ export function InputStates() {
 }
 
 export function InputWithIcons() {
-  const [value, setValue] = useState('priya@example.in');
-  const handleChange = useCallback((e: ChangeEvent<HTMLInputElement>) => setValue(e.target.value), []);
+  const [value, setValue] = useState('PM Kisan');
+  const handleChange = useCallback(
+    (e: ChangeEvent<HTMLInputElement>) => setValue(e.target.value),
+    [],
+  );
   const handleClear = useCallback(() => setValue(''), []);
+  const [visible, setVisible] = useState(false);
+  const toggleVisible = useCallback(() => setVisible(v => !v), []);
 
   return (
     <div className='flex w-full max-w-[360px] flex-col gap-5'>
-      <Input prefixIcon={<Mail />} placeholder='Email address' />
-      <Input
-        prefixIcon={<SearchIcon />}
-        value={value}
-        onChange={handleChange}
-        onClear={handleClear}
-        placeholder='Clearable'
-      />
+      <div>
+        <Label htmlFor='icon-email' className='mb-2'>
+          Email address
+        </Label>
+        <Input id='icon-email' type='email' prefixIcon={<Mail />} placeholder='name@example.in' />
+      </div>
+      <div>
+        <Label htmlFor='icon-search' className='mb-2'>
+          Search schemes
+        </Label>
+        <Input
+          id='icon-search'
+          prefixIcon={<SearchIcon />}
+          value={value}
+          onChange={handleChange}
+          onClear={handleClear}
+        />
+      </div>
+      <div>
+        <Label htmlFor='icon-password' className='mb-2'>
+          Password
+        </Label>
+        <Input
+          id='icon-password'
+          type={visible ? 'text' : 'password'}
+          defaultValue='secret-pass'
+          suffix={
+            <InputActions>
+              <InputActionButton
+                aria-label={visible ? 'Hide password' : 'Show password'}
+                onClick={toggleVisible}
+              >
+                {visible ? <EyeOff /> : <Eye />}
+              </InputActionButton>
+            </InputActions>
+          }
+        />
+      </div>
     </div>
   );
 }
