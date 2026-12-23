@@ -96,7 +96,7 @@ A title with an icon, a description, and a footer with actions.
 
 ### Non-modal
 
-`<Drawer modal={false}>` keeps the rest of the page usable while the drawer is open. There is no backdrop and no scroll lock. The page stays clickable and reachable with Tab, and screen readers can still read it. Clicking the page doesn't close the drawer. Escape and the close buttons do. Use it for panels people work alongside, such as filters. Keep the default modal drawer for tasks that need the user's full attention.
+`<Drawer modal={false}>` keeps the rest of the page usable while the drawer is open. There is no backdrop and no scroll lock. The page stays clickable and reachable with Tab, and screen readers can still read it. Clicking the page doesn't close the drawer. Escape and the close buttons do. If the drawer closes while focus is on the page (say, Escape pressed in a page field), focus stays there; closed from inside the drawer, focus goes back to the trigger. Use it for panels people work alongside, such as filters. Keep the default modal drawer for tasks that need the user's full attention.
 
 <ComponentPreview name='DrawerNonModal' />
 

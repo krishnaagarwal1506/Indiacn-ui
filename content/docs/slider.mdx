@@ -35,7 +35,7 @@ IndiaCN's Slider follows the [UX4G 3.4 Slider](https://web.ux4g.gov.in/?path=/do
   collapsible={false}
   code={`const [value, setValue] = useState([25, 75]);
 
-<Slider value={value} onValueChange={setValue} showLabels />
+<Slider aria-label='Age range' value={value} onValueChange={setValue} showLabels />
 `} />
 
 ## Examples
@@ -50,7 +50,7 @@ IndiaCN's Slider follows the [UX4G 3.4 Slider](https://web.ux4g.gov.in/?path=/do
 
 ### Formatted values
 
-`formatValue` controls both the visible label and each thumb's accessible name, so they cannot drift apart.
+`formatValue` controls both the visible label and the value each thumb speaks (`aria-valuetext`), so they cannot drift apart.
 
 <ComponentPreview name='SliderFormatted' />
 
@@ -70,7 +70,7 @@ IndiaCN's Slider follows the [UX4G 3.4 Slider](https://web.ux4g.gov.in/?path=/do
 
 ### Value input
 
-`SliderInputs` renders an editable box. Put it in the `SliderHeader` in place of `SliderValue`, as UX4G does. Digits only; Enter or blur commits, clamped to `min` and `max`.
+`SliderInputs` renders an editable box. Put it in the `SliderHeader` in place of `SliderValue`, as UX4G does. It takes digits, plus a minus sign when `min` is below zero and a decimal point when `min` or `step` has decimals. Enter or blur commits the value, snapped to the `step` and clamped to `min` and `max`.
 
 <ComponentPreview name='SliderWithInput' />
 
@@ -96,25 +96,33 @@ With two values, `SliderInputs` renders a minimum and a maximum box at the ends 
 
 Built on Radix Slider, so dragging, touch and keyboard behaviour are not reimplemented — arrow keys step, <kbd>Home</kbd> and <kbd>End</kbd> jump to the bounds, and each thumb is a separate focus stop.
 
-Inside a `SliderField`, the thumbs are also named by `SliderLabel` through `aria-labelledby` (a range's thumbs read "Minimum" and "Maximum") and described by `SliderDescription` through `aria-describedby`. The required marker, label icon and step marks are decorative and hidden from assistive technology. The min and max boxes are labelled "Minimum value", "Maximum value" or "Value".
+Always name the slider. A standalone `Slider` takes `aria-label` or `aria-labelledby` (point it at your visible label's `id`); the name goes on every thumb, because the thumbs are the `role="slider"` elements. Inside a `SliderField`, `SliderLabel` names the thumbs through `aria-labelledby`, and `SliderDescription` describes them through `aria-describedby`. A range's thumbs add "Minimum" and "Maximum" to the name, so they read "Age range Minimum" and "Age range Maximum". The min and max boxes are named the same way ("Age range Minimum value"), so two fields on a page never share a name. An unnamed slider falls back to its value as the name; don't rely on it.
 
-Every thumb takes its accessible name from `formatValue`. A screen-reader user hearing "50" learns nothing; hearing "₹50,000" they know what they are setting. That is why the formatter feeds both.
+Each thumb speaks its value through `formatValue` as `aria-valuetext`. A screen-reader user hearing "50" learns nothing; hearing "₹50,000" they know what they are setting. The name stays the same while the value changes, so the value isn't read twice.
+
+The required marker, label icon and step marks are decorative and hidden from assistive technology. The marker is visual only: a slider always holds a value, so `aria-required` doesn't apply to it.
+
+Two departures from UX4G 3.4, for WCAG 2.1 AA (SC 1.4.11, non-text contrast):
+
+- **Track and thumb border.** 3.4's unfilled track is `neutral-subtle` (#e5e5e5, 1.27:1 on white) and its thumb border `neutral-200`. Here the track is #737373 in both themes (`neutral-500`, and `neutral-400` in dark, 4.7:1 and 4.2:1 on the page) and the thumb border is `neutral-500`, the lightest step that outlines a control. The dark track stays one step darker than `neutral-500` so the primary range still stands out from it. `check:contrast` holds these pairs.
+- **Keyboard focus.** The thumb takes the shared `shadow-focus-ring` with `outline-hidden`, so forced-colors mode keeps an outline. 3.4's 4px `primary-100` ring is 1.3:1 on white; it still shows while you drag. The min and max boxes keep `Input`'s focus outline.
 
 ## Measurements
 
-From UX4G 3.4's CSS (`ux4g-slider`). Small is the base, used when no size is given.
+From UX4G 3.4's CSS (`ux4g-slider`), apart from the track, thumb border and focus ring (see Accessibility). Small is the base, used when no size is given.
 
-|                      | Small                                            | Medium                        |
-| -------------------- | ------------------------------------------------ | ----------------------------- |
-| track                | 4px, `neutral-200`                               | 6px, `neutral-200`            |
-| selected range       | `primary`                                        | `primary`                     |
-| thumb                | 16px, `neutral-0` fill, 1px `neutral-200` border | 20px, same                    |
-| thumb focus and drag | `primary` border, 4px `primary-100` ring         | same                          |
-| label                | 12/16, 500                                       | 14/18, 500                    |
-| value                | 12/16, 600                                       | 14/20, 600                    |
-| description          | 12/16, 16px icon                                 | 14/20, 16px icon              |
-| step label           | 11/14                                            | 12/16                         |
-| min and max box      | 32px tall, 40px wide at least, 8px radius        | 36px tall, 52px wide at least |
+|                 | Small                                            | Medium                        |
+| --------------- | ------------------------------------------------ | ----------------------------- |
+| track           | 4px, `neutral-500` (`neutral-400` dark)          | 6px, same colour              |
+| selected range  | `primary`                                        | `primary`                     |
+| thumb           | 16px, `neutral-0` fill, 1px `neutral-500` border | 20px, same                    |
+| thumb focus     | `primary` border, `shadow-focus-ring`            | same                          |
+| thumb drag      | `primary` border, 4px `primary-100` ring         | same                          |
+| label           | 12/16, 500                                       | 14/18, 500                    |
+| value           | 12/16, 600                                       | 14/20, 600                    |
+| description     | 12/16, 16px icon                                 | 14/20, 16px icon              |
+| step label      | 11/14                                            | 12/16                         |
+| min and max box | 32px tall, 40px wide at least, 8px radius        | 36px tall, 52px wide at least |
 
 Under 768px, small takes the medium text and box metrics but keeps its 16px thumb and 4px track, and medium's track narrows to 4px. That is what the UX4G stories render: 3.4's base small rule outranks its media rule.
 
@@ -124,16 +132,16 @@ Under 768px, small takes the medium text and box metrics but keeps its 16px thum
 
 Layout and shared state for a slider with its label, value, description and inputs.
 
-| Prop            | Type                        | Default     | Description                                    |
-| --------------- | --------------------------- | ----------- | ---------------------------------------------- |
-| `size`          | `'s' \| 'm'`                | `'s'`       | Size of the slider and its text                |
-| `value`         | `number[]`                  | —           | Controlled. One entry per thumb                |
-| `defaultValue`  | `number[]`                  | `[min]`     | Uncontrolled starting value                    |
-| `onValueChange` | `(value: number[]) => void` | —           | Fires on drag, keyboard or a committed input   |
-| `min` / `max`   | `number`                    | `0` / `100` | Bounds                                         |
-| `step`          | `number`                    | `1`         | Increment                                      |
-| `formatValue`   | `(value: number) => string` | appends `%` | Text for `SliderValue`, labels and thumb names |
-| `disabled`      | `boolean`                   | `false`     | Disables the slider and inputs                 |
+| Prop            | Type                        | Default     | Description                                                     |
+| --------------- | --------------------------- | ----------- | --------------------------------------------------------------- |
+| `size`          | `'s' \| 'm'`                | `'s'`       | Size of the slider and its text                                 |
+| `value`         | `number[]`                  | —           | Controlled. One entry per thumb                                 |
+| `defaultValue`  | `number[]`                  | `[min]`     | Uncontrolled starting value                                     |
+| `onValueChange` | `(value: number[]) => void` | —           | Fires on drag, keyboard or a committed input                    |
+| `min` / `max`   | `number`                    | `0` / `100` | Bounds                                                          |
+| `step`          | `number`                    | `1`         | Increment                                                       |
+| `formatValue`   | `(value: number) => string` | appends `%` | Text for `SliderValue`, labels and the thumbs' `aria-valuetext` |
+| `disabled`      | `boolean`                   | `false`     | Disables the slider and inputs                                  |
 
 Inside a field, set `value`, `min`, `max`, `step` and `formatValue` on the field; the `Slider` uses them.
 
@@ -145,7 +153,7 @@ The row above the slider. Holds `SliderLabel`, and `SliderValue` or `SliderInput
 
 | Prop       | Type        | Default | Description                              |
 | ---------- | ----------- | ------- | ---------------------------------------- |
-| `required` | `boolean`   | `false` | Shows the required marker                |
+| `required` | `boolean`   | `false` | Shows the required marker (visual only)  |
 | `icon`     | `ReactNode` | —       | Icon after the label, such as `<Info />` |
 
 ### SliderValue
@@ -164,17 +172,19 @@ Editable boxes: one box for a single slider (put it in the `SliderHeader`), a mi
 
 ### Slider
 
-| Prop            | Type                        | Default     | Description                                      |
-| --------------- | --------------------------- | ----------- | ------------------------------------------------ |
-| `size`          | `'s' \| 'm'`                | `'s'`       | Standalone only; a field's size wins             |
-| `value`         | `number[]`                  | —           | Controlled, standalone only. One entry per thumb |
-| `defaultValue`  | `number[]`                  | —           | Uncontrolled starting value, standalone only     |
-| `onValueChange` | `(value: number[]) => void` | —           | Fires while dragging, standalone only            |
-| `min` / `max`   | `number`                    | `0` / `100` | Bounds, standalone only                          |
-| `step`          | `number`                    | `1`         | Increment, standalone only                       |
-| `showSteps`     | `boolean`                   | `false`     | Draws a tick and number at every step            |
-| `showLabels`    | `boolean`                   | `false`     | Renders each value beneath the track             |
-| `formatValue`   | `(value: number) => string` | appends `%` | Label text and accessible name                   |
-| `disabled`      | `boolean`                   | `false`     | Dims and disables                                |
+| Prop              | Type                        | Default     | Description                                      |
+| ----------------- | --------------------------- | ----------- | ------------------------------------------------ |
+| `size`            | `'s' \| 'm'`                | `'s'`       | Standalone only; a field's size wins             |
+| `value`           | `number[]`                  | —           | Controlled, standalone only. One entry per thumb |
+| `defaultValue`    | `number[]`                  | —           | Uncontrolled starting value, standalone only     |
+| `onValueChange`   | `(value: number[]) => void` | —           | Fires while dragging, standalone only            |
+| `min` / `max`     | `number`                    | `0` / `100` | Bounds, standalone only                          |
+| `step`            | `number`                    | `1`         | Increment, standalone only                       |
+| `showSteps`       | `boolean`                   | `false`     | Draws a tick and number at every step            |
+| `showLabels`      | `boolean`                   | `false`     | Renders each value beneath the track             |
+| `formatValue`     | `(value: number) => string` | appends `%` | Label text and the thumbs' `aria-valuetext`      |
+| `disabled`        | `boolean`                   | `false`     | Dims and disables                                |
+| `aria-label`      | `string`                    | —           | Name for every thumb, standalone                 |
+| `aria-labelledby` | `string`                    | —           | Id of the visible label that names every thumb   |
 
-Any other Radix Slider prop is forwarded.
+Any other Radix Slider prop is forwarded to the root.

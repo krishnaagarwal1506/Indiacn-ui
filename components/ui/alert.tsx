@@ -115,10 +115,18 @@ const ALERT_STATUS_LABELS = {
 const TABBABLE =
   'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
 
-/** The tabbable element after `el` in document order, else the one before it. */
+/**
+ * The tabbable element after `el` in document order, else the one before it. Skips elements that
+ * are not rendered (`display: none`, `visibility: hidden`), which cannot take focus.
+ */
 function findFocusAround(el: HTMLElement): HTMLElement | null {
   const all = Array.from(document.querySelectorAll<HTMLElement>(TABBABLE)).filter(
-    node => !el.contains(node) && !node.closest('[hidden], [inert]'),
+    node =>
+      !el.contains(node) &&
+      !node.closest('[hidden], [inert]') &&
+      // Older browsers lack checkVisibility(); treat their candidates as visible.
+      (typeof node.checkVisibility !== 'function' ||
+        node.checkVisibility({ checkVisibilityCSS: true, visibilityProperty: true })),
   );
   const after = all.find(
     node => el.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING,
@@ -638,13 +646,16 @@ function ToastProvider({
     { key: string; text: string; assertive: boolean }[]
   >([]);
   const stackRef = useRef<HTMLElement>(null);
+  // The latest list, written before every state update, so update() and dismiss() see a toast
+  // created in the same tick.
   const toastsRef = useRef(toasts);
   const returnFocusRef = useRef<HTMLElement | null>(null);
   const announceTimers = useRef(new Set<ReturnType<typeof setTimeout>>());
 
-  useEffect(() => {
-    toastsRef.current = toasts;
-  }, [toasts]);
+  const commitToasts = useCallback((change: (prev: IToast[]) => IToast[]) => {
+    toastsRef.current = change(toastsRef.current);
+    setToasts(toastsRef.current);
+  }, []);
 
   useEffect(() => {
     const timers = announceTimers.current;
@@ -668,11 +679,11 @@ function ToastProvider({
   const addToast = useCallback(
     (toast: TToastOptions) => {
       const id = createToastId();
-      setToasts(prev => [...prev, { ...toast, id }]);
+      commitToasts(prev => [...prev, { ...toast, id }]);
       announce(toast);
       return id;
     },
-    [announce],
+    [announce, commitToasts],
   );
 
   const updateToast = useCallback(
@@ -680,7 +691,7 @@ function ToastProvider({
       const current = toastsRef.current.find(t => t.id === id);
       if (!current) return;
       const next = { ...current, ...partial };
-      setToasts(prev => prev.map(t => (t.id === id ? { ...t, ...partial } : t)));
+      commitToasts(prev => prev.map(t => (t.id === id ? next : t)));
       // Progress ticks stay quiet; a new title, message or status is announced.
       if (
         next.title !== current.title ||
@@ -690,31 +701,34 @@ function ToastProvider({
         announce(next);
       }
     },
-    [announce],
+    [announce, commitToasts],
   );
 
-  const removeToast = useCallback((id: string) => {
-    const stack = stackRef.current;
-    const items = stack
-      ? Array.from(stack.querySelectorAll<HTMLElement>('[data-slot="toast"]'))
-      : [];
-    const item = items.find(el => el.dataset.toastId === id);
+  const removeToast = useCallback(
+    (id: string) => {
+      const stack = stackRef.current;
+      const items = stack
+        ? Array.from(stack.querySelectorAll<HTMLElement>('[data-slot="toast"]'))
+        : [];
+      const item = items.find(el => el.dataset.toastId === id);
 
-    // If the closing toast holds focus, move it first: to the next toast, else the previous
-    // one, else back to where it was before it entered the stack.
-    if (item && item.contains(document.activeElement)) {
-      const index = items.indexOf(item);
-      const candidates = [...items.slice(index + 1), ...items.slice(0, index).reverse()];
-      const target =
-        candidates.map(el => el.querySelector<HTMLElement>(TABBABLE)).find(Boolean) ??
-        (returnFocusRef.current?.isConnected ? returnFocusRef.current : null);
-      if (target) target.focus();
-      else (document.activeElement as HTMLElement | null)?.blur();
-    }
+      // If the closing toast holds focus, move it first: to the next toast, else the previous
+      // one, else back to where it was before it entered the stack.
+      if (item && item.contains(document.activeElement)) {
+        const index = items.indexOf(item);
+        const candidates = [...items.slice(index + 1), ...items.slice(0, index).reverse()];
+        const target =
+          candidates.map(el => el.querySelector<HTMLElement>(TABBABLE)).find(Boolean) ??
+          (returnFocusRef.current?.isConnected ? returnFocusRef.current : null);
+        if (target) target.focus();
+        else (document.activeElement as HTMLElement | null)?.blur();
+      }
 
-    if (toastsRef.current.filter(t => t.id !== id).length === 0) setHovered(false);
-    setToasts(prev => prev.filter(t => t.id !== id));
-  }, []);
+      commitToasts(prev => prev.filter(t => t.id !== id));
+      if (toastsRef.current.length === 0) setHovered(false);
+    },
+    [commitToasts],
+  );
 
   // F8 (or `hotkey`) moves focus to the stack, Radix Toast's convention.
   const hotkeyId = hotkey.join('+');

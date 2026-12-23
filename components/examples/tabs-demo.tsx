@@ -10,7 +10,7 @@ import {
 export function TabsDefault() {
   return (
     <Tabs defaultValue='account' className='w-full max-w-md'>
-      <TabsList>
+      <TabsList aria-label='Account'>
         <TabsTrigger value='account'>Account</TabsTrigger>
         <TabsTrigger value='password'>Password</TabsTrigger>
         <TabsTrigger value='settings'>Settings</TabsTrigger>
@@ -31,7 +31,7 @@ export function TabsDefault() {
 export function TabsPill() {
   return (
     <Tabs variant='pill' defaultValue='overview' className='w-full max-w-md'>
-      <TabsList>
+      <TabsList aria-label='Dashboard'>
         <TabsTrigger value='overview'>Overview</TabsTrigger>
         <TabsTrigger value='analytics'>Analytics</TabsTrigger>
         <TabsTrigger value='reports'>Reports</TabsTrigger>
@@ -50,7 +50,7 @@ export function TabsSizes() {
     <div className='flex w-full max-w-md flex-col gap-6'>
       {(['s', 'm', 'l'] as const).map(size => (
         <Tabs key={size} size={size} defaultValue='general'>
-          <TabsList>
+          <TabsList aria-label={`Settings, size ${size}`}>
             <TabsTrigger value='general'>General</TabsTrigger>
             <TabsTrigger value='security'>Security</TabsTrigger>
             <TabsTrigger value='billing'>Billing</TabsTrigger>
@@ -67,7 +67,7 @@ export function TabsSizes() {
 export function TabsVertical() {
   return (
     <Tabs orientation='vertical' defaultValue='overview' className='w-full max-w-md'>
-      <TabsList>
+      <TabsList aria-label='Project'>
         <TabsTrigger value='overview'>Overview</TabsTrigger>
         <TabsTrigger value='details'>Details</TabsTrigger>
         <TabsTrigger value='settings'>Settings</TabsTrigger>
@@ -82,7 +82,7 @@ export function TabsVertical() {
 export function TabsVerticalPill() {
   return (
     <Tabs variant='pill' orientation='vertical' defaultValue='overview' className='w-full max-w-md'>
-      <TabsList>
+      <TabsList aria-label='Project'>
         <TabsTrigger value='overview'>Overview</TabsTrigger>
         <TabsTrigger value='details'>Details</TabsTrigger>
         <TabsTrigger value='settings'>Settings</TabsTrigger>
@@ -97,7 +97,7 @@ export function TabsVerticalPill() {
 export function TabsMoreMenu() {
   return (
     <Tabs defaultValue='overview' className='w-full max-w-md'>
-      <TabsList>
+      <TabsList aria-label='Workspace'>
         <TabsTrigger value='overview'>Overview</TabsTrigger>
         <TabsTrigger value='details'>Details</TabsTrigger>
         <TabsMore>
@@ -118,7 +118,7 @@ export function TabsMoreMenu() {
 export function TabsDisabled() {
   return (
     <Tabs defaultValue='active' className='w-full max-w-md'>
-      <TabsList>
+      <TabsList aria-label='Example'>
         <TabsTrigger value='active'>Active</TabsTrigger>
         <TabsTrigger value='disabled' disabled>
           Disabled
