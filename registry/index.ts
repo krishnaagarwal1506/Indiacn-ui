@@ -252,7 +252,8 @@ import {
 import {
   TooltipDefault,
   TooltipPlacements,
-  TooltipThemes,
+  TooltipSizes,
+  TooltipWithIcon,
 } from '@/components/examples/tooltip-demo';
 import {
   TypographyBlockquote,
@@ -2985,14 +2986,25 @@ export default function Component() {
     code: `import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
+const placements = [
+  'top-left',
+  'top-center',
+  'top-right',
+  'left-center',
+  'right-center',
+  'bottom-left',
+  'bottom-center',
+  'bottom-right',
+] as const;
+
 export default function Component() {
   return (
     <TooltipProvider>
-      <div className="flex gap-4">
-        {(['top', 'bottom', 'left', 'right'] as const).map((side) => (
-          <Tooltip key={side}>
-            <TooltipTrigger asChild><Button variant="outline" size="s">{side}</Button></TooltipTrigger>
-            <TooltipContent side={side}><p>Tooltip on {side}</p></TooltipContent>
+      <div className="flex flex-wrap gap-4 py-10 px-24">
+        {placements.map((placement) => (
+          <Tooltip key={placement}>
+            <TooltipTrigger asChild><Button variant="outline" size="s">{placement}</Button></TooltipTrigger>
+            <TooltipContent placement={placement}><p>Tooltip on {placement}</p></TooltipContent>
           </Tooltip>
         ))}
       </div>
@@ -3001,24 +3013,51 @@ export default function Component() {
 }`,
     files: [{ path: 'components/examples/tooltip-demo.tsx', type: 'registry:example', target: '' }],
   },
-  TooltipThemes: {
-    name: 'TooltipThemes',
-    description: 'Tooltip with theme variants',
+  TooltipSizes: {
+    name: 'TooltipSizes',
+    description: 'Tooltip sizes example',
     type: 'registry:example',
-    component: TooltipThemes,
+    component: TooltipSizes,
     code: `import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-
-const themes = ['neutral', 'primary', 'success', 'danger', 'warning', 'info', 'light'] as const;
 
 export default function Component() {
   return (
     <TooltipProvider>
-      <div className="flex flex-wrap gap-3">
-        {themes.map((theme) => (
-          <Tooltip key={theme}>
-            <TooltipTrigger asChild><Button variant="outline" size="s">{theme}</Button></TooltipTrigger>
-            <TooltipContent theme={theme}><p>{theme} tooltip</p></TooltipContent>
+      <div className="flex flex-wrap gap-4">
+        {(['s', 'xs'] as const).map((size) => (
+          <Tooltip key={size}>
+            <TooltipTrigger asChild><Button variant="outline" size="s">Size {size}</Button></TooltipTrigger>
+            <TooltipContent size={size}><p>This is a {size} tooltip</p></TooltipContent>
+          </Tooltip>
+        ))}
+      </div>
+    </TooltipProvider>
+  );
+}`,
+    files: [{ path: 'components/examples/tooltip-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  TooltipWithIcon: {
+    name: 'TooltipWithIcon',
+    description: 'Tooltip with a leading icon',
+    type: 'registry:example',
+    component: TooltipWithIcon,
+    code: `import { Info } from 'lucide-react';
+
+import { Button } from '@/components/ui/button';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+
+export default function Component() {
+  return (
+    <TooltipProvider>
+      <div className="flex flex-wrap gap-4">
+        {(['s', 'xs'] as const).map((size) => (
+          <Tooltip key={size}>
+            <TooltipTrigger asChild><Button variant="outline" size="s">Icon, size {size}</Button></TooltipTrigger>
+            <TooltipContent size={size}>
+              <Info aria-hidden="true" />
+              <span>Your draft is saved every 30 seconds</span>
+            </TooltipContent>
           </Tooltip>
         ))}
       </div>
