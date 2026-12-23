@@ -5,11 +5,14 @@ description: Compact filter, choice and input chips, matching UX4G 3.4.
 
 ## Introduction
 
-Chips are compact elements that represent discrete information such as filters, selections and input values. They follow the [UX4G 3.4 Chips](https://web.ux4g.gov.in/?path=/docs/ux4g-components-chips--introduction) specification: three types (filter, choice, input) in sizes xs, s and m.
+Chips are compact elements that represent discrete information such as filters, selections and input values. They follow the [UX4G 3.4 Chips](https://web.ux4g.gov.in/?path=/docs/ux4g-components-chips--introduction) specification: three types (filter, choice, input) in sizes xs, s and m. `ChipGroup` is the [UX4G 3.4 Chip Group](https://web.ux4g.gov.in/?path=/docs/ux4g-components-chip-group--introduction): a set of filter or choice chips that owns their selection.
 
 ## Installation
 
-<ComponentSource collapsible={false} code={`import { Chip } from '@/components/ui/chip';`} />
+<ComponentSource
+  collapsible={false}
+  code={`import { Chip, ChipGroup } from '@/components/ui/chip';`}
+/>
 
 ## Usage
 
@@ -41,25 +44,41 @@ Use the `icon` prop to add a leading icon.
 
 ### Removable
 
-Pass `onRemove` to an input chip to show its remove icon.
+Pass `onRemove` to an input chip to show its remove icon. The icon is 20px (16px at `xs`), but its hit area is 24×24px.
+
+**Focus after removing.** When the focused remove button's chip unmounts, focus moves to the next chip's remove button, or the previous one if it was the last chip, so keyboard users don't land on the page body. If `onRemove` doesn't remove the chip straight away (for example, it asks for confirmation first), focus stays where it is. When the last chip goes there is nothing left to focus in the row, so move focus yourself in `onRemove`, usually to the text input that adds chips.
 
 <ComponentPreview name='ChipRemovable' />
 
 ### Disabled
 
+A disabled chip always looks disabled, even when it is selected.
+
 <ComponentPreview name='ChipDisabled' />
 
-### Filter
+### Filter group
 
-Filter chips toggle independently, for multiple selection and filtering content.
+Filter chips toggle independently, for multiple selection and filtering content. Put them in a `ChipGroup` with `type='filter'` and give each chip a `value`; the group's `value` is the array of selected values. The group is a `role="group"`, so give it an `aria-label`.
 
 <ComponentPreview name='ChipFilter' />
 
-### Choice
+### Choice group
 
-Choice chips are used for a single selection from a set of options. The chip does not group itself, so set `selected` on the chosen one.
+Choice chips are for a single selection from a set. A `ChipGroup` with `type='choice'` is a `radiogroup`: each chip is a `radio`, exactly one is selected, and picking the selected chip again keeps it selected. The group has one tab stop (the selected chip, or the first chip when none is); the arrow keys, Home and End move focus and selection, as in a native radio group.
 
 <ComponentPreview name='ChipChoice' />
+
+### Group with counts
+
+3.4's chip group: chips in a `ChipGroup` are 32px high, 36px from 768px up, 24px apart, and take a `count` that shows as a primary digit badge. The count is part of the chip's accessible name.
+
+<ComponentPreview name='ChipGroupCounts' />
+
+### Scrolling group
+
+`layout='scroll'` keeps the chips on one row that scrolls sideways, for narrow screens. The default, `wrap`, wraps them onto new lines.
+
+<ComponentPreview name='ChipGroupScroll' />
 
 ## API Reference
 
@@ -70,11 +89,27 @@ Choice chips are used for a single selection from a set of options. The chip doe
 | `type`             | `filter \| choice \| input`   | `filter` | Kind of chip                                                          |
 | `size`             | `xs \| s \| m`                | `m`      | Chip size. `xs` is input only                                         |
 | `icon`             | `ReactNode`                   | -        | Leading icon                                                          |
-| `selected`         | `boolean`                     | -        | Controlled selected state (filter and choice)                         |
-| `defaultSelected`  | `boolean`                     | `false`  | Initial selected state when uncontrolled (filter and choice)          |
-| `onSelectedChange` | `(selected: boolean) => void` | -        | Called when a filter or choice chip is toggled                        |
+| `selected`         | `boolean`                     | -        | Controlled selected state of a standalone filter or choice chip       |
+| `defaultSelected`  | `boolean`                     | `false`  | Initial selected state of a standalone chip when uncontrolled         |
+| `onSelectedChange` | `(selected: boolean) => void` | -        | Called when a standalone filter or choice chip is toggled             |
+| `value`            | `string`                      | -        | Identifies the chip inside a `ChipGroup`                              |
+| `count`            | `number`                      | -        | Filter and choice chips. Trailing count badge (3.4 chip group)        |
 | `onRemove`         | `() => void`                  | -        | Input chips only. Shows the remove icon and is called when it is used |
 | `removeLabel`      | `string`                      | `Remove` | Input chips only. Accessible name of the remove button                |
-| `disabled`         | `boolean`                     | -        | Disabled state                                                        |
+| `disabled`         | `boolean`                     | -        | Disabled state. Wins over `selected`                                  |
 
-Filter and choice chips render a `button` with `aria-pressed`. Input chips render a `div` containing a separate remove `button`.
+Standalone filter and choice chips render a `button` with `aria-pressed`; other `button` props pass through. Input chips render a `div` containing a separate remove `button`, and take `div` props (`onClick`, `ref` and so on go to the `div`).
+
+### ChipGroup
+
+| Prop            | Type                                   | Default | Description                                                              |
+| --------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------ |
+| `type`          | `filter \| choice`                     | -       | `filter`: multi select (`group`). `choice`: single select (`radiogroup`) |
+| `value`         | `string[]` (filter), `string` (choice) | -       | Controlled selection                                                     |
+| `defaultValue`  | `string[]` (filter), `string` (choice) | -       | Initial selection when uncontrolled                                      |
+| `onValueChange` | `(value) => void`                      | -       | Called with the new selection                                            |
+| `layout`        | `wrap \| scroll`                       | `wrap`  | Wrap onto new lines, or one row that scrolls sideways                    |
+| `disabled`      | `boolean`                              | -       | Disables every chip                                                      |
+| `aria-label`    | `string`                               | -       | Names the group for assistive technology                                 |
+
+Chips inside a group use the 3.4 group height unless you pass `size`, and the group's `type` replaces each chip's own. A standalone choice chip is still a toggle that can be turned off; use a `ChipGroup` for a real single-select set.

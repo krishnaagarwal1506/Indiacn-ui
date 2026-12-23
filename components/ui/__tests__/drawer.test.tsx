@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
 import {
@@ -8,16 +8,16 @@ import {
   DrawerBody,
   DrawerClose,
   DrawerContent,
+  DrawerDescription,
   DrawerFooter,
   DrawerHeader,
-  DrawerSubtitle,
   DrawerTitle,
   DrawerTrigger,
 } from '@/components/ui/drawer';
 
 const SIDES = ['left', 'right', 'top', 'bottom'] as const;
 
-/** Renders a full drawer (title, subtitle, body link, footer close) for the tests below. */
+/** Renders a full drawer (title, description, body link, footer close) for the tests below. */
 function renderDrawer({
   side,
   defaultOpen,
@@ -28,7 +28,7 @@ function renderDrawer({
       <DrawerContent side={side}>
         <DrawerHeader>
           <DrawerTitle>Application details</DrawerTitle>
-          <DrawerSubtitle>Review the information before you continue.</DrawerSubtitle>
+          <DrawerDescription>Review the information before you continue.</DrawerDescription>
         </DrawerHeader>
         <DrawerBody>
           <a href='#first'>First link</a>
@@ -50,7 +50,7 @@ describe('Drawer', () => {
     await user.click(screen.getByRole('button', { name: 'Open drawer' }));
     expect(screen.getByRole('dialog', { name: 'Application details' })).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Close' }));
+    await user.click(screen.getByRole('button', { name: 'Close drawer' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   });
 
@@ -87,31 +87,46 @@ describe('Drawer', () => {
 
   it('gives the header close button an accessible name', () => {
     renderDrawer({ defaultOpen: true });
-    const close = screen.getByRole('button', { name: 'Close' });
+    const close = screen.getByRole('button', { name: 'Close drawer' });
     expect(close).toHaveAttribute('type', 'button');
     expect(close.querySelector('svg')).toHaveAttribute('aria-hidden');
   });
 
-  it('uses the subtitle as the dialog description', () => {
+  it('uses DrawerDescription as the dialog description', () => {
     renderDrawer({ defaultOpen: true });
     expect(screen.getByRole('dialog')).toHaveAccessibleDescription(
       'Review the information before you continue.',
     );
   });
 
-  it('defaults to the right side', () => {
-    renderDrawer({ defaultOpen: true });
-    expect(screen.getByRole('dialog')).toHaveClass('right-0', 'max-w-[31.25rem]');
+  it('defaults to the right side and opens on the side it is given', () => {
+    const { unmount } = renderDrawer({ defaultOpen: true });
+    expect(screen.getByRole('dialog')).toHaveClass('right-0');
+    unmount();
+
+    for (const side of SIDES) {
+      const view = renderDrawer({ side, defaultOpen: true });
+      expect(screen.getByRole('dialog')).toHaveClass(`${side}-0`);
+      view.unmount();
+    }
   });
 
-  it.each([
-    ['left', ['left-0', 'inset-y-0', 'h-full', 'data-[state=open]:slide-in-from-left']],
-    ['right', ['right-0', 'inset-y-0', 'h-full', 'data-[state=open]:slide-in-from-right']],
-    ['top', ['top-0', 'inset-x-0', 'w-full', 'data-[state=open]:slide-in-from-top']],
-    ['bottom', ['bottom-0', 'inset-x-0', 'w-full', 'data-[state=open]:slide-in-from-bottom']],
-  ] as const)('positions the %s side', (side, classes) => {
-    renderDrawer({ side, defaultOpen: true });
-    expect(screen.getByRole('dialog')).toHaveClass(...classes);
+  it.each(['left', 'right'] as const)(
+    'leaves the UX4G 50px backdrop strip on phones for the %s side',
+    side => {
+      renderDrawer({ side, defaultOpen: true });
+      // jsdom has no media queries; the class is the 3.4 max-width:767px rule.
+      expect(screen.getByRole('dialog')).toHaveClass('max-md:max-w-[calc(100vw-3.125rem)]');
+    },
+  );
+
+  it('turns the slide and fade off under prefers-reduced-motion', () => {
+    renderDrawer({ defaultOpen: true });
+    expect(screen.getByRole('dialog')).toHaveClass('motion-reduce:data-[state]:animate-none');
+    expect(document.querySelector('.bg-black\\/50')).toHaveClass(
+      'motion-reduce:data-[state]:animate-none',
+      'duration-300',
+    );
   });
 
   it('renders a title icon as decorative', () => {
@@ -130,6 +145,148 @@ describe('Drawer', () => {
 
   it.each(SIDES)('has no axe violations when open on the %s side', async side => {
     renderDrawer({ side, defaultOpen: true });
+    expect(await axe(document.body)).toHaveNoViolations();
+  });
+
+  describe('header close button', () => {
+    it('takes a custom accessible name', () => {
+      render(
+        <Drawer defaultOpen>
+          <DrawerContent aria-describedby={undefined}>
+            <DrawerHeader closeLabel='Close filters'>
+              <DrawerTitle>Filters</DrawerTitle>
+            </DrawerHeader>
+          </DrawerContent>
+        </Drawer>,
+      );
+      expect(screen.getByRole('button', { name: 'Close filters' })).toBeInTheDocument();
+    });
+
+    it('can be hidden with showClose={false}, leaving Escape to close', async () => {
+      const user = userEvent.setup();
+      render(
+        <Drawer defaultOpen>
+          <DrawerContent aria-describedby={undefined}>
+            <DrawerHeader showClose={false}>
+              <DrawerTitle>Filters</DrawerTitle>
+            </DrawerHeader>
+          </DrawerContent>
+        </Drawer>,
+      );
+      expect(screen.queryByRole('button')).not.toBeInTheDocument();
+      await user.keyboard('{Escape}');
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    });
+  });
+
+  describe('description warning', () => {
+    afterEach(() => vi.restoreAllMocks());
+
+    it('does not warn when aria-describedby={undefined} opts out of a description', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      render(
+        <Drawer defaultOpen>
+          <DrawerContent aria-describedby={undefined}>
+            <DrawerHeader>
+              <DrawerTitle>No description</DrawerTitle>
+            </DrawerHeader>
+          </DrawerContent>
+        </Drawer>,
+      );
+      expect(screen.getByRole('dialog')).not.toHaveAttribute('aria-describedby');
+      expect(warn).not.toHaveBeenCalledWith(expect.stringContaining('Description'));
+    });
+
+    it('warns (Radix) when a description is neither given nor opted out of', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      render(
+        <Drawer defaultOpen>
+          <DrawerContent>
+            <DrawerHeader>
+              <DrawerTitle>No description</DrawerTitle>
+            </DrawerHeader>
+          </DrawerContent>
+        </Drawer>,
+      );
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('Description'));
+    });
+  });
+
+  describe('modal={false}', () => {
+    /** A non-modal drawer next to page content the user should still be able to use. */
+    function renderNonModal(onPageClick = vi.fn()) {
+      render(
+        <>
+          <button type='button' onClick={onPageClick}>
+            Page button
+          </button>
+          <Drawer modal={false} defaultOpen>
+            <DrawerContent aria-describedby={undefined}>
+              <DrawerHeader>
+                <DrawerTitle>Filters</DrawerTitle>
+              </DrawerHeader>
+            </DrawerContent>
+          </Drawer>
+        </>,
+      );
+      return onPageClick;
+    }
+
+    it('renders no backdrop and does not lock body scroll', () => {
+      renderNonModal();
+      expect(screen.getByRole('dialog')).toBeInTheDocument();
+      expect(document.querySelector('.bg-black\\/50')).not.toBeInTheDocument();
+      expect(document.body).not.toHaveAttribute('data-scroll-locked');
+      expect(document.body.style.pointerEvents).not.toBe('none');
+    });
+
+    it('keeps the page clickable and reachable, and stays open when the page is used', async () => {
+      const user = userEvent.setup();
+      const onPageClick = renderNonModal();
+
+      const pageButton = screen.getByRole('button', { name: 'Page button' });
+      expect(pageButton).not.toHaveAttribute('aria-hidden');
+      await user.click(pageButton);
+      expect(onPageClick).toHaveBeenCalledTimes(1);
+      expect(pageButton).toHaveFocus();
+      expect(screen.getByRole('dialog')).toBeInTheDocument();
+    });
+
+    it('still closes on Escape', async () => {
+      const user = userEvent.setup();
+      renderNonModal();
+      await user.keyboard('{Escape}');
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    });
+
+    it('is modal by default: the page is hidden from assistive tech and the body is locked', () => {
+      render(
+        <>
+          <button type='button'>Page button</button>
+          <Drawer defaultOpen>
+            <DrawerContent aria-describedby={undefined}>
+              <DrawerHeader>
+                <DrawerTitle>Filters</DrawerTitle>
+              </DrawerHeader>
+            </DrawerContent>
+          </Drawer>
+        </>,
+      );
+      expect(screen.queryByRole('button', { name: 'Page button' })).not.toBeInTheDocument();
+      expect(document.body.style.pointerEvents).toBe('none');
+    });
+  });
+
+  it('has no axe violations as a non-modal drawer', async () => {
+    render(
+      <Drawer modal={false} defaultOpen>
+        <DrawerContent aria-describedby={undefined}>
+          <DrawerHeader>
+            <DrawerTitle>Filters</DrawerTitle>
+          </DrawerHeader>
+        </DrawerContent>
+      </Drawer>,
+    );
     expect(await axe(document.body)).toHaveNoViolations();
   });
 });

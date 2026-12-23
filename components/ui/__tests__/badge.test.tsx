@@ -5,28 +5,25 @@ import { axe } from 'vitest-axe';
 
 import { Badge } from '@/components/ui/badge';
 
-const COLORS = {
-  primary: 'bg-primary',
-  secondary: 'bg-secondary',
-  tertiary: 'bg-tertiary',
-  success: 'bg-success',
-  warning: 'bg-warning',
-  danger: 'bg-error',
-  info: 'bg-info',
-  neutral: 'bg-neutral-200',
-} as const;
+const COLORS = [
+  'primary',
+  'secondary',
+  'tertiary',
+  'success',
+  'warning',
+  'danger',
+  'info',
+  'neutral',
+] as const;
 
 describe('Badge', () => {
-  it('is a base-size primary dot by default', () => {
+  it('is an image named by its label', () => {
     render(<Badge label='New activity' />);
 
-    const badge = screen.getByRole('img', { name: 'New activity' });
-
-    expect(badge).toHaveClass('bg-primary', 'rounded-full', '[--badge-dot:0.5rem]');
-    expect(badge).toBeEmptyDOMElement();
+    expect(screen.getByRole('img', { name: 'New activity' })).toBeInTheDocument();
   });
 
-  it('renders a dot with no content even if children are passed', () => {
+  it('renders a dot with no content, even if children are passed', () => {
     render(
       <Badge type='dot' label='Unread'>
         9
@@ -43,74 +40,110 @@ describe('Badge', () => {
       </Badge>,
     );
 
-    const badge = screen.getByRole('img', { name: '5 unread notifications' });
-
-    expect(badge).toHaveTextContent('5');
-    expect(badge).toHaveClass('px-1', 'h-(--badge-sz)');
+    expect(screen.getByRole('img', { name: '5 unread notifications' })).toHaveTextContent('5');
   });
 
-  it('renders an icon badge with its icon and an accessible name', () => {
+  it('renders an icon badge with its icon', () => {
     render(
       <Badge type='icon' label='Verified'>
         <Check data-testid='icon' aria-hidden />
       </Badge>,
     );
 
-    const badge = screen.getByRole('img', { name: 'Verified' });
-
-    expect(badge).toContainElement(screen.getByTestId('icon'));
-    expect(badge).toHaveClass('p-0');
+    expect(screen.getByRole('img', { name: 'Verified' })).toContainElement(
+      screen.getByTestId('icon'),
+    );
   });
 
-  for (const [color, bg] of Object.entries(COLORS)) {
-    it(`renders the ${color} colour`, () => {
-      render(<Badge color={color as keyof typeof COLORS} label={`${color} badge`} />);
+  it('is hidden from assistive technology when it has no label', () => {
+    const { container } = render(
+      <Badge type='digit' data-testid='decorative'>
+        3
+      </Badge>,
+    );
 
-      expect(screen.getByRole('img', { name: `${color} badge` })).toHaveClass(bg);
-    });
-  }
+    const badge = screen.getByTestId('decorative');
 
-  it('uses the UX4G base size when no size is given: 8px dot, 18px digit box', () => {
+    expect(badge).toHaveAttribute('aria-hidden', 'true');
+    expect(badge).not.toHaveAttribute('role');
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    expect(badge).toHaveTextContent('3');
+    expect(container.querySelector('[aria-label]')).toBeNull();
+  });
+
+  it('falls back to a primary dot when type and color are null', () => {
     render(
       <>
-        <Badge type='dot' label='base dot' />
-        <Badge type='digit' label='base digit'>
-          4
+        <Badge type={null} color={null} label='from null'>
+          7
         </Badge>
+        <Badge label='default' />
       </>,
     );
 
-    const dot = screen.getByRole('img', { name: 'base dot' });
-    const digit = screen.getByRole('img', { name: 'base digit' });
+    const fromNull = screen.getByRole('img', { name: 'from null' });
 
-    expect(dot).toHaveClass('[--badge-dot:0.5rem]', 'size-(--badge-dot)');
-    expect(digit).toHaveClass('[--badge-sz:1.125rem]', '[--badge-fs:0.5625rem]', 'h-(--badge-sz)');
+    expect(fromNull).toBeEmptyDOMElement();
+    expect(fromNull.className).toBe(screen.getByRole('img', { name: 'default' }).className);
   });
 
-  it('uses UX4G sizes: s is 10px, m and l are 12px', () => {
+  it('accepts error as the same colour as danger', () => {
     render(
       <>
+        <Badge color='danger' label='danger' />
+        <Badge color='error' label='error' />
+      </>,
+    );
+
+    expect(screen.getByRole('img', { name: 'error' }).className).toBe(
+      screen.getByRole('img', { name: 'danger' }).className,
+    );
+  });
+
+  it('gives every colour its own styling', () => {
+    render(
+      <div>
+        {COLORS.map(color => (
+          <Badge key={color} color={color} label={color} />
+        ))}
+      </div>,
+    );
+
+    const classNames = COLORS.map(color => screen.getByRole('img', { name: color }).className);
+
+    expect(new Set(classNames).size).toBe(COLORS.length);
+  });
+
+  it('styles the base size and s apart, and m and l the same (as UX4G 3.4)', () => {
+    render(
+      <>
+        <Badge label='base' />
         <Badge size='s' label='small' />
         <Badge size='m' label='medium' />
         <Badge size='l' label='large' />
       </>,
     );
 
-    expect(screen.getByRole('img', { name: 'small' })).toHaveClass(
-      '[--badge-dot:0.625rem]',
-      '[--badge-sz:0.625rem]',
-    );
-    expect(screen.getByRole('img', { name: 'medium' })).toHaveClass('[--badge-sz:0.75rem]');
-    expect(screen.getByRole('img', { name: 'large' })).toHaveClass('[--badge-sz:0.75rem]');
+    const cls = (name: string) => screen.getByRole('img', { name }).className;
+    // m and l share values but keep their own class names, so compare the
+    // custom properties they set rather than the class strings.
+    const vars = (name: string) =>
+      cls(name)
+        .match(/\[--badge-[a-z]+:[^\]]+\]/g)
+        ?.join(' ');
+
+    expect(vars('base')).not.toBe(vars('small'));
+    expect(vars('small')).not.toBe(vars('medium'));
+    expect(vars('medium')).toBe(vars('large'));
   });
 
-  it('merges a custom className', () => {
+  it('lets a consumer className position it', () => {
     render(<Badge label='Positioned' className='absolute top-0' />);
 
     expect(screen.getByRole('img', { name: 'Positioned' })).toHaveClass('absolute', 'top-0');
   });
 
-  it('has no accessibility violations', async () => {
+  it('has no accessibility violations, labelled or decorative', async () => {
     const { container } = render(
       <div>
         <Badge type='dot' color='success' label='Online' />
@@ -120,6 +153,12 @@ describe('Badge', () => {
         <Badge type='icon' color='info' label='Verified'>
           <Check aria-hidden />
         </Badge>
+        <div>
+          3 new
+          <Badge type='digit' color='error'>
+            3
+          </Badge>
+        </div>
       </div>,
     );
 

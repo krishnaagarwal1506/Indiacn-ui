@@ -158,6 +158,11 @@ For design-system contributions that touch theme tokens, color ramps, or accessi
 | `npm run registry:build` | Build the component registry                                    |
 | `npm run theme:check`    | Verify registry metadata matches the source theme configuration |
 | `npm run check:contrast` | Fail if any theme color pair drops below WCAG AA                |
+| `npm run check:facts`    | Fail if a figure quoted on the site drifts from its source      |
+| `npm run check:registry` | Fail if a registry item or docs snippet would not compile       |
+| `npm test`               | Run the Vitest suite (Testing Library + axe)                    |
+
+CI (`.github/workflows/ci.yml`) runs lint, `tsc`, the tests, every check above and the build on each pull request.
 
 The token architecture guide in [docs/theming.md](./docs/theming.md) explains why these checks exist and how contributors should update design tokens safely.
 
@@ -233,6 +238,8 @@ IndiaCN components follow a [shadcn/ui](https://ui.shadcn.com/)-compatible regis
 **Design principles to follow:**
 
 - **Accessibility first** — use semantic HTML and ARIA attributes. Follow [WCAG 2.1 AA](https://www.w3.org/TR/WCAG21/) guidelines.
+- **Visible focus everywhere** — use `focus-visible:shadow-focus-ring focus-visible:outline-hidden`, never `outline-none`. `outline-hidden` keeps a transparent outline that Windows High Contrast (forced colors) paints, where the box-shadow ring disappears.
+- **Theme tokens, not `dark:` overrides** — use the semantic roles (`bg-primary-hover`, `text-warning-text`, …) described in [docs/theming.md](./docs/theming.md).
 - **Composable** — prefer primitive-based composition (Radix UI) over opinionated wrappers.
 - **India-aware** — consider multilingual text, RTL support, and common Indian UX patterns where relevant.
 - **Copy-pasteable** — components should be understandable and usable without importing from a package.

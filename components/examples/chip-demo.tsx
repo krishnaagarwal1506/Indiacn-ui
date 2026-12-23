@@ -3,7 +3,7 @@
 import { Star, User } from 'lucide-react';
 import { useCallback, useState } from 'react';
 
-import { Chip } from '@/components/ui/chip';
+import { Chip, ChipGroup } from '@/components/ui/chip';
 
 /** No-op callback for demo purposes. */
 const noop = () => {};
@@ -84,8 +84,14 @@ export function ChipDisabled() {
   return (
     <div className='flex flex-wrap gap-2'>
       <Chip disabled>Filter</Chip>
+      <Chip selected disabled>
+        Selected filter
+      </Chip>
       <Chip type='choice' disabled>
         Choice
+      </Chip>
+      <Chip type='choice' selected disabled>
+        Selected choice
       </Chip>
       <Chip type='input' disabled onRemove={noop}>
         Input
@@ -94,41 +100,23 @@ export function ChipDisabled() {
   );
 }
 
-interface ISelectableOptionProps {
-  label: string;
-  type: 'filter' | 'choice';
-  selected: boolean;
-  onToggle: (label: string) => void;
-}
-
-function SelectableOption({ label, type, selected, onToggle }: ISelectableOptionProps) {
-  const handleChange = useCallback(() => onToggle(label), [label, onToggle]);
-
-  return (
-    <Chip type={type} selected={selected} onSelectedChange={handleChange}>
-      {label}
-    </Chip>
-  );
-}
-
 export function ChipFilter() {
   const [selected, setSelected] = useState<string[]>(['React']);
-  const toggle = useCallback((label: string) => {
-    setSelected(prev => (prev.includes(label) ? prev.filter(l => l !== label) : [...prev, label]));
-  }, []);
 
   return (
-    <div className='flex flex-wrap gap-2'>
+    <ChipGroup
+      type='filter'
+      aria-label='Frameworks'
+      value={selected}
+      onValueChange={setSelected}
+      className='gap-2'
+    >
       {['React', 'Vue', 'Angular', 'Svelte'].map(label => (
-        <SelectableOption
-          key={label}
-          label={label}
-          type='filter'
-          selected={selected.includes(label)}
-          onToggle={toggle}
-        />
+        <Chip key={label} value={label}>
+          {label}
+        </Chip>
       ))}
-    </div>
+    </ChipGroup>
   );
 }
 
@@ -136,16 +124,61 @@ export function ChipChoice() {
   const [value, setValue] = useState('Monthly');
 
   return (
-    <div className='flex flex-wrap gap-2'>
+    <ChipGroup
+      type='choice'
+      aria-label='Billing period'
+      value={value}
+      onValueChange={setValue}
+      className='gap-2'
+    >
       {['Daily', 'Weekly', 'Monthly', 'Yearly'].map(label => (
-        <SelectableOption
-          key={label}
-          label={label}
-          type='choice'
-          selected={value === label}
-          onToggle={setValue}
-        />
+        <Chip key={label} value={label}>
+          {label}
+        </Chip>
       ))}
+    </ChipGroup>
+  );
+}
+
+const APPLICATION_COUNTS = [
+  { label: 'All', count: 66 },
+  { label: 'Pending', count: 14 },
+  { label: 'Under review', count: 24 },
+  { label: 'Rejected', count: 6 },
+  { label: 'Completed', count: 12 },
+];
+
+export function ChipGroupCounts() {
+  return (
+    <div className='flex flex-col gap-6'>
+      <ChipGroup type='filter' aria-label='Application status' defaultValue={['Completed']}>
+        {APPLICATION_COUNTS.map(({ label, count }) => (
+          <Chip key={label} value={label} count={count}>
+            {label}
+          </Chip>
+        ))}
+      </ChipGroup>
+      <ChipGroup type='choice' aria-label='Show applications' defaultValue='Pending'>
+        {APPLICATION_COUNTS.map(({ label, count }) => (
+          <Chip key={label} value={label} count={count}>
+            {label}
+          </Chip>
+        ))}
+      </ChipGroup>
+    </div>
+  );
+}
+
+export function ChipGroupScroll() {
+  return (
+    <div className='w-full max-w-xs'>
+      <ChipGroup type='choice' layout='scroll' aria-label='Category' defaultValue='All'>
+        {['All', 'Education', 'Health', 'Transport', 'Agriculture', 'Housing'].map(label => (
+          <Chip key={label} value={label}>
+            {label}
+          </Chip>
+        ))}
+      </ChipGroup>
     </div>
   );
 }
