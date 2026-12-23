@@ -22,7 +22,6 @@ export const COMPONENTS = [
   'Stepper',
   'Tabs',
   'Tag',
-  'Toast',
   'Tooltip',
   'Typography',
 ];

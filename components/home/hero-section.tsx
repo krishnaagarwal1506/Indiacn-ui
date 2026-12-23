@@ -7,7 +7,7 @@ import { useState } from 'react';
 import { BharatCycle } from '@/components/home/bharat-cycle';
 import { ChakraBg } from '@/components/home/chakra-bg';
 import { WindowChromeDots } from '@/components/home/window-chrome-dots';
-import { Alert, AlertDescription, AlertIcon, AlertTitle } from '@/components/ui/alert';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Step, Stepper } from '@/components/ui/stepper';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -84,23 +84,13 @@ const HeroPreviewCard = () => {
 
           <TabsContent value='alert' className='w-full max-w-[360px]'>
             <div className='flex flex-col gap-2.5'>
-              <Alert theme='success'>
-                <AlertIcon>
-                  <Check className='size-4' />
-                </AlertIcon>
-                <div>
-                  <AlertTitle>Application submitted</AlertTitle>
-                  <AlertDescription>Reference number ARN-2026-0481</AlertDescription>
-                </div>
+              <Alert status='success' icon={<Check />}>
+                <AlertTitle>Application submitted</AlertTitle>
+                <AlertDescription>Reference number ARN-2026-0481</AlertDescription>
               </Alert>
-              <Alert theme='info'>
-                <AlertIcon>
-                  <Shield className='size-4' />
-                </AlertIcon>
-                <div>
-                  <AlertTitle>Verify your mobile</AlertTitle>
-                  <AlertDescription>OTP sent to +91 ••••• ••231</AlertDescription>
-                </div>
+              <Alert status='info' icon={<Shield />}>
+                <AlertTitle>Verify your mobile</AlertTitle>
+                <AlertDescription>OTP sent to +91 ••••• ••231</AlertDescription>
               </Alert>
             </div>
           </TabsContent>
