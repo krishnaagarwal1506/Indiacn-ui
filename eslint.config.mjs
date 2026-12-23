@@ -64,6 +64,9 @@ export default defineConfig([
             'type',
           ],
           pathGroups: [
+            // Virtual module generated into .source/ by fumadocs-mdx: keep it with the
+            // external packages whether or not a build has generated it yet.
+            { pattern: 'fumadocs-mdx:*/**', group: 'external' },
             { pattern: '#/**', group: 'internal', position: 'after' },
             { pattern: 'public/**', group: 'internal', position: 'after' },
             { pattern: 'types/**', group: 'internal', position: 'after' },

@@ -16,24 +16,35 @@ import {
 
 const OPTIONS = ['Email', 'SMS', 'Post'] as const;
 
-/** A plain list of button rows. */
+/** Click handler that makes a row a button. */
+const noop = () => {};
+
+/** A plain list: a navigation link, a button row, a disabled button row and a static row. */
 function PlainList(props: { size?: 's' | 'm' | 'l' | 'xl'; status?: 'error' | 'success' }) {
   return (
     <List aria-label='Menu' {...props}>
       <ListItem>
-        <ListItemRow active>
-          <ListItemStart>Profile</ListItemStart>
-          <ListItemEnd>12</ListItemEnd>
+        <ListItemRow asChild active>
+          <a href='#profile'>
+            <ListItemStart>Profile</ListItemStart>
+            <ListItemEnd>12</ListItemEnd>
+          </a>
         </ListItemRow>
       </ListItem>
       <ListItem>
-        <ListItemRow>
+        <ListItemRow onClick={noop}>
           <ListItemStart>Documents</ListItemStart>
         </ListItemRow>
       </ListItem>
       <ListItem>
-        <ListItemRow disabled>
+        <ListItemRow onClick={noop} disabled>
           <ListItemStart>Disabled</ListItemStart>
+        </ListItemRow>
+      </ListItem>
+      <ListItem>
+        <ListItemRow>
+          <ListItemStart>Read only</ListItemStart>
+          <ListItemEnd>Value</ListItemEnd>
         </ListItemRow>
       </ListItem>
     </List>
@@ -65,38 +76,71 @@ function ControlledSingle({ onChange }: { onChange: (value: string) => void }) {
 }
 
 describe('List', () => {
-  it('renders a list of button rows with slots', () => {
+  it('renders rows with span slots, so a button row holds only phrasing content', () => {
     render(<PlainList />);
 
     expect(screen.getByRole('list', { name: 'Menu' })).toHaveAttribute('data-slot', 'list');
-    expect(screen.getAllByRole('listitem')).toHaveLength(3);
-    expect(screen.getByRole('button', { name: /Profile/ })).toHaveAttribute('type', 'button');
+    expect(screen.getAllByRole('listitem')).toHaveLength(4);
+    const row = screen.getByRole('button', { name: 'Documents' });
+    expect(row).toHaveAttribute('type', 'button');
+    expect(row.querySelector('div')).toBeNull();
+    expect(screen.getByText('Documents').tagName).toBe('SPAN');
     expect(screen.getByText('12')).toHaveAttribute('data-slot', 'list-item-end');
+    expect(screen.getByText('12').tagName).toBe('SPAN');
   });
 
-  it('marks the active row with aria-current and data-active', () => {
+  it('renders a row with nothing to do as a static div, out of the tab order', async () => {
+    const user = userEvent.setup();
     render(<PlainList />);
 
-    const active = screen.getByRole('button', { name: /Profile/ });
+    const row = screen.getByText('Read only').closest('[data-slot=list-item-row]');
+    expect(row?.tagName).toBe('DIV');
+    expect(row).not.toHaveAttribute('tabindex');
+    expect(row).toHaveClass('cursor-default');
+    expect(screen.queryByRole('button', { name: /Read only/ })).not.toBeInTheDocument();
+
+    await user.tab();
+    expect(screen.getByRole('link', { name: /Profile/ })).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'Documents' })).toHaveFocus();
+    // The disabled button and the static row are skipped.
+    await user.tab();
+    expect(document.body).toHaveFocus();
+  });
+
+  it('lets interactive override the default', () => {
+    render(
+      <List>
+        <ListItem>
+          <ListItemRow interactive type='submit'>
+            Submit
+          </ListItemRow>
+        </ListItem>
+        <ListItem>
+          <ListItemRow interactive={false}>Static</ListItemRow>
+        </ListItem>
+      </List>,
+    );
+
+    expect(screen.getByRole('button', { name: 'Submit' })).toHaveAttribute('type', 'submit');
+    expect(screen.getByText('Static').tagName).toBe('DIV');
+  });
+
+  it('marks the current navigation row with aria-current and data-active', () => {
+    render(<PlainList />);
+
+    const active = screen.getByRole('link', { name: /Profile/ });
     expect(active).toHaveAttribute('aria-current', 'true');
     expect(active).toHaveAttribute('data-active');
     expect(screen.getByRole('button', { name: 'Documents' })).not.toHaveAttribute('aria-current');
   });
 
-  it('disables a row and skips it in the tab order', async () => {
-    const user = userEvent.setup();
+  it('disables a button row', () => {
     render(<PlainList />);
 
     const disabled = screen.getByRole('button', { name: 'Disabled' });
     expect(disabled).toBeDisabled();
     expect(disabled).toHaveAttribute('data-disabled');
-
-    await user.tab();
-    expect(screen.getByRole('button', { name: /Profile/ })).toHaveFocus();
-    await user.tab();
-    expect(screen.getByRole('button', { name: 'Documents' })).toHaveFocus();
-    await user.tab();
-    expect(document.body).toHaveFocus();
   });
 
   it('disables an asChild row with aria-disabled and tabIndex -1', () => {
@@ -135,51 +179,70 @@ describe('List', () => {
   });
 
   it.each([
-    ['s', ['min-h-8', 'px-5', 'py-3'], 'text-sm'],
-    ['m', ['min-h-10', 'p-4'], 'text-sm'],
-    ['l', ['min-h-14', 'p-6'], 'text-base'],
-    ['xl', ['min-h-[4.5rem]', 'p-6'], 'text-base'],
-  ] as const)('applies the %s size to rows and slots', (size, row, text) => {
+    ['s', 'min-h-8', 'text-sm'],
+    ['m', 'min-h-10', 'text-sm'],
+    ['l', 'min-h-14', 'text-base'],
+    ['xl', 'min-h-[4.5rem]', 'text-base'],
+  ] as const)('passes size %s from the list to every row and slot', (size, rowHeight, text) => {
     render(<PlainList size={size} />);
 
-    expect(screen.getByRole('button', { name: 'Documents' })).toHaveClass(...row);
-    expect(screen.getByText('Documents')).toHaveClass(text);
+    for (const row of document.querySelectorAll('[data-slot=list-item-row]')) {
+      expect(row).toHaveClass(rowHeight);
+    }
+    for (const start of document.querySelectorAll('[data-slot=list-item-start]')) {
+      expect(start).toHaveClass(text);
+    }
   });
 
-  it('defaults to size m and the default status', () => {
-    render(<PlainList />);
+  it.each(['error', 'success', 'warning'] as const)(
+    'colours %s text and icons with the semantic status tokens (correct in dark mode)',
+    status => {
+      render(<PlainList status={status as 'error'} />);
 
-    const row = screen.getByRole('button', { name: 'Documents' });
-    expect(row).toHaveClass('min-h-10', 'p-4', 'hover:bg-neutral-200', 'active:bg-neutral-300');
-    expect(screen.getByText('Documents')).toHaveClass('text-neutral');
-  });
+      for (const slot of document.querySelectorAll(
+        '[data-slot=list-item-start], [data-slot=list-item-end]',
+      )) {
+        expect(slot).toHaveClass(`text-${status}-text`);
+        expect(slot.className).toContain(`]:text-${status}-icon`);
+        expect(slot.className).not.toMatch(/dark:/);
+      }
+    },
+  );
 
-  it.each(['error', 'success', 'warning'] as const)('applies the %s status classes', status => {
-    render(<PlainList status={status as 'error'} />);
-
-    expect(screen.getByRole('button', { name: 'Documents' })).toHaveClass(
-      `hover:bg-${status}-100`,
-      `active:bg-${status}-200`,
-      `data-[active]:bg-${status}-300`,
-    );
-    expect(screen.getByText('Documents')).toHaveClass(`text-${status}-800`);
-    expect(screen.getByText('12')).toHaveClass(`text-${status}-800`);
-  });
-
-  it('drops hover and pressed colours from non-interactive rows', () => {
+  it('tints a switch row while its switch is on (3.4 .ux4g-toggles.active)', () => {
     render(
       <List>
         <ListItem>
-          <ListItemRow asChild interactive={false}>
-            <div>Static</div>
+          <ListItemRow interactive={false}>
+            <ListItemStart>Alerts</ListItemStart>
+            <ListItemEnd>
+              <button type='button' role='switch' aria-checked='true' aria-label='Alerts' />
+            </ListItemEnd>
           </ListItemRow>
         </ListItem>
       </List>,
     );
 
-    const row = screen.getByText('Static');
-    expect(row).toHaveClass('cursor-default');
-    expect(row).not.toHaveClass('hover:bg-neutral-200');
+    const row = screen.getByText('Alerts').closest('[data-slot=list-item-row]');
+    expect(row).toHaveClass('has-[[role=switch][aria-checked=true]]:bg-primary-50');
+    expect(row).not.toHaveAttribute('aria-current');
+  });
+
+  it('turns the check mark and indicator transitions off under reduced motion', () => {
+    const { container } = render(
+      <List type='single' aria-label='Contact'>
+        <ListItem>
+          <ListItemRow value='a'>
+            <ListItemIndicator />A<ListItemCheck data-testid='check' />
+          </ListItemRow>
+        </ListItem>
+      </List>,
+    );
+
+    expect(screen.getByTestId('check')).toHaveClass('motion-reduce:transition-none');
+    expect(container.querySelector('[data-slot=list-item-indicator]')).toHaveClass(
+      'motion-reduce:transition-none',
+    );
   });
 
   it('has no axe violations', async () => {
@@ -339,6 +402,108 @@ describe('List selection', () => {
     expect(screen.getByRole('option', { name: 'A' })).toHaveFocus();
     await user.keyboard('{ArrowDown}');
     expect(screen.getByRole('option', { name: 'C' })).toHaveFocus();
+  });
+
+  it('keeps the selected row selected when clicked again, without calling onValueChange', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(
+      <List type='single' defaultValue='Email' onValueChange={onValueChange} aria-label='Contact'>
+        {OPTIONS.map(option => (
+          <ListItem key={option}>
+            <ListItemRow value={option}>{option}</ListItemRow>
+          </ListItem>
+        ))}
+      </List>,
+    );
+
+    await user.click(screen.getByRole('option', { name: 'Email' }));
+    expect(screen.getByRole('option', { name: 'Email' })).toHaveAttribute('aria-selected', 'true');
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  /** Only one option may hold the tab stop. */
+  const tabStops = () =>
+    screen.getAllByRole('option').filter(option => option.getAttribute('tabindex') === '0');
+
+  it('gives only the first option the tab stop when nothing is selected', async () => {
+    const user = userEvent.setup();
+    render(
+      <List type='multiple' aria-label='Channels'>
+        {OPTIONS.map(option => (
+          <ListItem key={option}>
+            <ListItemRow value={option}>{option}</ListItemRow>
+          </ListItem>
+        ))}
+      </List>,
+    );
+
+    expect(tabStops()).toEqual([screen.getByRole('option', { name: 'Email' })]);
+    await user.tab();
+    expect(screen.getByRole('option', { name: 'Email' })).toHaveFocus();
+  });
+
+  it.each([
+    ['a controlled empty value', '', undefined],
+    ['a disabled selected row', 'SMS', 'SMS'],
+  ] as const)('stays reachable with Tab with %s', async (_, value, disabled) => {
+    const user = userEvent.setup();
+    render(
+      <List type='single' value={value} aria-label='Contact'>
+        {OPTIONS.map(option => (
+          <ListItem key={option}>
+            <ListItemRow value={option} disabled={option === disabled}>
+              {option}
+            </ListItemRow>
+          </ListItem>
+        ))}
+      </List>,
+    );
+
+    expect(tabStops()).toEqual([screen.getByRole('option', { name: 'Email' })]);
+    await user.tab();
+    expect(screen.getByRole('option', { name: 'Email' })).toHaveFocus();
+  });
+
+  it('moves the tab stop when the selected row is filtered out', async () => {
+    const user = userEvent.setup();
+    const Filtered = ({ shown }: { shown: readonly string[] }) => (
+      <List type='single' defaultValue='Post' aria-label='Contact'>
+        {shown.map(option => (
+          <ListItem key={option}>
+            <ListItemRow value={option}>{option}</ListItemRow>
+          </ListItem>
+        ))}
+      </List>
+    );
+    const { rerender } = render(<Filtered shown={OPTIONS} />);
+    expect(tabStops()).toEqual([screen.getByRole('option', { name: 'Post' })]);
+
+    rerender(<Filtered shown={['Email', 'SMS']} />);
+
+    expect(tabStops()).toEqual([screen.getByRole('option', { name: 'Email' })]);
+    await user.tab();
+    expect(screen.getByRole('option', { name: 'Email' })).toHaveFocus();
+  });
+
+  it('warns in development when a row in a selection list has no value', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      render(
+        <List type='single' aria-label='Contact'>
+          <ListItem>
+            <ListItemRow value='a'>A</ListItemRow>
+          </ListItem>
+          <ListItem>
+            <ListItemRow onClick={noop}>No value</ListItemRow>
+          </ListItem>
+        </List>,
+      );
+
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('needs a `value`'));
+    } finally {
+      warn.mockRestore();
+    }
   });
 
   it('draws checkbox and radio marks as presentational', () => {

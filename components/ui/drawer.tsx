@@ -74,13 +74,15 @@ const DRAWER_SIDE_CLASSES: Record<TDrawerSide, string> = {
 /**
  * Sliding panel for secondary content, navigation or actions.
  * Sides: left, right, top, bottom. In a non-modal drawer (`<Drawer modal={false}>`)
- * clicks on the page don't close it; Escape and the close buttons do.
+ * clicks on the page don't close it; Escape and the close buttons do. Closing it
+ * while focus is on the page leaves focus there.
  */
 function DrawerContent({
   className,
   side = 'right',
   children,
   onInteractOutside,
+  onCloseAutoFocus,
   ...props
 }: IDrawerContentProps) {
   const modal = useContext(DRAWER_MODAL_CONTEXT);
@@ -90,11 +92,22 @@ function DrawerContent({
     if (!modal) event.preventDefault();
   };
 
+  // Radix sends focus back to the trigger on close. In a non-modal drawer the
+  // user may have moved on to the page (say, typing in a field when they press
+  // Escape), so leave focus where it is. Focus that was inside the drawer has
+  // fallen to <body> by now, and still goes back to the trigger.
+  const handleCloseAutoFocus: IDrawerContentProps['onCloseAutoFocus'] = event => {
+    onCloseAutoFocus?.(event);
+    const active = document.activeElement;
+    if (!modal && active && active !== document.body) event.preventDefault();
+  };
+
   return (
     <DialogPrimitive.Portal>
       <DrawerOverlay />
       <DialogPrimitive.Content
         onInteractOutside={handleInteractOutside}
+        onCloseAutoFocus={handleCloseAutoFocus}
         className={cn(
           'bg-neutral-0 fixed z-50 flex flex-col gap-4 px-6 shadow-[0_4px_12px_rgba(0,0,0,0.15)] ease-[cubic-bezier(0.4,0,0.2,1)] focus-visible:outline-hidden',
           'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:duration-[350ms] data-[state=open]:duration-[350ms] motion-reduce:data-[state]:animate-none',
