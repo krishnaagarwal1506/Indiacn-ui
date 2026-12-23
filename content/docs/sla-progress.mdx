@@ -1,0 +1,106 @@
+---
+title: SLA Progress
+description: Shows how much of a service time limit has gone, as a ring, a bar or a badge.
+---
+
+## Introduction
+
+SLA Progress shows how long a request has been open against the time promised for it. This is UX4G 3.4's **Progress SLA Indicator** ([Storybook](https://web.ux4g.gov.in/?path=/docs/ux4g-components-progress-sla-indicator--introduction)). Use `SlaCircle` on a dashboard, `SlaLinear` in a list of steps, and `SlaBadge` in a table.
+
+For progress that has no deadline, use [Progress](/docs/progress) or [Progress Circle](/docs/progress-circle).
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/sla-progress.json`}
+/>
+
+<ComponentSource
+  collapsible={false}
+  code={`import { SlaBadge, SlaCircle, SlaLinear } from '@/components/ui/sla-progress';`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<SlaCircle value={62} metric={8} label="Verification" />
+<SlaLinear value={62} title="Verification" hint="8 days left" />
+<SlaBadge label="SLA" statusLabel="Due today" status="warning" />`}
+/>
+
+## Examples
+
+### Default
+
+<ComponentPreview name='SlaProgressDefault' />
+
+### Circle
+
+The time left in the middle, with a label, a description and a tag.
+
+<ComponentPreview name='SlaProgressCircle' />
+
+### Linear
+
+Square ends by default.
+
+<ComponentPreview name='SlaProgressLinear' />
+
+### Rounded, with an action
+
+<ComponentPreview name='SlaProgressAction' />
+
+### Badge
+
+<ComponentPreview name='SlaProgressBadges' />
+
+### Pill badge
+
+<ComponentPreview name='SlaProgressPill' />
+
+## Accessibility
+
+- The ring and the bar are progress bars, named by `label` or `title`. Their value is the time used; the time left is plain text beside it.
+- Say the status in words with `statusLabel`, `hint` or `description`. Colour alone does not tell people that something is late.
+- `disabled` text is darker than UX4G's 25% neutral, because it still has to be read.
+
+## API Reference
+
+### SlaCircle
+
+| Prop          | Type         | Default       | Description                 |
+| ------------- | ------------ | ------------- | --------------------------- |
+| `value`       | `number`     | Required      | Time used, 0 to 100         |
+| `metric`      | `ReactNode`  | Required      | Large text in the ring      |
+| `label`       | `string`     | Required      | Name of the service or step |
+| `metricLabel` | `string`     | `'days left'` | Text under the metric       |
+| `description` | `ReactNode`  | —             | Text under the label        |
+| `tag`         | `ReactNode`  | —             | Below the description       |
+| `status`      | `TSlaStatus` | `'default'`   | Colour                      |
+
+### SlaLinear
+
+| Prop     | Type                   | Default     | Description                            |
+| -------- | ---------------------- | ----------- | -------------------------------------- |
+| `value`  | `number`               | Required    | Time used, 0 to 100                    |
+| `title`  | `string`               | Required    | Name of the service or step            |
+| `hint`   | `ReactNode`            | —           | Right of the title                     |
+| `action` | `ReactNode`            | —           | Beside the title, such as a small link |
+| `icon`   | `ReactNode`            | Clock       | Icon in the circle. `null` removes it  |
+| `shape`  | `'sharp' \| 'rounded'` | `'sharp'`   | Ends of the bar                        |
+| `status` | `TSlaStatus`           | `'default'` | Colour                                 |
+
+### SlaBadge
+
+| Prop          | Type               | Default     | Description               |
+| ------------- | ------------------ | ----------- | ------------------------- |
+| `label`       | `ReactNode`        | Required    | What is being timed       |
+| `statusLabel` | `ReactNode`        | Required    | The status in words       |
+| `shape`       | `'rect' \| 'pill'` | `'rect'`    | 4px radius or fully round |
+| `status`      | `TSlaStatus`       | `'default'` | Colour                    |
+
+### TSlaStatus
+
+`'default' | 'warning' | 'error' | 'success' | 'info' | 'disabled'`

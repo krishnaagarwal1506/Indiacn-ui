@@ -1,0 +1,91 @@
+---
+title: Mobile App Header
+description: Top bar for mobile web apps, with a brand, back or menu control and up to two actions.
+---
+
+## Introduction
+
+The header of a mobile screen: who runs the service, where the person is, and the main actions. This is UX4G's **Mobile App Header** ([UX4G page](https://www.ux4g.gov.in/components/mobile-app-header)).
+
+For the header of a website, use [Navbar](/docs/navbar).
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/mobile-app-header.json`}
+/>
+
+<ComponentSource
+  collapsible={false}
+  code={`import {
+  MobileAppHeader,
+  MobileAppHeaderAction,
+  MobileAppHeaderBack,
+  MobileAppHeaderBrand,
+  MobileAppHeaderMenu,
+} from '@/components/ui/mobile-app-header';`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<MobileAppHeader
+  title={<h1>My documents</h1>}
+  leading={<MobileAppHeaderBack onClick={goBack} />}
+  actions={
+    <MobileAppHeaderAction aria-label="Search">
+      <Search aria-hidden />
+    </MobileAppHeaderAction>
+  }
+/>`}
+/>
+
+## Examples
+
+### Home
+
+Emblem, service logo, title and ministry.
+
+<ComponentPreview name='MobileAppHeaderDefault' />
+
+### Surfaces
+
+`white` (default), `pattern` or `brand`.
+
+<ComponentPreview name='MobileAppHeaderSurfaces' />
+
+### Inner screens
+
+A back button, with the title at the start or centred with `align='center'`.
+
+<ComponentPreview name='MobileAppHeaderInternal' />
+
+## Accessibility
+
+- Pass the title as an `<h1>` when it is the heading of the screen.
+- Icon buttons need an `aria-label`. `MobileAppHeaderBack` and `MobileAppHeaderMenu` have English defaults; translate them with `aria-label`.
+- Buttons look 36px and take touches over 44px.
+- The title and description are cut to one line, so keep them short in every language.
+- In an installed app, the header leaves room for the notch through the safe-area inset. This needs `viewport-fit=cover`.
+
+## API Reference
+
+### MobileAppHeader
+
+| Prop          | Type                              | Default   | Description                     |
+| ------------- | --------------------------------- | --------- | ------------------------------- |
+| `title`       | `ReactNode`                       | —         | Name of the app or screen       |
+| `description` | `ReactNode`                       | —         | Line under the title            |
+| `leading`     | `ReactNode`                       | —         | Back or menu button, or a brand |
+| `actions`     | `ReactNode`                       | —         | Icon buttons at the end         |
+| `surface`     | `'white' \| 'pattern' \| 'brand'` | `'white'` | Background                      |
+| `align`       | `'start' \| 'center'`             | `'start'` | Position of the title           |
+
+### MobileAppHeaderBrand
+
+| Prop     | Type        | Default | Description                               |
+| -------- | ----------- | ------- | ----------------------------------------- |
+| `emblem` | `ReactNode` | —       | National or state emblem, up to 40px tall |
+| `logo`   | `ReactNode` | —       | Service logo in a 36px tile               |

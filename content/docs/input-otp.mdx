@@ -1,0 +1,105 @@
+---
+title: Input OTP
+description: One-time password field with SMS autofill, status messages and a resend timer.
+---
+
+## Introduction
+
+Collects a one-time password, one digit per slot. This is UX4G 3.4's **Input-OTP** component ([Storybook](https://web.ux4g.gov.in/?path=/docs/ux4g-components-input-otp--introduction)).
+
+The slots are drawn over a single text field. UX4G uses a separate text box per digit; one field means a screen reader meets one control, and paste, SMS autofill, `required` and form submission work as the browser intends. Digits are added and deleted at the end.
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/input-otp.json`}
+/>
+
+<ComponentSource
+  collapsible={false}
+  code={`import { InputOTP, InputOTPCountdown, InputOTPResend } from '@/components/ui/input-otp';`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<InputOTP
+  label="Enter OTP"
+  name="otp"
+  onComplete={verify}
+  helpText="Didn't receive OTP?"
+  action={<InputOTPResend seconds={30} onResend={sendAgain} />}
+/>`}
+/>
+
+## Examples
+
+### Default
+
+<ComponentPreview name='InputOTPDefault' />
+
+### Length
+
+`length` sets the number of digits. Set `autoComplete="off"` for a PIN that does not arrive by SMS.
+
+<ComponentPreview name='InputOTPLength' />
+
+### Verify when full
+
+`onComplete` runs when the last digit is filled in.
+
+<ComponentPreview name='InputOTPVerify' />
+
+### States
+
+<ComponentPreview name='InputOTPStates' />
+
+## Accessibility
+
+- Name the field with `label`, `aria-label` or a `FormField`.
+- The help text is linked to the field, and changes to it are announced.
+- The countdowns are `timer`s, which screen readers do not read out every second.
+- An error shakes the slots, unless the person has asked for reduced motion.
+
+## API Reference
+
+### InputOTP
+
+Any other `input` prop is forwarded.
+
+| Prop                 | Type                          | Default   | Description                                         |
+| -------------------- | ----------------------------- | --------- | --------------------------------------------------- |
+| `length`             | `number`                      | `6`       | Number of digits                                    |
+| `value`              | `string`                      | —         | Digits, when controlled                             |
+| `defaultValue`       | `string`                      | —         | Starting digits when uncontrolled                   |
+| `onValueChange`      | `(value: string) => void`     | —         | Called with the digits so far                       |
+| `onComplete`         | `(value: string) => void`     | —         | Called when the last digit is filled in             |
+| `label`              | `ReactNode`                   | —         | Visible label                                       |
+| `helpText`           | `ReactNode`                   | —         | Text under the slots                                |
+| `action`             | `ReactNode`                   | —         | End of that line, for an `InputOTPResend`           |
+| `status`             | `default \| success \| error` | `default` | Border and message colour                           |
+| `locked`             | `boolean`                     | `false`   | Disables the field and shows `helpText` with a lock |
+| `separator`          | `boolean`                     | `true`    | Dashes between the slots, on wide screens           |
+| `placeholder`        | `string`                      | `-`       | Shown in each empty slot                            |
+| `containerClassName` | `string`                      | —         | Classes for the wrapper                             |
+
+### InputOTPResend
+
+Counts down, then becomes a button. Any other `button` prop is forwarded.
+
+| Prop       | Type         | Default      | Description                       |
+| ---------- | ------------ | ------------ | --------------------------------- |
+| `seconds`  | `number`     | `30`         | Wait before each resend           |
+| `onResend` | `() => void` | —            | Called when the button is pressed |
+| `prefix`   | `string`     | `Resend in`  | Text before the time              |
+| `children` | `ReactNode`  | `Resend OTP` | Text of the button                |
+
+### InputOTPCountdown
+
+| Prop         | Type         | Default | Description                      |
+| ------------ | ------------ | ------- | -------------------------------- |
+| `seconds`    | `number`     | —       | Time to count down from          |
+| `prefix`     | `string`     | —       | Text before the time             |
+| `onComplete` | `() => void` | —       | Called once, when the time is up |

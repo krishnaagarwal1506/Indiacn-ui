@@ -1,0 +1,88 @@
+---
+title: Voice Recorder
+description: A card for recording a spoken answer, with a state for every step from permission to playback.
+---
+
+## Introduction
+
+A voice recorder lets people speak an answer instead of typing it, which helps those who find typing hard in their language. This is UX4G 3.4's **Voice Recorder** ([Storybook](https://web.ux4g.gov.in/?path=/docs/ux4g-components-voice-recorder--introduction)), with all eight of its states.
+
+The component only shows state. Your app asks for the microphone, runs `MediaRecorder`, transcribes the audio and passes the current `status`.
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/voice-recorder.json`}
+/>
+
+<ComponentSource
+  collapsible={false}
+  code={`import { VoiceRecorder } from '@/components/ui/voice-recorder';`}
+/>
+
+## Usage
+
+A button appears only when you pass its handler.
+
+<ComponentSource
+  collapsible={false}
+  code={`<VoiceRecorder
+  status={status}
+  elapsed={seconds}
+  onRecord={start}
+  onPause={pause}
+  onResume={resume}
+  onStop={stop}
+  onCancel={reset}
+/>`}
+/>
+
+## Examples
+
+### Default
+
+A simulation: it does not use your microphone.
+
+<ComponentPreview name='VoiceRecorderDefault' />
+
+### All states
+
+<ComponentPreview name='VoiceRecorderStates' />
+
+## Accessibility
+
+- The title is a live region, so each change of state is announced. The running time is not, as it would be read every second.
+- When the pressed button goes away with its state, focus stays on the card.
+- Offer `onTypeInstead` whenever recording can fail. Voice must not be the only way to answer.
+- The waveform is decorative, and its movement stops under reduced motion.
+- Browsers do not let a page open their settings, so point `onOpenSettings` at your own instructions.
+
+## API Reference
+
+| Prop              | Type                                                                                                                           | Default   | Description                                      |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------ | --------- | ------------------------------------------------ |
+| `status`          | `'idle' \| 'permission-required' \| 'permission-denied' \| 'recording' \| 'paused' \| 'processing' \| 'completed' \| 'failed'` | Required  | State to show                                    |
+| `title`           | `string`                                                                                                                       | Per state | Heading of the card                              |
+| `description`     | `ReactNode`                                                                                                                    | Per state | Text under the heading. `null` for none          |
+| `elapsed`         | `number`                                                                                                                       | `0`       | Seconds recorded so far                          |
+| `levels`          | `number[]`                                                                                                                     | —         | Input levels, 0 to 1. The last 28 are drawn      |
+| `duration`        | `number`                                                                                                                       | `0`       | Length of the finished recording. Shows playback |
+| `position`        | `number`                                                                                                                       | `0`       | Playback position, in seconds                    |
+| `isPlaying`       | `boolean`                                                                                                                      | `false`   | Whether it is playing                            |
+| `onPlayingChange` | `(isPlaying: boolean) => void`                                                                                                 | —         | Adds the play button                             |
+| `onSeek`          | `(seconds: number) => void`                                                                                                    | —         | Lets the user move the playback position         |
+| `labels`          | `Partial<Record<TVoiceRecorderAction, string>>`                                                                                | English   | Button texts, for translation                    |
+
+### Button handlers
+
+| State                 | Handlers                                      |
+| --------------------- | --------------------------------------------- |
+| `idle`                | `onRecord`                                    |
+| `permission-required` | `onDismissPermission`, `onAllowPermission`    |
+| `permission-denied`   | `onTypeInstead`, `onOpenSettings`             |
+| `recording`           | `onCancel`, `onPause`, `onStop`               |
+| `paused`              | `onCancel`, `onResume`                        |
+| `processing`          | `onCancel`                                    |
+| `completed`           | `onDelete`, `onRerecord`, `onSubmitRecording` |
+| `failed`              | `onTypeInstead`, `onRetry`                    |

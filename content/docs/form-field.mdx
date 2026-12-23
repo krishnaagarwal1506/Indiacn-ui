@@ -1,0 +1,103 @@
+---
+title: Form Field
+description: A label, a control and its helper text, linked for assistive technology.
+---
+
+## Introduction
+
+A form field puts a label above a control and guidance or an error below it. This is UX4G 3.4's **Form Field** component ([Storybook](https://web.ux4g.gov.in/?path=/docs/ux4g-components-form-field--introduction)). `FormField` makes the ids and links the three, so you do not write `htmlFor` and `aria-describedby` by hand. `FormFieldGroup` groups fields that answer one question.
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/form-field.json`}
+/>
+
+<ComponentSource
+  collapsible={false}
+  code={`import { FormField, FormFieldGroup } from '@/components/ui/form-field';`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<FormField label="PAN" helpText="Ten characters, as printed on your card." required>
+  <Input name="pan" />
+</FormField>`}
+/>
+
+## Examples
+
+### Default
+
+<ComponentPreview name='FormFieldDefault' />
+
+### Statuses
+
+`status` colours the helper text and is passed on to the control. `error` also sets `aria-invalid`.
+
+<ComponentPreview name='FormFieldStatuses' />
+
+### Other controls
+
+Works with `Input`, `Textarea`, `Select`, `Combobox`, `InputOTP`, `InputAadhaar` and `InputPanCard`, and with plain HTML controls.
+
+<ComponentPreview name='FormFieldControls' />
+
+### Groups
+
+`FormFieldGroup` is a `fieldset`. Use `layout="row"` for short fields that belong side by side.
+
+<ComponentPreview name='FormFieldGroupDemo' />
+
+## Controls that are not the direct child
+
+Pass a function to place the control yourself. It receives `id`, `aria-describedby`, `aria-invalid`, `required` and `disabled`.
+
+<ComponentSource
+  collapsible={false}
+  code={`<FormField label="Amount" required>
+  {control => (
+    <div className="flex items-center gap-2">
+      ₹ <Input {...control} inputMode="decimal" />
+    </div>
+  )}
+</FormField>`}
+/>
+
+`Dropdown` with `trigger='select'` has its own `helpText`, which it links itself. Put the message there and use `FormField` only for the label. For a set of radio buttons or checkboxes, use `FormFieldGroup`.
+
+## Accessibility
+
+- The asterisk is hidden from screen readers; the control's `required` says it instead. "(optional)" is read as part of the label.
+- The required mark uses the error text colour. UX4G 3.4 uses its warning colour, which is 2.4:1 on white and misses AA.
+- Labels are 14px at every size, as in the other IndiaCN form docs. UX4G 3.4 uses 12px for `s` and `m`.
+
+## API Reference
+
+### FormField
+
+| Prop            | Type                                     | Default      | Description                                        |
+| --------------- | ---------------------------------------- | ------------ | -------------------------------------------------- |
+| `label`         | `ReactNode`                              | —            | Visible label                                      |
+| `children`      | `ReactElement \| (control) => ReactNode` | —            | One control, or a function that renders it         |
+| `helpText`      | `ReactNode`                              | —            | Guidance or the validation message                 |
+| `status`        | `default \| error \| success \| warning` | `default`    | Helper text colour, passed on to the control       |
+| `size`          | `s \| m \| l \| xl`                      | `m`          | Helper text size, passed on to the control         |
+| `required`      | `boolean`                                | `false`      | Adds an asterisk and makes the control required    |
+| `optional`      | `boolean`                                | `false`      | Adds "(optional)" to the label                     |
+| `optionalLabel` | `string`                                 | `(optional)` | Replaces that text, for example with a translation |
+| `disabled`      | `boolean`                                | `false`      | Disables the control and dims the label            |
+
+### FormFieldGroup
+
+Also takes `required`, `optional` and `optionalLabel`, which only change the legend, and any `fieldset` prop.
+
+| Prop       | Type                                     | Default   | Description                              |
+| ---------- | ---------------------------------------- | --------- | ---------------------------------------- |
+| `legend`   | `ReactNode`                              | —         | Name of the group                        |
+| `helpText` | `ReactNode`                              | —         | Message for the whole group              |
+| `status`   | `default \| error \| success \| warning` | `default` | Helper text colour                       |
+| `layout`   | `stack \| row`                           | `stack`   | Fields under each other, or side by side |

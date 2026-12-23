@@ -1,0 +1,113 @@
+---
+title: File Upload
+description: A file picker with drag and drop, type and size checks, and progress for each file.
+---
+
+## Introduction
+
+File Upload lets people add documents by choosing, dropping or scanning them. This is UX4G 3.4's **File Upload** component ([Storybook](https://web.ux4g.gov.in/?path=/docs/ux4g-components-file-upload--introduction)).
+
+The component picks and checks files and shows their state. **Your app sends them**: take the files from `onFilesAdded`, upload them, and keep `files` up to date. Check type and size again on the server, because checks in the browser can be bypassed.
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/file-upload.json`}
+/>
+
+<ComponentSource
+  collapsible={false}
+  code={`import { FileUpload, type IUploadFile } from '@/components/ui/file-upload';`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<Label htmlFor="income">Income certificate</Label>
+<FileUpload
+  id="income"
+  accept=".pdf,.jpg,.png"
+  maxSizeMB={5}
+  hint="File type: PDF, JPG or PNG. Max size: 5 MB"
+  files={files}
+  onFilesAdded={handleAdded}
+  onRemove={handleRemove}
+/>`}
+/>
+
+## Examples
+
+### Default
+
+Try a file of another type to see it rejected.
+
+<ComponentPreview name='FileUploadDefault' />
+
+### File states
+
+Uploading, uploaded and failed.
+
+<ComponentPreview name='FileUploadStates' />
+
+### With scanning
+
+`onScan` adds a Scan button. Set `scanning` while the scanner is open.
+
+<ComponentPreview name='FileUploadScan' />
+
+### Error
+
+For a problem with the whole field. A rejected file shows its own message in the list.
+
+<ComponentPreview name='FileUploadError' />
+
+### Disabled
+
+<ComponentPreview name='FileUploadDisabled' />
+
+## Accessibility
+
+- The Upload button is the label of a real file input. Tab reaches it, and Space or Enter opens the picker. Dropping a file is never the only way.
+- Connect a visible [Label](/docs/label) with `htmlFor` and `id`, and say which types and sizes you accept in `hint`. The hint describes the input.
+- Rejected, finished and failed files are read out through a live region. The icon buttons name their file.
+- After a file is removed, focus moves to the file input.
+- UX4G also makes the whole panel focusable. That repeats the Upload button, so it is left out here.
+
+## API Reference
+
+### FileUpload
+
+| Prop               | Type                                     | Default | Description                                                             |
+| ------------------ | ---------------------------------------- | ------- | ----------------------------------------------------------------------- |
+| `files`            | `IUploadFile[]`                          | `[]`    | Files to list                                                           |
+| `onFilesAdded`     | `(files: File[]) => void`                | —       | Files that passed the checks                                            |
+| `onFilesRejected`  | `(rejections: IFileRejection[]) => void` | —       | Files that failed, with `reason` and `message`                          |
+| `onRemove`         | `(file: IUploadFile) => void`            | —       | Remove or cancel. The button is hidden without it                       |
+| `onRetry`          | `(file: IUploadFile) => void`            | —       | Try a failed file again. The button is hidden without it                |
+| `onScan`           | `() => void`                             | —       | Adds the Scan button                                                    |
+| `scanning`         | `boolean`                                | `false` | Shows the scanning state                                                |
+| `accept`           | `string`                                 | —       | Allowed extensions and MIME types                                       |
+| `maxSizeMB`        | `number`                                 | `5`     | Largest file, in MB                                                     |
+| `multiple`         | `boolean`                                | `false` | Allow several files                                                     |
+| `disabled`         | `boolean`                                | `false` | Turn the field off                                                      |
+| `hint`             | `ReactNode`                              | —       | Allowed types and sizes                                                 |
+| `error`            | `ReactNode`                              | —       | A problem with the whole field. Replaces the hint                       |
+| `id`               | `string`                                 | —       | Id of the input                                                         |
+| `name`, `required` | —                                        | —       | Passed to the input. A plain form post sends only the last files picked |
+| `labels`           | `Partial<TFileUploadLabels>`             | —       | Replaces any built-in text, for translation                             |
+
+### IUploadFile
+
+| Prop          | Type                                   | Default  | Description                               |
+| ------------- | -------------------------------------- | -------- | ----------------------------------------- |
+| `id`          | `string`                               | Required | Stable key                                |
+| `name`        | `string`                               | Required | File name                                 |
+| `status`      | `'uploading' \| 'uploaded' \| 'error'` | Required | State of the file                         |
+| `progress`    | `number`                               | `0`      | Percentage sent, while uploading          |
+| `description` | `string`                               | —        | Second line: the size, or what went wrong |
+
+### FileUploadItem
+
+One row, for your own list. Takes `file`, `onRemove`, `onRetry` and `labels`. Place it in a `<ul>`.

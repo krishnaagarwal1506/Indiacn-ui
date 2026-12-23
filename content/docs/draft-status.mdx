@@ -1,0 +1,86 @@
+---
+title: Draft Status
+description: Shows whether a form is being saved, and offers to resume a saved draft.
+---
+
+## Introduction
+
+Draft Status tells people that their work is safe while they fill in a long form. This is UX4G 3.4's **Draft Status** component ([Storybook](https://web.ux4g.gov.in/?path=/docs/ux4g-components-draft-status--introduction)), with its saving, saved and success bars. `DraftBanner` is the wider banner that offers to resume or discard a draft.
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/draft-status.json`}
+/>
+
+<ComponentSource
+  collapsible={false}
+  code={`import { DraftBanner, DraftStatus } from '@/components/ui/draft-status';`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<DraftStatus status="saved" time="3:14 PM" />
+
+<DraftBanner
+  title='Resume your application'
+  description='Last saved today at 3:14 PM.'
+  actions={<Button>Resume</Button>}
+/>
+`} />
+
+## Examples
+
+### Default
+
+<ComponentPreview name='DraftStatusDefault' />
+
+### Statuses
+
+`saving`, `saved`, `success` and `error`.
+
+<ComponentPreview name='DraftStatusTypes' />
+
+### Saving and saved
+
+Keep one `DraftStatus` on the page and change its `status`.
+
+<ComponentPreview name='DraftStatusLive' />
+
+### Resume banner
+
+<ComponentPreview name='DraftStatusBanner' />
+
+### Expired draft
+
+<ComponentPreview name='DraftStatusExpired' />
+
+## Accessibility
+
+- The bar has `role="status"`, so a change is read out without moving focus. It must already be on the page when the change happens.
+- Every status is written in words, so none of them relies on colour.
+- The `error` status is an addition: UX4G 3.4 has no style for a save that fails, and people need to know.
+
+## API Reference
+
+### DraftStatus
+
+| Prop       | Type                                          | Default  | Description                                            |
+| ---------- | --------------------------------------------- | -------- | ------------------------------------------------------ |
+| `status`   | `'saving' \| 'saved' \| 'success' \| 'error'` | Required | What is happening                                      |
+| `time`     | `string`                                      | —        | When it was saved, already formatted                   |
+| `children` | `ReactNode`                                   | —        | Replaces the default text, for example to translate it |
+
+### DraftBanner
+
+| Prop          | Type                   | Default     | Description                                         |
+| ------------- | ---------------------- | ----------- | --------------------------------------------------- |
+| `title`       | `ReactNode`            | Required    | Heading                                             |
+| `description` | `ReactNode`            | —           | Text below the heading                              |
+| `tag`         | `ReactNode`            | —           | Beside the heading                                  |
+| `actions`     | `ReactNode`            | —           | Buttons. They share the row on small screens        |
+| `tone`        | `'warning' \| 'error'` | `'warning'` | Colour                                              |
+| `icon`        | `ReactNode`            | —           | Replaces the icon, which is hidden on small screens |

@@ -1,0 +1,122 @@
+---
+title: Result List
+description: Rows for applications, documents, services, grievances and payments, with details that expand.
+---
+
+## Introduction
+
+A result list shows what a search or a "my applications" page found, one row each, with a status, an action and details on demand. This is UX4G 3.4's **Result List** ([Storybook](https://web.ux4g.gov.in/?path=/docs/ux4g-components-result-list--introduction)). UX4G has five fixed layouts; here one set of parts builds all of them.
+
+For simple rows to pick from, use [List](/docs/list).
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/result-list.json`}
+/>
+
+<ComponentSource
+  collapsible={false}
+  code={`import {
+  ResultList,
+  ResultListActions,
+  ResultListDetail,
+  ResultListDetails,
+  ResultListHeader,
+  ResultListInfo,
+  ResultListItem,
+  ResultListMeta,
+  ResultListTitle,
+  ResultListToggle,
+} from '@/components/ui/result-list';`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<ResultList aria-label="Applications">
+  <ResultListItem>
+    <ResultListHeader>
+      <ResultListInfo>
+        <ResultListTitle>Income certificate</ResultListTitle>
+      </ResultListInfo>
+      <ResultListMeta>Under review</ResultListMeta>
+      <ResultListActions>
+        <ResultListToggle />
+      </ResultListActions>
+    </ResultListHeader>
+    <ResultListDetails>
+      <ResultListDetail label="Submitted date">1 Apr 2026</ResultListDetail>
+    </ResultListDetails>
+  </ResultListItem>
+</ResultList>`}
+/>
+
+## Examples
+
+### Application
+
+<ComponentPreview name='ResultListApplication' />
+
+### Documents
+
+<ComponentPreview name='ResultListDocuments' />
+
+### Service
+
+<ComponentPreview name='ResultListService' />
+
+### Grievance
+
+<ComponentPreview name='ResultListGrievance' />
+
+### Payment
+
+<ComponentPreview name='ResultListPayment' />
+
+## Accessibility
+
+- The rows are a list, and each title is a level 3 heading. Pass `aria-level` to `ResultListTitle` to fit your page's outline.
+- `ResultListToggle` is a button with `aria-expanded`. Its name includes the row's title, so toggles can be told apart.
+- Details are a description list, so each value is read with its label.
+- On small screens the status and metadata move under the title. UX4G hides some of them there and expects a second copy in the details.
+- The icon box is decorative.
+
+## API Reference
+
+### ResultListItem
+
+| Prop           | Type                      | Default | Description                    |
+| -------------- | ------------------------- | ------- | ------------------------------ |
+| `open`         | `boolean`                 | —       | Whether the details are shown  |
+| `defaultOpen`  | `boolean`                 | `false` | Whether they start open        |
+| `onOpenChange` | `(open: boolean) => void` | —       | Called when they open or close |
+
+### ResultListIcon
+
+| Prop    | Type                               | Default     | Description       |
+| ------- | ---------------------------------- | ----------- | ----------------- |
+| `color` | `'primary' \| 'soft' \| 'warning'` | `'primary'` | Colour of the box |
+
+### ResultListMeta
+
+| Prop     | Type                    | Default     | Description                        |
+| -------- | ----------------------- | ----------- | ---------------------------------- |
+| `layout` | `'stacked' \| 'inline'` | `'stacked'` | One item per line, or all in a row |
+
+### ResultListToggle
+
+| Prop    | Type     | Default            | Description                            |
+| ------- | -------- | ------------------ | -------------------------------------- |
+| `label` | `string` | `'Toggle details'` | What it does. The row's title is added |
+
+### ResultListDetail
+
+| Prop        | Type        | Default  | Description             |
+| ----------- | ----------- | -------- | ----------------------- |
+| `label`     | `ReactNode` | Required | Name of the value       |
+| `fullWidth` | `boolean`   | `false`  | Take the whole grid row |
+
+`ResultList`, `ResultListHeader`, `ResultListInfo`, `ResultListRow`, `ResultListTitle`, `ResultListId`, `ResultListDepartment`, `ResultListMetaItem`, `ResultListActions` and `ResultListDetails` take the props of the element they render.

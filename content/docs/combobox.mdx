@@ -1,0 +1,120 @@
+---
+title: Combobox
+description: A text field that filters a list of options, for one choice or several.
+---
+
+## Introduction
+
+A combobox helps people find an option in a long list by typing part of it. This is UX4G 3.4's **Combobox** component ([Storybook](https://web.ux4g.gov.in/?path=/docs/ux4g-components-combobox--introduction)). For a short list, [Select](/docs/select) or [Dropdown](/docs/dropdown) is simpler. For free text with suggestions, use [Search](/docs/search).
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/combobox.json`}
+/>
+
+<ComponentSource
+  collapsible={false}
+  code={`import { Combobox } from '@/components/ui/combobox';`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<Combobox
+  aria-label="State"
+  name="state"
+  options={[
+    { value: 'KA', label: 'Karnataka' },
+    { value: 'KL', label: 'Kerala' },
+  ]}
+/>`}
+/>
+
+## Examples
+
+### Default
+
+<ComponentPreview name='ComboboxDefault' />
+
+### Multiple
+
+Choices become chips. Backspace in the empty field removes the last one.
+
+<ComponentPreview name='ComboboxMultiple' />
+
+### Sizes
+
+`s` is 32px, `m` 40px and `l` 48px tall.
+
+<ComponentPreview name='ComboboxSizes' />
+
+### Filters
+
+`contains` (the default), `starts-with` and `starts-with-term`, as in `Search`.
+
+<ComponentPreview name='ComboboxFilters' />
+
+### Statuses
+
+<ComponentPreview name='ComboboxStatuses' />
+
+## Choosing
+
+Only listed options can be chosen. Leaving a single combobox puts the text back to the chosen option; deleting the text clears the choice.
+
+## Loading options
+
+Set `filter='none'` and update `options` from `onInputValueChange`. It is also called with an empty string when the typed text is dropped.
+
+<ComponentSource
+  collapsible={false}
+  code={`<Combobox
+  aria-label="Post office"
+  options={results}
+  filter="none"
+  onInputValueChange={search}
+/>`}
+/>
+
+## Keyboard
+
+| Key                    | Action                                                         |
+| ---------------------- | -------------------------------------------------------------- |
+| `ArrowDown`, `ArrowUp` | Opens the list, or moves through it, skipping disabled options |
+| `Enter`                | Chooses the current option                                     |
+| `Escape`               | Closes the list and drops the typed text                       |
+| `Tab`                  | Closes the list and moves on                                   |
+| `Backspace`            | In an empty multiple combobox, removes the last choice         |
+
+## Accessibility
+
+- Focus stays in the field and `aria-activedescendant` points at the current option, the WAI-ARIA combobox pattern. UX4G 3.4 moves focus into the list instead.
+- The current option has an outline as well as a tint, and rows are at least 32px tall.
+- "No results found" and the chosen values are announced.
+
+## API Reference
+
+### Combobox
+
+Any other `input` prop is forwarded.
+
+| Prop                 | Type                                                  | Default            | Description                                         |
+| -------------------- | ----------------------------------------------------- | ------------------ | --------------------------------------------------- |
+| `options`            | `{ value, label, icon?, disabled? }[]`                | —                  | The list                                            |
+| `type`               | `single \| multiple`                                  | `single`           | One choice or several                               |
+| `value`              | `string \| string[]`                                  | —                  | Choice, when controlled; an empty string for none   |
+| `defaultValue`       | `string \| string[]`                                  | —                  | Starting choice when uncontrolled                   |
+| `onValueChange`      | `(value) => void`                                     | —                  | Called with the new choice                          |
+| `filter`             | `contains \| starts-with \| starts-with-term \| none` | `contains`         | How typed text filters the options                  |
+| `onInputValueChange` | `(text: string) => void`                              | —                  | Called as the typed text changes                    |
+| `onOpenChange`       | `(open: boolean) => void`                             | —                  | Called when the list opens or closes                |
+| `size`               | `s \| m \| l`                                         | `m`                | 32, 40 or 48px tall                                 |
+| `status`             | `default \| error \| success \| warning`              | `default`          | Border and help text colour                         |
+| `icon`               | `ReactNode`                                           | —                  | Leading icon                                        |
+| `helpText`           | `ReactNode`                                           | —                  | Text under the field, hidden while the list is open |
+| `emptyText`          | `string`                                              | `No results found` | Shown when nothing matches                          |
+| `name`               | `string`                                              | —                  | Submits the chosen values under this name           |
+| `required`           | `boolean`                                             | `false`            | Needs a choice before the form submits              |

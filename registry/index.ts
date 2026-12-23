@@ -50,6 +50,12 @@ import {
   BadgeSizes,
 } from '@/components/examples/badge-demo';
 import {
+  BiometricCaptureDefault,
+  BiometricCaptureDeviceCheck,
+  BiometricCaptureResults,
+  BiometricCaptureStages,
+} from '@/components/examples/biometric-capture-demo';
+import {
   BreadcrumbCustomSeparator,
   BreadcrumbDefault,
   BreadcrumbWithEllipsis,
@@ -126,6 +132,13 @@ import {
 } from '@/components/examples/close-button-demo';
 import { CollapseDefault } from '@/components/examples/collapse-demo';
 import {
+  ComboboxDefault,
+  ComboboxFilters,
+  ComboboxMultiple,
+  ComboboxSizes,
+  ComboboxStatuses,
+} from '@/components/examples/combobox-demo';
+import {
   DatePickerDefault,
   DatePickerTriggers,
   DateRangePickerDefault,
@@ -134,6 +147,13 @@ import {
   TimePickerFieldDefault,
 } from '@/components/examples/date-picker-demo';
 import { DividerDefault, DividerInList, DividerVertical } from '@/components/examples/divider-demo';
+import {
+  DraftStatusBanner,
+  DraftStatusDefault,
+  DraftStatusExpired,
+  DraftStatusLive,
+  DraftStatusTypes,
+} from '@/components/examples/draft-status-demo';
 import {
   DrawerDefault,
   DrawerNonModal,
@@ -163,13 +183,68 @@ import {
   FeedbackRatingDefault,
   FeedbackWidgetDefault,
 } from '@/components/examples/feedback-widget-demo';
+import {
+  FileUploadDefault,
+  FileUploadDisabled,
+  FileUploadError,
+  FileUploadScan,
+  FileUploadStates,
+} from '@/components/examples/file-upload-demo';
+import {
+  FloatingActionMenuDefault,
+  FloatingActionMenuLabelled,
+  FloatingActionMenuSpaced,
+} from '@/components/examples/floating-action-menu-demo';
 import { FooterDefault } from '@/components/examples/footer-demo';
+import {
+  FormFieldControls,
+  FormFieldDefault,
+  FormFieldGroupDemo,
+  FormFieldStatuses,
+} from '@/components/examples/form-field-demo';
+import {
+  ImageDefault,
+  ImageOverlayBottom,
+  ImageOverlayFull,
+  ImageOverlayTop,
+  ImageRatios,
+  ImageRounded,
+} from '@/components/examples/image-demo';
+import {
+  InputAadhaarDefault,
+  InputAadhaarMasked,
+  InputAadhaarValidation,
+} from '@/components/examples/input-aadhaar-demo';
 import {
   InputDefault,
   InputSizes,
   InputStates,
   InputWithIcons,
 } from '@/components/examples/input-demo';
+import {
+  InputOTPDefault,
+  InputOTPLength,
+  InputOTPStates,
+  InputOTPVerify,
+} from '@/components/examples/input-otp-demo';
+import {
+  InputPanCardDefault,
+  InputPanCardValidation,
+} from '@/components/examples/input-pan-card-demo';
+import {
+  JourneyTimelineDefault,
+  JourneyTimelineHorizontal,
+} from '@/components/examples/journey-timeline-demo';
+import {
+  LinkAsChild,
+  LinkColors,
+  LinkDefault,
+  LinkDisabled,
+  LinkExternal,
+  LinkInText,
+  LinkSizes,
+  LinkWithIcons,
+} from '@/components/examples/link-demo';
 import {
   ListDefault,
   ListMultiSelect,
@@ -181,6 +256,20 @@ import {
   ListSwitch,
   ListWithBadges,
 } from '@/components/examples/list-demo';
+import {
+  MegaMenuColumns,
+  MegaMenuDefault,
+  MegaMenuDropdown,
+  MegaMenuFramedCategories,
+  MegaMenuFramedPromo,
+  MegaMenuGrid,
+  MegaMenuWithPromo,
+} from '@/components/examples/mega-menu-demo';
+import {
+  MobileAppHeaderDefault,
+  MobileAppHeaderInternal,
+  MobileAppHeaderSurfaces,
+} from '@/components/examples/mobile-app-header-demo';
 import {
   ModalBackdrops,
   ModalCentered,
@@ -224,6 +313,13 @@ import {
   RadioGroupVariants,
 } from '@/components/examples/radio-group-demo';
 import {
+  ResultListApplication,
+  ResultListDocuments,
+  ResultListGrievance,
+  ResultListPayment,
+  ResultListService,
+} from '@/components/examples/result-list-demo';
+import {
   SearchDefault,
   SearchFilterModes,
   SearchLoading,
@@ -231,7 +327,26 @@ import {
   SearchSizes,
   SearchWithTrailingActions,
 } from '@/components/examples/search-demo';
+import {
+  SelectDefault,
+  SelectGroups,
+  SelectSizes,
+  SelectStates,
+} from '@/components/examples/select-demo';
+import {
+  SidebarCollapsed,
+  SidebarDefault,
+  SidebarProfile,
+} from '@/components/examples/sidebar-demo';
 import { SkeletonCard, SkeletonDefault, SkeletonList } from '@/components/examples/skeleton-demo';
+import {
+  SlaProgressAction,
+  SlaProgressBadges,
+  SlaProgressCircle,
+  SlaProgressDefault,
+  SlaProgressLinear,
+  SlaProgressPill,
+} from '@/components/examples/sla-progress-demo';
 import {
   SliderDefault,
   SliderDisabled,
@@ -245,11 +360,24 @@ import {
   SliderWithSteps,
 } from '@/components/examples/slider-demo';
 import {
+  SocialLinkBrand,
+  SocialLinkDefault,
+  SocialLinkInverse,
+  SocialLinkSizes,
+  SocialLinkVariants,
+} from '@/components/examples/social-link-demo';
+import {
   SpinnerColors,
   SpinnerDefault,
   SpinnerSizes,
   SpinnerVariants,
 } from '@/components/examples/spinner-demo';
+import {
+  StatusPipelineDefault,
+  StatusPipelineLabelPositions,
+  StatusPipelineSmall,
+  StatusPipelineVertical,
+} from '@/components/examples/status-pipeline-demo';
 import {
   StepperDefault,
   StepperVertical,
@@ -286,6 +414,7 @@ import {
   TimePickerDefault,
   TimePickerNoSeconds,
 } from '@/components/examples/time-picker-demo';
+import { TimeSlotCompactDemo, TimeSlotWeeklyDemo } from '@/components/examples/time-slot-demo';
 import {
   ToggleDefault,
   ToggleDisabled,
@@ -314,6 +443,10 @@ import {
   TypographySmall,
   TypographyTable,
 } from '@/components/examples/typography-demo';
+import {
+  VoiceRecorderDefault,
+  VoiceRecorderStates,
+} from '@/components/examples/voice-recorder-demo';
 import { AccessibilityWidget } from '@/components/ui/accessibility-widget';
 import { Accordion } from '@/components/ui/accordion';
 import { Alert, AlertDescription, AlertLink, AlertTitle } from '@/components/ui/alert';
@@ -7470,5 +7603,3714 @@ export default function Component() {
     files: [
       { path: 'components/examples/date-picker-demo.tsx', type: 'registry:example', target: '' },
     ],
+  },
+  FormFieldDefault: {
+    name: 'FormFieldDefault',
+    description: 'Labelled field with helper text',
+    type: 'registry:example',
+    component: FormFieldDefault,
+    code: `import { FormField } from '@/components/ui/form-field';
+import { Input } from '@/components/ui/input';
+
+export default function Component() {
+  return (
+    <div className='w-full max-w-[360px]'>
+      <FormField label='Full name' helpText='As printed on your Aadhaar card.' required>
+        <Input placeholder='Enter full name' autoComplete='name' />
+      </FormField>
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/form-field-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  FormFieldStatuses: {
+    name: 'FormFieldStatuses',
+    description: 'Error, success, warning and disabled fields',
+    type: 'registry:example',
+    component: FormFieldStatuses,
+    code: `import { FormField } from '@/components/ui/form-field';
+import { Input } from '@/components/ui/input';
+
+export default function Component() {
+  return (
+    <div className='flex w-full max-w-[360px] flex-col gap-5'>
+      <FormField label='PIN code' status='error' helpText='Enter all six digits.'>
+        <Input defaultValue='1100' inputMode='numeric' />
+      </FormField>
+      <FormField label='Mobile number' status='success' helpText='Verified by OTP.'>
+        <Input defaultValue='98765 43210' type='tel' />
+      </FormField>
+      <FormField label='Email address' status='warning' helpText='Another account uses this email.'>
+        <Input defaultValue='priya@example.in' type='email' />
+      </FormField>
+      <FormField label='Application number' disabled>
+        <Input defaultValue='DL-2026-004512' />
+      </FormField>
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/form-field-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  FormFieldControls: {
+    name: 'FormFieldControls',
+    description: 'Fields around a select and a textarea',
+    type: 'registry:example',
+    component: FormFieldControls,
+    code: `import { FormField } from '@/components/ui/form-field';
+import { Select } from '@/components/ui/select';
+import { Textarea } from '@/components/ui/textarea';
+
+export default function Component() {
+  return (
+    <div className='flex w-full max-w-[360px] flex-col gap-5'>
+      <FormField label='State' required>
+        <Select placeholder='Choose a state'>
+          <option value='KA'>Karnataka</option>
+          <option value='KL'>Kerala</option>
+          <option value='TN'>Tamil Nadu</option>
+        </Select>
+      </FormField>
+      <FormField label='Reason for the request' helpText='One or two sentences.' optional>
+        <Textarea />
+      </FormField>
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/form-field-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  FormFieldGroupDemo: {
+    name: 'FormFieldGroupDemo',
+    description: 'Groups of related fields',
+    type: 'registry:example',
+    component: FormFieldGroupDemo,
+    code: `import { FormField, FormFieldGroup } from '@/components/ui/form-field';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+
+export default function Component() {
+  return (
+    <div className='flex w-full max-w-[360px] flex-col gap-6'>
+      <FormFieldGroup
+        legend='Date of birth'
+        helpText='For example, 15 08 1992.'
+        layout='row'
+        required
+      >
+        <FormField label='Day' required>
+          <Input placeholder='DD' inputMode='numeric' autoComplete='bday-day' />
+        </FormField>
+        <FormField label='Month' required>
+          <Input placeholder='MM' inputMode='numeric' autoComplete='bday-month' />
+        </FormField>
+        <FormField label='Year' required>
+          <Input placeholder='YYYY' inputMode='numeric' autoComplete='bday-year' />
+        </FormField>
+      </FormFieldGroup>
+      <FormFieldGroup legend='How should we contact you?'>
+        <RadioGroup defaultValue='sms' aria-label='How should we contact you?'>
+          <div className='flex items-center gap-2'>
+            <RadioGroupItem id='contact-sms' value='sms' />
+            <Label htmlFor='contact-sms'>SMS</Label>
+          </div>
+          <div className='flex items-center gap-2'>
+            <RadioGroupItem id='contact-email' value='email' />
+            <Label htmlFor='contact-email'>Email</Label>
+          </div>
+        </RadioGroup>
+      </FormFieldGroup>
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/form-field-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  SelectDefault: {
+    name: 'SelectDefault',
+    description: 'Native select with a placeholder',
+    type: 'registry:example',
+    component: SelectDefault,
+    code: `import { Label } from '@/components/ui/label';
+import { Select } from '@/components/ui/select';
+
+export default function Component() {
+  return (
+    <div className='w-full max-w-[360px]'>
+      <Label htmlFor='select-state' className='mb-2'>
+        State
+      </Label>
+      <Select id='select-state' placeholder='Choose a state'>
+        <option value='KA'>Karnataka</option>
+        <option value='KL'>Kerala</option>
+        <option value='MH'>Maharashtra</option>
+        <option value='TN'>Tamil Nadu</option>
+      </Select>
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/select-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  SelectSizes: {
+    name: 'SelectSizes',
+    description: 'Small, medium and large selects',
+    type: 'registry:example',
+    component: SelectSizes,
+    code: `import { Select } from '@/components/ui/select';
+
+export default function Component() {
+  return (
+    <div className='flex w-full max-w-[360px] flex-col gap-4'>
+      <Select size='s' aria-label='Small select' placeholder='Small'>
+        <option value='1'>One</option>
+        <option value='2'>Two</option>
+      </Select>
+      <Select size='m' aria-label='Medium select' placeholder='Medium'>
+        <option value='1'>One</option>
+        <option value='2'>Two</option>
+      </Select>
+      <Select size='l' aria-label='Large select' placeholder='Large'>
+        <option value='1'>One</option>
+        <option value='2'>Two</option>
+      </Select>
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/select-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  SelectGroups: {
+    name: 'SelectGroups',
+    description: 'Select with grouped options',
+    type: 'registry:example',
+    component: SelectGroups,
+    code: `import { Label } from '@/components/ui/label';
+import { Select } from '@/components/ui/select';
+
+export default function Component() {
+  return (
+    <div className='w-full max-w-[360px]'>
+      <Label htmlFor='select-document' className='mb-2'>
+        Proof document
+      </Label>
+      <Select id='select-document' placeholder='Choose a document'>
+        <optgroup label='Identity'>
+          <option value='aadhaar'>Aadhaar card</option>
+          <option value='pan'>PAN card</option>
+        </optgroup>
+        <optgroup label='Address'>
+          <option value='electricity'>Electricity bill</option>
+          <option value='rent'>Rent agreement</option>
+        </optgroup>
+      </Select>
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/select-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  SelectStates: {
+    name: 'SelectStates',
+    description: 'Error and disabled selects',
+    type: 'registry:example',
+    component: SelectStates,
+    code: `import { InputMessage } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Select } from '@/components/ui/select';
+
+export default function Component() {
+  return (
+    <div className='flex w-full max-w-[360px] flex-col gap-5'>
+      <div>
+        <Label htmlFor='select-error' className='mb-2'>
+          District
+        </Label>
+        <Select
+          id='select-error'
+          status='error'
+          placeholder='Choose a district'
+          aria-describedby='select-error-help'
+        >
+          <option value='mysuru'>Mysuru</option>
+          <option value='udupi'>Udupi</option>
+        </Select>
+        <InputMessage id='select-error-help' status='error'>
+          Choose the district you live in.
+        </InputMessage>
+      </div>
+      <div>
+        <Label htmlFor='select-disabled' className='mb-2'>
+          Taluk
+        </Label>
+        <Select id='select-disabled' placeholder='Choose a district first' disabled />
+      </div>
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/select-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  InputAadhaarDefault: {
+    name: 'InputAadhaarDefault',
+    description: 'Aadhaar number input',
+    type: 'registry:example',
+    component: InputAadhaarDefault,
+    code: `import { FormField } from '@/components/ui/form-field';
+import { InputAadhaar } from '@/components/ui/input-aadhaar';
+
+export default function Component() {
+  return (
+    <div className='w-full max-w-[360px]'>
+      <FormField label='Aadhaar number' required>
+        <InputAadhaar />
+      </FormField>
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/input-aadhaar-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  InputAadhaarValidation: {
+    name: 'InputAadhaarValidation',
+    description: 'Aadhaar input with check digit validation',
+    type: 'registry:example',
+    component: InputAadhaarValidation,
+    code: `'use client';
+
+import { useState } from 'react';
+
+import { FormField } from '@/components/ui/form-field';
+import { InputAadhaar, isValidAadhaar } from '@/components/ui/input-aadhaar';
+
+export default function Component() {
+  const [digits, setDigits] = useState('234567890123');
+  const complete = digits.length === 12;
+  const invalid = complete && !isValidAadhaar(digits);
+
+  return (
+    <div className='w-full max-w-[360px]'>
+      <FormField
+        label='Aadhaar number'
+        status={invalid ? 'error' : 'default'}
+        helpText={
+          invalid ? 'Check the number: a digit looks wrong.' : 'Twelve digits, as on your card.'
+        }
+        required
+      >
+        <InputAadhaar value={digits} onValueChange={setDigits} />
+      </FormField>
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/input-aadhaar-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  InputAadhaarMasked: {
+    name: 'InputAadhaarMasked',
+    description: 'Masked Aadhaar number',
+    type: 'registry:example',
+    component: InputAadhaarMasked,
+    code: `import { maskAadhaar } from '@/components/ui/input-aadhaar';
+import { Body2 } from '@/components/ui/typography';
+
+export default function Component() {
+  return <Body2>Linked Aadhaar: {maskAadhaar('234567890124')}</Body2>;
+}`,
+    files: [
+      { path: 'components/examples/input-aadhaar-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  InputPanCardDefault: {
+    name: 'InputPanCardDefault',
+    description: 'PAN input',
+    type: 'registry:example',
+    component: InputPanCardDefault,
+    code: `import { FormField } from '@/components/ui/form-field';
+import { InputPanCard } from '@/components/ui/input-pan-card';
+
+export default function Component() {
+  return (
+    <div className='w-full max-w-[360px]'>
+      <FormField label='PAN' helpText='Ten characters, as printed on your card.' required>
+        <InputPanCard />
+      </FormField>
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/input-pan-card-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  InputPanCardValidation: {
+    name: 'InputPanCardValidation',
+    description: 'PAN input with validation',
+    type: 'registry:example',
+    component: InputPanCardValidation,
+    code: `'use client';
+
+import { useState } from 'react';
+
+import { FormField } from '@/components/ui/form-field';
+import { InputPanCard, isValidPan } from '@/components/ui/input-pan-card';
+
+export default function Component() {
+  const [pan, setPan] = useState('ABCDE12345');
+  const invalid = pan.length === 10 && !isValidPan(pan);
+
+  return (
+    <div className='w-full max-w-[360px]'>
+      <FormField
+        label='PAN'
+        status={invalid ? 'error' : 'default'}
+        helpText={
+          invalid
+            ? 'A PAN is five letters, four digits and a letter.'
+            : 'Ten characters, as printed on your card.'
+        }
+        required
+      >
+        <InputPanCard value={pan} onValueChange={setPan} />
+      </FormField>
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/input-pan-card-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  InputOTPDefault: {
+    name: 'InputOTPDefault',
+    description: 'OTP input with a resend timer',
+    type: 'registry:example',
+    component: InputOTPDefault,
+    code: `import { InputOTP, InputOTPResend } from '@/components/ui/input-otp';
+
+export default function Component() {
+  return (
+    <InputOTP
+      label='Enter OTP'
+      helpText="Didn't receive OTP?"
+      action={<InputOTPResend seconds={17} />}
+    />
+  );
+}`,
+    files: [
+      { path: 'components/examples/input-otp-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  InputOTPLength: {
+    name: 'InputOTPLength',
+    description: 'Four-digit code',
+    type: 'registry:example',
+    component: InputOTPLength,
+    code: `import { InputOTP } from '@/components/ui/input-otp';
+
+export default function Component() {
+  return <InputOTP label='Enter 4-digit PIN' length={4} defaultValue='12' autoComplete='off' />;
+}`,
+    files: [
+      { path: 'components/examples/input-otp-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  InputOTPVerify: {
+    name: 'InputOTPVerify',
+    description: 'OTP input that checks the code when it is full',
+    type: 'registry:example',
+    component: InputOTPVerify,
+    code: `'use client';
+
+import { useCallback, useState } from 'react';
+
+import { InputOTP, type TInputOTPStatus } from '@/components/ui/input-otp';
+
+export default function Component() {
+  const [status, setStatus] = useState<TInputOTPStatus>('default');
+  const handleChange = useCallback(() => setStatus('default'), []);
+  const handleComplete = useCallback(
+    (code: string) => setStatus(code === '123456' ? 'success' : 'error'),
+    [],
+  );
+  const messages = {
+    default: 'Try 123456, or any other code.',
+    success: 'Verification successful',
+    error: 'That code is not right. Try again.',
+  };
+
+  return (
+    <InputOTP
+      label='Enter OTP'
+      status={status}
+      helpText={messages[status]}
+      onValueChange={handleChange}
+      onComplete={handleComplete}
+    />
+  );
+}`,
+    files: [
+      { path: 'components/examples/input-otp-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  InputOTPStates: {
+    name: 'InputOTPStates',
+    description: 'Success, error and locked OTP inputs',
+    type: 'registry:example',
+    component: InputOTPStates,
+    code: `import { InputOTP, InputOTPCountdown, InputOTPResend } from '@/components/ui/input-otp';
+
+export default function Component() {
+  return (
+    <div className='flex flex-col items-start gap-8'>
+      <InputOTP
+        label='Success'
+        defaultValue='555555'
+        status='success'
+        helpText='Verification successful'
+      />
+      <InputOTP
+        label='Error'
+        defaultValue='555555'
+        status='error'
+        helpText='Attempt 2 of 3'
+        action={<InputOTPResend seconds={17} />}
+      />
+      <InputOTP
+        label='Locked'
+        helpText={<InputOTPCountdown prefix='Locked for' seconds={1723} />}
+        locked
+      />
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/input-otp-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  ComboboxDefault: {
+    name: 'ComboboxDefault',
+    description: 'Single-choice combobox',
+    type: 'registry:example',
+    component: ComboboxDefault,
+    code: `import { MapPin } from 'lucide-react';
+
+import { Combobox } from '@/components/ui/combobox';
+import { Label } from '@/components/ui/label';
+
+const STATES = [
+  { value: 'AP', label: 'Andhra Pradesh' },
+  { value: 'AS', label: 'Assam' },
+  { value: 'KA', label: 'Karnataka' },
+  { value: 'KL', label: 'Kerala' },
+  { value: 'MP', label: 'Madhya Pradesh' },
+  { value: 'MH', label: 'Maharashtra' },
+  { value: 'TN', label: 'Tamil Nadu' },
+  { value: 'UP', label: 'Uttar Pradesh' },
+];
+
+export default function Component() {
+  return (
+    <div className='w-full max-w-[360px]'>
+      <Label htmlFor='combobox-state' className='mb-2'>
+        State
+      </Label>
+      <Combobox id='combobox-state' options={STATES} icon={<MapPin />} />
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/combobox-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  ComboboxMultiple: {
+    name: 'ComboboxMultiple',
+    description: 'Multiple-choice combobox with chips',
+    type: 'registry:example',
+    component: ComboboxMultiple,
+    code: `import { Combobox } from '@/components/ui/combobox';
+import { Label } from '@/components/ui/label';
+
+const LANGUAGES = [
+  { value: 'bn', label: 'Bengali' },
+  { value: 'gu', label: 'Gujarati' },
+  { value: 'hi', label: 'Hindi' },
+  { value: 'kn', label: 'Kannada' },
+  { value: 'ml', label: 'Malayalam' },
+  { value: 'ta', label: 'Tamil' },
+];
+
+export default function Component() {
+  return (
+    <div className='w-full max-w-[360px]'>
+      <Label htmlFor='combobox-languages' className='mb-2'>
+        Languages you speak
+      </Label>
+      <Combobox
+        id='combobox-languages'
+        type='multiple'
+        options={LANGUAGES}
+        defaultValue={['hi', 'ta']}
+      />
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/combobox-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  ComboboxSizes: {
+    name: 'ComboboxSizes',
+    description: 'Small, medium and large comboboxes',
+    type: 'registry:example',
+    component: ComboboxSizes,
+    code: `import { Combobox } from '@/components/ui/combobox';
+
+const STATES = [
+  { value: 'AP', label: 'Andhra Pradesh' },
+  { value: 'AS', label: 'Assam' },
+  { value: 'KA', label: 'Karnataka' },
+  { value: 'KL', label: 'Kerala' },
+  { value: 'MP', label: 'Madhya Pradesh' },
+  { value: 'MH', label: 'Maharashtra' },
+  { value: 'TN', label: 'Tamil Nadu' },
+  { value: 'UP', label: 'Uttar Pradesh' },
+];
+
+export default function Component() {
+  return (
+    <div className='flex w-full max-w-[360px] flex-col gap-4'>
+      <Combobox size='s' aria-label='Small' placeholder='Small' options={STATES} />
+      <Combobox size='m' aria-label='Medium' placeholder='Medium' options={STATES} />
+      <Combobox size='l' aria-label='Large' placeholder='Large' options={STATES} />
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/combobox-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  ComboboxFilters: {
+    name: 'ComboboxFilters',
+    description: 'The three filter modes',
+    type: 'registry:example',
+    component: ComboboxFilters,
+    code: `import { Combobox } from '@/components/ui/combobox';
+import { Label } from '@/components/ui/label';
+
+const STATES = [
+  { value: 'AP', label: 'Andhra Pradesh' },
+  { value: 'AS', label: 'Assam' },
+  { value: 'KA', label: 'Karnataka' },
+  { value: 'KL', label: 'Kerala' },
+  { value: 'MP', label: 'Madhya Pradesh' },
+  { value: 'MH', label: 'Maharashtra' },
+  { value: 'TN', label: 'Tamil Nadu' },
+  { value: 'UP', label: 'Uttar Pradesh' },
+];
+
+export default function Component() {
+  return (
+    <div className='flex w-full max-w-[360px] flex-col gap-5'>
+      <div>
+        <Label htmlFor='combobox-contains' className='mb-2'>
+          Contains
+        </Label>
+        <Combobox id='combobox-contains' filter='contains' options={STATES} />
+      </div>
+      <div>
+        <Label htmlFor='combobox-starts' className='mb-2'>
+          Starts with
+        </Label>
+        <Combobox id='combobox-starts' filter='starts-with' options={STATES} />
+      </div>
+      <div>
+        <Label htmlFor='combobox-term' className='mb-2'>
+          A word starts with
+        </Label>
+        <Combobox id='combobox-term' filter='starts-with-term' options={STATES} />
+      </div>
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/combobox-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  ComboboxStatuses: {
+    name: 'ComboboxStatuses',
+    description: 'Default, error, success, warning and disabled comboboxes',
+    type: 'registry:example',
+    component: ComboboxStatuses,
+    code: `import { Combobox } from '@/components/ui/combobox';
+
+const STATES = [
+  { value: 'AP', label: 'Andhra Pradesh' },
+  { value: 'AS', label: 'Assam' },
+  { value: 'KA', label: 'Karnataka' },
+  { value: 'KL', label: 'Kerala' },
+  { value: 'MP', label: 'Madhya Pradesh' },
+  { value: 'MH', label: 'Maharashtra' },
+  { value: 'TN', label: 'Tamil Nadu' },
+  { value: 'UP', label: 'Uttar Pradesh' },
+];
+
+export default function Component() {
+  return (
+    <div className='flex w-full max-w-[360px] flex-col gap-5'>
+      <Combobox
+        aria-label='State, default'
+        options={STATES}
+        helpText='The state on your ration card.'
+      />
+      <Combobox
+        aria-label='State, error'
+        options={STATES}
+        status='error'
+        helpText='Choose a state.'
+      />
+      <Combobox
+        aria-label='State, success'
+        options={STATES}
+        defaultValue='KL'
+        status='success'
+        helpText='Matches your address proof.'
+      />
+      <Combobox
+        aria-label='State, warning'
+        options={STATES}
+        defaultValue='AS'
+        status='warning'
+        helpText='Different from your address proof.'
+      />
+      <Combobox aria-label='State, disabled' options={STATES} defaultValue='KA' disabled />
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/combobox-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  LinkDefault: {
+    name: 'LinkDefault',
+    description: 'Link default example',
+    type: 'registry:example',
+    component: LinkDefault,
+    code: `import { Link } from '@/components/ui/link';
+
+export default function Component() {
+  return <Link href='#services'>View all services</Link>;
+}`,
+    files: [{ path: 'components/examples/link-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  LinkColors: {
+    name: 'LinkColors',
+    description: 'Link colors example',
+    type: 'registry:example',
+    component: LinkColors,
+    code: `import { Link } from '@/components/ui/link';
+
+export default function Component() {
+  return (
+    <div className='flex flex-wrap gap-6'>
+      <Link href='#primary'>Primary link</Link>
+      <Link href='#neutral' color='neutral'>
+        Neutral link
+      </Link>
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/link-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  LinkSizes: {
+    name: 'LinkSizes',
+    description: 'Link sizes example',
+    type: 'registry:example',
+    component: LinkSizes,
+    code: `import { Link } from '@/components/ui/link';
+
+export default function Component() {
+  return (
+    <div className='flex flex-wrap items-center gap-6'>
+      <Link href='#small' size='s'>
+        Small link
+      </Link>
+      <Link href='#medium' size='m'>
+        Medium link
+      </Link>
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/link-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  LinkWithIcons: {
+    name: 'LinkWithIcons',
+    description: 'Link with icons example',
+    type: 'registry:example',
+    component: LinkWithIcons,
+    code: `import { ArrowRight, Download } from 'lucide-react';
+
+import { Link } from '@/components/ui/link';
+
+export default function Component() {
+  return (
+    <div className='flex flex-wrap gap-6'>
+      <Link href='#download' prefixIcon={<Download aria-hidden />}>
+        Download form
+      </Link>
+      <Link href='#continue' suffixIcon={<ArrowRight aria-hidden />}>
+        Continue
+      </Link>
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/link-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  LinkExternal: {
+    name: 'LinkExternal',
+    description: 'Link external example',
+    type: 'registry:example',
+    component: LinkExternal,
+    code: `import { Link } from '@/components/ui/link';
+
+export default function Component() {
+  return (
+    <Link external href='https://www.india.gov.in'>
+      National Portal of India
+    </Link>
+  );
+}`,
+    files: [{ path: 'components/examples/link-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  LinkInText: {
+    name: 'LinkInText',
+    description: 'Link in text example',
+    type: 'registry:example',
+    component: LinkInText,
+    code: `import { Link } from '@/components/ui/link';
+import { Body1 } from '@/components/ui/typography';
+
+export default function Component() {
+  return (
+    <Body1 className='text-neutral'>
+      Read the{' '}
+      <Link href='#eligibility' underline='always' className='inline'>
+        eligibility rules
+      </Link>{' '}
+      before you apply.
+    </Body1>
+  );
+}`,
+    files: [{ path: 'components/examples/link-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  LinkDisabled: {
+    name: 'LinkDisabled',
+    description: 'Link disabled example',
+    type: 'registry:example',
+    component: LinkDisabled,
+    code: `import { Link } from '@/components/ui/link';
+
+export default function Component() {
+  return (
+    <Link disabled href='#results'>
+      Results (available from 1 March)
+    </Link>
+  );
+}`,
+    files: [{ path: 'components/examples/link-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  LinkAsChild: {
+    name: 'LinkAsChild',
+    description: 'Link as child example',
+    type: 'registry:example',
+    component: LinkAsChild,
+    code: `import NextLink from 'next/link';
+
+import { Link } from '@/components/ui/link';
+
+export default function Component() {
+  return (
+    <Link asChild>
+      <NextLink href='/docs'>Documentation</NextLink>
+    </Link>
+  );
+}`,
+    files: [{ path: 'components/examples/link-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  ImageDefault: {
+    name: 'ImageDefault',
+    description: 'Image default example',
+    type: 'registry:example',
+    component: ImageDefault,
+    code: `import { Image } from '@/components/ui/image';
+
+const PHOTO = 'https://picsum.photos/seed/indiacn/1200/800';
+
+export default function Component() {
+  return (
+    <div className='w-full max-w-sm'>
+      <Image src={PHOTO} alt='Sample landscape' ratio='4:3' />
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/image-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  ImageRounded: {
+    name: 'ImageRounded',
+    description: 'Image rounded example',
+    type: 'registry:example',
+    component: ImageRounded,
+    code: `import { Image } from '@/components/ui/image';
+
+const PHOTO = 'https://picsum.photos/seed/indiacn/1200/800';
+
+export default function Component() {
+  return (
+    <div className='w-full max-w-sm'>
+      <Image src={PHOTO} alt='Sample landscape' ratio='4:3' shape='rounded' />
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/image-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  ImageRatios: {
+    name: 'ImageRatios',
+    description: 'Image ratios example',
+    type: 'registry:example',
+    component: ImageRatios,
+    code: `import { Image } from '@/components/ui/image';
+
+const PHOTO = 'https://picsum.photos/seed/indiacn/1200/800';
+
+export default function Component() {
+  return (
+    <div className='grid w-full items-start gap-4 sm:grid-cols-2'>
+      <Image src={PHOTO} alt='Sample landscape, 1:1' ratio='1:1' />
+      <Image src={PHOTO} alt='Sample landscape, 4:3' ratio='4:3' />
+      <Image src={PHOTO} alt='Sample landscape, 3:1' ratio='3:1' />
+      <Image src={PHOTO} alt='Sample landscape, 5:2' ratio='5:2' />
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/image-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  ImageOverlayBottom: {
+    name: 'ImageOverlayBottom',
+    description: 'Image overlay bottom example',
+    type: 'registry:example',
+    component: ImageOverlayBottom,
+    code: `import { Info } from 'lucide-react';
+
+import {
+  Image,
+  ImageFrame,
+  ImageOverlay,
+  ImageOverlayDescription,
+  ImageOverlayTitle,
+} from '@/components/ui/image';
+
+const PHOTO = 'https://picsum.photos/seed/indiacn/1200/800';
+
+export default function Component() {
+  return (
+    <div className='w-full max-w-sm'>
+      <ImageFrame ratio='4:3' shape='rounded'>
+        <Image src={PHOTO} alt='Sample landscape' />
+        <ImageOverlay icon={<Info aria-hidden />}>
+          <ImageOverlayTitle>Heritage sites</ImageOverlayTitle>
+          <ImageOverlayDescription>Plan a visit and book entry online.</ImageOverlayDescription>
+        </ImageOverlay>
+      </ImageFrame>
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/image-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  ImageOverlayTop: {
+    name: 'ImageOverlayTop',
+    description: 'Image overlay top example',
+    type: 'registry:example',
+    component: ImageOverlayTop,
+    code: `import { Info } from 'lucide-react';
+
+import {
+  Image,
+  ImageFrame,
+  ImageOverlay,
+  ImageOverlayDescription,
+  ImageOverlayTitle,
+} from '@/components/ui/image';
+
+const PHOTO = 'https://picsum.photos/seed/indiacn/1200/800';
+
+export default function Component() {
+  return (
+    <div className='w-full max-w-sm'>
+      <ImageFrame ratio='4:3'>
+        <Image src={PHOTO} alt='Sample landscape' />
+        <ImageOverlay position='top' icon={<Info aria-hidden />}>
+          <ImageOverlayTitle>Heritage sites</ImageOverlayTitle>
+          <ImageOverlayDescription>Plan a visit and book entry online.</ImageOverlayDescription>
+        </ImageOverlay>
+      </ImageFrame>
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/image-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  ImageOverlayFull: {
+    name: 'ImageOverlayFull',
+    description: 'Image overlay full example',
+    type: 'registry:example',
+    component: ImageOverlayFull,
+    code: `import { Info } from 'lucide-react';
+
+import {
+  Image,
+  ImageFrame,
+  ImageOverlay,
+  ImageOverlayDescription,
+  ImageOverlayTitle,
+} from '@/components/ui/image';
+
+const PHOTO = 'https://picsum.photos/seed/indiacn/1200/800';
+
+export default function Component() {
+  return (
+    <div className='w-full max-w-md'>
+      <ImageFrame ratio='5:2' shape='rounded'>
+        <Image src={PHOTO} alt='Sample landscape' />
+        <ImageOverlay position='full' icon={<Info aria-hidden />}>
+          <ImageOverlayTitle>Heritage sites</ImageOverlayTitle>
+          <ImageOverlayDescription size='s'>
+            Plan a visit and book entry online.
+          </ImageOverlayDescription>
+        </ImageOverlay>
+      </ImageFrame>
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/image-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  SocialLinkDefault: {
+    name: 'SocialLinkDefault',
+    description: 'Social link default example',
+    type: 'registry:example',
+    component: SocialLinkDefault,
+    code: `import { SocialLink, SocialLinkList } from '@/components/ui/social-link';
+
+const PROFILES = [
+  { platform: 'facebook', href: 'https://www.facebook.com' },
+  { platform: 'x', href: 'https://x.com' },
+  { platform: 'instagram', href: 'https://www.instagram.com' },
+  { platform: 'youtube', href: 'https://www.youtube.com' },
+  { platform: 'linkedin', href: 'https://www.linkedin.com' },
+  { platform: 'github', href: 'https://github.com' },
+  { platform: 'whatsapp', href: 'https://www.whatsapp.com' },
+] as const;
+
+export default function Component() {
+  return (
+    <SocialLinkList aria-label='Follow us'>
+      {PROFILES.map(profile => (
+        <SocialLink key={profile.platform} {...profile} />
+      ))}
+    </SocialLinkList>
+  );
+}`,
+    files: [
+      { path: 'components/examples/social-link-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  SocialLinkBrand: {
+    name: 'SocialLinkBrand',
+    description: 'Social link brand example',
+    type: 'registry:example',
+    component: SocialLinkBrand,
+    code: `import { SocialLink, SocialLinkList } from '@/components/ui/social-link';
+
+const PROFILES = [
+  { platform: 'facebook', href: 'https://www.facebook.com' },
+  { platform: 'x', href: 'https://x.com' },
+  { platform: 'instagram', href: 'https://www.instagram.com' },
+  { platform: 'youtube', href: 'https://www.youtube.com' },
+  { platform: 'linkedin', href: 'https://www.linkedin.com' },
+  { platform: 'github', href: 'https://github.com' },
+  { platform: 'whatsapp', href: 'https://www.whatsapp.com' },
+] as const;
+
+export default function Component() {
+  return (
+    <SocialLinkList aria-label='Follow us'>
+      {PROFILES.map(profile => (
+        <SocialLink key={profile.platform} color='brand' {...profile} />
+      ))}
+    </SocialLinkList>
+  );
+}`,
+    files: [
+      { path: 'components/examples/social-link-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  SocialLinkVariants: {
+    name: 'SocialLinkVariants',
+    description: 'Social link variants example',
+    type: 'registry:example',
+    component: SocialLinkVariants,
+    code: `import { SocialLink, SocialLinkList } from '@/components/ui/social-link';
+
+const PROFILES = [
+  { platform: 'facebook', href: 'https://www.facebook.com' },
+  { platform: 'x', href: 'https://x.com' },
+  { platform: 'instagram', href: 'https://www.instagram.com' },
+  { platform: 'youtube', href: 'https://www.youtube.com' },
+  { platform: 'linkedin', href: 'https://www.linkedin.com' },
+  { platform: 'github', href: 'https://github.com' },
+  { platform: 'whatsapp', href: 'https://www.whatsapp.com' },
+] as const;
+
+const VARIANTS = ['filled', 'outline', 'tonal'] as const;
+
+export default function Component() {
+  return (
+    <div className='flex flex-col gap-4'>
+      {VARIANTS.map(variant => (
+        <SocialLinkList key={variant} aria-label={\`Follow us, \${variant}\`}>
+          {PROFILES.map(profile => (
+            <SocialLink key={profile.platform} variant={variant} color='brand' {...profile} />
+          ))}
+        </SocialLinkList>
+      ))}
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/social-link-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  SocialLinkSizes: {
+    name: 'SocialLinkSizes',
+    description: 'Social link sizes example',
+    type: 'registry:example',
+    component: SocialLinkSizes,
+    code: `import { SocialLink } from '@/components/ui/social-link';
+
+export default function Component() {
+  return (
+    <div className='flex items-center gap-3'>
+      <SocialLink platform='youtube' href='https://www.youtube.com' variant='outline' size='s' />
+      <SocialLink platform='youtube' href='https://www.youtube.com' variant='outline' size='m' />
+      <SocialLink platform='youtube' href='https://www.youtube.com' variant='outline' size='l' />
+      <SocialLink
+        platform='youtube'
+        href='https://www.youtube.com'
+        variant='outline'
+        shape='square'
+      />
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/social-link-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  SocialLinkInverse: {
+    name: 'SocialLinkInverse',
+    description: 'Social link inverse example',
+    type: 'registry:example',
+    component: SocialLinkInverse,
+    code: `import { SocialLink, SocialLinkList } from '@/components/ui/social-link';
+
+const PROFILES = [
+  { platform: 'facebook', href: 'https://www.facebook.com' },
+  { platform: 'x', href: 'https://x.com' },
+  { platform: 'instagram', href: 'https://www.instagram.com' },
+  { platform: 'youtube', href: 'https://www.youtube.com' },
+  { platform: 'linkedin', href: 'https://www.linkedin.com' },
+  { platform: 'github', href: 'https://github.com' },
+  { platform: 'whatsapp', href: 'https://www.whatsapp.com' },
+] as const;
+
+export default function Component() {
+  return (
+    <div className='bg-inverse rounded-md p-4'>
+      <SocialLinkList aria-label='Follow us'>
+        {PROFILES.map(profile => (
+          <SocialLink key={profile.platform} color='inverse' {...profile} />
+        ))}
+      </SocialLinkList>
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/social-link-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  DraftStatusDefault: {
+    name: 'DraftStatusDefault',
+    description: 'Draft status default example',
+    type: 'registry:example',
+    component: DraftStatusDefault,
+    code: `'use client';
+
+import { DraftStatus } from '@/components/ui/draft-status';
+
+export default function Component() {
+  return <DraftStatus className='w-full' status='saved' time='3:14 PM' />;
+}`,
+    files: [
+      { path: 'components/examples/draft-status-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  DraftStatusTypes: {
+    name: 'DraftStatusTypes',
+    description: 'Draft status types example',
+    type: 'registry:example',
+    component: DraftStatusTypes,
+    code: `'use client';
+
+import { DraftStatus } from '@/components/ui/draft-status';
+
+export default function Component() {
+  return (
+    <div className='flex w-full flex-col gap-4'>
+      <DraftStatus status='saving' />
+      <DraftStatus status='saved' time='3:14 PM' />
+      <DraftStatus status='success' time='3:14 PM' />
+      <DraftStatus status='error' />
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/draft-status-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  DraftStatusLive: {
+    name: 'DraftStatusLive',
+    description: 'Draft status live example',
+    type: 'registry:example',
+    component: DraftStatusLive,
+    code: `'use client';
+
+import { useState } from 'react';
+
+import { Button } from '@/components/ui/button';
+import { DraftStatus } from '@/components/ui/draft-status';
+
+const SAVE_MS = 1500;
+
+export default function Component() {
+  const [status, setStatus] = useState<'saving' | 'saved'>('saved');
+
+  const handleSave = () => {
+    setStatus('saving');
+    setTimeout(() => setStatus('saved'), SAVE_MS);
+  };
+
+  return (
+    <div className='flex w-full flex-col items-start gap-4'>
+      <DraftStatus className='w-full' status={status} time='3:14 PM' />
+      <Button size='s' variant='outline' onClick={handleSave}>
+        Save draft
+      </Button>
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/draft-status-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  DraftStatusBanner: {
+    name: 'DraftStatusBanner',
+    description: 'Draft status banner example',
+    type: 'registry:example',
+    component: DraftStatusBanner,
+    code: `'use client';
+
+import { Button } from '@/components/ui/button';
+import { DraftBanner } from '@/components/ui/draft-status';
+import { Tag } from '@/components/ui/tag';
+
+export default function Component() {
+  return (
+    <DraftBanner
+      className='w-full'
+      title='Resume your application'
+      description='Income certificate. Last saved today at 3:14 PM.'
+      tag={
+        <Tag color='warning' size='s'>
+          Expires in 5 days
+        </Tag>
+      }
+      actions={
+        <>
+          <Button variant='text' color='danger'>
+            Discard
+          </Button>
+          <Button>Resume</Button>
+        </>
+      }
+    />
+  );
+}`,
+    files: [
+      { path: 'components/examples/draft-status-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  DraftStatusExpired: {
+    name: 'DraftStatusExpired',
+    description: 'Draft status expired example',
+    type: 'registry:example',
+    component: DraftStatusExpired,
+    code: `'use client';
+
+import { Button } from '@/components/ui/button';
+import { DraftBanner } from '@/components/ui/draft-status';
+
+export default function Component() {
+  return (
+    <DraftBanner
+      className='w-full'
+      tone='error'
+      title='Your draft has expired'
+      description='Drafts are kept for 30 days. Start a new application to continue.'
+      actions={<Button>Start again</Button>}
+    />
+  );
+}`,
+    files: [
+      { path: 'components/examples/draft-status-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  SlaProgressDefault: {
+    name: 'SlaProgressDefault',
+    description: 'Sla progress default example',
+    type: 'registry:example',
+    component: SlaProgressDefault,
+    code: `import { SlaLinear } from '@/components/ui/sla-progress';
+
+export default function Component() {
+  return (
+    <SlaLinear
+      className='max-w-md'
+      title='Document verification'
+      value={62}
+      hint='8 days left'
+      shape='rounded'
+    />
+  );
+}`,
+    files: [
+      { path: 'components/examples/sla-progress-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  SlaProgressCircle: {
+    name: 'SlaProgressCircle',
+    description: 'Sla progress circle example',
+    type: 'registry:example',
+    component: SlaProgressCircle,
+    code: `import { SlaCircle } from '@/components/ui/sla-progress';
+import { Tag } from '@/components/ui/tag';
+
+export default function Component() {
+  return (
+    <div className='flex flex-wrap items-start gap-10'>
+      <SlaCircle
+        value={62}
+        metric={8}
+        label='Verification'
+        description='On track'
+        tag={<Tag size='s'>In progress</Tag>}
+      />
+      <SlaCircle
+        value={72}
+        metric={3}
+        status='warning'
+        label='Field visit'
+        description='Due soon'
+        tag={
+          <Tag size='s' color='warning'>
+            Due soon
+          </Tag>
+        }
+      />
+      <SlaCircle
+        value={96}
+        metric={1}
+        metricLabel='day left'
+        status='error'
+        label='Approval'
+        description='About to miss the limit'
+        tag={
+          <Tag size='s' color='error'>
+            At risk
+          </Tag>
+        }
+      />
+      <SlaCircle
+        value={100}
+        metric={0}
+        status='success'
+        label='Certificate'
+        description='Issued on time'
+        tag={
+          <Tag size='s' color='success'>
+            Completed
+          </Tag>
+        }
+      />
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/sla-progress-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  SlaProgressLinear: {
+    name: 'SlaProgressLinear',
+    description: 'Sla progress linear example',
+    type: 'registry:example',
+    component: SlaProgressLinear,
+    code: `import { FileCheck } from 'lucide-react';
+
+import { SlaLinear } from '@/components/ui/sla-progress';
+
+export default function Component() {
+  return (
+    <div className='flex w-full max-w-md flex-col gap-6'>
+      <SlaLinear title='Document verification' value={40} hint='8 days left' />
+      <SlaLinear title='Field visit' value={72} hint='3 days left' status='warning' />
+      <SlaLinear title='Approval' value={96} hint='1 day left' status='error' />
+      <SlaLinear
+        title='Certificate'
+        value={100}
+        hint='Issued'
+        status='success'
+        icon={<FileCheck />}
+      />
+      <SlaLinear title='Site review' value={50} hint='5 days left' status='info' />
+      <SlaLinear title='Dispatch' value={0} hint='Not started' status='disabled' />
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/sla-progress-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  SlaProgressAction: {
+    name: 'SlaProgressAction',
+    description: 'Sla progress action example',
+    type: 'registry:example',
+    component: SlaProgressAction,
+    code: `import { Link } from '@/components/ui/link';
+import { SlaLinear } from '@/components/ui/sla-progress';
+
+export default function Component() {
+  return (
+    <SlaLinear
+      className='max-w-md'
+      title='Approval'
+      value={96}
+      hint='1 day left'
+      status='error'
+      shape='rounded'
+      action={
+        <Link href='#escalate' size='s'>
+          Escalate
+        </Link>
+      }
+    />
+  );
+}`,
+    files: [
+      { path: 'components/examples/sla-progress-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  SlaProgressBadges: {
+    name: 'SlaProgressBadges',
+    description: 'Sla progress badges example',
+    type: 'registry:example',
+    component: SlaProgressBadges,
+    code: `import { SlaBadge } from '@/components/ui/sla-progress';
+
+const BADGES = [
+  { status: 'default', statusLabel: 'On track' },
+  { status: 'warning', statusLabel: 'Due today' },
+  { status: 'error', statusLabel: 'Overdue' },
+  { status: 'success', statusLabel: 'Completed' },
+  { status: 'info', statusLabel: 'Under review' },
+  { status: 'disabled', statusLabel: 'Not started' },
+] as const;
+
+export default function Component() {
+  return (
+    <div className='flex flex-wrap gap-3'>
+      {BADGES.map(badge => (
+        <SlaBadge key={badge.status} label='SLA' {...badge} />
+      ))}
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/sla-progress-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  SlaProgressPill: {
+    name: 'SlaProgressPill',
+    description: 'Sla progress pill example',
+    type: 'registry:example',
+    component: SlaProgressPill,
+    code: `import { SlaBadge } from '@/components/ui/sla-progress';
+
+const BADGES = [
+  { status: 'default', statusLabel: 'On track' },
+  { status: 'warning', statusLabel: 'Due today' },
+  { status: 'error', statusLabel: 'Overdue' },
+  { status: 'success', statusLabel: 'Completed' },
+  { status: 'info', statusLabel: 'Under review' },
+  { status: 'disabled', statusLabel: 'Not started' },
+] as const;
+
+export default function Component() {
+  return (
+    <div className='flex flex-wrap gap-3'>
+      {BADGES.map(badge => (
+        <SlaBadge key={badge.status} shape='pill' label='SLA' {...badge} />
+      ))}
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/sla-progress-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  FileUploadDefault: {
+    name: 'FileUploadDefault',
+    description: 'File upload default example',
+    type: 'registry:example',
+    component: FileUploadDefault,
+    code: `'use client';
+
+import { useState } from 'react';
+
+import { FileUpload, formatFileSize } from '@/components/ui/file-upload';
+import { Label } from '@/components/ui/label';
+
+import type { IUploadFile } from '@/components/ui/file-upload';
+
+export default function Component() {
+  const [files, setFiles] = useState<IUploadFile[]>([]);
+
+  const handleAdded = (added: File[]) => {
+    // Send each file here, and update its status and progress as it uploads.
+    setFiles(current => [
+      ...current,
+      ...added.map(file => ({
+        id: crypto.randomUUID(),
+        name: file.name,
+        status: 'uploaded' as const,
+        description: formatFileSize(file.size),
+      })),
+    ]);
+  };
+
+  const handleRemove = (file: IUploadFile) => {
+    setFiles(current => current.filter(item => item.id !== file.id));
+  };
+
+  return (
+    <div className='flex w-full max-w-md flex-col gap-2'>
+      <Label htmlFor='income-certificate'>Income certificate</Label>
+      <FileUpload
+        multiple
+        id='income-certificate'
+        accept='.pdf,.jpg,.jpeg,.png'
+        maxSizeMB={5}
+        hint='File type: PDF, JPG or PNG. Max size: 5 MB'
+        files={files}
+        onFilesAdded={handleAdded}
+        onRemove={handleRemove}
+      />
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/file-upload-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  FileUploadStates: {
+    name: 'FileUploadStates',
+    description: 'File upload states example',
+    type: 'registry:example',
+    component: FileUploadStates,
+    code: `'use client';
+
+import { FileUploadItem } from '@/components/ui/file-upload';
+
+export default function Component() {
+  const noop = () => undefined;
+
+  return (
+    <ul role='list' aria-label='Example files' className='flex w-full max-w-md flex-col gap-3'>
+      <FileUploadItem
+        file={{
+          id: 'a',
+          name: 'aadhaar-card.pdf',
+          status: 'uploading',
+          progress: 45,
+          description: '1.2 MB',
+        }}
+        onRemove={noop}
+      />
+      <FileUploadItem
+        file={{
+          id: 'b',
+          name: 'income-certificate.pdf',
+          status: 'uploaded',
+          description: '840 KB',
+        }}
+        onRemove={noop}
+      />
+      <FileUploadItem
+        file={{
+          id: 'c',
+          name: 'photo.docx',
+          status: 'error',
+          description: 'File type not allowed: .docx',
+        }}
+        onRemove={noop}
+        onRetry={noop}
+      />
+    </ul>
+  );
+}`,
+    files: [
+      { path: 'components/examples/file-upload-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  FileUploadScan: {
+    name: 'FileUploadScan',
+    description: 'File upload scan example',
+    type: 'registry:example',
+    component: FileUploadScan,
+    code: `'use client';
+
+import { useState } from 'react';
+
+import { FileUpload } from '@/components/ui/file-upload';
+
+const SCAN_MS = 2000;
+
+export default function Component() {
+  const [scanning, setScanning] = useState(false);
+
+  const handleScan = () => {
+    // Open the scanner or camera here.
+    setScanning(true);
+    setTimeout(() => setScanning(false), SCAN_MS);
+  };
+
+  return (
+    <FileUpload
+      className='max-w-md'
+      accept='.pdf,image/*'
+      hint='File type: PDF or image. Max size: 5 MB'
+      scanning={scanning}
+      onScan={handleScan}
+    />
+  );
+}`,
+    files: [
+      { path: 'components/examples/file-upload-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  FileUploadError: {
+    name: 'FileUploadError',
+    description: 'File upload error example',
+    type: 'registry:example',
+    component: FileUploadError,
+    code: `'use client';
+
+import { FileUpload } from '@/components/ui/file-upload';
+
+export default function Component() {
+  return (
+    <FileUpload
+      className='max-w-md'
+      accept='.pdf'
+      error='We could not reach the server. Check your connection and upload again.'
+    />
+  );
+}`,
+    files: [
+      { path: 'components/examples/file-upload-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  FileUploadDisabled: {
+    name: 'FileUploadDisabled',
+    description: 'File upload disabled example',
+    type: 'registry:example',
+    component: FileUploadDisabled,
+    code: `'use client';
+
+import { FileUpload } from '@/components/ui/file-upload';
+
+export default function Component() {
+  return <FileUpload disabled className='max-w-md' hint='Fill in your details first' />;
+}`,
+    files: [
+      { path: 'components/examples/file-upload-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  JourneyTimelineDefault: {
+    name: 'JourneyTimelineDefault',
+    description: 'Journey timeline default example',
+    type: 'registry:example',
+    component: JourneyTimelineDefault,
+    code: `import {
+  JourneyTimeline,
+  JourneyTimelineCard,
+  JourneyTimelineDate,
+  JourneyTimelineDescription,
+  JourneyTimelineItem,
+  JourneyTimelineNote,
+  JourneyTimelineTitle,
+} from '@/components/ui/journey-timeline';
+import { Tag } from '@/components/ui/tag';
+
+export default function Component() {
+  return (
+    <JourneyTimeline aria-label='Income certificate application' className='w-full max-w-lg'>
+      <JourneyTimelineItem status='completed'>
+        <JourneyTimelineCard
+          header={<JourneyTimelineDate>1 Apr 2026</JourneyTimelineDate>}
+          action={<Tag color='success'>Done</Tag>}
+        >
+          <JourneyTimelineTitle>Application submitted</JourneyTimelineTitle>
+        </JourneyTimelineCard>
+      </JourneyTimelineItem>
+      <JourneyTimelineItem status='active'>
+        <JourneyTimelineCard
+          header={<JourneyTimelineDate>10 Apr 2026</JourneyTimelineDate>}
+          action={<Tag variant='filled'>In review</Tag>}
+        >
+          <JourneyTimelineTitle>Document verification</JourneyTimelineTitle>
+          <JourneyTimelineDescription>
+            An officer is checking your ID and address proof.
+          </JourneyTimelineDescription>
+          <JourneyTimelineNote>2 days remaining</JourneyTimelineNote>
+        </JourneyTimelineCard>
+      </JourneyTimelineItem>
+      <JourneyTimelineItem>
+        <JourneyTimelineCard
+          header={<JourneyTimelineDate>Expected 18 Apr 2026</JourneyTimelineDate>}
+          action={<Tag color='neutral'>Upcoming</Tag>}
+        >
+          <JourneyTimelineTitle>Certificate issued</JourneyTimelineTitle>
+        </JourneyTimelineCard>
+      </JourneyTimelineItem>
+    </JourneyTimeline>
+  );
+}`,
+    files: [
+      {
+        path: 'components/examples/journey-timeline-demo.tsx',
+        type: 'registry:example',
+        target: '',
+      },
+    ],
+  },
+  JourneyTimelineHorizontal: {
+    name: 'JourneyTimelineHorizontal',
+    description: 'Journey timeline horizontal example',
+    type: 'registry:example',
+    component: JourneyTimelineHorizontal,
+    code: `import { FileText } from 'lucide-react';
+
+import {
+  JourneyTimeline,
+  JourneyTimelineCard,
+  JourneyTimelineContainer,
+  JourneyTimelineDate,
+  JourneyTimelineDescription,
+  JourneyTimelineHeader,
+  JourneyTimelineItem,
+  JourneyTimelineTitle,
+} from '@/components/ui/journey-timeline';
+import { Tag } from '@/components/ui/tag';
+
+export default function Component() {
+  return (
+    <JourneyTimelineContainer className='w-full max-w-lg'>
+      <JourneyTimelineHeader>
+        <div>
+          <JourneyTimelineTitle>Income certificate</JourneyTimelineTitle>
+          <JourneyTimelineDescription>Step 2 of 4</JourneyTimelineDescription>
+        </div>
+        <FileText aria-hidden='true' />
+      </JourneyTimelineHeader>
+      <JourneyTimeline orientation='horizontal' aria-label='Application progress'>
+        <JourneyTimelineItem status='completed' label='Submitted' />
+        <JourneyTimelineItem status='active' label='Verification' />
+        <JourneyTimelineItem label='Approval' />
+        <JourneyTimelineItem label='Issued' />
+      </JourneyTimeline>
+      <JourneyTimelineCard
+        header={<JourneyTimelineDate>10 Apr 2026</JourneyTimelineDate>}
+        action={<Tag color='neutral'>In review</Tag>}
+      >
+        <JourneyTimelineTitle>Document verification</JourneyTimelineTitle>
+      </JourneyTimelineCard>
+    </JourneyTimelineContainer>
+  );
+}`,
+    files: [
+      {
+        path: 'components/examples/journey-timeline-demo.tsx',
+        type: 'registry:example',
+        target: '',
+      },
+    ],
+  },
+  StatusPipelineDefault: {
+    name: 'StatusPipelineDefault',
+    description: 'Status pipeline default example',
+    type: 'registry:example',
+    component: StatusPipelineDefault,
+    code: `import { StatusPipeline, StatusPipelineStep } from '@/components/ui/status-pipeline';
+
+export default function Component() {
+  return (
+    <StatusPipeline aria-label='Application status'>
+      <StatusPipelineStep status='completed' label='Submitted' description='30 Mar' />
+      <StatusPipelineStep status='active' label='Verification' description='In progress' />
+      <StatusPipelineStep label='Inspection' description='Est. 10 Apr' />
+      <StatusPipelineStep label='Issued' description='Est. 20 Apr' />
+    </StatusPipeline>
+  );
+}`,
+    files: [
+      {
+        path: 'components/examples/status-pipeline-demo.tsx',
+        type: 'registry:example',
+        target: '',
+      },
+    ],
+  },
+  StatusPipelineLabelPositions: {
+    name: 'StatusPipelineLabelPositions',
+    description: 'Status pipeline label positions example',
+    type: 'registry:example',
+    component: StatusPipelineLabelPositions,
+    code: `import { StatusPipeline, StatusPipelineStep } from '@/components/ui/status-pipeline';
+
+export default function Component() {
+  return (
+    <div className='flex w-full flex-col gap-6'>
+      {(['center', 'start'] as const).map(position => (
+        <StatusPipeline
+          key={position}
+          labelPosition={position}
+          aria-label={\`Application status, labels at \${position}\`}
+        >
+          <StatusPipelineStep status='completed' label='Submitted' description='30 Mar' />
+          <StatusPipelineStep status='active' label='Verification' description='In progress' />
+          <StatusPipelineStep label='Decision' description='Est. 18 Apr' />
+          <StatusPipelineStep status='error' label='Fee payment' description='Overdue' />
+        </StatusPipeline>
+      ))}
+    </div>
+  );
+}`,
+    files: [
+      {
+        path: 'components/examples/status-pipeline-demo.tsx',
+        type: 'registry:example',
+        target: '',
+      },
+    ],
+  },
+  StatusPipelineSmall: {
+    name: 'StatusPipelineSmall',
+    description: 'Status pipeline small example',
+    type: 'registry:example',
+    component: StatusPipelineSmall,
+    code: `import { StatusPipeline, StatusPipelineStep } from '@/components/ui/status-pipeline';
+
+export default function Component() {
+  return (
+    <StatusPipeline size='s' aria-label='Application status'>
+      <StatusPipelineStep hideLabel status='completed' label='Submitted' />
+      <StatusPipelineStep hideLabel status='completed' label='Verification' />
+      <StatusPipelineStep hideLabel status='active' label='Inspection' />
+      <StatusPipelineStep hideLabel label='Decision' />
+      <StatusPipelineStep hideLabel label='Issued' />
+    </StatusPipeline>
+  );
+}`,
+    files: [
+      {
+        path: 'components/examples/status-pipeline-demo.tsx',
+        type: 'registry:example',
+        target: '',
+      },
+    ],
+  },
+  StatusPipelineVertical: {
+    name: 'StatusPipelineVertical',
+    description: 'Status pipeline vertical example',
+    type: 'registry:example',
+    component: StatusPipelineVertical,
+    code: `import { StatusPipeline, StatusPipelineStep } from '@/components/ui/status-pipeline';
+
+export default function Component() {
+  return (
+    <div className='flex flex-wrap gap-16'>
+      {(['m', 's'] as const).map(size => (
+        <StatusPipeline
+          key={size}
+          orientation='vertical'
+          size={size}
+          className='w-56'
+          aria-label={\`Application status, size \${size}\`}
+        >
+          <StatusPipelineStep status='completed' label='Submitted' description='30 Mar' />
+          <StatusPipelineStep status='active' label='Verification' description='In progress' />
+          <StatusPipelineStep label='Inspection' description='Est. 10 Apr' />
+          <StatusPipelineStep label='Issued' description='Est. 20 Apr' />
+        </StatusPipeline>
+      ))}
+    </div>
+  );
+}`,
+    files: [
+      {
+        path: 'components/examples/status-pipeline-demo.tsx',
+        type: 'registry:example',
+        target: '',
+      },
+    ],
+  },
+  ResultListApplication: {
+    name: 'ResultListApplication',
+    description: 'Result list application example',
+    type: 'registry:example',
+    component: ResultListApplication,
+    code: `import { FileText } from 'lucide-react';
+
+import { Button } from '@/components/ui/button';
+import {
+  ResultList,
+  ResultListActions,
+  ResultListDepartment,
+  ResultListDetail,
+  ResultListDetails,
+  ResultListHeader,
+  ResultListIcon,
+  ResultListId,
+  ResultListInfo,
+  ResultListItem,
+  ResultListMeta,
+  ResultListMetaItem,
+  ResultListRow,
+  ResultListTitle,
+  ResultListToggle,
+} from '@/components/ui/result-list';
+import { Tag } from '@/components/ui/tag';
+
+function DemoDetails() {
+  return (
+    <ResultListDetails>
+      <ResultListDetail label='Submitted date'>1 Apr 2026</ResultListDetail>
+      <ResultListDetail label='Assigned officer'>Rahul Sharma</ResultListDetail>
+      <ResultListDetail label='Next step'>Verification</ResultListDetail>
+      <ResultListDetail fullWidth label='Documents'>
+        ID proof, address proof
+      </ResultListDetail>
+    </ResultListDetails>
+  );
+}
+
+export default function Component() {
+  return (
+    <ResultList aria-label='Applications'>
+      <ResultListItem defaultOpen>
+        <ResultListHeader>
+          <ResultListIcon>
+            <FileText />
+          </ResultListIcon>
+          <ResultListInfo>
+            <ResultListRow>
+              <ResultListId>INC-2026-MH-04127</ResultListId>
+              <ResultListDepartment>Revenue Department</ResultListDepartment>
+            </ResultListRow>
+            <ResultListTitle>Income certificate</ResultListTitle>
+          </ResultListInfo>
+          <ResultListMeta>
+            <Tag color='warning'>8 days left</Tag>
+            <ResultListMetaItem>Last updated: 10 Apr 2026</ResultListMetaItem>
+          </ResultListMeta>
+          <ResultListActions>
+            <Button size='s' variant='outline' color='neutral'>
+              Track
+            </Button>
+            <ResultListToggle />
+          </ResultListActions>
+        </ResultListHeader>
+        <DemoDetails />
+      </ResultListItem>
+      <ResultListItem>
+        <ResultListHeader>
+          <ResultListIcon>
+            <FileText />
+          </ResultListIcon>
+          <ResultListInfo>
+            <ResultListRow>
+              <ResultListId>DOM-2026-MH-00981</ResultListId>
+              <ResultListDepartment>Revenue Department</ResultListDepartment>
+            </ResultListRow>
+            <ResultListTitle>Domicile certificate</ResultListTitle>
+          </ResultListInfo>
+          <ResultListMeta>
+            <Tag color='success'>Approved</Tag>
+            <ResultListMetaItem>Last updated: 2 Apr 2026</ResultListMetaItem>
+          </ResultListMeta>
+          <ResultListActions>
+            <Button size='s' variant='outline' color='neutral'>
+              Track
+            </Button>
+            <ResultListToggle />
+          </ResultListActions>
+        </ResultListHeader>
+        <DemoDetails />
+      </ResultListItem>
+    </ResultList>
+  );
+}`,
+    files: [
+      { path: 'components/examples/result-list-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  ResultListDocuments: {
+    name: 'ResultListDocuments',
+    description: 'Result list documents example',
+    type: 'registry:example',
+    component: ResultListDocuments,
+    code: `import { Check, Download, FileText } from 'lucide-react';
+
+import { Button } from '@/components/ui/button';
+import {
+  ResultList,
+  ResultListActions,
+  ResultListDepartment,
+  ResultListDetail,
+  ResultListDetails,
+  ResultListHeader,
+  ResultListIcon,
+  ResultListInfo,
+  ResultListItem,
+  ResultListMeta,
+  ResultListMetaItem,
+  ResultListRow,
+  ResultListTitle,
+  ResultListToggle,
+} from '@/components/ui/result-list';
+import { Tag } from '@/components/ui/tag';
+
+function DemoDetails() {
+  return (
+    <ResultListDetails>
+      <ResultListDetail label='Submitted date'>1 Apr 2026</ResultListDetail>
+      <ResultListDetail label='Assigned officer'>Rahul Sharma</ResultListDetail>
+      <ResultListDetail label='Next step'>Verification</ResultListDetail>
+      <ResultListDetail fullWidth label='Documents'>
+        ID proof, address proof
+      </ResultListDetail>
+    </ResultListDetails>
+  );
+}
+
+export default function Component() {
+  return (
+    <ResultList aria-label='Documents'>
+      <ResultListItem>
+        <ResultListHeader>
+          <ResultListIcon color='warning'>
+            <FileText />
+          </ResultListIcon>
+          <ResultListInfo>
+            <ResultListRow>
+              <ResultListTitle>Income certificate</ResultListTitle>
+              <Tag variant='filled' color='success'>
+                <Check aria-hidden='true' />
+                Issued
+              </Tag>
+            </ResultListRow>
+            <ResultListDepartment>Revenue Department</ResultListDepartment>
+          </ResultListInfo>
+          <ResultListMeta>
+            <ResultListMetaItem>Issued: 5 Mar 2026</ResultListMetaItem>
+            <ResultListMetaItem>Valid till: 5 Mar 2027</ResultListMetaItem>
+          </ResultListMeta>
+          <ResultListActions>
+            <Button
+              size='s'
+              variant='outline'
+              color='neutral'
+              prefixIcon={<Download aria-hidden='true' />}
+            >
+              Download
+            </Button>
+            <ResultListToggle />
+          </ResultListActions>
+        </ResultListHeader>
+        <DemoDetails />
+      </ResultListItem>
+    </ResultList>
+  );
+}`,
+    files: [
+      { path: 'components/examples/result-list-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  ResultListService: {
+    name: 'ResultListService',
+    description: 'Result list service example',
+    type: 'registry:example',
+    component: ResultListService,
+    code: `import { Clock, Landmark } from 'lucide-react';
+
+import { Button } from '@/components/ui/button';
+import {
+  ResultList,
+  ResultListActions,
+  ResultListDepartment,
+  ResultListDetail,
+  ResultListDetails,
+  ResultListHeader,
+  ResultListIcon,
+  ResultListInfo,
+  ResultListItem,
+  ResultListMeta,
+  ResultListMetaItem,
+  ResultListTitle,
+  ResultListToggle,
+} from '@/components/ui/result-list';
+import { Tag } from '@/components/ui/tag';
+
+function DemoDetails() {
+  return (
+    <ResultListDetails>
+      <ResultListDetail label='Submitted date'>1 Apr 2026</ResultListDetail>
+      <ResultListDetail label='Assigned officer'>Rahul Sharma</ResultListDetail>
+      <ResultListDetail label='Next step'>Verification</ResultListDetail>
+      <ResultListDetail fullWidth label='Documents'>
+        ID proof, address proof
+      </ResultListDetail>
+    </ResultListDetails>
+  );
+}
+
+export default function Component() {
+  return (
+    <ResultList aria-label='Services'>
+      <ResultListItem>
+        <ResultListHeader>
+          <ResultListIcon color='soft'>
+            <Landmark />
+          </ResultListIcon>
+          <ResultListInfo>
+            <ResultListTitle>Income certificate</ResultListTitle>
+            <ResultListDepartment>Revenue Department</ResultListDepartment>
+          </ResultListInfo>
+          <ResultListMeta layout='inline'>
+            <Tag color='neutral'>Paid</Tag>
+            <ResultListMetaItem>₹120</ResultListMetaItem>
+            <ResultListMetaItem>
+              <Clock aria-hidden='true' />
+              20 mins
+            </ResultListMetaItem>
+          </ResultListMeta>
+          <ResultListActions>
+            <Button size='s' variant='outline' color='neutral'>
+              Apply
+            </Button>
+            <ResultListToggle />
+          </ResultListActions>
+        </ResultListHeader>
+        <DemoDetails />
+      </ResultListItem>
+    </ResultList>
+  );
+}`,
+    files: [
+      { path: 'components/examples/result-list-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  ResultListGrievance: {
+    name: 'ResultListGrievance',
+    description: 'Result list grievance example',
+    type: 'registry:example',
+    component: ResultListGrievance,
+    code: `import { MessageSquareWarning } from 'lucide-react';
+
+import { Button } from '@/components/ui/button';
+import {
+  ResultList,
+  ResultListActions,
+  ResultListDetail,
+  ResultListDetails,
+  ResultListHeader,
+  ResultListIcon,
+  ResultListId,
+  ResultListInfo,
+  ResultListItem,
+  ResultListMeta,
+  ResultListRow,
+  ResultListTitle,
+  ResultListToggle,
+} from '@/components/ui/result-list';
+import { Tag } from '@/components/ui/tag';
+
+function DemoDetails() {
+  return (
+    <ResultListDetails>
+      <ResultListDetail label='Submitted date'>1 Apr 2026</ResultListDetail>
+      <ResultListDetail label='Assigned officer'>Rahul Sharma</ResultListDetail>
+      <ResultListDetail label='Next step'>Verification</ResultListDetail>
+      <ResultListDetail fullWidth label='Documents'>
+        ID proof, address proof
+      </ResultListDetail>
+    </ResultListDetails>
+  );
+}
+
+export default function Component() {
+  return (
+    <ResultList aria-label='Grievances'>
+      <ResultListItem>
+        <ResultListHeader>
+          <ResultListIcon color='soft'>
+            <MessageSquareWarning />
+          </ResultListIcon>
+          <ResultListInfo>
+            <ResultListId>GRV-2026-04127</ResultListId>
+            <ResultListRow>
+              <ResultListTitle>Delay in income certificate</ResultListTitle>
+              <Tag variant='filled'>Escalated</Tag>
+            </ResultListRow>
+          </ResultListInfo>
+          <ResultListMeta>
+            <Tag color='error'>3 days overdue</Tag>
+          </ResultListMeta>
+          <ResultListActions>
+            <Button size='s' variant='outline' color='neutral'>
+              Track
+            </Button>
+            <ResultListToggle />
+          </ResultListActions>
+        </ResultListHeader>
+        <DemoDetails />
+      </ResultListItem>
+    </ResultList>
+  );
+}`,
+    files: [
+      { path: 'components/examples/result-list-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  ResultListPayment: {
+    name: 'ResultListPayment',
+    description: 'Result list payment example',
+    type: 'registry:example',
+    component: ResultListPayment,
+    code: `import { Download, IndianRupee } from 'lucide-react';
+
+import { Button } from '@/components/ui/button';
+import {
+  ResultList,
+  ResultListActions,
+  ResultListDetail,
+  ResultListDetails,
+  ResultListHeader,
+  ResultListIcon,
+  ResultListId,
+  ResultListInfo,
+  ResultListItem,
+  ResultListMeta,
+  ResultListMetaItem,
+  ResultListRow,
+  ResultListTitle,
+  ResultListToggle,
+} from '@/components/ui/result-list';
+import { Tag } from '@/components/ui/tag';
+
+function DemoDetails() {
+  return (
+    <ResultListDetails>
+      <ResultListDetail label='Submitted date'>1 Apr 2026</ResultListDetail>
+      <ResultListDetail label='Assigned officer'>Rahul Sharma</ResultListDetail>
+      <ResultListDetail label='Next step'>Verification</ResultListDetail>
+      <ResultListDetail fullWidth label='Documents'>
+        ID proof, address proof
+      </ResultListDetail>
+    </ResultListDetails>
+  );
+}
+
+export default function Component() {
+  return (
+    <ResultList aria-label='Payments'>
+      <ResultListItem>
+        <ResultListHeader>
+          <ResultListIcon color='soft'>
+            <IndianRupee />
+          </ResultListIcon>
+          <ResultListInfo>
+            <ResultListId>TXN2026041200823</ResultListId>
+            <ResultListTitle>Income certificate fee</ResultListTitle>
+          </ResultListInfo>
+          <ResultListMeta>
+            <ResultListRow>
+              <ResultListMetaItem className='text-neutral text-sm/5'>₹400</ResultListMetaItem>
+              <Tag color='success'>Paid</Tag>
+            </ResultListRow>
+            <ResultListMetaItem>12 Apr 2026</ResultListMetaItem>
+          </ResultListMeta>
+          <ResultListActions>
+            <Button
+              size='s'
+              variant='outline'
+              color='neutral'
+              prefixIcon={<Download aria-hidden='true' />}
+            >
+              Receipt
+            </Button>
+            <ResultListToggle />
+          </ResultListActions>
+        </ResultListHeader>
+        <DemoDetails />
+      </ResultListItem>
+    </ResultList>
+  );
+}`,
+    files: [
+      { path: 'components/examples/result-list-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  TimeSlotWeeklyDemo: {
+    name: 'TimeSlotWeeklyDemo',
+    description: 'Time slot weekly demo example',
+    type: 'registry:example',
+    component: TimeSlotWeeklyDemo,
+    code: `'use client';
+
+import { useState } from 'react';
+
+import { TimeSlotWeekly, type ITimeSlotDay, type ITimeSlotValue } from '@/components/ui/time-slot';
+
+const TIMES = ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30'];
+
+const COUNTS = [
+  [4, 6, 0, 0, 10, 5],
+  [5, 0, 9, 5, 2, 6],
+  [6, 6, 10, 8, 10, 7],
+  [7, 2, 1, 2, 3, 0],
+];
+
+/** Slots for a day from a row of counts. */
+const slotsFrom = (counts: number[]) =>
+  TIMES.map((time, index) => ({ time, available: counts[index] }));
+
+const WEEK: ITimeSlotDay[] = [
+  { date: new Date(2026, 3, 13), slots: slotsFrom(COUNTS[0]) },
+  { date: new Date(2026, 3, 14), closed: 'holiday', closedReason: 'Ambedkar Jayanti' },
+  { date: new Date(2026, 3, 15), slots: slotsFrom(COUNTS[1]) },
+  { date: new Date(2026, 3, 16), slots: slotsFrom(COUNTS[2]) },
+  { date: new Date(2026, 3, 17), slots: slotsFrom(COUNTS[3]) },
+  { date: new Date(2026, 3, 18), closed: 'weekly-off' },
+  { date: new Date(2026, 3, 19), closed: 'weekly-off' },
+];
+
+const TODAY = new Date(2026, 3, 13);
+
+export default function Component() {
+  const [value, setValue] = useState<ITimeSlotValue | null>(null);
+  const handleCancel = () => setValue(null);
+  const handleConfirm = () => {};
+
+  return (
+    <TimeSlotWeekly
+      aria-label='Biometric appointment'
+      days={WEEK}
+      today={TODAY}
+      value={value}
+      onValueChange={setValue}
+      onCancel={handleCancel}
+      onConfirm={handleConfirm}
+    />
+  );
+}`,
+    files: [
+      { path: 'components/examples/time-slot-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  TimeSlotCompactDemo: {
+    name: 'TimeSlotCompactDemo',
+    description: 'Time slot compact demo example',
+    type: 'registry:example',
+    component: TimeSlotCompactDemo,
+    code: `'use client';
+
+import { useState } from 'react';
+
+import { TimeSlotCompact, type ITimeSlotDay, type ITimeSlotValue } from '@/components/ui/time-slot';
+
+const TIMES = ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30'];
+
+const COUNTS = [
+  [4, 6, 0, 0, 10, 5],
+  [5, 0, 9, 5, 2, 6],
+  [6, 6, 10, 8, 10, 7],
+  [7, 2, 1, 2, 3, 0],
+];
+
+/** Slots for a day from a row of counts. */
+const slotsFrom = (counts: number[]) =>
+  TIMES.map((time, index) => ({ time, available: counts[index] }));
+
+const MONTH: ITimeSlotDay[] = Array.from({ length: 30 }, (_, index) => {
+  const date = new Date(2026, 3, index + 1);
+  if (index + 1 === 14) return { date, closed: 'holiday', closedReason: 'Ambedkar Jayanti' };
+  if (date.getDay() === 0 || date.getDay() === 6) return { date, closed: 'weekly-off' };
+  if (index + 1 === 22) return { date, slots: [] };
+
+  return { date, slots: slotsFrom(COUNTS[index % COUNTS.length]) };
+});
+
+const TODAY = new Date(2026, 3, 13);
+
+export default function Component() {
+  const [value, setValue] = useState<ITimeSlotValue | null>(null);
+  const handleCancel = () => setValue(null);
+  const handleConfirm = () => {};
+
+  return (
+    <TimeSlotCompact
+      aria-label='Biometric appointment'
+      days={MONTH}
+      today={TODAY}
+      value={value}
+      onValueChange={setValue}
+      onCancel={handleCancel}
+      onConfirm={handleConfirm}
+    />
+  );
+}`,
+    files: [
+      { path: 'components/examples/time-slot-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  VoiceRecorderDefault: {
+    name: 'VoiceRecorderDefault',
+    description: 'Voice recorder default example',
+    type: 'registry:example',
+    component: VoiceRecorderDefault,
+    code: `'use client';
+
+import { useEffect, useState } from 'react';
+
+import { VoiceRecorder, type TVoiceRecorderStatus } from '@/components/ui/voice-recorder';
+
+/** Simulated: a real app drives \`status\` from \`getUserMedia\` and \`MediaRecorder\`. */
+export default function Component() {
+  const [status, setStatus] = useState<TVoiceRecorderStatus>('idle');
+  const [elapsed, setElapsed] = useState(0);
+  const [position, setPosition] = useState(0);
+
+  useEffect(() => {
+    if (status !== 'recording') return;
+    const timer = setInterval(() => setElapsed(seconds => seconds + 1), 1000);
+
+    return () => clearInterval(timer);
+  }, [status]);
+
+  const goTo = (next: TVoiceRecorderStatus) => () => setStatus(next);
+  const handleRecord = () => {
+    setElapsed(0);
+    setPosition(0);
+    setStatus('recording');
+  };
+
+  return (
+    <VoiceRecorder
+      className='max-w-md'
+      status={status}
+      elapsed={elapsed}
+      duration={elapsed}
+      position={position}
+      onSeek={setPosition}
+      onRecord={handleRecord}
+      onRerecord={handleRecord}
+      onPause={goTo('paused')}
+      onResume={goTo('recording')}
+      onStop={goTo('completed')}
+      onCancel={goTo('idle')}
+      onDelete={goTo('idle')}
+      onSubmitRecording={goTo('processing')}
+    />
+  );
+}`,
+    files: [
+      { path: 'components/examples/voice-recorder-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  VoiceRecorderStates: {
+    name: 'VoiceRecorderStates',
+    description: 'Voice recorder states example',
+    type: 'registry:example',
+    component: VoiceRecorderStates,
+    code: `'use client';
+
+import { VoiceRecorder, type TVoiceRecorderStatus } from '@/components/ui/voice-recorder';
+
+const STATES: TVoiceRecorderStatus[] = [
+  'idle',
+  'permission-required',
+  'permission-denied',
+  'recording',
+  'paused',
+  'processing',
+  'completed',
+  'failed',
+];
+
+/** Stands in for the handlers your app would pass. */
+const noop = () => {};
+
+export default function Component() {
+  return (
+    <div className='mobile:grid-cols-1 grid w-full grid-cols-2 items-start gap-6'>
+      {STATES.map(status => (
+        <VoiceRecorder
+          key={status}
+          status={status}
+          elapsed={14}
+          duration={280}
+          onRecord={noop}
+          onAllowPermission={noop}
+          onDismissPermission={noop}
+          onOpenSettings={noop}
+          onTypeInstead={noop}
+          onPause={noop}
+          onResume={noop}
+          onStop={noop}
+          onCancel={noop}
+          onDelete={noop}
+          onRerecord={noop}
+          onSubmitRecording={noop}
+          onRetry={noop}
+          onPlayingChange={noop}
+          onSeek={noop}
+        />
+      ))}
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/voice-recorder-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  BiometricCaptureDefault: {
+    name: 'BiometricCaptureDefault',
+    description: 'Consent stage',
+    type: 'registry:example',
+    component: BiometricCaptureDefault,
+    code: `import { BiometricCapture } from '@/components/ui/biometric-capture';
+
+const noop = () => undefined;
+
+export default function Component() {
+  return (
+    <BiometricCapture
+      stage='consent'
+      description='Example text: say what is captured, what it is matched against and what is stored.'
+      labels={{ decline: 'Decline and use OTP' }}
+      onDecline={noop}
+    />
+  );
+}`,
+    files: [
+      {
+        path: 'components/examples/biometric-capture-demo.tsx',
+        type: 'registry:example',
+        target: '',
+      },
+    ],
+  },
+  BiometricCaptureDeviceCheck: {
+    name: 'BiometricCaptureDeviceCheck',
+    description: 'Camera permission and device check stages',
+    type: 'registry:example',
+    component: BiometricCaptureDeviceCheck,
+    code: `import { BiometricCapture } from '@/components/ui/biometric-capture';
+
+const CHECKS = [
+  { id: 'camera', label: 'Camera', status: 'ready' },
+  { id: 'lighting', label: 'Lighting', status: 'ready' },
+  { id: 'connection', label: 'Connection', status: 'pending' },
+] as const;
+
+export default function Component() {
+  return (
+    <div className='flex flex-wrap items-start gap-6'>
+      <BiometricCapture
+        stage='camera-permission'
+        description='If it is blocked, allow the camera for this site in your browser settings.'
+        aria-label='Camera permission example'
+      />
+      <BiometricCapture
+        stage='device-check'
+        checks={[...CHECKS]}
+        aria-label='Device check example'
+      />
+    </div>
+  );
+}`,
+    files: [
+      {
+        path: 'components/examples/biometric-capture-demo.tsx',
+        type: 'registry:example',
+        target: '',
+      },
+    ],
+  },
+  BiometricCaptureStages: {
+    name: 'BiometricCaptureStages',
+    description: 'Capture stages',
+    type: 'registry:example',
+    component: BiometricCaptureStages,
+    code: `import { BiometricCapture } from '@/components/ui/biometric-capture';
+
+const CAPTURE_STAGES = ['aligning', 'face-detected', 'liveness-check', 'processing'] as const;
+
+export default function Component() {
+  return (
+    <div className='flex flex-wrap items-start gap-6'>
+      {CAPTURE_STAGES.map(stage => (
+        <BiometricCapture key={stage} stage={stage} aria-label={\`Example: \${stage}\`} />
+      ))}
+    </div>
+  );
+}`,
+    files: [
+      {
+        path: 'components/examples/biometric-capture-demo.tsx',
+        type: 'registry:example',
+        target: '',
+      },
+    ],
+  },
+  BiometricCaptureResults: {
+    name: 'BiometricCaptureResults',
+    description: 'Success and failure stages',
+    type: 'registry:example',
+    component: BiometricCaptureResults,
+    code: `import { BiometricCapture } from '@/components/ui/biometric-capture';
+
+const noop = () => undefined;
+
+export default function Component() {
+  return (
+    <div className='flex flex-wrap items-start gap-6'>
+      <BiometricCapture stage='success' aria-label='Success example' onContinue={noop} />
+      <BiometricCapture
+        stage='failure'
+        message='Liveness check failed'
+        description='Attempt 1 of 2'
+        notice='1 more attempt before lockout'
+        aria-label='Failure example'
+        onRetry={noop}
+        onFallback={noop}
+      />
+      <BiometricCapture
+        stage='failure-final'
+        message='Liveness check failed'
+        description='Attempt 2 of 2'
+        notice='Your account is locked for 30 minutes'
+        aria-label='Final failure example'
+        labels={{ fallback: 'Verify with OTP instead' }}
+        onFallback={noop}
+      />
+    </div>
+  );
+}`,
+    files: [
+      {
+        path: 'components/examples/biometric-capture-demo.tsx',
+        type: 'registry:example',
+        target: '',
+      },
+    ],
+  },
+  FloatingActionMenuDefault: {
+    name: 'FloatingActionMenuDefault',
+    description: 'Joined floating action menu in both colours',
+    type: 'registry:example',
+    component: FloatingActionMenuDefault,
+    code: `import { MessageCircle, Phone, Plus, Share2 } from 'lucide-react';
+import {
+  FloatingActionMenu,
+  FloatingActionMenuContent,
+  FloatingActionMenuItem,
+  FloatingActionMenuTrigger,
+} from '@/components/ui/floating-action-menu';
+
+const COLORS = ['primary', 'light'] as const;
+
+function Items() {
+  return (
+    <FloatingActionMenuContent>
+      <FloatingActionMenuItem label='New application' icon={<Plus />} />
+      <FloatingActionMenuItem label='Message' icon={<MessageCircle />} />
+      <FloatingActionMenuItem label='Share' icon={<Share2 />} />
+      <FloatingActionMenuItem label='Call' icon={<Phone />} />
+    </FloatingActionMenuContent>
+  );
+}
+
+export default function Component() {
+  return (
+    <div className='flex min-h-80 items-end gap-24'>
+      {COLORS.map(color => (
+        <FloatingActionMenu key={color} color={color}>
+          <FloatingActionMenuTrigger aria-label={\`Quick actions, \${color}\`} />
+          <Items />
+        </FloatingActionMenu>
+      ))}
+    </div>
+  );
+}`,
+    files: [
+      {
+        path: 'components/examples/floating-action-menu-demo.tsx',
+        type: 'registry:example',
+        target: '',
+      },
+    ],
+  },
+  FloatingActionMenuSpaced: {
+    name: 'FloatingActionMenuSpaced',
+    description: 'Spaced floating action menu',
+    type: 'registry:example',
+    component: FloatingActionMenuSpaced,
+    code: `import { MessageCircle, Phone, Plus, Share2 } from 'lucide-react';
+import {
+  FloatingActionMenu,
+  FloatingActionMenuContent,
+  FloatingActionMenuItem,
+  FloatingActionMenuTrigger,
+} from '@/components/ui/floating-action-menu';
+
+const COLORS = ['primary', 'light'] as const;
+
+function Items() {
+  return (
+    <FloatingActionMenuContent>
+      <FloatingActionMenuItem label='New application' icon={<Plus />} />
+      <FloatingActionMenuItem label='Message' icon={<MessageCircle />} />
+      <FloatingActionMenuItem label='Share' icon={<Share2 />} />
+      <FloatingActionMenuItem label='Call' icon={<Phone />} />
+    </FloatingActionMenuContent>
+  );
+}
+
+export default function Component() {
+  return (
+    <div className='flex min-h-80 items-end gap-24'>
+      {COLORS.map(color => (
+        <FloatingActionMenu key={color} variant='spaced' color={color}>
+          <FloatingActionMenuTrigger aria-label={\`Quick actions, \${color}\`} />
+          <Items />
+        </FloatingActionMenu>
+      ))}
+    </div>
+  );
+}`,
+    files: [
+      {
+        path: 'components/examples/floating-action-menu-demo.tsx',
+        type: 'registry:example',
+        target: '',
+      },
+    ],
+  },
+  FloatingActionMenuLabelled: {
+    name: 'FloatingActionMenuLabelled',
+    description: 'Labelled floating action menu',
+    type: 'registry:example',
+    component: FloatingActionMenuLabelled,
+    code: `import { MessageCircle, Phone, Plus, Share2 } from 'lucide-react';
+import {
+  FloatingActionMenu,
+  FloatingActionMenuContent,
+  FloatingActionMenuItem,
+  FloatingActionMenuTrigger,
+} from '@/components/ui/floating-action-menu';
+
+const COLORS = ['primary', 'light'] as const;
+
+function Items() {
+  return (
+    <FloatingActionMenuContent>
+      <FloatingActionMenuItem label='New application' icon={<Plus />} />
+      <FloatingActionMenuItem label='Message' icon={<MessageCircle />} />
+      <FloatingActionMenuItem label='Share' icon={<Share2 />} />
+      <FloatingActionMenuItem label='Call' icon={<Phone />} />
+    </FloatingActionMenuContent>
+  );
+}
+
+export default function Component() {
+  return (
+    <div className='flex min-h-80 items-end gap-40'>
+      {COLORS.map(color => (
+        <FloatingActionMenu key={color} variant='labelled' color={color}>
+          <FloatingActionMenuTrigger aria-label={\`Quick actions, \${color}\`} />
+          <Items />
+        </FloatingActionMenu>
+      ))}
+    </div>
+  );
+}`,
+    files: [
+      {
+        path: 'components/examples/floating-action-menu-demo.tsx',
+        type: 'registry:example',
+        target: '',
+      },
+    ],
+  },
+  MegaMenuDefault: {
+    name: 'MegaMenuDefault',
+    description: 'Category list with divided columns',
+    type: 'registry:example',
+    component: MegaMenuDefault,
+    code: `import {
+  MegaMenu,
+  MegaMenuCategories,
+  MegaMenuCategory,
+  MegaMenuCategoryList,
+  MegaMenuCategoryPanel,
+  MegaMenuContent,
+  MegaMenuGroup,
+  MegaMenuGroupItem,
+  MegaMenuGroups,
+  MegaMenuItem,
+  MegaMenuLink,
+  MegaMenuList,
+  MegaMenuTrigger,
+} from '@/components/ui/mega-menu';
+
+const GROUPS = [
+  { title: 'Certificates', items: ['Birth certificate', 'Income certificate', 'Domicile'] },
+  { title: 'Land and property', items: ['Land records', 'Property tax', 'Mutation'] },
+  { title: 'Transport', items: ['Driving licence', 'Vehicle registration', 'Pay a challan'] },
+  { title: 'Welfare', items: ['Ration card', 'Pensions', 'Scholarships'] },
+];
+
+const CATEGORIES = [
+  { value: 'citizens', label: 'Citizens' },
+  { value: 'business', label: 'Business' },
+  { value: 'farmers', label: 'Farmers' },
+];
+
+function Groups({ count = 3 }: { count?: number }) {
+  return GROUPS.slice(0, count).map(group => (
+    <MegaMenuGroup key={group.title} title={group.title}>
+      {group.items.map(item => (
+        <MegaMenuGroupItem key={item} href='#'>
+          {item}
+        </MegaMenuGroupItem>
+      ))}
+    </MegaMenuGroup>
+  ));
+}
+
+export default function Component() {
+  return (
+    <div className='relative mb-80 w-full'>
+      <MegaMenu aria-label='Categories example'>
+        <MegaMenuList>
+          <MegaMenuItem>
+            <MegaMenuTrigger>Services</MegaMenuTrigger>
+            <MegaMenuContent>
+              <MegaMenuCategories defaultValue='citizens'>
+                <MegaMenuCategoryList aria-label='Audience'>
+                  {CATEGORIES.map(category => (
+                    <MegaMenuCategory key={category.value} value={category.value}>
+                      {category.label}
+                    </MegaMenuCategory>
+                  ))}
+                </MegaMenuCategoryList>
+                {CATEGORIES.map((category, index) => (
+                  <MegaMenuCategoryPanel key={category.value} value={category.value}>
+                    <MegaMenuGroups columns={3} divided>
+                      <Groups count={3 - index} />
+                    </MegaMenuGroups>
+                  </MegaMenuCategoryPanel>
+                ))}
+              </MegaMenuCategories>
+            </MegaMenuContent>
+          </MegaMenuItem>
+          <MegaMenuItem>
+            <MegaMenuLink href='#'>Contact</MegaMenuLink>
+          </MegaMenuItem>
+        </MegaMenuList>
+      </MegaMenu>
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/mega-menu-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  MegaMenuColumns: {
+    name: 'MegaMenuColumns',
+    description: 'Columns with icons, descriptions and tags',
+    type: 'registry:example',
+    component: MegaMenuColumns,
+    code: `import { FileText, Landmark } from 'lucide-react';
+import {
+  MegaMenu,
+  MegaMenuContent,
+  MegaMenuGroup,
+  MegaMenuGroupItem,
+  MegaMenuGroups,
+  MegaMenuItem,
+  MegaMenuList,
+  MegaMenuTrigger,
+} from '@/components/ui/mega-menu';
+import { Tag } from '@/components/ui/tag';
+
+export default function Component() {
+  return (
+    <div className='relative mb-80 w-full'>
+      <MegaMenu aria-label='Columns example'>
+        <MegaMenuList>
+          <MegaMenuItem>
+            <MegaMenuTrigger>Services</MegaMenuTrigger>
+            <MegaMenuContent>
+              <MegaMenuGroups columns={3} divided>
+                {['Popular', 'New', 'For families'].map((title, index) => (
+                  <MegaMenuGroup key={title} title={title}>
+                    <MegaMenuGroupItem
+                      href='#'
+                      icon={<FileText />}
+                      description='Apply, renew or download a copy'
+                      tag={index === 1 ? <Tag size='s'>New</Tag> : undefined}
+                    >
+                      Certificates
+                    </MegaMenuGroupItem>
+                    <MegaMenuGroupItem
+                      href='#'
+                      icon={<Landmark />}
+                      description='Find a scheme you are eligible for'
+                    >
+                      Schemes
+                    </MegaMenuGroupItem>
+                  </MegaMenuGroup>
+                ))}
+              </MegaMenuGroups>
+            </MegaMenuContent>
+          </MegaMenuItem>
+        </MegaMenuList>
+      </MegaMenu>
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/mega-menu-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  MegaMenuGrid: {
+    name: 'MegaMenuGrid',
+    description: 'Four-column grid of links',
+    type: 'registry:example',
+    component: MegaMenuGrid,
+    code: `import {
+  MegaMenu,
+  MegaMenuContent,
+  MegaMenuGroup,
+  MegaMenuGroupItem,
+  MegaMenuGroups,
+  MegaMenuItem,
+  MegaMenuList,
+  MegaMenuTrigger,
+} from '@/components/ui/mega-menu';
+
+const GROUPS = [
+  { title: 'Certificates', items: ['Birth certificate', 'Income certificate', 'Domicile'] },
+  { title: 'Land and property', items: ['Land records', 'Property tax', 'Mutation'] },
+  { title: 'Transport', items: ['Driving licence', 'Vehicle registration', 'Pay a challan'] },
+  { title: 'Welfare', items: ['Ration card', 'Pensions', 'Scholarships'] },
+];
+
+function Groups({ count = 3 }: { count?: number }) {
+  return GROUPS.slice(0, count).map(group => (
+    <MegaMenuGroup key={group.title} title={group.title}>
+      {group.items.map(item => (
+        <MegaMenuGroupItem key={item} href='#'>
+          {item}
+        </MegaMenuGroupItem>
+      ))}
+    </MegaMenuGroup>
+  ));
+}
+
+export default function Component() {
+  return (
+    <div className='relative mb-80 w-full'>
+      <MegaMenu aria-label='Grid example'>
+        <MegaMenuList>
+          <MegaMenuItem>
+            <MegaMenuTrigger>All services</MegaMenuTrigger>
+            <MegaMenuContent>
+              <MegaMenuGroups columns={4} className='lg:px-10'>
+                <Groups count={4} />
+              </MegaMenuGroups>
+            </MegaMenuContent>
+          </MegaMenuItem>
+        </MegaMenuList>
+      </MegaMenu>
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/mega-menu-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  MegaMenuWithPromo: {
+    name: 'MegaMenuWithPromo',
+    description: 'Three columns beside promotional cards',
+    type: 'registry:example',
+    component: MegaMenuWithPromo,
+    code: `import {
+  MegaMenu,
+  MegaMenuContent,
+  MegaMenuGroup,
+  MegaMenuGroupItem,
+  MegaMenuGroups,
+  MegaMenuItem,
+  MegaMenuList,
+  MegaMenuPromo,
+  MegaMenuPromoCard,
+  MegaMenuTrigger,
+} from '@/components/ui/mega-menu';
+import { Label1 } from '@/components/ui/typography';
+
+const GROUPS = [
+  { title: 'Certificates', items: ['Birth certificate', 'Income certificate', 'Domicile'] },
+  { title: 'Land and property', items: ['Land records', 'Property tax', 'Mutation'] },
+  { title: 'Transport', items: ['Driving licence', 'Vehicle registration', 'Pay a challan'] },
+  { title: 'Welfare', items: ['Ration card', 'Pensions', 'Scholarships'] },
+];
+
+function Groups({ count = 3 }: { count?: number }) {
+  return GROUPS.slice(0, count).map(group => (
+    <MegaMenuGroup key={group.title} title={group.title}>
+      {group.items.map(item => (
+        <MegaMenuGroupItem key={item} href='#'>
+          {item}
+        </MegaMenuGroupItem>
+      ))}
+    </MegaMenuGroup>
+  ));
+}
+
+function PromoCards() {
+  return (
+    <>
+      <MegaMenuPromoCard href='#' className='bg-primary-100 flex items-end p-4'>
+        <Label1 className='text-primary'>Link Aadhaar to your ration card</Label1>
+      </MegaMenuPromoCard>
+      <MegaMenuPromoCard href='#' className='bg-success-100 flex items-end p-4'>
+        <Label1 className='text-success-text'>Scholarship applications are open</Label1>
+      </MegaMenuPromoCard>
+    </>
+  );
+}
+
+export default function Component() {
+  return (
+    <div className='relative mb-96 w-full'>
+      <MegaMenu aria-label='Promo example'>
+        <MegaMenuList>
+          <MegaMenuItem>
+            <MegaMenuTrigger>Services</MegaMenuTrigger>
+            <MegaMenuContent>
+              <MegaMenuGroups columns={3} className='flex-[3]'>
+                <Groups />
+              </MegaMenuGroups>
+              <MegaMenuPromo>
+                <PromoCards />
+              </MegaMenuPromo>
+            </MegaMenuContent>
+          </MegaMenuItem>
+        </MegaMenuList>
+      </MegaMenu>
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/mega-menu-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  MegaMenuFramedCategories: {
+    name: 'MegaMenuFramedCategories',
+    description: 'Framed panel with categories and boxed icons',
+    type: 'registry:example',
+    component: MegaMenuFramedCategories,
+    code: `import { Banknote, GraduationCap, HeartPulse, Home } from 'lucide-react';
+import {
+  MegaMenu,
+  MegaMenuCategories,
+  MegaMenuCategory,
+  MegaMenuCategoryList,
+  MegaMenuCategoryPanel,
+  MegaMenuContent,
+  MegaMenuGroup,
+  MegaMenuGroupItem,
+  MegaMenuItem,
+  MegaMenuList,
+  MegaMenuSection,
+  MegaMenuTrigger,
+} from '@/components/ui/mega-menu';
+
+const CATEGORIES = [
+  { value: 'citizens', label: 'Citizens' },
+  { value: 'business', label: 'Business' },
+  { value: 'farmers', label: 'Farmers' },
+];
+
+const SERVICES = [
+  { icon: <HeartPulse />, label: 'Health', description: 'Hospitals, insurance and records' },
+  { icon: <GraduationCap />, label: 'Education', description: 'Scholarships and results' },
+  { icon: <Banknote />, label: 'Payments', description: 'Taxes, fees and refunds' },
+  { icon: <Home />, label: 'Housing', description: 'Schemes and property tax' },
+];
+
+export default function Component() {
+  return (
+    <div className='relative mb-96 w-full'>
+      <MegaMenu aria-label='Framed categories example'>
+        <MegaMenuList>
+          <MegaMenuItem>
+            <MegaMenuTrigger>Services</MegaMenuTrigger>
+            <MegaMenuContent layout='framed'>
+              <MegaMenuCategories defaultValue='citizens'>
+                <MegaMenuCategoryList aria-label='Audience'>
+                  {CATEGORIES.map(category => (
+                    <MegaMenuCategory key={category.value} value={category.value}>
+                      {category.label}
+                    </MegaMenuCategory>
+                  ))}
+                </MegaMenuCategoryList>
+                {CATEGORIES.map(category => (
+                  <MegaMenuCategoryPanel key={category.value} value={category.value}>
+                    <MegaMenuSection
+                      title={\`Services for \${category.label.toLowerCase()}\`}
+                      description='Apply online, track your application and pay fees.'
+                    >
+                      <MegaMenuGroup className='[&>ul]:grid [&>ul]:gap-x-5 [&>ul]:gap-y-6 lg:[&>ul]:grid-cols-2'>
+                        {SERVICES.map(service => (
+                          <MegaMenuGroupItem
+                            key={service.label}
+                            href='#'
+                            icon={service.icon}
+                            iconStyle='boxed'
+                            description={service.description}
+                          >
+                            {service.label}
+                          </MegaMenuGroupItem>
+                        ))}
+                      </MegaMenuGroup>
+                    </MegaMenuSection>
+                  </MegaMenuCategoryPanel>
+                ))}
+              </MegaMenuCategories>
+            </MegaMenuContent>
+          </MegaMenuItem>
+        </MegaMenuList>
+      </MegaMenu>
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/mega-menu-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  MegaMenuFramedPromo: {
+    name: 'MegaMenuFramedPromo',
+    description: 'Framed panel with columns and promotional cards',
+    type: 'registry:example',
+    component: MegaMenuFramedPromo,
+    code: `import { Banknote, GraduationCap, HeartPulse, Home } from 'lucide-react';
+import {
+  MegaMenu,
+  MegaMenuContent,
+  MegaMenuGroup,
+  MegaMenuGroupItem,
+  MegaMenuGroups,
+  MegaMenuItem,
+  MegaMenuList,
+  MegaMenuPromo,
+  MegaMenuPromoCard,
+  MegaMenuSection,
+  MegaMenuTrigger,
+} from '@/components/ui/mega-menu';
+import { Label1 } from '@/components/ui/typography';
+
+const SERVICES = [
+  { icon: <HeartPulse />, label: 'Health', description: 'Hospitals, insurance and records' },
+  { icon: <GraduationCap />, label: 'Education', description: 'Scholarships and results' },
+  { icon: <Banknote />, label: 'Payments', description: 'Taxes, fees and refunds' },
+  { icon: <Home />, label: 'Housing', description: 'Schemes and property tax' },
+];
+
+function PromoCards() {
+  return (
+    <>
+      <MegaMenuPromoCard href='#' className='bg-primary-100 flex items-end p-4'>
+        <Label1 className='text-primary'>Link Aadhaar to your ration card</Label1>
+      </MegaMenuPromoCard>
+      <MegaMenuPromoCard href='#' className='bg-success-100 flex items-end p-4'>
+        <Label1 className='text-success-text'>Scholarship applications are open</Label1>
+      </MegaMenuPromoCard>
+    </>
+  );
+}
+
+export default function Component() {
+  return (
+    <div className='relative mb-96 w-full'>
+      <MegaMenu aria-label='Framed promo example'>
+        <MegaMenuList>
+          <MegaMenuItem>
+            <MegaMenuTrigger>Services</MegaMenuTrigger>
+            <MegaMenuContent layout='framed'>
+              <MegaMenuSection>
+                <MegaMenuGroups columns={3}>
+                  {['Family', 'Money', 'Home'].map(title => (
+                    <MegaMenuGroup key={title} title={title}>
+                      {SERVICES.slice(0, 2).map(service => (
+                        <MegaMenuGroupItem
+                          key={service.label}
+                          href='#'
+                          icon={service.icon}
+                          iconStyle='boxed'
+                          description={service.description}
+                        >
+                          {service.label}
+                        </MegaMenuGroupItem>
+                      ))}
+                    </MegaMenuGroup>
+                  ))}
+                </MegaMenuGroups>
+              </MegaMenuSection>
+              <MegaMenuPromo>
+                <PromoCards />
+              </MegaMenuPromo>
+            </MegaMenuContent>
+          </MegaMenuItem>
+        </MegaMenuList>
+      </MegaMenu>
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/mega-menu-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  MegaMenuDropdown: {
+    name: 'MegaMenuDropdown',
+    description: '900px dropdown panel under the menu',
+    type: 'registry:example',
+    component: MegaMenuDropdown,
+    code: `import {
+  MegaMenu,
+  MegaMenuContent,
+  MegaMenuGroup,
+  MegaMenuGroupItem,
+  MegaMenuGroups,
+  MegaMenuItem,
+  MegaMenuList,
+  MegaMenuTrigger,
+} from '@/components/ui/mega-menu';
+
+const GROUPS = [
+  { title: 'Certificates', items: ['Birth certificate', 'Income certificate', 'Domicile'] },
+  { title: 'Land and property', items: ['Land records', 'Property tax', 'Mutation'] },
+  { title: 'Transport', items: ['Driving licence', 'Vehicle registration', 'Pay a challan'] },
+  { title: 'Welfare', items: ['Ration card', 'Pensions', 'Scholarships'] },
+];
+
+function Groups({ count = 3 }: { count?: number }) {
+  return GROUPS.slice(0, count).map(group => (
+    <MegaMenuGroup key={group.title} title={group.title}>
+      {group.items.map(item => (
+        <MegaMenuGroupItem key={item} href='#'>
+          {item}
+        </MegaMenuGroupItem>
+      ))}
+    </MegaMenuGroup>
+  ));
+}
+
+export default function Component() {
+  return (
+    <div className='relative mb-80 w-full'>
+      <MegaMenu width='dropdown' aria-label='Dropdown example'>
+        <MegaMenuList>
+          <MegaMenuItem>
+            <MegaMenuTrigger>Services</MegaMenuTrigger>
+            <MegaMenuContent>
+              <MegaMenuGroups columns={3} divided>
+                <Groups />
+              </MegaMenuGroups>
+            </MegaMenuContent>
+          </MegaMenuItem>
+        </MegaMenuList>
+      </MegaMenu>
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/mega-menu-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  MobileAppHeaderDefault: {
+    name: 'MobileAppHeaderDefault',
+    description: 'Home screen header with emblem and service logo',
+    type: 'registry:example',
+    component: MobileAppHeaderDefault,
+    code: `import { Bell, FileText, Landmark } from 'lucide-react';
+import {
+  MobileAppHeader,
+  MobileAppHeaderAction,
+  MobileAppHeaderBrand,
+} from '@/components/ui/mobile-app-header';
+
+export default function Component() {
+  return (
+    <div className='w-full max-w-md'>
+      <MobileAppHeader
+        title='Seva Portal'
+        description='Department of Citizen Services'
+        leading={<MobileAppHeaderBrand emblem={<Landmark />} logo={<FileText />} />}
+        actions={
+          <MobileAppHeaderAction aria-label='Notifications'>
+            <Bell aria-hidden />
+          </MobileAppHeaderAction>
+        }
+      />
+    </div>
+  );
+}`,
+    files: [
+      {
+        path: 'components/examples/mobile-app-header-demo.tsx',
+        type: 'registry:example',
+        target: '',
+      },
+    ],
+  },
+  MobileAppHeaderSurfaces: {
+    name: 'MobileAppHeaderSurfaces',
+    description: 'White, pattern and brand surfaces',
+    type: 'registry:example',
+    component: MobileAppHeaderSurfaces,
+    code: `import { Search } from 'lucide-react';
+import {
+  MobileAppHeader,
+  MobileAppHeaderAction,
+  MobileAppHeaderMenu,
+} from '@/components/ui/mobile-app-header';
+
+const SURFACES = ['white', 'pattern', 'brand'] as const;
+
+export default function Component() {
+  return (
+    <div className='flex w-full max-w-md flex-col gap-6'>
+      {SURFACES.map(surface => (
+        <MobileAppHeader
+          key={surface}
+          surface={surface}
+          title='Seva Portal'
+          description='Department of Citizen Services'
+          leading={<MobileAppHeaderMenu aria-label={\`Open menu, \${surface}\`} />}
+          actions={
+            <MobileAppHeaderAction aria-label={\`Search, \${surface}\`}>
+              <Search aria-hidden />
+            </MobileAppHeaderAction>
+          }
+        />
+      ))}
+    </div>
+  );
+}`,
+    files: [
+      {
+        path: 'components/examples/mobile-app-header-demo.tsx',
+        type: 'registry:example',
+        target: '',
+      },
+    ],
+  },
+  MobileAppHeaderInternal: {
+    name: 'MobileAppHeaderInternal',
+    description: 'Inner screen headers with a back button',
+    type: 'registry:example',
+    component: MobileAppHeaderInternal,
+    code: `import { Search } from 'lucide-react';
+import {
+  MobileAppHeader,
+  MobileAppHeaderAction,
+  MobileAppHeaderBack,
+} from '@/components/ui/mobile-app-header';
+
+export default function Component() {
+  return (
+    <div className='flex w-full max-w-md flex-col gap-6'>
+      <MobileAppHeader title='My documents' leading={<MobileAppHeaderBack />} />
+      <MobileAppHeader
+        align='center'
+        title='My documents'
+        description='12 saved'
+        leading={<MobileAppHeaderBack />}
+        actions={
+          <MobileAppHeaderAction aria-label='Search documents'>
+            <Search aria-hidden />
+          </MobileAppHeaderAction>
+        }
+      />
+    </div>
+  );
+}`,
+    files: [
+      {
+        path: 'components/examples/mobile-app-header-demo.tsx',
+        type: 'registry:example',
+        target: '',
+      },
+    ],
+  },
+  SidebarDefault: {
+    name: 'SidebarDefault',
+    description: 'Organization sidebar with the department at the top',
+    type: 'registry:example',
+    component: SidebarDefault,
+    code: `import {
+  Bell,
+  CircleHelp,
+  CircleUser,
+  ClipboardList,
+  Landmark,
+  LayoutGrid,
+  LogOut,
+} from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import { DropdownItem } from '@/components/ui/dropdown';
+import {
+  Sidebar,
+  SidebarBrand,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarHeader,
+  SidebarItem,
+  SidebarSub,
+  SidebarToggle,
+  SidebarUser,
+} from '@/components/ui/sidebar';
+
+function Navigation() {
+  return (
+    <SidebarContent aria-label='Services'>
+      <SidebarGroup label='Services'>
+        <SidebarItem href='#' icon={<LayoutGrid />} active>
+          Dashboard
+        </SidebarItem>
+        <SidebarSub label='Applications' icon={<ClipboardList />} defaultOpen>
+          <SidebarItem href='#'>In progress</SidebarItem>
+          <SidebarItem href='#'>Approved</SidebarItem>
+        </SidebarSub>
+        <SidebarItem
+          href='#'
+          icon={<Bell />}
+          badge={
+            <Badge type='digit' label='3 unread'>
+              3
+            </Badge>
+          }
+        >
+          Notifications
+        </SidebarItem>
+      </SidebarGroup>
+      <SidebarGroup label='Account'>
+        <SidebarItem href='#' icon={<CircleUser />}>
+          My account
+        </SidebarItem>
+        <SidebarItem href='#' icon={<CircleHelp />}>
+          Help and support
+        </SidebarItem>
+      </SidebarGroup>
+    </SidebarContent>
+  );
+}
+
+function Brand() {
+  return (
+    <SidebarBrand
+      logo={<Landmark aria-hidden className='size-8' />}
+      title='Revenue Department'
+      subtitle='Citizen services'
+    />
+  );
+}
+
+function User() {
+  return (
+    <SidebarUser name='Asha Rao' description='District Officer' avatar='AR'>
+      <DropdownItem>View profile</DropdownItem>
+      <DropdownItem>Account settings</DropdownItem>
+    </SidebarUser>
+  );
+}
+
+export default function Component() {
+  return (
+    <Sidebar className='h-160'>
+      <SidebarHeader>
+        <Brand />
+        <SidebarToggle />
+      </SidebarHeader>
+      <Navigation />
+      <SidebarFooter>
+        <SidebarGroup>
+          <SidebarItem icon={<LogOut />}>Sign out</SidebarItem>
+        </SidebarGroup>
+        <User />
+      </SidebarFooter>
+    </Sidebar>
+  );
+}`,
+    files: [{ path: 'components/examples/sidebar-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  SidebarProfile: {
+    name: 'SidebarProfile',
+    description: 'Profile sidebar with the signed-in person at the top',
+    type: 'registry:example',
+    component: SidebarProfile,
+    code: `import {
+  Bell,
+  CircleHelp,
+  CircleUser,
+  ClipboardList,
+  Landmark,
+  LayoutGrid,
+  LogOut,
+} from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import { DropdownItem } from '@/components/ui/dropdown';
+import {
+  Sidebar,
+  SidebarBrand,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarHeader,
+  SidebarItem,
+  SidebarSub,
+  SidebarToggle,
+  SidebarUser,
+} from '@/components/ui/sidebar';
+
+function Navigation() {
+  return (
+    <SidebarContent aria-label='Services'>
+      <SidebarGroup label='Services'>
+        <SidebarItem href='#' icon={<LayoutGrid />} active>
+          Dashboard
+        </SidebarItem>
+        <SidebarSub label='Applications' icon={<ClipboardList />} defaultOpen>
+          <SidebarItem href='#'>In progress</SidebarItem>
+          <SidebarItem href='#'>Approved</SidebarItem>
+        </SidebarSub>
+        <SidebarItem
+          href='#'
+          icon={<Bell />}
+          badge={
+            <Badge type='digit' label='3 unread'>
+              3
+            </Badge>
+          }
+        >
+          Notifications
+        </SidebarItem>
+      </SidebarGroup>
+      <SidebarGroup label='Account'>
+        <SidebarItem href='#' icon={<CircleUser />}>
+          My account
+        </SidebarItem>
+        <SidebarItem href='#' icon={<CircleHelp />}>
+          Help and support
+        </SidebarItem>
+      </SidebarGroup>
+    </SidebarContent>
+  );
+}
+
+function Brand() {
+  return (
+    <SidebarBrand
+      logo={<Landmark aria-hidden className='size-8' />}
+      title='Revenue Department'
+      subtitle='Citizen services'
+    />
+  );
+}
+
+function User() {
+  return (
+    <SidebarUser name='Asha Rao' description='District Officer' avatar='AR'>
+      <DropdownItem>View profile</DropdownItem>
+      <DropdownItem>Account settings</DropdownItem>
+    </SidebarUser>
+  );
+}
+
+export default function Component() {
+  return (
+    <Sidebar className='h-160'>
+      <SidebarHeader>
+        <User />
+        <SidebarToggle />
+      </SidebarHeader>
+      <Navigation />
+      <SidebarFooter>
+        <SidebarGroup>
+          <SidebarItem icon={<LogOut />}>Sign out</SidebarItem>
+        </SidebarGroup>
+        <Brand />
+      </SidebarFooter>
+    </Sidebar>
+  );
+}`,
+    files: [{ path: 'components/examples/sidebar-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  SidebarCollapsed: {
+    name: 'SidebarCollapsed',
+    description: 'Sidebar collapsed to an icon rail',
+    type: 'registry:example',
+    component: SidebarCollapsed,
+    code: `import {
+  Bell,
+  CircleHelp,
+  CircleUser,
+  ClipboardList,
+  Landmark,
+  LayoutGrid,
+  LogOut,
+} from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import { DropdownItem } from '@/components/ui/dropdown';
+import {
+  Sidebar,
+  SidebarBrand,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarHeader,
+  SidebarItem,
+  SidebarSub,
+  SidebarToggle,
+  SidebarUser,
+} from '@/components/ui/sidebar';
+
+function Navigation() {
+  return (
+    <SidebarContent aria-label='Services'>
+      <SidebarGroup label='Services'>
+        <SidebarItem href='#' icon={<LayoutGrid />} active>
+          Dashboard
+        </SidebarItem>
+        <SidebarSub label='Applications' icon={<ClipboardList />} defaultOpen>
+          <SidebarItem href='#'>In progress</SidebarItem>
+          <SidebarItem href='#'>Approved</SidebarItem>
+        </SidebarSub>
+        <SidebarItem
+          href='#'
+          icon={<Bell />}
+          badge={
+            <Badge type='digit' label='3 unread'>
+              3
+            </Badge>
+          }
+        >
+          Notifications
+        </SidebarItem>
+      </SidebarGroup>
+      <SidebarGroup label='Account'>
+        <SidebarItem href='#' icon={<CircleUser />}>
+          My account
+        </SidebarItem>
+        <SidebarItem href='#' icon={<CircleHelp />}>
+          Help and support
+        </SidebarItem>
+      </SidebarGroup>
+    </SidebarContent>
+  );
+}
+
+function Brand() {
+  return (
+    <SidebarBrand
+      logo={<Landmark aria-hidden className='size-8' />}
+      title='Revenue Department'
+      subtitle='Citizen services'
+    />
+  );
+}
+
+function User() {
+  return (
+    <SidebarUser name='Asha Rao' description='District Officer' avatar='AR'>
+      <DropdownItem>View profile</DropdownItem>
+      <DropdownItem>Account settings</DropdownItem>
+    </SidebarUser>
+  );
+}
+
+export default function Component() {
+  return (
+    <Sidebar defaultCollapsed className='h-160'>
+      <SidebarHeader>
+        <Brand />
+        <SidebarToggle />
+      </SidebarHeader>
+      <Navigation />
+      <SidebarFooter>
+        <SidebarGroup>
+          <SidebarItem icon={<LogOut />}>Sign out</SidebarItem>
+        </SidebarGroup>
+        <User />
+      </SidebarFooter>
+    </Sidebar>
+  );
+}`,
+    files: [{ path: 'components/examples/sidebar-demo.tsx', type: 'registry:example', target: '' }],
   },
 };
