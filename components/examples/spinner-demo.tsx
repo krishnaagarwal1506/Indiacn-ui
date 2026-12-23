@@ -19,7 +19,6 @@ export function SpinnerColors() {
     <div className='flex flex-wrap items-center gap-4'>
       <Spinner color='primary' />
       <Spinner color='danger' />
-      <Spinner color='neutral' />
       <div className='inline-flex rounded-lg bg-neutral-900 p-3 dark:bg-neutral-50'>
         <Spinner color='inverse' />
       </div>
