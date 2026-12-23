@@ -16,6 +16,15 @@ const nextConfig = {
       },
     },
   },
+  // Components renamed in UX4G 3.4. Temporary (307) rather than permanent, so
+  // `npx shadcn add <old>.json` follows them and they can be dropped later.
+  async redirects() {
+    return [
+      // Indicator became the 3.4 Badge (the old text-label Badge is now Tag).
+      { source: '/docs/indicator', destination: '/docs/badge', permanent: false },
+      { source: '/r/indicator.json', destination: '/r/badge.json', permanent: false },
+    ];
+  },
   // Serve the shadcn registry JSON files cross-origin so `npx shadcn add`
   // can fetch them from any consumer machine.
   async headers() {

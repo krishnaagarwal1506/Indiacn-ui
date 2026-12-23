@@ -1,111 +1,107 @@
-/* eslint-disable eslint-frontend-rules/enforce-typography-components */
+import { Bell, Check, Mail } from 'lucide-react';
 
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+
+const COLORS = [
+  'primary',
+  'secondary',
+  'tertiary',
+  'success',
+  'warning',
+  'danger',
+  'info',
+  'neutral',
+] as const;
 
 export function BadgeDefault() {
-  return <Badge>Badge</Badge>;
+  return <Badge label='New activity' />;
 }
 
-export function BadgeVariants() {
+export function BadgeDot() {
   return (
-    <div className='flex flex-wrap gap-2'>
-      <Badge variant='filled'>Filled</Badge>
-      <Badge variant='outlined'>Outlined</Badge>
-      <Badge variant='tonal'>Tonal</Badge>
+    <div className='flex flex-wrap items-center gap-4'>
+      {COLORS.map(color => (
+        <Badge key={color} type='dot' color={color} label={`${color} status`} />
+      ))}
     </div>
   );
 }
 
-export function BadgeThemes() {
+export function BadgeDigit() {
   return (
-    <div className='flex flex-wrap gap-2'>
-      <Badge theme='primary'>Primary</Badge>
-      <Badge theme='secondary'>Secondary</Badge>
-      <Badge theme='success'>Success</Badge>
-      <Badge theme='danger'>Danger</Badge>
-      <Badge theme='warning'>Warning</Badge>
-      <Badge theme='info'>Info</Badge>
-      <Badge theme='light'>Light</Badge>
-      <Badge theme='dark'>Dark</Badge>
-    </div>
-  );
-}
-
-export function BadgeOutlined() {
-  return (
-    <div className='flex flex-wrap gap-2'>
-      <Badge variant='outlined' theme='primary'>
-        Primary
-      </Badge>
-      <Badge variant='outlined' theme='secondary'>
-        Secondary
-      </Badge>
-      <Badge variant='outlined' theme='success'>
-        Success
-      </Badge>
-      <Badge variant='outlined' theme='danger'>
-        Danger
-      </Badge>
-      <Badge variant='outlined' theme='warning'>
-        Warning
+    <div className='flex flex-wrap items-center gap-4'>
+      {COLORS.map(color => (
+        <Badge key={color} type='digit' color={color} label={`3 ${color} updates`}>
+          3
+        </Badge>
+      ))}
+      <Badge type='digit' label='99+ updates'>
+        99+
       </Badge>
     </div>
   );
 }
 
-export function BadgePill() {
+export function BadgeIcon() {
   return (
-    <div className='flex flex-wrap gap-2'>
-      <Badge shape='pill' theme='primary'>
-        Primary
-      </Badge>
-      <Badge shape='pill' theme='secondary'>
-        Secondary
-      </Badge>
-      <Badge shape='pill' theme='success'>
-        Success
-      </Badge>
-      <Badge shape='pill' theme='danger'>
-        Danger
-      </Badge>
-      <Badge shape='pill' theme='warning'>
-        Warning
-      </Badge>
+    <div className='flex flex-wrap items-center gap-4'>
+      {COLORS.map(color => (
+        <Badge key={color} type='icon' color={color} label={`${color} confirmed`}>
+          <Check aria-hidden />
+        </Badge>
+      ))}
     </div>
   );
 }
 
 export function BadgeSizes() {
   return (
-    <div className='flex flex-wrap items-center gap-2'>
-      <Badge size='sm'>Small</Badge>
-      <Badge size='md'>Medium</Badge>
-      <Badge size='lg'>Large</Badge>
+    <div className='flex flex-wrap items-center gap-6'>
+      {(['s', 'm', 'l'] as const).map(size => (
+        <div key={size} className='flex items-center gap-4'>
+          <Badge type='dot' size={size} label={`Dot, size ${size}`} />
+          <Badge type='digit' size={size} label={`5 updates, size ${size}`}>
+            5
+          </Badge>
+          <Badge type='icon' size={size} label={`Done, size ${size}`}>
+            <Check aria-hidden />
+          </Badge>
+        </div>
+      ))}
     </div>
   );
 }
 
-export function BadgeHeadings() {
+export function BadgeAttached() {
   return (
-    <div className='flex flex-col gap-3'>
-      <h1 className='text-4xl font-bold'>
-        Heading 1 <Badge>New</Badge>
-      </h1>
-      <h2 className='text-3xl font-bold'>
-        Heading 2 <Badge>New</Badge>
-      </h2>
-      <h3 className='text-2xl font-bold'>
-        Heading 3 <Badge>New</Badge>
-      </h3>
-      <h4 className='text-xl font-bold'>
-        Heading 4 <Badge>New</Badge>
-      </h4>
-      <h5 className='text-lg font-bold'>
-        Heading 5 <Badge>New</Badge>
-      </h5>
-      <h6 className='text-base font-bold'>
-        Heading 6 <Badge>New</Badge>
-      </h6>
+    <div className='flex items-center gap-8'>
+      <div className='relative inline-flex'>
+        <Button theme='primary' variant='outlined' size='md' iconButton aria-label='Notifications'>
+          <Bell />
+        </Button>
+        <Badge
+          type='digit'
+          color='danger'
+          label='5 unread notifications'
+          className='absolute -top-1 -right-1'
+        >
+          5
+        </Badge>
+      </div>
+
+      <div className='relative inline-flex'>
+        <Button theme='primary' variant='outlined' size='md' iconButton aria-label='Inbox'>
+          <Mail />
+        </Button>
+        <Badge
+          type='dot'
+          color='danger'
+          size='l'
+          label='Unread messages'
+          className='absolute top-0 right-0'
+        />
+      </div>
     </div>
   );
 }

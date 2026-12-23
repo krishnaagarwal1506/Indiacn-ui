@@ -2,11 +2,11 @@ import { ArrowRight, Check } from 'lucide-react';
 import Link from 'next/link';
 import React from 'react';
 
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
 import { Progress, ProgressBar } from '@/components/ui/progress';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Tag } from '@/components/ui/tag';
 import { Body1, Body2, Headline2, Label1, Label2, Label3 } from '@/components/ui/typography';
 import { COMPONENT_COUNT } from '@/constants';
 import { COMPONENTS } from '@/constants/home';
@@ -48,24 +48,24 @@ const ButtonTile = () => (
   </div>
 );
 
-/** Homepage preview tile showing badge themes. */
-const BadgeTile = () => (
+/** Homepage preview tile showing tag colours. */
+const TagTile = () => (
   <div className='flex max-w-[220px] flex-wrap justify-center gap-2'>
-    <Badge theme='success' variant='tonal'>
+    <Tag color='success' variant='tonal'>
       Verified
-    </Badge>
-    <Badge theme='warning' variant='tonal'>
+    </Tag>
+    <Tag color='warning' variant='tonal'>
       Pending
-    </Badge>
-    <Badge theme='danger' variant='tonal'>
+    </Tag>
+    <Tag color='error' variant='tonal'>
       Rejected
-    </Badge>
-    <Badge theme='neutral' variant='tonal'>
+    </Tag>
+    <Tag color='neutral' variant='tonal'>
       Draft
-    </Badge>
-    <Badge theme='info' variant='tonal'>
+    </Tag>
+    <Tag color='info' variant='tonal'>
       In review
-    </Badge>
+    </Tag>
   </div>
 );
 
@@ -219,9 +219,9 @@ export const ComponentsSection = () => (
           {' '}
           <ButtonTile />{' '}
         </ComponentTile>
-        <ComponentTile title='Badge' tag='badge.tsx'>
+        <ComponentTile title='Tag' tag='tag.tsx'>
           {' '}
-          <BadgeTile />{' '}
+          <TagTile />{' '}
         </ComponentTile>
         <ComponentTile title='Input' tag='input.tsx'>
           {' '}

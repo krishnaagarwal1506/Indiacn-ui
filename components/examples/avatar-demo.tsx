@@ -1,7 +1,7 @@
 import { User } from 'lucide-react';
 
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from '@/components/ui/avatar';
-import { Indicator } from '@/components/ui/indicator';
+import { Badge } from '@/components/ui/badge';
 import { Body3 } from '@/components/ui/typography';
 
 export function AvatarDefault() {
@@ -101,23 +101,30 @@ export function AvatarWithBadge() {
         <Avatar size='lg'>
           <AvatarFallback>AS</AvatarFallback>
         </Avatar>
-        <Indicator
-          theme='success'
-          variant='dot'
-          className='ring-neutral-0 absolute right-[3px] bottom-[3px] ring-2'
+        <Badge
+          type='dot'
+          color='success'
+          size='s'
+          label='Online'
+          className='absolute right-[3px] bottom-[3px]'
         />
       </div>
       <div className='relative inline-flex'>
         <Avatar size='lg'>
           <AvatarFallback>RK</AvatarFallback>
         </Avatar>
-        <Indicator theme='danger' className='ring-neutral-0 absolute -top-1 -right-1 ring-2'>
+        <Badge
+          type='digit'
+          color='danger'
+          label='3 unread notifications'
+          className='absolute -top-1 -right-1'
+        >
           3
-        </Indicator>
+        </Badge>
       </div>
       <Body3 className='max-w-[26rem] text-neutral-600'>
-        Indicators are positioned by the consumer. A status dot sits on the circle&apos;s
-        bottom-right edge; a count overhangs the top-right corner.
+        Badges are positioned by the consumer. A status dot sits on the circle&apos;s bottom-right
+        edge; a count overhangs the top-right corner.
       </Body3>
     </div>
   );
