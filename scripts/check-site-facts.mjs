@@ -34,8 +34,9 @@ const actual = {
     ),
   ].length,
   // A semantic scale is a token with a full 50-900 ramp; -500 stands in for it.
+  // Only literal colours count, so an alias such as danger (-> error) does not.
   SEMANTIC_SCALE_COUNT: new Set(
-    [...read('app/globals.css').matchAll(/^ {2}--([a-z]+)-500:/gm)].map(m => m[1]),
+    [...read('app/globals.css').matchAll(/^ {2}--([a-z]+)-500: #/gm)].map(m => m[1]),
   ).size,
 };
 
