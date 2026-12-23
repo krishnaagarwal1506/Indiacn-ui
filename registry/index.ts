@@ -6675,18 +6675,19 @@ export default function Component() {
     component: SliderDefault,
     code: `'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 
 import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
 
 export default function Component() {
   const [value, setValue] = useState([40]);
+  const labelId = useId();
 
   return (
     <div className='w-full max-w-[360px]'>
-      <Label className='mb-3 block'>Household income share</Label>
-      <Slider value={value} onValueChange={setValue} showLabels />
+      <Label id={labelId} className='mb-3 block'>Household income share</Label>
+      <Slider aria-labelledby={labelId} value={value} onValueChange={setValue} showLabels />
     </div>
   );
 }`,
@@ -6699,18 +6700,19 @@ export default function Component() {
     component: SliderRange,
     code: `'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 
 import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
 
 export default function Component() {
   const [value, setValue] = useState([25, 75]);
+  const labelId = useId();
 
   return (
     <div className='w-full max-w-[360px]'>
-      <Label className='mb-3 block'>Age range</Label>
-      <Slider value={value} onValueChange={setValue} showLabels />
+      <Label id={labelId} className='mb-3 block'>Age range</Label>
+      <Slider aria-labelledby={labelId} value={value} onValueChange={setValue} showLabels />
     </div>
   );
 }`,
@@ -6723,19 +6725,21 @@ export default function Component() {
     component: SliderFormatted,
     code: `'use client';
 
-import { useCallback, useState } from 'react';
+import { useCallback, useId, useState } from 'react';
 
 import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
 
 export default function Component() {
   const [value, setValue] = useState([20000, 65000]);
+  const labelId = useId();
   const formatRupees = useCallback((amount: number) => \`₹\${amount.toLocaleString('en-IN')}\`, []);
 
   return (
     <div className='w-full max-w-[360px]'>
-      <Label className='mb-3 block'>Annual income</Label>
+      <Label id={labelId} className='mb-3 block'>Annual income</Label>
       <Slider
+        aria-labelledby={labelId}
         value={value}
         onValueChange={setValue}
         min={0}
@@ -6756,14 +6760,18 @@ export default function Component() {
     component: SliderDisabled,
     code: `'use client';
 
+import { useId } from 'react';
+
 import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
 
 export default function Component() {
+  const labelId = useId();
+
   return (
     <div className='w-full max-w-[360px]'>
-      <Label className='mb-3 block'>Locked after submission</Label>
-      <Slider defaultValue={[30, 60]} showLabels disabled />
+      <Label id={labelId} className='mb-3 block'>Locked after submission</Label>
+      <Slider aria-labelledby={labelId} defaultValue={[30, 60]} showLabels disabled />
     </div>
   );
 }`,

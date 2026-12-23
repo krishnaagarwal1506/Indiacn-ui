@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
+import { Label } from '@/components/ui/label';
 import {
   Slider,
   SliderDescription,
@@ -84,14 +85,39 @@ describe('Slider', () => {
     expect(onValueChange).toHaveBeenLastCalledWith([0]);
   });
 
-  it('works uncontrolled and names the thumb with the formatted value', async () => {
+  it('works uncontrolled and speaks the formatted value as aria-valuetext', async () => {
     const user = userEvent.setup();
-    render(<Slider defaultValue={[40]} formatValue={formatRupees} />);
-    const thumb = screen.getByRole('slider', { name: '₹40' });
+    render(<Slider aria-label='Income' defaultValue={[40]} formatValue={formatRupees} />);
+    const thumb = screen.getByRole('slider', { name: 'Income' });
 
+    expect(thumb).toHaveAttribute('aria-valuetext', '₹40');
     thumb.focus();
     await user.keyboard('{ArrowRight}');
-    expect(screen.getByRole('slider', { name: '₹41' })).toHaveAttribute('aria-valuenow', '41');
+    expect(thumb).toHaveAccessibleName('Income');
+    expect(thumb).toHaveAttribute('aria-valuenow', '41');
+    expect(thumb).toHaveAttribute('aria-valuetext', '₹41');
+  });
+
+  it('puts aria-label and aria-labelledby on the thumbs, not the root', () => {
+    const { container } = render(
+      <>
+        <Label id='age-label'>Age</Label>
+        <Slider aria-labelledby='age-label' defaultValue={[25, 75]} />
+        <Slider aria-label='Volume' defaultValue={[30]} />
+      </>,
+    );
+    const [min, max, volume] = screen.getAllByRole('slider');
+
+    expect(min).toHaveAccessibleName('Age Minimum');
+    expect(max).toHaveAccessibleName('Age Maximum');
+    expect(volume).toHaveAccessibleName('Volume');
+    expect(container.querySelector('[dir][aria-label], [dir][aria-labelledby]')).toBeNull();
+  });
+
+  it('falls back to the value as the name when the slider is not named', () => {
+    render(<Slider defaultValue={[40]} />);
+
+    expect(screen.getByRole('slider')).toHaveAccessibleName('40%');
   });
 
   it('works controlled', async () => {
@@ -138,21 +164,44 @@ describe('Slider', () => {
 
   it('keeps the small thumb and track below 768px and narrows the medium track', () => {
     const { container, rerender } = render(<Slider size='s' defaultValue={[50]} />);
-    expect(container.firstElementChild?.className).not.toContain('@media');
+    expect(container.firstElementChild?.className).not.toContain('mobile:');
 
     rerender(<Slider size='m' defaultValue={[50]} />);
-    expect(container.firstElementChild).toHaveClass(
-      '[@media(max-width:768px)]:[--slider-track:0.25rem]',
-    );
+    expect(container.firstElementChild).toHaveClass('mobile:[--slider-track:0.25rem]');
   });
 
-  it('gives the thumb the 3.4 focus ring', () => {
+  it('gives the thumb the shared focus ring, kept in forced-colors mode', () => {
     render(<Slider defaultValue={[50]} />);
+    const thumb = screen.getByRole('slider');
 
-    expect(screen.getByRole('slider')).toHaveClass(
+    expect(thumb).toHaveClass(
       'focus-visible:border-primary',
-      'focus-visible:shadow-[0_0_0_4px_var(--primary-100)]',
+      'focus-visible:shadow-focus-ring',
+      'focus-visible:outline-hidden',
     );
+    expect(thumb.className).not.toContain('outline-none');
+  });
+
+  it('prints step labels without floating-point noise', () => {
+    const { container } = render(
+      <Slider aria-label='Ratio' defaultValue={[0.3]} min={0} max={1} step={0.1} showSteps />,
+    );
+    const labels = [...container.querySelectorAll('.group')].map(mark => mark.textContent);
+
+    expect(labels).toEqual([
+      '0',
+      '0.1',
+      '0.2',
+      '0.3',
+      '0.4',
+      '0.5',
+      '0.6',
+      '0.7',
+      '0.8',
+      '0.9',
+      '1',
+    ]);
+    expect(container.querySelectorAll('[data-active]')).toHaveLength(4);
   });
 
   it('renders step marks that turn primary up to the value', () => {
@@ -196,8 +245,10 @@ describe('SliderField', () => {
     render(<RangeField />);
     const [minThumb, maxThumb] = screen.getAllByRole('slider');
 
-    expect(minThumb).toHaveAccessibleName('Age range Minimum 20%');
-    expect(maxThumb).toHaveAccessibleName('Age range Maximum 60%');
+    expect(minThumb).toHaveAccessibleName('Age range Minimum');
+    expect(maxThumb).toHaveAccessibleName('Age range Maximum');
+    expect(minThumb).toHaveAttribute('aria-valuetext', '20%');
+    expect(maxThumb).toHaveAttribute('aria-valuetext', '60%');
     expect(minThumb).toHaveAccessibleDescription('Pick a minimum and maximum.');
     expect(maxThumb).toHaveAccessibleDescription('Pick a minimum and maximum.');
   });
@@ -206,7 +257,7 @@ describe('SliderField', () => {
     render(<RangeField />);
     const label = screen.getByText('Age range');
 
-    expect(label.querySelector('.text-error')).toHaveAttribute('aria-hidden', 'true');
+    expect(label.querySelector('.text-error-icon')).toHaveAttribute('aria-hidden', 'true');
     expect(label.querySelector('svg')?.parentElement).toHaveAttribute('aria-hidden', 'true');
   });
 
@@ -218,11 +269,62 @@ describe('SliderField', () => {
     expect([...value.children].map(child => child.textContent)).toEqual(['20%', '60%']);
   });
 
-  it('labels the min and max inputs', () => {
+  it('labels the min and max inputs with the field label and describes them', () => {
     render(<RangeField />);
+    const min = screen.getByRole('textbox', { name: 'Age range Minimum value' });
+    const max = screen.getByRole('textbox', { name: 'Age range Maximum value' });
 
-    expect(screen.getByRole('textbox', { name: 'Minimum value' })).toHaveValue('20');
-    expect(screen.getByRole('textbox', { name: 'Maximum value' })).toHaveValue('60');
+    expect(min).toHaveValue('20');
+    expect(max).toHaveValue('60');
+    expect(min).toHaveAccessibleDescription('Pick a minimum and maximum.');
+  });
+
+  it('snaps a typed value to the step', async () => {
+    const user = userEvent.setup();
+    render(<RangeField />);
+    const min = screen.getByRole('textbox', { name: /Minimum value/ });
+
+    await user.clear(min);
+    await user.type(min, '37{Enter}');
+    expect(min).toHaveValue('40');
+    expect(screen.getAllByRole('slider')[0]).toHaveAttribute('aria-valuenow', '40');
+  });
+
+  it('accepts a minus sign and a decimal point when the bounds and step need them', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(
+      <SliderField
+        defaultValue={[0]}
+        min={-5}
+        max={5}
+        step={0.5}
+        formatValue={String}
+        onValueChange={onValueChange}
+      >
+        <SliderLabel>Offset</SliderLabel>
+        <SliderInputs />
+        <Slider />
+      </SliderField>,
+    );
+    const input = screen.getByRole('textbox', { name: 'Offset Value' });
+
+    expect(input).toHaveAttribute('inputmode', 'decimal');
+    await user.clear(input);
+    await user.type(input, '-2.5-.{Enter}');
+    expect(onValueChange).toHaveBeenLastCalledWith([-2.5]);
+    expect(input).toHaveValue('-2.5');
+  });
+
+  it('keeps a minus sign out when the bounds do not go below zero', async () => {
+    const user = userEvent.setup();
+    render(<RangeField />);
+    const max = screen.getByRole('textbox', { name: /Maximum value/ });
+
+    expect(max).toHaveAttribute('inputmode', 'numeric');
+    await user.clear(max);
+    await user.type(max, '-8.0');
+    expect(max).toHaveValue('80');
   });
 
   it('keeps the value badge and inputs in step with the thumbs', async () => {
@@ -231,7 +333,7 @@ describe('SliderField', () => {
 
     screen.getAllByRole('slider')[1].focus();
     await user.keyboard('{ArrowRight}');
-    expect(screen.getByRole('textbox', { name: 'Maximum value' })).toHaveValue('70');
+    expect(screen.getByRole('textbox', { name: /Maximum value/ })).toHaveValue('70');
     expect(screen.getByTestId('value')).toHaveTextContent('20%70%');
   });
 
@@ -239,7 +341,7 @@ describe('SliderField', () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
     render(<RangeField onValueChange={onValueChange} />);
-    const min = screen.getByRole('textbox', { name: 'Minimum value' });
+    const min = screen.getByRole('textbox', { name: /Minimum value/ });
 
     await user.clear(min);
     await user.type(min, '40');
@@ -253,7 +355,7 @@ describe('SliderField', () => {
   it('commits a typed value on blur', async () => {
     const user = userEvent.setup();
     render(<RangeField />);
-    const max = screen.getByRole('textbox', { name: 'Maximum value' });
+    const max = screen.getByRole('textbox', { name: /Maximum value/ });
 
     await user.clear(max);
     await user.type(max, '90');
@@ -264,7 +366,7 @@ describe('SliderField', () => {
   it('accepts digits only', async () => {
     const user = userEvent.setup();
     render(<RangeField />);
-    const max = screen.getByRole('textbox', { name: 'Maximum value' });
+    const max = screen.getByRole('textbox', { name: /Maximum value/ });
 
     await user.clear(max);
     await user.type(max, '8a0%');
@@ -274,8 +376,8 @@ describe('SliderField', () => {
   it('clamps a typed value to the bounds and stops range thumbs crossing', async () => {
     const user = userEvent.setup();
     render(<RangeField />);
-    const min = screen.getByRole('textbox', { name: 'Minimum value' });
-    const max = screen.getByRole('textbox', { name: 'Maximum value' });
+    const min = screen.getByRole('textbox', { name: /Minimum value/ });
+    const max = screen.getByRole('textbox', { name: /Maximum value/ });
 
     await user.clear(max);
     await user.type(max, '500{Enter}');
@@ -294,7 +396,7 @@ describe('SliderField', () => {
   it('keeps the previous value when the input is emptied', async () => {
     const user = userEvent.setup();
     render(<RangeField />);
-    const min = screen.getByRole('textbox', { name: 'Minimum value' });
+    const min = screen.getByRole('textbox', { name: /Minimum value/ });
 
     await user.clear(min);
     fireEvent.blur(min);
@@ -312,11 +414,12 @@ describe('SliderField', () => {
         <Slider />
       </SliderField>,
     );
-    const input = screen.getByRole('textbox', { name: 'Value' });
+    const input = screen.getByRole('textbox', { name: 'Volume Value' });
 
     await user.clear(input);
     await user.type(input, '75{Enter}');
-    expect(screen.getByRole('slider')).toHaveAccessibleName('Volume 75%');
+    expect(screen.getByRole('slider')).toHaveAccessibleName('Volume');
+    expect(screen.getByRole('slider')).toHaveAttribute('aria-valuetext', '75%');
   });
 
   it('renders step marks that turn primary inside the range', () => {
@@ -352,8 +455,8 @@ describe('SliderField', () => {
     for (const thumb of screen.getAllByRole('slider')) {
       expect(thumb).toHaveAttribute('data-disabled');
     }
-    expect(screen.getByRole('textbox', { name: 'Minimum value' })).toBeDisabled();
-    expect(screen.getByRole('textbox', { name: 'Maximum value' })).toBeDisabled();
+    expect(screen.getByRole('textbox', { name: /Minimum value/ })).toBeDisabled();
+    expect(screen.getByRole('textbox', { name: /Maximum value/ })).toBeDisabled();
     screen.getAllByRole('slider')[0].focus();
     await user.keyboard('{ArrowRight}');
     expect(onValueChange).not.toHaveBeenCalled();

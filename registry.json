@@ -1313,8 +1313,7 @@
       "dependencies": ["@radix-ui/react-slider", "class-variance-authority"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
-        "https://indiacn.in/r/input.json",
-        "https://indiacn.in/r/typography.json"
+        "https://indiacn.in/r/input.json"
       ],
       "files": [
         {
