@@ -767,6 +767,20 @@
       ]
     },
     {
+      "name": "divider",
+      "type": "registry:ui",
+      "title": "Divider",
+      "description": "Horizontal or vertical divider (UX4G 3.4 Divider) built on Radix Separator.",
+      "dependencies": ["@radix-ui/react-separator"],
+      "registryDependencies": ["https://indiacn.in/r/theme.json"],
+      "files": [
+        {
+          "path": "components/ui/divider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "drawer",
       "type": "registry:ui",
       "title": "Drawer",
@@ -888,20 +902,6 @@
       "files": [
         {
           "path": "components/ui/search.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "separator",
-      "type": "registry:ui",
-      "title": "Separator",
-      "description": "Horizontal or vertical divider built on Radix Separator.",
-      "dependencies": ["@radix-ui/react-separator"],
-      "registryDependencies": ["https://indiacn.in/r/theme.json"],
-      "files": [
-        {
-          "path": "components/ui/separator.tsx",
           "type": "registry:ui"
         }
       ]
