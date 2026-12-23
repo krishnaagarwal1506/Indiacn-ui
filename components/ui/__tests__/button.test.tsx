@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
 import { Button } from '@/components/ui/button';
+import { SPINNER_VARIANTS } from '@/components/ui/spinner';
 
 import type { FormEvent, MouseEvent } from 'react';
 
@@ -89,17 +90,17 @@ describe('Button', () => {
 
   describe('spinner', () => {
     it.each([
-      ['filled', 'primary', 'white'],
-      ['filled', 'danger', 'white'],
-      ['filled', 'neutral', 'white'],
+      ['filled', 'primary', 'inverse'],
+      ['filled', 'danger', 'inverse'],
+      ['filled', 'neutral', 'inverse'],
       ['outline', 'primary', 'primary'],
-      ['outline', 'danger', 'error'],
+      ['outline', 'danger', 'danger'],
       ['outline', 'neutral', 'primary'],
       ['tonal', 'primary', 'primary'],
-      ['tonal', 'danger', 'error'],
-      ['text', 'danger', 'error'],
+      ['tonal', 'danger', 'danger'],
+      ['text', 'danger', 'danger'],
       ['text', 'neutral', 'primary'],
-    ] as const)('%s %s uses the %s spinner tone', (variant, color, tone) => {
+    ] as const)('%s %s renders the xs %s Spinner', (variant, color, tone) => {
       render(
         <Button variant={variant} color={color} loading>
           Saving
@@ -107,27 +108,36 @@ describe('Button', () => {
       );
       const spinner = spinnerOf(screen.getByRole('button'));
       expect(spinner).not.toBeNull();
-      const vars = spinner!.className;
-      const expected =
-        tone === 'white'
-          ? '[--btn-spin-2:var(--color-white)]'
-          : `[--btn-spin-1:var(--color-${tone}-600)]`;
-      expect(vars).toContain(expected);
+      const expected = SPINNER_VARIANTS({ size: 'xs', color: tone }).split(/\s+/);
+      expect(spinner).toHaveClass(...expected, 'shrink-0');
     });
 
     it('keeps the inverse ring white in dark mode, as in the Spinner', () => {
       render(<Button loading>Saving</Button>);
       const spinner = spinnerOf(screen.getByRole('button'))!;
-      expect(spinner.className).not.toMatch(/dark:/);
-      expect(spinner.className).not.toMatch(/neutral-0/);
+      expect(spinner).toHaveClass(
+        '[--spin-1:color-mix(in_srgb,var(--color-white)_25%,transparent)]',
+        '[--spin-2:var(--color-white)]',
+      );
+      expect(spinner.className).not.toMatch(/dark:|neutral-0/);
+    });
+
+    it('is decorative: hidden from assistive technology, the button reports busy', () => {
+      render(<Button loading>Saving</Button>);
+      const button = screen.getByRole('button', { name: 'Saving' });
+      const spinner = spinnerOf(button)!;
+      expect(button).toHaveAttribute('aria-busy', 'true');
+      expect(spinner).toHaveAttribute('aria-hidden', 'true');
+      expect(spinner).not.toHaveAttribute('role');
+      expect(spinner).toBeEmptyDOMElement();
+      expect(screen.queryByRole('status')).toBeNull();
     });
 
     it('spins at 3.4 speed only when motion is allowed', () => {
       render(<Button loading>Saving</Button>);
       const spinner = spinnerOf(screen.getByRole('button'))!;
       expect(spinner).toHaveClass('motion-safe:animate-[spin_0.9s_linear_infinite]');
-      expect(spinner).not.toHaveClass('animate-spin');
-      expect(spinner).toHaveAttribute('aria-hidden', 'true');
+      expect(spinner.className).not.toMatch(/(^|\s)animate-/);
       expect(spinner.tagName).toBe('SPAN');
     });
   });

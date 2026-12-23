@@ -204,10 +204,10 @@ import {
   SliderRange,
 } from '@/components/examples/slider-demo';
 import {
+  SpinnerColors,
   SpinnerDefault,
-  SpinnerGrow,
   SpinnerSizes,
-  SpinnerThemes,
+  SpinnerVariants,
 } from '@/components/examples/spinner-demo';
 import {
   StepperDefault,
@@ -1574,42 +1574,39 @@ export default function Component() {
 }`,
     files: [{ path: 'components/examples/spinner-demo.tsx', type: 'registry:example', target: '' }],
   },
-  SpinnerThemes: {
-    name: 'SpinnerThemes',
-    description: 'Spinner themes example',
+  SpinnerVariants: {
+    name: 'SpinnerVariants',
+    description: 'Spinner styles example',
     type: 'registry:example',
-    component: SpinnerThemes,
+    component: SpinnerVariants,
     code: `import { Spinner } from '@/components/ui/spinner';
 
 export default function Component() {
   return (
     <div className="flex flex-wrap items-center gap-4">
-      <Spinner theme="primary" />
-      <Spinner theme="secondary" />
-      <Spinner theme="success" />
-      <Spinner theme="danger" />
-      <Spinner theme="warning" />
-      <Spinner theme="neutral" />
+      <Spinner variant="full" />
+      <Spinner variant="partial" />
+      <Spinner variant="split" />
     </div>
   );
 }`,
     files: [{ path: 'components/examples/spinner-demo.tsx', type: 'registry:example', target: '' }],
   },
-  SpinnerGrow: {
-    name: 'SpinnerGrow',
-    description: 'Growing spinner example',
+  SpinnerColors: {
+    name: 'SpinnerColors',
+    description: 'Spinner colors example',
     type: 'registry:example',
-    component: SpinnerGrow,
+    component: SpinnerColors,
     code: `import { Spinner } from '@/components/ui/spinner';
 
 export default function Component() {
   return (
     <div className="flex flex-wrap items-center gap-4">
-      <Spinner variant="grow" theme="primary" />
-      <Spinner variant="grow" theme="secondary" />
-      <Spinner variant="grow" theme="success" />
-      <Spinner variant="grow" theme="danger" />
-      <Spinner variant="grow" theme="warning" />
+      <Spinner color="primary" />
+      <Spinner color="danger" />
+      <div className="inline-flex rounded-lg bg-neutral-900 p-3 dark:bg-neutral-50">
+        <Spinner color="inverse" />
+      </div>
     </div>
   );
 }`,
@@ -1625,9 +1622,11 @@ export default function Component() {
 export default function Component() {
   return (
     <div className="flex flex-wrap items-center gap-4">
-      <Spinner size="sm" />
-      <Spinner size="md" />
-      <Spinner size="lg" />
+      <Spinner size="xs" />
+      <Spinner size="s" />
+      <Spinner size="m" />
+      <Spinner size="l" />
+      <Spinner size="xl" />
     </div>
   );
 }`,

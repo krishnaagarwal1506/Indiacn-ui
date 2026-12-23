@@ -4,31 +4,24 @@ export function SpinnerDefault() {
   return <Spinner />;
 }
 
-export function SpinnerThemes() {
+export function SpinnerVariants() {
   return (
     <div className='flex flex-wrap items-center gap-4'>
-      <Spinner theme='primary' />
-      <Spinner theme='secondary' />
-      <Spinner theme='success' />
-      <Spinner theme='danger' />
-      <Spinner theme='warning' />
-      <Spinner theme='info' />
-      <Spinner theme='dark' />
-      <Spinner theme='neutral' />
+      <Spinner variant='full' />
+      <Spinner variant='partial' />
+      <Spinner variant='split' />
     </div>
   );
 }
 
-export function SpinnerGrow() {
+export function SpinnerColors() {
   return (
     <div className='flex flex-wrap items-center gap-4'>
-      <Spinner variant='grow' theme='primary' />
-      <Spinner variant='grow' theme='secondary' />
-      <Spinner variant='grow' theme='success' />
-      <Spinner variant='grow' theme='danger' />
-      <Spinner variant='grow' theme='warning' />
-      <Spinner variant='grow' theme='info' />
-      <Spinner variant='grow' theme='dark' />
+      <Spinner color='primary' />
+      <Spinner color='danger' />
+      <div className='inline-flex rounded-lg bg-neutral-900 p-3 dark:bg-neutral-50'>
+        <Spinner color='inverse' />
+      </div>
     </div>
   );
 }
@@ -36,9 +29,11 @@ export function SpinnerGrow() {
 export function SpinnerSizes() {
   return (
     <div className='flex flex-wrap items-center gap-4'>
-      <Spinner size='sm' />
-      <Spinner size='md' />
-      <Spinner size='lg' />
+      <Spinner size='xs' />
+      <Spinner size='s' />
+      <Spinner size='m' />
+      <Spinner size='l' />
+      <Spinner size='xl' />
     </div>
   );
 }

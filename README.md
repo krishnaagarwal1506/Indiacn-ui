@@ -102,7 +102,7 @@ The `theme` item is a `registry:theme` preset that writes into your `globals.css
 - A `mobile:` variant for UX4G's `max-width: 768px` step-down
 - `--radius-*` ladder derived from a single `--radius`
 - The national tricolour, fixed in both themes because a flag is not a palette
-- Keyframes: `accordion-up/down`, `collapsible-up/down`, `spinner-border`, `spinner-grow`, `progress-bar-stripes`, `shimmer`
+- Keyframes: `accordion-up/down`, `collapsible-up/down`, `progress-bar-stripes`, `shimmer`
 
 Each `registry:ui` item carries the exact source file plus its npm `dependencies` and `registryDependencies`. The shadcn CLI walks the graph and pulls everything required — including component-to-component dependencies, so `add modal` brings `close-button` with it.
 
