@@ -10,9 +10,9 @@ import { cn } from '@/lib/utils';
  * UX4G calendar: four views off one surface — a single month, two months side
  * by side for ranges, a year of months, and a decade of years.
  *
- * Measured from the kit at 1:1 — today is a 1px #613af5 outline, the selected
- * day is filled #613af5, a range fills #faefff (primary-50), and the card
- * carries a shadow rather than a border.
+ * Measured from the kit at 1:1 — today is a 1px primary outline, the selected
+ * day is filled primary, a range fills primary-50, and the card carries a
+ * shadow rather than a border.
  *
  * Two deliberate departures. The kit's day cells are 24px on a 41px pitch;
  * these are 36px on a 37px pitch, so the footprint is unchanged but the target

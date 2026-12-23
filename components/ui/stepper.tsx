@@ -7,12 +7,11 @@ import { Label1, Label2 } from '@/components/ui/typography';
 import { cn } from '@/lib/utils';
 
 /*
- * UX4G stepper:
+ * UX4G stepper geometry (colours come from theme tokens):
  * icon size: 1.938rem (~31px), font-size 0.875rem, font-weight 500
- * completed icon: color #9E9E9E, border 1px solid #E0E0E0
- * done icon: bg #3C9718 with checkmark SVG
- * connector line: 1px solid #C6C6C6, done: #3C9718
- * head-text color: #212121
+ * pending icon: neutral-400 text, neutral-200 border
+ * done icon: success fill with a checkmark
+ * connector line: 1px neutral-200, done: success
  * vertical connector: left 2.45rem, width 1px
  * horizontal padding: 1.5rem
  */
@@ -38,7 +37,8 @@ interface IStepperProps extends ComponentProps<'ul'> {
 
 /**
  * A stepper component for displaying progress through a multi-step process.
- * Matches the UX4G 2.0 Stepper specification.
+ * Follows the UX4G stepper layout. Colours follow the UX4G 3.4 theme tokens; the
+ * layout has not yet been re-measured against the UX4G 3.4 Stepper story.
  *
  * Uses semantic `<ul>/<li>` elements per UX4G.
  * Supports horizontal/vertical, completed/done/warning/active/pending states.
@@ -79,7 +79,7 @@ interface IStepProps extends ComponentProps<'li'> {
 
 /**
  * Individual step within a Stepper.
- * UX4G icon: 1.938rem, connector: 1px #C6C6C6, done connector: #3C9718.
+ * UX4G icon: 1.938rem, connector: 1px neutral-200, done connector: success.
  */
 function Step({ className, step, title, description, status, isLast, ...props }: IStepProps) {
   const { activeStep, orientation } = useContext(STEPPER_CONTEXT);

@@ -7,7 +7,21 @@ description: An on/off control that applies immediately.
 
 Toggles switch a single setting on or off and take effect straight away, with no save step. If the change only applies once a form is submitted, use a [Checkbox](/docs/checkbox) instead. Built on Radix UI's Switch primitive and aligned with the [UX4G 3.4 Toggle](https://web.ux4g.gov.in/?path=/docs/ux4g-components-toggle--introduction).
 
-Toggle was called `Switch` before UX4G 3.4. The old name is removed.
+### Renamed from Switch in UX4G 3.4
+
+This component was called **Switch** before UX4G 3.4. `/docs/switch` and `/r/switch.json` redirect here, so `npx shadcn add https://indiacn.in/r/switch.json` installs Toggle.
+
+| Old `Switch`                                       | `Toggle`                                                                        |
+| -------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `Switch`                                           | `Toggle` (same Radix Switch props)                                              |
+| `size='default'` (52×32)                           | `size='l'` (48×28)                                                              |
+| `size='sm'` (39×24)                                | `size='s'` (32×18)                                                              |
+| none                                               | `size='m'` (40×22, the new default; 48×28 at 768px and below)                   |
+| `disabled` dims the control to 38%                 | Disabled track and thumb colours; inside a `ToggleField` the label dims to 60%  |
+| Your own `<Label>` and helper text beside `Switch` | `ToggleField`, `ToggleContent`, `ToggleLabel`, `ToggleDescription` wire them up |
+| none                                               | `ToggleList`, `ToggleListItem`                                                  |
+
+**Name clash with shadcn/ui.** shadcn/ui has its own `toggle`, a pressed/unpressed button rather than a switch, and it installs to the same file, `components/ui/toggle.tsx`. Adding one overwrites the other. If you also need shadcn's pressed button, install it under another file name, or use a [Button](/docs/button) with `aria-pressed`.
 
 ## Installation
 
@@ -53,6 +67,8 @@ Toggle was called `Switch` before UX4G 3.4. The old name is removed.
 
 Small, medium and large tracks are 32, 40 and 48px wide. Medium is the default. As in UX4G, medium grows to the large size on screens 768px wide or narrower, to give a bigger touch target.
 
+The small track (18px tall) and the medium track on wide screens (22px) are below the 24px target size of WCAG 2.5.8. Always give them a visible `ToggleLabel`, which is part of the click target, rather than using the bare control.
+
 <ComponentPreview name='ToggleSizes' />
 
 ### Label, required marker and icon
@@ -63,7 +79,9 @@ The label can carry a required marker and an icon. A toggle with no visible labe
 
 ### Descriptions
 
-A description sits under the label as helper, error, warning or success text, each with its own icon.
+A description sits under the label as helper, error, warning, success or info text, each with its own icon. A field can hold more than one description; the toggle is described by all of them, in order, after any `aria-describedby` you pass yourself.
+
+As in UX4G, the label and description don't wrap, so keep them short.
 
 <ComponentPreview name='ToggleStatus' />
 
@@ -81,7 +99,9 @@ A description sits under the label as helper, error, warning or success text, ea
 
 - Toggles with <kbd>Space</kbd> or <kbd>Enter</kbd> and is reachable with <kbd>Tab</kbd>. The control has the `switch` role.
 - Label the toggle with what it controls, not its current state: "SMS notifications", not "Notifications on".
-- `ToggleLabel` is a real `<label>` tied to the control, and `ToggleDescription` is linked through `aria-describedby`. The required marker is decorative, so say a field is required in the label text or set `required` on the `Toggle`.
+- `ToggleLabel` is a real `<label>` tied to the control, and each `ToggleDescription` is linked through `aria-describedby`.
+- `ToggleLabel required` (or `ToggleField required`) shows the `*` marker, which is hidden from screen readers, and sets `required` on the toggle, so it is announced through `aria-required`.
+- The off track is `neutral-500`, darker than UX4G's `neutral-200`, so the control's outline reaches 3:1 against the page (WCAG 1.4.11). This is a deliberate departure from 3.4, like the other contrast fixes documented in `docs/theming.md`.
 - Because a toggle applies immediately, avoid pairing it with a save button for the same setting.
 
 ## API Reference
@@ -107,6 +127,7 @@ A description sits under the label as helper, error, warning or success text, ea
 | `size`      | `'s' \| 'm' \| 'l'` | `'m'`     | Size of the control and text, shared with its children |
 | `id`        | `string`            | generated | Id given to the toggle and used by `ToggleLabel`       |
 | `disabled`  | `boolean`           | `false`   | Disables the toggle and dims the label block to 60%    |
+| `required`  | `boolean`           | `false`   | Sets `required` / `aria-required` on the toggle        |
 | `reverse`   | `boolean`           | `false`   | Puts the control after the text                        |
 | `className` | `string`            | -         | Extra Tailwind classes                                 |
 
@@ -116,16 +137,16 @@ Wrapper for the label and description. Accepts `div` props.
 
 ### ToggleLabel
 
-| Prop       | Type        | Default | Description                     |
-| ---------- | ----------- | ------- | ------------------------------- |
-| `required` | `boolean`   | `false` | Shows the required marker       |
-| `icon`     | `ReactNode` | -       | Icon shown after the label text |
+| Prop       | Type        | Default | Description                                             |
+| ---------- | ----------- | ------- | ------------------------------------------------------- |
+| `required` | `boolean`   | `false` | Shows the required marker and makes the toggle required |
+| `icon`     | `ReactNode` | -       | Icon shown after the label text                         |
 
 ### ToggleDescription
 
-| Prop     | Type                                            | Default    | Description                   |
-| -------- | ----------------------------------------------- | ---------- | ----------------------------- |
-| `status` | `'helper' \| 'error' \| 'warning' \| 'success'` | `'helper'` | Tone of the text and its icon |
+| Prop     | Type                                                      | Default    | Description                   |
+| -------- | --------------------------------------------------------- | ---------- | ----------------------------- |
+| `status` | `'helper' \| 'error' \| 'warning' \| 'success' \| 'info'` | `'helper'` | Tone of the text and its icon |
 
 ### ToggleList
 

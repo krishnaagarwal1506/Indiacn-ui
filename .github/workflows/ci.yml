@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint
+        run: npx eslint . --report-unused-disable-directives --max-warnings 0
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Theme in sync with the registry
+        run: npm run theme:check
+
+      - name: WCAG 2.1 AA contrast
+        run: npm run check:contrast
+
+      - name: Site facts
+        run: npm run check:facts
+
+      - name: Registry installs and snippets compile
+        run: npm run check:registry
+
+      # The build generates .source and .next/types, which tsc needs, so it runs first.
+      - name: Build
+        run: npm run build
+
+      - name: Type check
+        run: npx tsc --noEmit
