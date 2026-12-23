@@ -662,10 +662,7 @@
       "title": "Badge",
       "description": "Dot, digit or icon badge that marks another element (UX4G 3.4 Badge). 3 types \u00d7 8 colours \u00d7 3 sizes.",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": [
-        "https://indiacn.in/r/theme.json",
-        "https://indiacn.in/r/typography.json"
-      ],
+      "registryDependencies": ["https://indiacn.in/r/theme.json"],
       "files": [
         {
           "path": "components/ui/badge.tsx",
