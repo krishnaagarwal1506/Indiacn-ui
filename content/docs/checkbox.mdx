@@ -38,7 +38,7 @@ Checkboxes let people select one or more options, or confirm a single choice. Al
 </CheckboxField>`}
 />
 
-`Checkbox` is the bare control. `CheckboxField` lays it out beside a `CheckboxContent` block holding the label and description, and links them: clicking the label toggles the control, and the description is announced with it.
+`Checkbox` is the bare control. `CheckboxField` lays it out beside a `CheckboxContent` block holding the label and description, and links them: clicking anywhere on the row (label, description or the space between) toggles the control, as in UX4G, and the description is announced with it.
 
 ## Examples
 
@@ -85,11 +85,12 @@ A parent checkbox shows `indeterminate` while only some of its children are chec
 ## Accessibility
 
 - Toggles with <kbd>Space</kbd> and is reachable with <kbd>Tab</kbd>.
-- `CheckboxLabel` is a real `<label>` tied to the control, and `CheckboxDescription` is linked through `aria-describedby`. A checkbox with no visible label needs an `aria-label`.
-- The required marker is decorative, so say a field is required in the label text or set `required` on the `Checkbox`.
+- `CheckboxLabel` is a real `<label>` tied to the control, and every `CheckboxDescription` in the field is linked through `aria-describedby`, after any `aria-describedby` you pass yourself. A checkbox with no visible label needs an `aria-label`.
+- The `*` marker is hidden from screen readers, but `CheckboxLabel required` (or `CheckboxField required`) also sets `required` on the checkbox, so it is announced as required.
 - The error state sets `aria-invalid`. Pair it with an error `CheckboxDescription` so the reason is not shown by colour alone.
 - `CheckboxGroup` has the `group` role. Name it with `aria-labelledby` or `aria-label`.
-- The focus ring is a `2px` gap and a `2px` primary ring.
+- The focus ring is a `2px` gap and a `2px` primary ring, with a transparent outline that shows in Windows High Contrast (forced colours).
+- The check mark and colour transitions are off when the user asks for reduced motion.
 
 ## Breaking changes
 
@@ -120,6 +121,7 @@ The box is now 20px (was 18px) and the 40px hover and pressed layer is replaced 
 | `id`        | `string`            | generated | Id given to the checkbox and used by `CheckboxLabel`   |
 | `disabled`  | `boolean`           | `false`   | Disables the checkbox and dims the label block to 60%  |
 | `error`     | `boolean`           | `false`   | Error state for the checkbox inside                    |
+| `required`  | `boolean`           | `false`   | Marks the checkbox inside as required                  |
 | `reverse`   | `boolean`           | `false`   | Puts the control after the text                        |
 | `className` | `string`            | -         | Extra Tailwind classes                                 |
 
@@ -129,10 +131,10 @@ Wrapper for the label and description. Accepts `div` props.
 
 ### CheckboxLabel
 
-| Prop       | Type        | Default | Description                     |
-| ---------- | ----------- | ------- | ------------------------------- |
-| `required` | `boolean`   | `false` | Shows the required marker       |
-| `icon`     | `ReactNode` | -       | Icon shown after the label text |
+| Prop       | Type        | Default | Description                                               |
+| ---------- | ----------- | ------- | --------------------------------------------------------- |
+| `required` | `boolean`   | `false` | Shows the required marker and makes the checkbox required |
+| `icon`     | `ReactNode` | -       | Icon shown after the label text                           |
 
 ### CheckboxDescription
 

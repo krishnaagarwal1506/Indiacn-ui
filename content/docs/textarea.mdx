@@ -24,8 +24,15 @@ Textareas collect free text — a grievance, an address, a reason for appeal. UX
 <ComponentSource
   collapsible={false}
   code={`<Label htmlFor="reason">Reason for appeal</Label>
-<Textarea id="reason" showCount maxLength={500} />`}
+<Textarea
+  id="reason"
+  showCount
+  maxLength={500}
+  helpText="Say what decision you are appealing and why."
+/>`}
 />
+
+Changed in UX4G 3.4: the `state` prop is now `status`, the name Input and Dropdown use. Pass helper or validation text as `helpText` instead of an `InputMessage` underneath.
 
 ## Examples
 
@@ -35,7 +42,7 @@ Textareas collect free text — a grievance, an address, a reason for appeal. UX
 
 ### Sizes
 
-`size` sets the field height, as UX4G 3.4 does: `s` is 100px, `m` (the default) is 145px and `l` is 180px. Helper text stays 12px under every size, so use `InputMessage` at `size='s'` under `s` and `l` and at its default under `m`. On narrow screens `m` text steps up to 16px and its helper to 14px.
+`size` sets the field height, as UX4G 3.4 does: `s` is 100px, `m` (the default) is 145px and `l` is 180px. On narrow screens `m` text steps up to 16px. `helpText` stays 12/16 under every size, as in 3.4.
 
 <ComponentPreview name='TextareaSizes' />
 
@@ -52,19 +59,26 @@ Textareas collect free text — a grievance, an address, a reason for appeal. UX
 ## Guidelines
 
 - Set `maxLength` when a limit is real. Truncating someone's grievance at an arbitrary number is worse than accepting it.
-- The counter is announced politely, so a screen-reader user hears the remaining count without being interrupted mid-word.
+- The counter is part of the field's description, so it is read when the field is focused. It is not a live region, so typing is not interrupted by "12 / 200" on every key; reaching the limit is announced once.
+- `helpText` is linked with `aria-describedby` together with the counter and any id you pass yourself, so a caller's `aria-describedby` never replaces the counter link.
 - Keep the field resizable. People writing a long explanation will want the room.
 
 ## API Reference
 
 ### Textarea
 
-| Prop | Type | Default | Description |
-| ---- | ---- | ------- | ----------- |
-| `size` | `s \| m \| l` | `m` | Field height: 100, 145 or 180px |
-| `state` | `default \| error \| success \| warning` | `default` | Border colour. `error` sets `aria-invalid` unless you pass it yourself |
-| `showCount` | `boolean` | `false` | Shows `used / maxLength` inside the field. Requires `maxLength` |
-| `maxLength` | `number` | — | Character limit |
-| `containerClassName` | `string` | — | Classes for the bordered box (border, radius, fill) rather than the `textarea` |
+| Prop                 | Type                                     | Default   | Description                                                                                           |
+| -------------------- | ---------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------- |
+| `size`               | `s \| m \| l`                            | `m`       | Field height: 100, 145 or 180px                                                                       |
+| `status`             | `default \| error \| success \| warning` | `default` | Border and help text colour. `error` sets `aria-invalid` unless you pass it yourself                  |
+| `helpText`           | `ReactNode`                              | —         | Helper or validation text under the field (the shared `InputMessage`), linked with `aria-describedby` |
+| `showCount`          | `boolean`                                | `false`   | Shows `used / maxLength` inside the field. Requires `maxLength`                                       |
+| `maxLength`          | `number`                                 | —         | Character limit                                                                                       |
+| `containerClassName` | `string`                                 | —         | Classes for the bordered box (border, radius, fill) rather than the `textarea`                        |
 
-Any other `textarea` prop is forwarded. `className` goes to the `textarea`, so a height there (for example `h-60` or `h-auto` with `rows`) overrides `size`. Disabled fields use the neutral disabled fill. Validation messages use `InputMessage` from the Input component.
+Any other `textarea` prop is forwarded. `className` goes to the `textarea`, so a height there (for example `h-60` or `h-auto` with `rows`) overrides `size`. Disabled fields use the neutral disabled fill. The counter follows a form `reset()`.
+
+## Left on purpose
+
+- `resize-y` instead of 3.4's `resize: both`, so a field can't be dragged wider than its layout.
+- `.ux4g-textarea-leading-icon` and `.ux4g-textarea-action-btn` exist in the 3.4 CSS, but no 3.4 story uses them.

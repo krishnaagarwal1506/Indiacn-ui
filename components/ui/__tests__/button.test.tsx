@@ -370,6 +370,71 @@ describe('Button', () => {
       expect(onClick).not.toHaveBeenCalled();
     });
 
+    it("takes a disabled link out of the tab order and never runs the link's own onClick", async () => {
+      const user = userEvent.setup();
+      const onLinkClick = vi.fn();
+      render(
+        <>
+          <Button asChild disabled>
+            <a href='https://example.com/docs' onClick={onLinkClick}>
+              Docs
+            </a>
+          </Button>
+          <Button>After</Button>
+        </>,
+      );
+      const link = screen.getByRole('link', { name: 'Docs' });
+      expect(link).toHaveAttribute('tabindex', '-1');
+
+      await user.tab();
+      expect(screen.getByRole('button', { name: 'After' })).toHaveFocus();
+
+      // Slot runs the child's handler before the button's, so it must not reach the link at all.
+      const click = new globalThis.MouseEvent('click', { bubbles: true, cancelable: true });
+      link.dispatchEvent(click);
+      expect(onLinkClick).not.toHaveBeenCalled();
+      expect(click.defaultPrevented).toBe(true);
+    });
+
+    it("keeps the link's own onClick when enabled, and blocks it while loading", async () => {
+      const user = userEvent.setup();
+      const onLinkClick = vi.fn((event: MouseEvent) => event.preventDefault());
+      const { rerender } = render(
+        <Button asChild>
+          <a href='https://example.com/docs' onClick={onLinkClick}>
+            Docs
+          </a>
+        </Button>,
+      );
+      await user.click(screen.getByRole('link'));
+      expect(onLinkClick).toHaveBeenCalledTimes(1);
+
+      rerender(
+        <Button asChild loading>
+          <a href='https://example.com/docs' onClick={onLinkClick}>
+            Docs
+          </a>
+        </Button>,
+      );
+      const link = screen.getByRole('link');
+      expect(link).not.toHaveAttribute('tabindex');
+      await user.click(link);
+      expect(onLinkClick).toHaveBeenCalledTimes(1);
+    });
+
+    it("lets the child's own classes override the button's", () => {
+      render(
+        <Button asChild>
+          <a href='https://example.com/docs' className='px-2'>
+            Docs
+          </a>
+        </Button>,
+      );
+      const link = screen.getByRole('link');
+      expect(link).toHaveClass('px-2');
+      expect(link).not.toHaveClass('px-4');
+    });
+
     it('has no axe violations (no nested interactive content)', async () => {
       const { container } = render(
         <Button asChild suffixIcon={<Download aria-hidden='true' />}>
