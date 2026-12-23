@@ -7,15 +7,39 @@ description: A sliding panel that appears from any edge of the screen.
 
 Drawer slides in from the edge of the viewport to show additional content, navigation or actions while keeping the main interface uncluttered. It follows the [UX4G 3.4 Drawer](https://web.ux4g.gov.in/?path=/docs/ux4g-components-drawer--introduction) and is built on Radix UI Dialog for accessibility.
 
+### Renamed from Offcanvas in UX4G 3.4
+
+This component was called **Offcanvas** before UX4G 3.4. `/docs/offcanvas` and `/r/offcanvas.json` redirect here, so `npx shadcn add https://indiacn.in/r/offcanvas.json` installs Drawer.
+
+| Old `Offcanvas`                 | `Drawer`                                                                     |
+| ------------------------------- | ---------------------------------------------------------------------------- |
+| `Offcanvas`                     | `Drawer`                                                                     |
+| `OffcanvasTrigger`              | `DrawerTrigger`                                                              |
+| `OffcanvasClose`                | `DrawerClose`                                                                |
+| `OffcanvasContent`              | `DrawerContent` (same `side` values; default `right`)                        |
+| `<OffcanvasContent bodyScroll>` | `<Drawer modal={false}>`: no backdrop, and the page stays usable             |
+| `OffcanvasHeader`               | `DrawerHeader` (new `closeLabel` and `showClose`)                            |
+| `OffcanvasTitle`                | `DrawerTitle` (new optional `icon`)                                          |
+| `OffcanvasBody`                 | `DrawerBody`                                                                 |
+| none                            | `DrawerDescription`, `DrawerFooter`                                          |
+| 400px wide / 30vh tall          | Up to 500px wide (50px backdrop strip below 768px) / `min(50vh, 500px)` tall |
+
 ## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/drawer.json`}
+/>
 
 <ComponentSource
   collapsible={false}
   code={`import {
   Drawer, DrawerTrigger, DrawerContent, DrawerHeader,
-  DrawerTitle, DrawerSubtitle, DrawerBody, DrawerFooter, DrawerClose,
+  DrawerTitle, DrawerDescription, DrawerBody, DrawerFooter, DrawerClose,
 } from '@/components/ui/drawer';`}
 />
+
+> **Note:** shadcn/ui has its own `drawer` (a bottom sheet built on vaul). It installs to the same `components/ui/drawer.tsx` and exports some of the same names (`Drawer`, `DrawerContent`, `DrawerHeader`, `DrawerTitle`, `DrawerDescription`, `DrawerFooter`, `DrawerClose`), so the two can't sit side by side at that path. Installing one overwrites the other. If you need both, install one of them and move it to a different file, then update its imports.
 
 ## Usage
 
@@ -28,7 +52,7 @@ Drawer slides in from the edge of the viewport to show additional content, navig
   <DrawerContent>
     <DrawerHeader>
       <DrawerTitle>Title</DrawerTitle>
-      <DrawerSubtitle>Optional subtitle</DrawerSubtitle>
+      <DrawerDescription>Optional description</DrawerDescription>
     </DrawerHeader>
     <DrawerBody>Content here</DrawerBody>
     <DrawerFooter>
@@ -36,6 +60,20 @@ Drawer slides in from the edge of the viewport to show additional content, navig
     </DrawerFooter>
   </DrawerContent>
 </Drawer>`}
+/>
+
+### Without a description
+
+`DrawerDescription` is the dialog's accessible description. If a drawer has none, pass `aria-describedby={undefined}` to `DrawerContent`. That tells Radix the description is left out on purpose, so it doesn't log a "Missing `Description`" warning:
+
+<ComponentSource
+  collapsible={false}
+  code={`<DrawerContent aria-describedby={undefined}>
+  <DrawerHeader>
+    <DrawerTitle>Title</DrawerTitle>
+  </DrawerHeader>
+  <DrawerBody>Content here</DrawerBody>
+</DrawerContent>`}
 />
 
 ## Examples
@@ -52,26 +90,40 @@ Use the `side` prop to control which edge the panel slides from.
 
 ### Structured
 
-A title with an icon, a subtitle, and a footer with actions.
+A title with an icon, a description, and a footer with actions.
 
 <ComponentPreview name='DrawerStructured' />
 
-### Body Scroll
+### Non-modal
 
-Use the `bodyScroll` prop to allow the page body to remain scrollable while the drawer is open.
+`<Drawer modal={false}>` keeps the rest of the page usable while the drawer is open. There is no backdrop and no scroll lock. The page stays clickable and reachable with Tab, and screen readers can still read it. Clicking the page doesn't close the drawer. Escape and the close buttons do. Use it for panels people work alongside, such as filters. Keep the default modal drawer for tasks that need the user's full attention.
 
-<ComponentPreview name='DrawerBodyScroll' />
+<ComponentPreview name='DrawerNonModal' />
 
-> **Note:** Left and right drawers are full height and up to 500px wide. Top and bottom drawers are the smaller of 50vh and 500px tall.
+> **Note:** Left and right drawers are full height and up to 500px wide. Below 768px they stop 50px short of the far edge, leaving a strip of backdrop to tap to close. Top and bottom drawers are the smaller of 50vh and 500px tall. With reduced motion turned on, the drawer and backdrop appear without sliding or fading.
 
 ## API Reference
 
+### Drawer
+
+| Prop    | Type      | Default | Description                                                           |
+| ------- | --------- | ------- | --------------------------------------------------------------------- |
+| `modal` | `boolean` | `true`  | `false` keeps the page usable: no backdrop, scroll lock or focus trap |
+
+Also accepts Radix Dialog's `open`, `defaultOpen` and `onOpenChange`.
+
 ### DrawerContent
 
-| Prop         | Type                             | Default | Description                     |
-| ------------ | -------------------------------- | ------- | ------------------------------- |
-| `side`       | `left \| right \| top \| bottom` | `right` | Slide direction                 |
-| `bodyScroll` | `boolean`                        | `false` | Allow body scrolling while open |
+| Prop   | Type                             | Default | Description     |
+| ------ | -------------------------------- | ------- | --------------- |
+| `side` | `left \| right \| top \| bottom` | `right` | Slide direction |
+
+### DrawerHeader
+
+| Prop         | Type      | Default          | Description                                          |
+| ------------ | --------- | ---------------- | ---------------------------------------------------- |
+| `closeLabel` | `string`  | `'Close drawer'` | Accessible name of the close button. Say what closes |
+| `showClose`  | `boolean` | `true`           | Render the close button                              |
 
 ### DrawerTitle
 
@@ -81,13 +133,13 @@ Use the `bodyScroll` prop to allow the page body to remain scrollable while the 
 
 ### Parts
 
-| Export           | Description                                                 |
-| ---------------- | ----------------------------------------------------------- |
-| `Drawer`         | Root. Accepts `open`, `defaultOpen` and `onOpenChange`      |
-| `DrawerTrigger`  | Opens the drawer                                            |
-| `DrawerContent`  | The panel and backdrop                                      |
-| `DrawerHeader`   | Holds the title and subtitle, and renders the close button  |
-| `DrawerSubtitle` | Secondary line under the title; also the dialog description |
-| `DrawerBody`     | Scrollable content area                                     |
-| `DrawerFooter`   | Action row with a top border                                |
-| `DrawerClose`    | Closes the drawer when clicked                              |
+| Export              | Description                                                              |
+| ------------------- | ------------------------------------------------------------------------ |
+| `Drawer`            | Root. Accepts `modal`, `open`, `defaultOpen` and `onOpenChange`          |
+| `DrawerTrigger`     | Opens the drawer                                                         |
+| `DrawerContent`     | The panel, and the backdrop when modal                                   |
+| `DrawerHeader`      | Holds the title and description, and renders the close button            |
+| `DrawerDescription` | Secondary line under the title (UX4G's subtitle); the dialog description |
+| `DrawerBody`        | Scrollable content area                                                  |
+| `DrawerFooter`      | Action row with a top border                                             |
+| `DrawerClose`       | Closes the drawer when clicked                                           |
