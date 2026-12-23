@@ -149,6 +149,10 @@ The menu is 200px wide for `button` and 250px for `overflow`.
 | `inset`    | `boolean` | `false` | Add left padding for alignment |
 | `disabled` | `boolean` | —       | Disable the item               |
 
+### Shared internals
+
+`DropdownPanel` (the select's popup panel; `DropdownMenu` is a deprecated alias), `DropdownOptions` (listbox with `type`, `size`, `value`, `onValueChange`) and `DropdownOption` (row with a single check or a checkbox) are exported for components built on the same menu, such as Search.
+
 ## Accessibility
 
 - The select is a combobox button that opens a listbox. ArrowDown, ArrowUp, Enter and Space open it; inside, the arrow keys, Home and End move between options, and typing jumps to the option whose label starts with the typed letters.
