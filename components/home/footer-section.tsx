@@ -21,7 +21,7 @@ const FOOTER_COLS: {
     heading: 'Resources',
     links: [
       { label: 'Documentation', href: '/docs' },
-      { label: 'UX4G 2.0', href: UX_4G_URL, external: true },
+      { label: 'UX4G 3.4', href: UX_4G_URL, external: true },
       { label: 'Accessibility', href: '/docs' },
     ],
   },

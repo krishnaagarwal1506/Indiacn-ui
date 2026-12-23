@@ -46,6 +46,25 @@ describe('Divider', () => {
     expect(divider).toHaveAttribute('id', 'section-break');
   });
 
+  it('renders its child element with asChild', () => {
+    render(
+      <Divider asChild decorative={false}>
+        <hr data-testid='rule' />
+      </Divider>,
+    );
+
+    const rule = screen.getByTestId('rule');
+    expect(rule.tagName).toBe('HR');
+    expect(rule).toHaveAttribute('role', 'separator');
+    expect(rule).toHaveClass('h-px', 'bg-neutral-200');
+  });
+
+  it('keeps an explicit height on a vertical divider outside a flex row', () => {
+    render(<Divider data-testid='divider' orientation='vertical' className='h-6' />);
+
+    expect(screen.getByTestId('divider')).toHaveClass('h-6', 'w-px');
+  });
+
   it('has no accessibility violations', async () => {
     const { container } = render(
       <div>
