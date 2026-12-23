@@ -53,15 +53,18 @@ With a controlled `value`, set it in `onSelect` to show the chosen result in the
 
 ### Actions and search button
 
-`actions` takes `SearchActionButton`s (voice search, assistant), shown before the clear button. `trailing` takes a `SearchButton`, the primary submit button, which sits flush with the right edge.
+`actions` takes `SearchActionButton`s (voice search, assistant), shown before the clear button. `trailing` takes a `SearchButton`, the primary submit button, which sits flush with the right edge. It is `type="submit"`, as in 3.4, so put the search in a `<form role="search">` and handle `onSubmit`.
 
 <ComponentPreview name='SearchWithTrailingActions' />
 
 ## Accessibility
 
 - Give the field an accessible name with `label` (a visible label tied to the input) or `aria-label`.
-- With `options` the input is a combobox (`aria-expanded`, `aria-controls`). ArrowDown moves into the results, ArrowUp on the first result returns to the field, Enter picks a result and Escape closes the list.
-- `SearchActionButton` and `SearchButton` need `aria-label`; the clear button is labelled "Clear search". The spinner announces "Searching..." as a status, and "No results found" is a status too.
+- Wrap a site or page search in `<form role="search">` (or `<search>`), so it is a search landmark.
+- With `options` the input is a combobox (`aria-expanded`, `aria-controls`). ArrowDown moves into the results, ArrowUp on the first result returns to the field, Enter picks a result and Escape closes the list. Tab and Shift+Tab close the list and go back to the field, so the page's Tab order carries on from the search.
+- `SearchActionButton` and `SearchButton` need `aria-label`; the clear button is labelled "Clear search". The spinner announces "Searching..." as a status, and "No results found" is announced through a live region.
+- `disabled` hides the clear button. Your `actions` and `trailing` buttons are your own: set `disabled` on them too.
+- `ref` reaches the input.
 
 ## API Reference
 
@@ -91,6 +94,6 @@ Accepts every `input` prop except `size`.
 
 ### SearchActionButton, SearchButton
 
-`SearchActionButton` is a round icon button as big as its icon (16, 18 or 20px). `SearchButton` is the primary submit button and shows a search icon unless you pass children. Both take their element's props.
+`SearchActionButton` is a round icon button as big as its icon (16, 18 or 20px). `SearchButton` is the primary submit button (`type="submit"` unless you pass another `type`) and shows a search icon unless you pass children. Both take their element's props.
 
 `matchesSearch(label, query, filter)` is the filter the results list uses, exported for your own lists.
