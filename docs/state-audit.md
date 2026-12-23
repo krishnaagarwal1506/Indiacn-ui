@@ -66,7 +66,9 @@ is not a fidelity gap — it is WCAG 2.4.7, which applies regardless.
 
 ### ListGroupAction — no visible focus
 
-Same class of bug on an interactive anchor.
+Same class of bug on an interactive anchor. `ListGroup` has since been replaced
+by the UX4G 3.4 `List`: its interactive rows (`ListItemRow` as a button, link
+or label) use `focus-visible:shadow-focus-ring focus-visible:outline-hidden`.
 
 ### Accordion — no hover, pressed or disabled
 
