@@ -769,7 +769,7 @@
       "name": "dropdown",
       "type": "registry:ui",
       "title": "Dropdown",
-      "description": "UX4G 3.4 dropdown: select (single or multiple with chips), button and overflow triggers, action menu items, and the shared menu, option and chips internals.",
+      "description": "UX4G 3.4 dropdown: select (single or multiple with chips, typeahead and form support), button and overflow triggers, and action menu items.",
       "dependencies": [
         "@radix-ui/react-dropdown-menu",
         "@radix-ui/react-popover",
@@ -778,7 +778,6 @@
       ],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
-        "https://indiacn.in/r/typography.json",
         "https://indiacn.in/r/button.json",
         "https://indiacn.in/r/chip.json",
         "https://indiacn.in/r/list.json"

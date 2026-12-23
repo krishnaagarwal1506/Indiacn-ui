@@ -3015,23 +3015,28 @@ export default function Component() {
   },
   DropdownSelectSingle: {
     name: 'DropdownSelectSingle',
-    description: 'Single select dropdown with help text',
+    description: 'Single select dropdown with a visible label and help text',
     type: 'registry:example',
     component: DropdownSelectSingle,
     code: `import { Dropdown } from '@/components/ui/dropdown';
+import { Label } from '@/components/ui/label';
 
 export default function Component() {
   return (
-    <Dropdown
-      trigger="select"
-      aria-label="State"
-      placeholder="Select a state"
-      options={[
-        { value: 'delhi', label: 'Delhi' },
-        { value: 'kerala', label: 'Kerala' },
-      ]}
-      helpText="Choose where you live."
-    />
+    <div className="flex flex-col gap-2">
+      <Label htmlFor="state">State</Label>
+      <Dropdown
+        trigger="select"
+        id="state"
+        name="state"
+        placeholder="Select a state"
+        options={[
+          { value: 'delhi', label: 'Delhi' },
+          { value: 'kerala', label: 'Kerala' },
+        ]}
+        helpText="Choose where you live."
+      />
+    </div>
   );
 }`,
     files: [

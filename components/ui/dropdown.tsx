@@ -2,7 +2,7 @@
 
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
 import * as PopoverPrimitive from '@radix-ui/react-popover';
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import {
   Check,
   ChevronDown,
@@ -11,6 +11,7 @@ import {
   CircleCheck,
   EllipsisVertical,
   Info,
+  Minus,
   TriangleAlert,
 } from 'lucide-react';
 import {
@@ -20,8 +21,10 @@ import {
   MouseEvent,
   ReactNode,
   useContext,
+  useEffect,
   useId,
   useMemo,
+  useRef,
   useState,
 } from 'react';
 
@@ -36,7 +39,6 @@ import {
   ListItemRow,
   ListItemStart,
 } from '@/components/ui/list';
-import { Label2 } from '@/components/ui/typography';
 import { cn } from '@/lib/utils';
 
 /*
@@ -60,23 +62,34 @@ import { cn } from '@/lib/utils';
  * Disabled is neutral-200 (25% neutral in dark) with 25% neutral text.
  * Help text is 12/16 at every size (the 3.4 stories nest it inside the dropdown, so the
  * 14/20 rule for l, a sibling selector, never applies) and hidden while the menu is open.
+ * Its icon takes the status icon colour (600), the text the status text colour (800).
+ *
+ * Left out on purpose: 3.4's button and overflow stories end every action row with a
+ * chevron_right. A trailing chevron reads as "opens a submenu", so only DropdownSubTrigger
+ * draws one.
  */
 
 type TDropdownSize = 's' | 'm' | 'l';
 type TDropdownStatus = 'default' | 'error' | 'success' | 'warning';
 
-const MENU_SHADOW =
-  'shadow-[0_4px_8px_0_rgb(0_0_0/0.08),0_1px_2px_0_rgb(0_0_0/0.04)] dark:shadow-[0_4px_8px_0_rgb(0_0_0/0.3),0_1px_2px_0_rgb(0_0_0/0.2)]';
-
 const MENU_ANIMATION =
   'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95';
 
-/** Classes of the menu panel. Shared by the action menus and the select listbox. */
+/**
+ * Classes of the menu panel. Shared by the action menus and the select listbox.
+ * `outline-hidden` keeps a boundary in forced-colors mode, where the shadow disappears.
+ */
 const DROPDOWN_MENU_CLASSES = cn(
-  'bg-neutral-0 text-neutral z-50 overflow-x-hidden overflow-y-auto rounded-[0.5rem] py-1',
-  MENU_SHADOW,
+  'bg-neutral-0 text-neutral shadow-l2 z-50 overflow-x-hidden overflow-y-auto rounded-[0.5rem] py-1 outline-hidden',
   MENU_ANIMATION,
 );
+
+/**
+ * Keyboard focus of a menu row. The panel clips anything outside its rows, so the 2px
+ * primary ring is drawn inside the row; `outline-hidden` keeps it in forced-colors mode.
+ */
+const ROW_FOCUS =
+  'focus-visible:shadow-[inset_0_0_0_2px_var(--primary)] focus-visible:outline-hidden';
 
 const MENU_WIDTHS = {
   button: 'w-[200px]',
@@ -121,9 +134,16 @@ interface IDropdownSelectBaseProps {
   icon?: ReactNode;
   /** Supporting text under the control, in the colour of `status`. */
   helpText?: ReactNode;
+  /** Submits the selection with a form: one value per selected option. */
+  name?: string;
+  /** The id of the form the value belongs to, if it isn't inside it. */
+  form?: string;
+  /** Requires a choice before the form submits. Also sets `aria-required`. */
+  required?: boolean;
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /** Id of the combobox, for a `<Label htmlFor>`. */
   id?: string;
   className?: string;
   'aria-label'?: string;
@@ -174,6 +194,15 @@ function DropdownActionMenu({ trigger = 'button', size = 'm', ...props }: IDropd
 }
 
 /* ── Action menu (trigger button / overflow) ──────────────────────────────── */
+
+/** 3.4's `arrow_drop_down`: the filled caret of the button trigger (the select uses `expand_more`). */
+function CaretDown(props: ComponentProps<'svg'>) {
+  return (
+    <svg viewBox='0 0 24 24' fill='currentColor' aria-hidden {...props}>
+      <path d='M7 10l5 5 5-5z' />
+    </svg>
+  );
+}
 
 const TRIGGER_ICON_SIZES = {
   s: '[&>svg]:size-4',
@@ -241,10 +270,7 @@ function DropdownTrigger({
         size={size}
         prefixIcon={icon}
         suffixIcon={
-          <ChevronDown
-            aria-hidden
-            className='transition-transform duration-150 ease-in-out group-data-[state=open]/dropdown-trigger:rotate-180'
-          />
+          <CaretDown className='transition-transform duration-150 ease-in-out group-data-[state=open]/dropdown-trigger:rotate-180 motion-reduce:transition-none' />
         }
         className={cn('group/dropdown-trigger', TRIGGER_ICON_SIZES[size], className)}
       >
@@ -281,8 +307,10 @@ const ROW_SIZES = {
   l: 'min-h-14 p-6 text-base leading-6',
 } as const;
 
-const ROW_BASE =
-  'group/row relative flex w-full cursor-pointer items-center gap-3 rounded-[0.25rem] text-neutral outline-none select-none data-[disabled]:pointer-events-none data-[disabled]:text-neutral/25 data-[highlighted]:bg-neutral-200 active:bg-neutral-300 dark:data-[highlighted]:bg-neutral-100 dark:active:bg-neutral-200';
+const ROW_BASE = cn(
+  'group/row relative flex w-full cursor-pointer items-center gap-3 rounded-[0.25rem] text-neutral select-none data-[disabled]:pointer-events-none data-[disabled]:text-neutral/25 data-[highlighted]:bg-neutral-subtle active:bg-neutral-300 dark:active:bg-neutral-200',
+  ROW_FOCUS,
+);
 
 /** A checked radio or checkbox row: primary-50 with primary-600 text, as the 3.4 selected rows. */
 const ROW_CHECKED =
@@ -302,7 +330,7 @@ function DropdownSubTrigger({
       className={cn(
         ROW_BASE,
         ROW_SIZES[size],
-        'data-[state=open]:bg-neutral-200 dark:data-[state=open]:bg-neutral-100',
+        'data-[state=open]:bg-neutral-subtle',
         inset && 'pl-8',
         className,
       )}
@@ -372,7 +400,10 @@ function DropdownItem({
   );
 }
 
-/** Dropdown menu item with a checkbox, for multiple choice. */
+/**
+ * Dropdown menu item with a checkbox, for multiple choice. `checked='indeterminate'`
+ * shows a dash and is announced as mixed.
+ */
 function DropdownCheckboxItem({
   className,
   children,
@@ -380,15 +411,26 @@ function DropdownCheckboxItem({
   ...props
 }: ComponentProps<typeof DropdownMenuPrimitive.CheckboxItem>) {
   const { size } = useContext(DROPDOWN_CONTEXT);
+  const indeterminate = checked === 'indeterminate';
 
   return (
     <DropdownMenuPrimitive.CheckboxItem
       className={cn(ROW_BASE, ROW_SIZES[size], ROW_CHECKED, className)}
       checked={checked}
-      data-active={checked ? '' : undefined}
+      data-active={checked === true ? '' : undefined}
       {...props}
     >
-      <ListItemIndicator className='size-5' />
+      {indeterminate ? (
+        <div
+          aria-hidden
+          data-slot='list-item-indicator'
+          className='bg-primary text-primary-foreground flex size-5 shrink-0 items-center justify-center rounded-xs group-data-[disabled]/row:opacity-[0.38]'
+        >
+          <Minus className='size-3.5' strokeWidth={3} />
+        </div>
+      ) : (
+        <ListItemIndicator className='size-5' />
+      )}
       {children}
     </DropdownMenuPrimitive.CheckboxItem>
   );
@@ -446,23 +488,26 @@ function DropdownSeparator({
 }
 
 /** Keyboard shortcut hint displayed in a dropdown item. */
-function DropdownShortcut({ className, children, ...props }: ComponentProps<'div'>) {
+function DropdownShortcut({ className, children, ...props }: ComponentProps<'span'>) {
   return (
-    <Label2 className={cn('ml-auto tracking-widest opacity-60', className)} {...props}>
+    // eslint-disable-next-line eslint-frontend-rules/enforce-typography-components -- a hint inside a menu row, which sets the row's type size
+    <span
+      className={cn('ml-auto text-xs leading-4 font-medium tracking-widest opacity-60', className)}
+      {...props}
+    >
       {children}
-    </Label2>
+    </span>
   );
 }
 
-/* ── Shared internals: select menu, option rows, selected chips, help text ── */
+/* ── Select internals: panel, option rows, selected chips, help text ────────── */
 
 /**
- * The menu panel of a select-style dropdown: a Radix Popover portal and content, as wide as
- * its anchor, with the 3.4 menu look. Use it inside a `Popover` root whose `PopoverAnchor`
- * is the control, and put a `DropdownOptions` listbox inside. The panel is presentational
+ * The menu panel of the select: a Radix Popover portal and content, as wide as its anchor,
+ * with the 3.4 menu look. It holds a `DropdownOptions` listbox. The panel is presentational
  * (not a dialog): the combobox points at the listbox inside it.
  */
-function DropdownMenu({
+function DropdownPanel({
   className,
   sideOffset = 6,
   align = 'start',
@@ -478,7 +523,7 @@ function DropdownMenu({
         role={role}
         className={cn(
           DROPDOWN_MENU_CLASSES,
-          'max-h-(--radix-popover-content-available-height) w-(--radix-popover-trigger-width) outline-none',
+          'max-h-(--radix-popover-content-available-height) w-(--radix-popover-trigger-width)',
           className,
         )}
         {...props}
@@ -513,25 +558,73 @@ type TDropdownOptionsProps = IDropdownOptionsSingleProps | IDropdownOptionsMulti
 
 const OPTIONS_CONTEXT = createContext<'single' | 'multiple'>('single');
 
+/** How long typed characters keep building one typeahead search, as in the WAI-ARIA APG. */
+const TYPEAHEAD_RESET_MS = 500;
+
+const ENABLED_OPTION = '[role="option"]:not([aria-disabled="true"]):not(:disabled)';
+
+/**
+ * Typeahead for a listbox: printable keys build a search string, and focus moves to the next
+ * enabled option whose text starts with it. A repeated single letter cycles through matches.
+ * Returns a keydown handler; Space only searches once a search has started.
+ */
+function useTypeahead() {
+  const search = useRef('');
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  return (event: KeyboardEvent<HTMLUListElement>) => {
+    const { key } = event;
+    if (key.length !== 1 || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (key === ' ' && search.current === '') return;
+
+    event.preventDefault();
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => (search.current = ''), TYPEAHEAD_RESET_MS);
+
+    const next = search.current + key.toLowerCase();
+    // "aaa" cycles through the options starting with "a", like a native select.
+    const cycling = [...next].every(char => char === next[0]);
+    search.current = next;
+    const query = cycling ? next[0] : next;
+
+    const options = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(ENABLED_OPTION));
+    const current = options.indexOf(document.activeElement as HTMLElement);
+    // A new or cycling search starts after the focused option; a longer one may stay on it.
+    const start = cycling ? current + 1 : Math.max(current, 0);
+    const ordered = [...options.slice(start), ...options.slice(0, start)];
+    ordered.find(option => option.textContent?.trim().toLowerCase().startsWith(query))?.focus();
+  };
+}
+
 const SELECTED_ROW =
   'data-[active]:bg-primary-50 data-[active]:hover:bg-primary-50 data-[active]:active:bg-primary-50 data-[active]:[&_[data-slot=list-item-start]]:text-primary-600';
 
 /**
- * The listbox of a select-style dropdown: a `List` without its card look. It owns the
- * selection (`type`, `value`, `defaultValue`, `onValueChange`) and the arrow-key
- * navigation; fill it with `DropdownOption` rows. `size` sets the single-choice row size
+ * The listbox of the select: a `List` without its card look. It owns the selection
+ * (`type`, `value`, `defaultValue`, `onValueChange`), the arrow-key navigation and
+ * typeahead; fill it with `DropdownOption` rows. `size` sets the single-choice row size
  * (the 3.4 list rows); multiple-choice rows are always 4px 12px.
  */
 function DropdownOptions({
   className,
   type = 'single',
   size = 'm',
+  onKeyDown,
   ...props
 }: TDropdownOptionsProps) {
+  const typeahead = useTypeahead();
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLUListElement>) => {
+    onKeyDown?.(event);
+    if (!event.defaultPrevented) typeahead(event);
+  };
+
   return (
     <OPTIONS_CONTEXT.Provider value={type}>
       <List
-        {...({ ...props, type, size } as ComponentProps<typeof List>)}
+        {...({ ...props, type, size, onKeyDown: handleKeyDown } as ComponentProps<typeof List>)}
         className={cn('rounded-none bg-transparent py-0 shadow-none dark:shadow-none', className)}
       />
     </OPTIONS_CONTEXT.Provider>
@@ -559,6 +652,7 @@ function DropdownOption({ className, value, icon, children, ...props }: IDropdow
         value={value}
         className={cn(
           'rounded-[0.25rem]',
+          ROW_FOCUS,
           multiple &&
             'min-h-0 gap-2 px-3 py-1 [&_[data-slot=list-item-start]]:gap-2 [&_[data-slot=list-item-start]]:leading-[1.125rem]',
           SELECTED_ROW,
@@ -658,42 +752,48 @@ const HELP_ICONS = {
   warning: TriangleAlert,
 } as const;
 
-const HELP_VARIANTS = cva('inline-flex items-center gap-0.5 font-normal tracking-normal', {
-  variants: {
-    size: {
-      s: 'text-xs leading-4 [&>svg]:size-3',
-      m: 'text-xs leading-4 [&>svg]:size-3',
-      l: 'text-xs leading-4 [&>svg]:size-3',
-    },
-    status: {
-      default: 'text-neutral-500 dark:text-neutral-600',
-      error: 'text-error-800 dark:text-error-600',
-      success: 'text-success-800 dark:text-success-600',
-      warning: 'text-warning-800 dark:text-warning-600',
-    },
-  },
-  defaultVariants: { size: 'm', status: 'default' },
-});
+/** 3.4 `--ux4g-dropdown-state-text`: neutral tertiary, or the status text role (800). */
+const HELP_TEXT_COLORS = {
+  default: 'text-neutral-500 dark:text-neutral-600',
+  error: 'text-error-text',
+  success: 'text-success-text',
+  warning: 'text-warning-text',
+} as const;
 
-interface IDropdownHelpTextProps
-  extends Omit<ComponentProps<'span'>, 'color'>,
-    VariantProps<typeof HELP_VARIANTS> {}
+/** 3.4 `--ux4g-dropdown-state-icon`: neutral tertiary, or the status icon role (600). */
+const HELP_ICON_COLORS = {
+  default: 'text-neutral-500 dark:text-neutral-600',
+  error: 'text-error-icon',
+  success: 'text-success-icon',
+  warning: 'text-warning-icon',
+} as const;
 
-/** Supporting text under a select control, with a status icon. */
+interface IDropdownHelpTextProps extends ComponentProps<'span'> {
+  status?: TDropdownStatus;
+}
+
+/** Supporting text under the select control, 12/16 with a 12px status icon. */
 function DropdownHelpText({
   className,
-  size,
   status = 'default',
   children,
   ...props
 }: IDropdownHelpTextProps) {
-  const Icon = HELP_ICONS[status ?? 'default'];
+  const Icon = HELP_ICONS[status];
 
   return (
-    <Label2 className={cn(HELP_VARIANTS({ size, status }), className)} {...props}>
-      <Icon aria-hidden className='shrink-0' />
+    // eslint-disable-next-line eslint-frontend-rules/enforce-typography-components -- 3.4's 12/16 regular help text; a plain span avoids the typography dependency
+    <span
+      className={cn(
+        'inline-flex items-center gap-0.5 text-xs leading-4 font-normal tracking-normal',
+        HELP_TEXT_COLORS[status],
+        className,
+      )}
+      {...props}
+    >
+      <Icon aria-hidden className={cn('size-3 shrink-0', HELP_ICON_COLORS[status])} />
       {children}
-    </Label2>
+    </span>
   );
 }
 
@@ -705,7 +805,7 @@ const SELECT_CONTROL_VARIANTS = cva(
     variants: {
       size: {
         s: 'min-h-8 text-sm',
-        m: 'min-h-10 text-sm [@media(max-width:768px)]:min-h-12 [@media(max-width:768px)]:text-base [@media(max-width:768px)]:leading-6',
+        m: 'min-h-10 text-sm mobile:min-h-12 mobile:text-base mobile:leading-6',
         l: 'min-h-12 text-base',
       },
       status: {
@@ -730,7 +830,7 @@ const SELECT_CONTROL_VARIANTS = cva(
 
 const CARET_SIZES = {
   s: 'size-4',
-  m: 'size-[1.125rem] [@media(max-width:768px)]:size-4',
+  m: 'size-[1.125rem] mobile:size-4',
   l: 'size-5',
 } as const;
 const LEADING_ICON_SIZES = {
@@ -738,6 +838,9 @@ const LEADING_ICON_SIZES = {
   m: '[&>svg]:size-4',
   l: '[&>svg]:size-5',
 } as const;
+
+/** The hidden native select only mirrors the value; the combobox changes it. */
+function ignoreNativeChange() {}
 
 /** Normalises a single or multiple selection value to an array. */
 function toArray(value: string | string[] | undefined): string[] {
@@ -770,6 +873,9 @@ function DropdownSelect(props: TDropdownSelectProps) {
     open: openProp,
     defaultOpen = false,
     onOpenChange,
+    name,
+    form,
+    required,
     id,
     className,
     'aria-label': ariaLabel,
@@ -777,6 +883,7 @@ function DropdownSelect(props: TDropdownSelectProps) {
   } = props as IDropdownSelectFlatProps;
 
   const generatedId = useId();
+  const comboboxId = id ?? `${generatedId}-combobox`;
   const listboxId = `${generatedId}-listbox`;
   const helpId = `${generatedId}-help`;
   const multiple = type === 'multiple';
@@ -785,6 +892,11 @@ function DropdownSelect(props: TDropdownSelectProps) {
   const [internalOpen, setInternalOpen] = useState(defaultOpen);
   const selected = value === undefined ? internalValue : toArray(value);
   const open = openProp ?? internalOpen;
+
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  // Set when the last chip is removed: its remove button unmounts and the caret-only
+  // combobox is swapped for the full one, so focus has to be put on the new combobox.
+  const focusComboboxRef = useRef(false);
 
   const setOpen = (next: boolean) => {
     if (disabled && next) return;
@@ -797,18 +909,42 @@ function DropdownSelect(props: TDropdownSelectProps) {
     (onValueChange as ((v: string | string[]) => void) | undefined)?.(multiple ? next : next[0]);
   };
 
-  const handleRemove = (item: string) => commit(selected.filter(v => v !== item));
+  // Removing a chip with neighbours moves focus to the next chip (Chip does that itself).
+  const handleRemove = (item: string) => {
+    const next = selected.filter(v => v !== item);
+    focusComboboxRef.current = next.length === 0;
+    commit(next);
+  };
+
+  const focusCombobox = () => triggerRef.current?.focus();
 
   const handleListChange = (next: string | string[]) => {
     commit(toArray(next));
     if (!multiple) setOpen(false);
   };
 
+  // The listbox lives in a portal at the end of <body>, so the browser's Tab would leave
+  // for whatever follows the portal. Close instead; Radix returns focus to the combobox.
+  const handleListKeyDown = (event: KeyboardEvent<HTMLUListElement>) => {
+    if (event.key !== 'Tab') return;
+    event.preventDefault();
+    setOpen(false);
+  };
+
   const selectedItems = selected.map(
     item => options.find(option => option.value === item) ?? { value: item, label: item },
   );
   const hasChips = multiple && selectedItems.length > 0;
+
+  useEffect(() => {
+    if (!focusComboboxRef.current) return;
+    focusComboboxRef.current = false;
+    // A controlled parent may keep the chip; then focus stays on its remove button.
+    if (!hasChips) triggerRef.current?.focus();
+  });
+
   const current = !multiple ? options.find(option => option.value === selected[0]) : undefined;
+  const selectedText = selectedItems.map(item => item.label).join(', ');
 
   const valueText = current?.label ?? placeholder;
   const showHelp = helpText !== undefined && helpText !== null && helpText !== false;
@@ -827,15 +963,18 @@ function DropdownSelect(props: TDropdownSelectProps) {
   ) as TDropdownOptionsProps;
 
   const triggerProps = {
+    ref: triggerRef,
     type: 'button' as const,
     role: 'combobox' as const,
-    id,
+    id: comboboxId,
     disabled,
     'aria-haspopup': 'listbox' as const,
     'aria-expanded': open,
     'aria-controls': open ? listboxId : undefined,
+    'aria-required': required ? true : undefined,
     'aria-invalid': status === 'error' ? true : undefined,
     'aria-describedby': showHelp ? helpId : undefined,
+    'aria-label': ariaLabel,
     'aria-labelledby': ariaLabelledby,
     onKeyDown: (event: KeyboardEvent<HTMLButtonElement>) => {
       if (!open && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
@@ -843,15 +982,13 @@ function DropdownSelect(props: TDropdownSelectProps) {
         setOpen(true);
       }
     },
-    className:
-      'flex min-w-0 flex-1 cursor-[inherit] items-center gap-1 self-stretch text-left outline-none',
   };
 
   const caret = (
     <ChevronDown
       aria-hidden
       className={cn(
-        'group-data-[disabled]/dropdown:text-neutral/25 shrink-0 text-neutral-700 transition-transform duration-150 ease-in-out group-data-[open]/dropdown:rotate-180',
+        'group-data-[disabled]/dropdown:text-neutral/25 shrink-0 text-neutral-700 transition-transform duration-150 ease-in-out group-data-[open]/dropdown:rotate-180 motion-reduce:transition-none',
         CARET_SIZES[size],
       )}
     />
@@ -889,21 +1026,26 @@ function DropdownSelect(props: TDropdownSelectProps) {
                 />
                 <PopoverPrimitive.Trigger
                   {...triggerProps}
-                  aria-label={ariaLabel ?? placeholder}
-                  className='flex shrink-0 cursor-[inherit] items-center self-stretch px-0 outline-none'
+                  className='flex shrink-0 cursor-[inherit] items-center self-stretch px-0 focus-visible:outline-hidden'
                 >
+                  {/* The combobox's value: the chips are outside it. */}
+                  {/* eslint-disable-next-line eslint-frontend-rules/enforce-typography-components -- screen-reader-only value text */}
+                  <span className='sr-only'>{selectedText}</span>
                   {caret}
                 </PopoverPrimitive.Trigger>
               </>
             ) : (
-              <PopoverPrimitive.Trigger {...triggerProps} aria-label={ariaLabel}>
+              <PopoverPrimitive.Trigger
+                {...triggerProps}
+                className='flex min-w-0 flex-1 cursor-[inherit] items-center gap-1 self-stretch text-left focus-visible:outline-hidden'
+              >
                 {leading}
                 <div
                   className={cn(
                     'min-w-0 flex-1 truncate',
                     current
                       ? 'text-neutral group-data-[disabled]/dropdown:text-neutral/25'
-                      : 'group-data-[disabled]/dropdown:text-neutral/25 dark:group-data-[disabled]/dropdown:text-neutral/25 text-neutral-500 dark:text-neutral-600',
+                      : 'group-data-[disabled]/dropdown:text-neutral/25 text-neutral-500 dark:text-neutral-600',
                   )}
                 >
                   {valueText}
@@ -914,25 +1056,58 @@ function DropdownSelect(props: TDropdownSelectProps) {
           </div>
         </PopoverPrimitive.Anchor>
 
+        {multiple && (
+          // 3.4 marks its chips row aria-live; this region stays mounted so changes are heard.
+          <div role='status' className='sr-only'>
+            {selectedText && `${selectedText} selected`}
+          </div>
+        )}
+
         {showHelp && (
           <DropdownHelpText
             id={helpId}
-            size={size}
             status={status}
             className='group-data-[open]/dropdown:hidden'
           >
             {helpText}
           </DropdownHelpText>
         )}
+
+        {(name !== undefined || required) && (
+          // Form value and `required` check, as Radix Select does. Focus that lands here
+          // (a failed `required` check) moves to the combobox.
+          <select
+            aria-hidden
+            tabIndex={-1}
+            name={name}
+            form={form}
+            required={required}
+            disabled={disabled}
+            multiple={multiple}
+            value={multiple ? selected : (selected[0] ?? '')}
+            onChange={ignoreNativeChange}
+            onFocus={focusCombobox}
+            className='pointer-events-none absolute bottom-0 left-0 size-px opacity-0'
+          >
+            {!multiple && <option value='' />}
+            {options.map(option => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        )}
       </div>
 
-      <DropdownMenu>
+      <DropdownPanel>
         <DropdownOptions
           {...optionsProps}
           size={size}
           id={listboxId}
-          aria-label={ariaLabel ?? placeholder}
-          aria-labelledby={ariaLabelledby}
+          // Named after the combobox unless a name is given, so a <label htmlFor> names both.
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledby ?? (ariaLabel ? undefined : comboboxId)}
+          onKeyDown={handleListKeyDown}
         >
           {options.map(option => (
             <DropdownOption
@@ -945,7 +1120,7 @@ function DropdownSelect(props: TDropdownSelectProps) {
             </DropdownOption>
           ))}
         </DropdownOptions>
-      </DropdownMenu>
+      </DropdownPanel>
     </PopoverPrimitive.Root>
   );
 }
@@ -966,12 +1141,5 @@ export {
   DropdownSubContent,
   DropdownSubTrigger,
   DropdownRadioGroup,
-  // Shared internals, reused by Select Option and Combobox.
-  DROPDOWN_MENU_CLASSES,
-  DropdownHelpText,
-  DropdownMenu,
-  DropdownOption,
-  DropdownOptions,
-  DropdownSelectedChips,
 };
 export type { IDropdownOptionData, TDropdownSize, TDropdownStatus };
