@@ -173,7 +173,7 @@ import {
   ListSizes,
   ListStatus,
   ListSwitch,
-  ListWithTags,
+  ListWithBadges,
 } from '@/components/examples/list-demo';
 import { ModalDefault, ModalScrollable, ModalSizes } from '@/components/examples/modal-demo';
 import { NavbarDefault } from '@/components/examples/navbar-demo';
@@ -262,6 +262,7 @@ import {
   TooltipDefault,
   TooltipPlacements,
   TooltipSizes,
+  TooltipWithIcon,
 } from '@/components/examples/tooltip-demo';
 import {
   TypographyBlockquote,
@@ -2591,23 +2592,37 @@ export default function Component() {
   // ── List examples ─────────────────────────────────────────────
   ListDefault: {
     name: 'ListDefault',
-    description: 'Default list with icons, chevrons and a disabled row',
+    description: 'Default list with link rows, a static row and a disabled row',
     type: 'registry:example',
     component: ListDefault,
-    code: `import { List, ListItem, ListItemEnd, ListItemRow, ListItemStart } from '@/components/ui/list';
+    code: `import { ChevronRight } from 'lucide-react';
+
+import { List, ListItem, ListItemEnd, ListItemRow, ListItemStart } from '@/components/ui/list';
 
 export default function Component() {
   return (
-    <List className="w-full max-w-sm">
+    <List aria-label="Account" className="w-full max-w-sm">
       <ListItem>
+        {/* A row that goes somewhere is a link. */}
+        <ListItemRow asChild>
+          <a href="#profile">
+            <ListItemStart>Profile</ListItemStart>
+            <ListItemEnd><ChevronRight className="size-4" aria-hidden /></ListItemEnd>
+          </a>
+        </ListItemRow>
+      </ListItem>
+      <ListItem>
+        {/* No onClick, asChild or value: a static row, not a tab stop. */}
         <ListItemRow>
-          <ListItemStart>Profile</ListItemStart>
+          <ListItemStart>Documents</ListItemStart>
           <ListItemEnd>12</ListItemEnd>
         </ListItemRow>
       </ListItem>
       <ListItem>
-        <ListItemRow>
-          <ListItemStart>Documents</ListItemStart>
+        <ListItemRow asChild disabled>
+          <a href="#archive">
+            <ListItemStart>A disabled item</ListItemStart>
+          </a>
         </ListItemRow>
       </ListItem>
     </List>
@@ -2785,13 +2800,11 @@ export default function Component() {
         </ListItemRow>
       </ListItem>
       <ListItem>
-        <ListItemRow asChild interactive={false}>
-          <div>
-            <ListItemStart id="only-label">Only the switch toggles</ListItemStart>
-            <ListItemEnd>
-              <Toggle aria-labelledby="only-label" />
-            </ListItemEnd>
-          </div>
+        <ListItemRow interactive={false}>
+          <ListItemStart id="only-label">Only the switch toggles</ListItemStart>
+          <ListItemEnd>
+            <Toggle aria-labelledby="only-label" />
+          </ListItemEnd>
         </ListItemRow>
       </ListItem>
     </List>
@@ -2799,27 +2812,27 @@ export default function Component() {
 }`,
     files: [{ path: 'components/examples/list-demo.tsx', type: 'registry:example', target: '' }],
   },
-  ListWithTags: {
-    name: 'ListWithTags',
-    description: 'List with tag counts in the end slot',
+  ListWithBadges: {
+    name: 'ListWithBadges',
+    description: 'List with digit badge counts in the end slot',
     type: 'registry:example',
-    component: ListWithTags,
-    code: `import { List, ListItem, ListItemEnd, ListItemRow, ListItemStart } from '@/components/ui/list';
-import { Tag } from '@/components/ui/tag';
+    component: ListWithBadges,
+    code: `import { Badge } from '@/components/ui/badge';
+import { List, ListItem, ListItemEnd, ListItemRow, ListItemStart } from '@/components/ui/list';
 
 export default function Component() {
   return (
-    <List className="w-full max-w-sm">
+    <List aria-label="Pending items" className="w-full max-w-sm">
       <ListItem>
         <ListItemRow>
-          <ListItemStart>A list item</ListItemStart>
-          <ListItemEnd><Tag variant="filled">14</Tag></ListItemEnd>
+          <ListItemStart>Applications</ListItemStart>
+          <ListItemEnd><Badge type="digit" label="14 pending">14</Badge></ListItemEnd>
         </ListItemRow>
       </ListItem>
       <ListItem>
         <ListItemRow>
-          <ListItemStart>A second item</ListItemStart>
-          <ListItemEnd><Tag variant="filled">2</Tag></ListItemEnd>
+          <ListItemStart>Payments</ListItemStart>
+          <ListItemEnd><Badge type="digit" label="2 pending">2</Badge></ListItemEnd>
         </ListItemRow>
       </ListItem>
     </List>
@@ -3272,6 +3285,35 @@ export default function Component() {
           <Tooltip key={size}>
             <TooltipTrigger asChild><Button variant="outline" size="s">Size {size}</Button></TooltipTrigger>
             <TooltipContent size={size}><p>This is a {size} tooltip</p></TooltipContent>
+          </Tooltip>
+        ))}
+      </div>
+    </TooltipProvider>
+  );
+}`,
+    files: [{ path: 'components/examples/tooltip-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  TooltipWithIcon: {
+    name: 'TooltipWithIcon',
+    description: 'Tooltip with a leading icon',
+    type: 'registry:example',
+    component: TooltipWithIcon,
+    code: `import { Info } from 'lucide-react';
+
+import { Button } from '@/components/ui/button';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+
+export default function Component() {
+  return (
+    <TooltipProvider>
+      <div className="flex flex-wrap gap-4">
+        {(['s', 'xs'] as const).map((size) => (
+          <Tooltip key={size}>
+            <TooltipTrigger asChild><Button variant="outline" size="s">Icon, size {size}</Button></TooltipTrigger>
+            <TooltipContent size={size}>
+              <Info aria-hidden="true" />
+              <span>Your draft is saved every 30 seconds</span>
+            </TooltipContent>
           </Tooltip>
         ))}
       </div>
