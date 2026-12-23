@@ -136,27 +136,25 @@ export const HeroSection = () => (
       <div className='grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16'>
         <div>
           <Body1 className='mb-8 max-w-[540px] text-lg text-neutral-600'>
-            An open-source React component library built on UX4G&nbsp;2.0 — the design language
+            An open-source React component library built on UX4G&nbsp;3.4 — the design language
             behind India&apos;s public digital services. Installed through a shadcn registry, so the
             source lands in your repo instead of your lockfile.
           </Body1>
 
           <div className='flex flex-wrap items-center gap-3'>
-            <Link href='/docs'>
-              <Button size='l' suffixIcon={<ArrowRight className='size-4' />}>
-                Get started
-              </Button>
-            </Link>
-            <a href={GITHUB_URL} target='_blank' rel='noopener noreferrer'>
-              <Button size='l' variant='outline' prefixIcon={<Github className='size-4' />}>
+            <Button asChild size='l' suffixIcon={<ArrowRight className='size-4' />}>
+              <Link href='/docs'>Get started</Link>
+            </Button>
+            <Button asChild size='l' variant='outline' prefixIcon={<Github className='size-4' />}>
+              <a href={GITHUB_URL} target='_blank' rel='noopener noreferrer'>
                 Star on GitHub
-              </Button>
-            </a>
-            <a href={UX_4G_URL} target='_blank' rel='noopener noreferrer'>
-              <Button size='l' variant='text'>
+              </a>
+            </Button>
+            <Button asChild size='l' variant='text'>
+              <a href={UX_4G_URL} target='_blank' rel='noopener noreferrer'>
                 UX4G inspiration
-              </Button>
-            </a>
+              </a>
+            </Button>
           </div>
 
           {/* Reads like a package manifest. No character separators: at narrow
