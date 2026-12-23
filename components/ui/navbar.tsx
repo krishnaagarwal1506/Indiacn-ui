@@ -308,17 +308,20 @@ function NavbarLanguage({ languages, value, onSelect, className }: INavbarLangua
 
   return (
     <Dropdown>
-      <DropdownTrigger
-        aria-label={`Language: ${current?.label}`}
-        className={cn(
-          UTILITY_CONTROL,
-          'hover:bg-primary-foreground/15 gap-1.5 px-2 py-1.5',
-          className,
-        )}
-      >
-        <Globe className='size-4 shrink-0' aria-hidden />
-        <Label2>{current?.label}</Label2>
-        <ChevronDown className='size-3 shrink-0' aria-hidden />
+      <DropdownTrigger asChild>
+        <button
+          type='button'
+          aria-label={`Language: ${current?.label}`}
+          className={cn(
+            UTILITY_CONTROL,
+            'hover:bg-primary-foreground/15 gap-1.5 px-2 py-1.5',
+            className,
+          )}
+        >
+          <Globe className='size-4 shrink-0' aria-hidden />
+          <Label2>{current?.label}</Label2>
+          <ChevronDown className='size-3 shrink-0' aria-hidden />
+        </button>
       </DropdownTrigger>
       <DropdownContent align='end'>
         {languages.map(language => (
