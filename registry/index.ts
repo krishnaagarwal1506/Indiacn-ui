@@ -253,6 +253,7 @@ import {
   TooltipDefault,
   TooltipPlacements,
   TooltipSizes,
+  TooltipWithIcon,
 } from '@/components/examples/tooltip-demo';
 import {
   TypographyBlockquote,
@@ -3028,6 +3029,35 @@ export default function Component() {
           <Tooltip key={size}>
             <TooltipTrigger asChild><Button variant="outline" size="s">Size {size}</Button></TooltipTrigger>
             <TooltipContent size={size}><p>This is a {size} tooltip</p></TooltipContent>
+          </Tooltip>
+        ))}
+      </div>
+    </TooltipProvider>
+  );
+}`,
+    files: [{ path: 'components/examples/tooltip-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  TooltipWithIcon: {
+    name: 'TooltipWithIcon',
+    description: 'Tooltip with a leading icon',
+    type: 'registry:example',
+    component: TooltipWithIcon,
+    code: `import { Info } from 'lucide-react';
+
+import { Button } from '@/components/ui/button';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+
+export default function Component() {
+  return (
+    <TooltipProvider>
+      <div className="flex flex-wrap gap-4">
+        {(['s', 'xs'] as const).map((size) => (
+          <Tooltip key={size}>
+            <TooltipTrigger asChild><Button variant="outline" size="s">Icon, size {size}</Button></TooltipTrigger>
+            <TooltipContent size={size}>
+              <Info aria-hidden="true" />
+              <span>Your draft is saved every 30 seconds</span>
+            </TooltipContent>
           </Tooltip>
         ))}
       </div>
