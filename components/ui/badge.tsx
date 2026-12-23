@@ -1,7 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { ComponentProps } from 'react';
 
-import { Label3 } from '@/components/ui/typography';
 import { cn } from '@/lib/utils';
 
 /*
@@ -19,8 +18,10 @@ const BADGE_VARIANTS = cva(
     variants: {
       type: {
         dot: 'size-(--badge-dot) min-h-(--badge-dot) min-w-(--badge-dot) p-0',
-        digit: 'h-(--badge-sz) min-w-(--badge-sz) px-1 text-(length:--badge-fs)',
-        icon: 'size-(--badge-sz) min-w-(--badge-sz) p-0 text-(length:--badge-fs) [&>svg]:size-[0.6875rem] [&>svg]:shrink-0',
+        // leading-none follows the font size on purpose: tailwind-merge drops a
+        // line-height that comes before a font-size utility.
+        digit: 'h-(--badge-sz) min-w-(--badge-sz) px-1 text-(length:--badge-fs) leading-none',
+        icon: 'size-(--badge-sz) min-w-(--badge-sz) p-0 text-(length:--badge-fs) leading-none [&>svg]:size-[0.6875rem] [&>svg]:shrink-0',
       },
       color: {
         primary: 'bg-primary text-primary-foreground',
@@ -77,7 +78,8 @@ function Badge({ className, type, color, size, label, children, ...props }: IBad
   const a11y = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true };
 
   return (
-    <Label3
+    // eslint-disable-next-line eslint-frontend-rules/enforce-typography-components -- the badge sets its own 3.4 type (bold, half the box size); a typography component would be overridden entirely
+    <span
       {...a11y}
       className={cn(
         BADGE_VARIANTS({ type: resolvedType, color: color ?? 'primary', size }),
@@ -86,7 +88,7 @@ function Badge({ className, type, color, size, label, children, ...props }: IBad
       {...props}
     >
       {isDot ? null : children}
-    </Label3>
+    </span>
   );
 }
 

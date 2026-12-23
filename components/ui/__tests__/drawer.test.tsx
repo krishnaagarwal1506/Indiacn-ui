@@ -259,6 +259,52 @@ describe('Drawer', () => {
       await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
     });
 
+    /** A closed non-modal drawer with a trigger, next to a page field. */
+    function renderNonModalWithTrigger() {
+      render(
+        <>
+          <input aria-label='Search' />
+          <Drawer modal={false}>
+            <DrawerTrigger>Open filters</DrawerTrigger>
+            <DrawerContent aria-describedby={undefined}>
+              <DrawerHeader>
+                <DrawerTitle>Filters</DrawerTitle>
+              </DrawerHeader>
+            </DrawerContent>
+          </Drawer>
+        </>,
+      );
+      return {
+        trigger: screen.getByRole('button', { name: 'Open filters' }),
+        field: screen.getByRole('textbox', { name: 'Search' }),
+      };
+    }
+
+    it('leaves focus on the page when it closes while the user is working there', async () => {
+      const user = userEvent.setup();
+      const { trigger, field } = renderNonModalWithTrigger();
+
+      await user.click(trigger);
+      await user.click(field);
+      await user.keyboard('abc{Escape}');
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+      // Radix restores focus on a timer after unmount; let it run.
+      await new Promise(resolve => setTimeout(resolve, 0));
+
+      expect(field).toHaveFocus();
+      expect(field).toHaveValue('abc');
+    });
+
+    it('returns focus to the trigger when closed from inside the drawer', async () => {
+      const user = userEvent.setup();
+      const { trigger } = renderNonModalWithTrigger();
+
+      await user.click(trigger);
+      await user.click(screen.getByRole('button', { name: 'Close drawer' }));
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+      await waitFor(() => expect(trigger).toHaveFocus());
+    });
+
     it('is modal by default: the page is hidden from assistive tech and the body is locked', () => {
       render(
         <>
