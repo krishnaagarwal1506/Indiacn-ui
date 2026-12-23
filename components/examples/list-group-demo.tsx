@@ -1,5 +1,5 @@
+import { Badge } from '@/components/ui/badge';
 import { ListGroup, ListGroupAction, ListGroupItem } from '@/components/ui/list-group';
-import { Tag } from '@/components/ui/tag';
 
 export function ListGroupDefault() {
   return (
@@ -78,15 +78,21 @@ export function ListGroupWithBadges() {
     <ListGroup className='w-full max-w-sm'>
       <ListGroupItem className='flex justify-between'>
         A list item
-        <Tag variant='filled'>14</Tag>
+        <Badge type='digit' label='14 items'>
+          14
+        </Badge>
       </ListGroupItem>
       <ListGroupItem className='flex justify-between'>
         A second item
-        <Tag variant='filled'>2</Tag>
+        <Badge type='digit' label='2 items'>
+          2
+        </Badge>
       </ListGroupItem>
       <ListGroupItem className='flex justify-between'>
         A third item
-        <Tag variant='filled'>1</Tag>
+        <Badge type='digit' label='1 item'>
+          1
+        </Badge>
       </ListGroupItem>
     </ListGroup>
   );
