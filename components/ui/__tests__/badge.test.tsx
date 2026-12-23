@@ -137,6 +137,26 @@ describe('Badge', () => {
     expect(vars('medium')).toBe(vars('large'));
   });
 
+  it('keeps a line height of 1 on digit and icon badges', () => {
+    // tailwind-merge drops a line-height that precedes a font-size utility, so
+    // without this the digits inherit the surrounding line height.
+    render(
+      <>
+        <Badge type='digit' label='digit'>
+          3
+        </Badge>
+        <Badge type='icon' label='icon'>
+          <Check aria-hidden />
+        </Badge>
+        <Badge type='dot' label='dot' />
+      </>,
+    );
+
+    for (const name of ['digit', 'icon', 'dot']) {
+      expect(screen.getByRole('img', { name })).toHaveClass('leading-none');
+    }
+  });
+
   it('lets a consumer className position it', () => {
     render(<Badge label='Positioned' className='absolute top-0' />);
 
