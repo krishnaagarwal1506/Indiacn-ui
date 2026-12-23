@@ -139,6 +139,9 @@ const PAIRS = [
     AA,
   ]),
   ['badge digit neutral', 'neutral-subtle', 'neutral', AA],
+  // Avatar initials (11–24px semibold) and the number avatar's count.
+  ['avatar primary', 'primary-50', 'primary-600', AA],
+  ['avatar neutral', 'neutral-subtle', 'neutral-700', AA],
   // UI boundaries (SC 1.4.11). neutral-500 is the lightest step that outlines
   // a control or an unfilled track; 200–400 are for decoration only.
   ['ui focus ring on gap', 'neutral-50', 'primary', UI],

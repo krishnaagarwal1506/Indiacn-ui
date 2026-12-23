@@ -5078,7 +5078,7 @@ export default function Component() {
         </Avatar>
         <Avatar variant='status'>
           <AvatarFallback>VN</AvatarFallback>
-          <AvatarBadge type='icon' color='danger' label='Unavailable'>
+          <AvatarBadge type='icon' color='error' label='Unavailable'>
             <X aria-hidden />
           </AvatarBadge>
         </Avatar>
@@ -5136,7 +5136,7 @@ export default function Component() {
         </Avatar>
         <Avatar variant='profile'>
           <AvatarFallback>DU</AvatarFallback>
-          <AvatarBadge type='icon' color='danger' label='Remove picture'>
+          <AvatarBadge type='icon' color='error' label='Remove picture'>
             <Minus aria-hidden />
           </AvatarBadge>
         </Avatar>
@@ -5184,7 +5184,7 @@ export default function Component() {
 export default function Component() {
   return (
     <div className='flex flex-col items-start gap-6'>
-      <AvatarGroup size='xs'>
+      <AvatarGroup size='xs' aria-label='Reviewers'>
         <Avatar>
           <AvatarFallback>AS</AvatarFallback>
         </Avatar>
@@ -5195,7 +5195,7 @@ export default function Component() {
           <AvatarFallback>PM</AvatarFallback>
         </Avatar>
       </AvatarGroup>
-      <AvatarGroup size='s'>
+      <AvatarGroup size='s' aria-label='Approvers'>
         <Avatar>
           <AvatarFallback>AS</AvatarFallback>
         </Avatar>
@@ -5207,7 +5207,7 @@ export default function Component() {
           <AvatarFallback>DU</AvatarFallback>
         </Avatar>
       </AvatarGroup>
-      <AvatarGroup size='m' max={3}>
+      <AvatarGroup size='m' max={3} aria-label='Team members'>
         <Avatar>
           <AvatarFallback>AS</AvatarFallback>
         </Avatar>

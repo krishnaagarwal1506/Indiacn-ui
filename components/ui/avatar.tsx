@@ -5,7 +5,6 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { Children, ComponentProps, ReactNode, createContext, useContext, useMemo } from 'react';
 
 import { Badge } from '@/components/ui/badge';
-import { Label2 } from '@/components/ui/typography';
 import { cn } from '@/lib/utils';
 
 /*
@@ -17,7 +16,10 @@ import { cn } from '@/lib/utils';
  * not clipped, so a badge can sit on its edge; the picture and fallback round
  * themselves. `status` avatars only come in s, m and l, `profile` avatars only
  * from l up, and avatars inside a group only in xs, s and m (UX4G clamps the
- * rest to the nearest allowed size).
+ * rest to the nearest allowed size). In a group the group's size wins over an
+ * avatar's own, as 3.4's `.ux4g-avatar-group.ux4g-avatar-{size} .ux4g-avatar`
+ * outranks `.ux4g-avatar-{size}`. A group's `max` counts the +N avatar, as
+ * 3.4's `data-max` does: `max={3}` shows two avatars and the count.
  */
 const AVATAR_VARIANTS = cva(
   'relative inline-flex shrink-0 items-center justify-center rounded-full align-middle font-semibold select-none',
@@ -34,7 +36,7 @@ const AVATAR_VARIANTS = cva(
       },
       color: {
         primary: 'bg-primary-50 text-primary-600',
-        neutral: 'bg-neutral-200 text-neutral-700 dark:bg-neutral-100',
+        neutral: 'bg-neutral-subtle text-neutral-700',
       },
     },
     defaultVariants: {
@@ -125,9 +127,9 @@ interface IAvatarProps
  */
 function Avatar({ className, size, color, variant = 'default', ...props }: IAvatarProps) {
   const { size: groupSize, inGroup } = useContext(GROUP_CONTEXT);
-  const requested = size ?? (inGroup ? groupSize : 'm');
+  const requested = size ?? 'm';
   const effectiveSize = inGroup
-    ? GROUP_SIZE[requested]
+    ? groupSize
     : variant === 'status'
       ? STATUS_SIZE[requested]
       : variant === 'profile'
@@ -143,7 +145,7 @@ function Avatar({ className, size, color, variant = 'default', ...props }: IAvat
           inGroup &&
             cn(
               GROUP_ITEM,
-              'transition-[transform,z-index] duration-200 hover:z-10 hover:scale-[1.06]',
+              'transition-[transform,z-index] duration-200 hover:z-10 hover:scale-[1.06] motion-reduce:transition-none',
             ),
           className,
         )}
@@ -203,7 +205,8 @@ function AvatarBadge({ className, ...props }: TAvatarBadgeProps) {
   );
 }
 
-type TAvatarNumberProps = Omit<ComponentProps<typeof Label2>, 'color'> & {
+type TAvatarNumberProps = Omit<ComponentProps<'span'>, 'color'> & {
+  /** Ignored inside an AvatarGroup, which sets the size. */
   size?: TAvatarSize;
 };
 
@@ -213,16 +216,13 @@ type TAvatarNumberProps = Omit<ComponentProps<typeof Label2>, 'color'> & {
  */
 function AvatarNumber({ className, size, ...props }: TAvatarNumberProps) {
   const { size: groupSize, inGroup } = useContext(GROUP_CONTEXT);
-  const effectiveSize = size ?? (inGroup ? groupSize : 'm');
 
   return (
-    <Label2
+    // eslint-disable-next-line eslint-frontend-rules/enforce-typography-components -- the avatar size variants set 3.4's avatar type, which the count inherits
+    <span
       className={cn(
-        AVATAR_VARIANTS({
-          size: inGroup ? GROUP_SIZE[effectiveSize] : effectiveSize,
-          color: 'neutral',
-        }),
-        'pointer-events-none tracking-normal',
+        AVATAR_VARIANTS({ size: inGroup ? groupSize : (size ?? 'm'), color: 'neutral' }),
+        'pointer-events-none',
         inGroup && GROUP_ITEM,
         className,
       )}
@@ -233,16 +233,25 @@ function AvatarNumber({ className, size, ...props }: TAvatarNumberProps) {
 
 interface IAvatarGroupProps extends Omit<ComponentProps<'div'>, 'children'> {
   children: ReactNode;
-  /** xs, s or m; larger values snap to m, as in UX4G. */
+  /** xs, s or m; larger values snap to m, as in UX4G. Every avatar in the group takes it. */
   size?: TAvatarSize;
-  /** Maximum avatars shown before a +N avatar appears. Shows all when omitted. */
+  /**
+   * Most items shown, counting the +N avatar (3.4's `data-max`): with more
+   * children than `max`, the first `max - 1` show and the rest become +N. At
+   * least one avatar always shows. Shows all when omitted.
+   */
   max?: number;
 }
 
-/** Stacks avatars with a 8px overlap. Avatars beyond `max` collapse into a +N AvatarNumber. */
+/**
+ * Stacks avatars with an 8px overlap. Past `max`, the rest collapse into a +N
+ * AvatarNumber. Give the group an `aria-label` (such as "Reviewers") so the
+ * group role has a name.
+ */
 function AvatarGroup({ size = 'm', max, className, children, ...props }: IAvatarGroupProps) {
   const all = Children.toArray(children);
-  const visible = max === undefined ? all : all.slice(0, max);
+  const shown = max !== undefined && all.length > max ? Math.max(max - 1, 1) : all.length;
+  const visible = all.slice(0, shown);
   const overflow = all.length - visible.length;
   const groupSize = GROUP_SIZE[size];
   const groupContext = useMemo(() => ({ size: groupSize, inGroup: true }), [groupSize]);

@@ -86,7 +86,8 @@ describe('Avatar', () => {
       </Avatar>,
     );
 
-    expect(rootOf('NE')).toHaveClass('bg-neutral-200', 'text-neutral-700', 'dark:bg-neutral-100');
+    // neutral-subtle is UX4G's bg-neutral-subtle: neutral-200, #262626 in dark.
+    expect(rootOf('NE')).toHaveClass('bg-neutral-subtle', 'text-neutral-700');
     expect(rootOf('NE')).not.toHaveClass('bg-primary-50');
   });
 
@@ -247,10 +248,13 @@ describe('AvatarNumber', () => {
 
     expect(screen.getByText('+4')).toHaveClass(
       'size-8',
-      'bg-neutral-200',
+      'bg-neutral-subtle',
       'text-neutral-700',
       'pointer-events-none',
     );
+    // A plain span: the avatar size sets the type, with no typography wrapper.
+    expect(screen.getByText('+4').tagName).toBe('SPAN');
+    expect(screen.getByText('+4')).not.toHaveClass('font-medium');
   });
 });
 
@@ -275,7 +279,7 @@ describe('AvatarGroup', () => {
     expect(screen.queryByText(/^\+/)).not.toBeInTheDocument();
   });
 
-  it('collapses avatars beyond max into a +N avatar', () => {
+  it('counts the +N avatar in max, as 3.4 data-max does', () => {
     render(
       <AvatarGroup size='xs' max={3}>
         {people.map(p => (
@@ -286,10 +290,73 @@ describe('AvatarGroup', () => {
       </AvatarGroup>,
     );
 
-    expect(screen.getByText('PM')).toBeInTheDocument();
-    expect(screen.queryByText('DU')).not.toBeInTheDocument();
+    // Three items: two avatars and +3.
+    expect(screen.getByText('AS')).toBeInTheDocument();
+    expect(screen.getByText('RK')).toBeInTheDocument();
+    expect(screen.queryByText('PM')).not.toBeInTheDocument();
     expect(screen.queryByText('VN')).not.toBeInTheDocument();
-    expect(screen.getByText('+2')).toHaveClass('size-6', 'bg-neutral-200', '-ml-2');
+    expect(screen.getByText('+3')).toHaveClass('size-6', 'bg-neutral-subtle', '-ml-2');
+  });
+
+  it('shows every avatar when there are no more than max', () => {
+    render(
+      <AvatarGroup max={5}>
+        {people.map(p => (
+          <Avatar key={p}>
+            <AvatarFallback>{p}</AvatarFallback>
+          </Avatar>
+        ))}
+      </AvatarGroup>,
+    );
+
+    for (const p of people) expect(screen.getByText(p)).toBeInTheDocument();
+    expect(screen.queryByText(/^\+/)).not.toBeInTheDocument();
+  });
+
+  it('always shows at least one avatar', () => {
+    render(
+      <AvatarGroup max={1}>
+        {people.map(p => (
+          <Avatar key={p}>
+            <AvatarFallback>{p}</AvatarFallback>
+          </Avatar>
+        ))}
+      </AvatarGroup>,
+    );
+
+    expect(screen.getByText('AS')).toBeInTheDocument();
+    expect(screen.getByText('+4')).toBeInTheDocument();
+  });
+
+  it("gives every avatar the group's size, over its own", () => {
+    render(
+      <AvatarGroup size='xs'>
+        <Avatar size='l'>
+          <AvatarFallback>AS</AvatarFallback>
+        </Avatar>
+        <Avatar>
+          <AvatarFallback>RK</AvatarFallback>
+        </Avatar>
+        <AvatarNumber size='3xl'>+2</AvatarNumber>
+      </AvatarGroup>,
+    );
+
+    expect(rootOf('AS')).toHaveClass('size-6');
+    expect(rootOf('AS')).not.toHaveClass('size-12');
+    expect(rootOf('RK')).toHaveClass('size-6');
+    expect(screen.getByText('+2')).toHaveClass('size-6');
+  });
+
+  it('turns the hover scale transition off under prefers-reduced-motion', () => {
+    render(
+      <AvatarGroup>
+        <Avatar>
+          <AvatarFallback>AS</AvatarFallback>
+        </Avatar>
+      </AvatarGroup>,
+    );
+
+    expect(rootOf('AS')).toHaveClass('hover:scale-[1.06]', 'motion-reduce:transition-none');
   });
 
   it('snaps larger group sizes to m', () => {
