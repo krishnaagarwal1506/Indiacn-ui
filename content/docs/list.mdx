@@ -1,0 +1,159 @@
+---
+title: List
+description: A card of rows for showing, selecting or switching a collection of related items.
+---
+
+## Introduction
+
+A list organises a continuous collection of related items in a structured, scannable format. Rows can be plain content, links or buttons, single-select (radio or check mark), multi-select (checkbox) or switch rows, with a start and an end slot. Aligned with the [UX4G 3.4 List](https://web.ux4g.gov.in/?path=/docs/ux4g-components-list--introduction).
+
+### Renamed from List Group in UX4G 3.4
+
+This component was called **ListGroup** before UX4G 3.4. `/docs/list-group` and `/r/list-group.json` redirect here, so `npx shadcn add https://indiacn.in/r/list-group.json` installs List.
+
+| Old `ListGroup`                               | `List`                                                                                                                                   |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `<ListGroup>`                                 | `<List>` (a card: 8px radius, l2 shadow; new `size`: `s`, `m`, `l`, `xl`)                                                                |
+| `<ListGroupItem>text</ListGroupItem>`         | `<ListItem><ListItemRow><ListItemStart>text</ListItemStart></ListItemRow></ListItem>` (a static row)                                     |
+| `<ListGroupItem action onClick>`              | `<ListItemRow onClick>` (a `button`)                                                                                                     |
+| `<ListGroupAction href>`                      | `<ListItemRow asChild><a href>…</a></ListItemRow>`                                                                                       |
+| `active` (on the item, `aria-current="page"`) | `active` on `ListItemRow` (`aria-current="true"`; pass `aria-current="page"` for the current page). For a choice, use `type` and `value` |
+| `disabled`                                    | `disabled` on `ListItemRow`                                                                                                              |
+| `theme` (primary, success, danger, …)         | `status` on `List`: `error`, `success` or `warning` only                                                                                 |
+| `flush`, `horizontal`                         | Removed: 3.4 has one card style and vertical rows                                                                                        |
+| none                                          | `ListItemEnd`, `ListItemCheck`, `ListItemIndicator`, and selection lists (`type`)                                                        |
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/list.json`}
+/>
+
+<ComponentSource
+  collapsible={false}
+  code={`import {
+  List,
+  ListItem,
+  ListItemRow,
+  ListItemStart,
+  ListItemEnd,
+  ListItemCheck,
+  ListItemIndicator,
+} from '@/components/ui/list';`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<List>
+  <ListItem>
+    <ListItemRow>
+      <ListItemStart>Profile</ListItemStart>
+      <ListItemEnd>12</ListItemEnd>
+    </ListItemRow>
+  </ListItem>
+</List>`}
+/>
+
+## Examples
+
+### Default
+
+A row is a `button` only when it does something: it has an `onClick`, uses `asChild`, or is an option in a list with `type`. Otherwise it is a static `div` with no tab stop and no hover colour, like 3.4's `span.ux4g-list-item-row`. Rows that go somewhere are links (`asChild`).
+
+<ComponentPreview name='ListDefault' />
+
+### Sizes
+
+`s`, `m`, `l` and `xl`. Medium is the default.
+
+<ComponentPreview name='ListSizes' />
+
+### Status
+
+`error`, `success` and `warning` colour the text, icons and hover state of every row.
+
+<ComponentPreview name='ListStatus' />
+
+### Single select with a check mark
+
+Set `type='single'` on the `List` and a `value` on each `ListItemRow`. The list keeps the selection (`defaultValue` uncontrolled, or `value` and `onValueChange` controlled), and `ListItemCheck` fades in on the selected row.
+
+Clicking the selected row keeps it selected, as in a radio group, and does not call `onValueChange`. This differs from 3.4's `ux4g.js`, which clears the selection; use `type='multiple'` if a row must be deselectable.
+
+<ComponentPreview name='ListSingleSelect' />
+
+### Single select with supporting text
+
+A controlled list (the selected value lives in the parent's state) with a leading icon and the supporting text in the end slot.
+
+<ComponentPreview name='ListSingleSelectSupportingText' />
+
+### Single select with radio marks
+
+`ListItemIndicator type='radio'` draws a radio mark that follows the row's selected state.
+
+<ComponentPreview name='ListSingleSelectRadio' />
+
+### Multi select
+
+`type='multiple'` takes an array of values. `ListItemIndicator` draws a checkbox mark.
+
+<ComponentPreview name='ListMultiSelect' />
+
+### Switch rows
+
+Wrap the switch in a `label` (`asChild`) so the whole row toggles it, or set `interactive={false}` so only the switch is clickable. As in 3.4 (`.ux4g-toggles.active`), a row whose switch is on is tinted primary-50.
+
+<ComponentPreview name='ListSwitch' />
+
+### With badges
+
+Put counts in a digit `Badge` with a `label` that says what the number means.
+
+<ComponentPreview name='ListWithBadges' />
+
+## API Reference
+
+### List
+
+| Prop            | Type                                     | Default   | Description                                                             |
+| --------------- | ---------------------------------------- | --------- | ----------------------------------------------------------------------- |
+| `size`          | `s \| m \| l \| xl`                      | `m`       | Row padding, minimum height and type size                               |
+| `status`        | `default \| error \| success \| warning` | `default` | Status colours for every row                                            |
+| `type`          | `single \| multiple`                     | —         | Makes the list a listbox that owns the selection of rows with a `value` |
+| `value`         | `string \| string[]`                     | —         | Controlled selection (`string[]` for `multiple`)                        |
+| `defaultValue`  | `string \| string[]`                     | —         | Initial selection when uncontrolled                                     |
+| `onValueChange` | `(value) => void`                        | —         | Called with the new selection                                           |
+
+### ListItem
+
+Renders an `li`. Accepts the props of `li`.
+
+### ListItemRow
+
+| Prop          | Type      | Default                                                   | Description                                                                                                                        |
+| ------------- | --------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `asChild`     | `boolean` | `false`                                                   | Render the child (a link or a `label`) instead of the row element                                                                  |
+| `active`      | `boolean` | `false`                                                   | The current row in navigation: tinted, with `aria-current`. Not for selection; use `type` and `value`                              |
+| `value`       | `string`  | —                                                         | In a list with `type`, makes the row an option; the list sets its selected state. Required there                                   |
+| `disabled`    | `boolean` | `false`                                                   | Dims the row and ignores the pointer                                                                                               |
+| `interactive` | `boolean` | `true` with `onClick`, `asChild` or `value`, else `false` | `false` renders a static `div` (no tab stop, pointer cursor or hover colour); `true` forces a `button`. Options are always buttons |
+
+### ListItemStart / ListItemEnd
+
+Leading and trailing slots of a row. `ListItemCheck` and `ListItemIndicator` (`type`: `checkbox` or `radio`) are helpers for check marks and selection marks.
+
+## Accessibility
+
+- An interactive row is a real `button` or, with `asChild`, a link or `label`, so it is reachable by keyboard and shows the focus ring (`shadow-focus-ring`, with a transparent outline kept for Windows High Contrast). A static row is not a tab stop.
+- The slots (`ListItemStart`, `ListItemEnd`, `ListItemIndicator`) are `span`s, so they are valid inside a `button` or `label`.
+- `active` sets `aria-current`, which means "the current item in a set of links", such as the page you are on. Don't use it to show a choice; a selection list announces `aria-selected` instead.
+- With `type`, the list is a `listbox` (`aria-multiselectable` for `multiple`) and rows with a `value` are `option`s with `aria-selected`. Every row in it needs a `value` (a listbox may only contain options); a row without one logs a warning in development.
+- One option holds the tab stop: the last one focused, else the first selected one, else the first option, skipping disabled or removed rows, so the list can always be reached with Tab. Arrow Up, Arrow Down, Home and End move between rows, and Enter or Space selects.
+- Status colours are not the only cue: say what the status means in the row's text.
+- The check mark and indicator transitions are turned off when the user prefers reduced motion.
+- Give the `List` an `aria-label` when it is a group of options.
+- A switch row without a wrapping `label` needs `aria-labelledby` on the `Toggle`.
