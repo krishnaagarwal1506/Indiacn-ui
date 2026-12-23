@@ -1079,11 +1079,11 @@
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",
-      "description": "Multi-line text field with validation states and a character counter.",
+      "description": "UX4G 3.4 multi-line text field with s/m/l sizes, status borders, help text and a character counter.",
       "dependencies": ["class-variance-authority"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
-        "https://indiacn.in/r/typography.json"
+        "https://indiacn.in/r/input.json"
       ],
       "files": [
         {

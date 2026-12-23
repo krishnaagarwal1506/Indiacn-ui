@@ -39,6 +39,8 @@ interface IFeedbackRatingProps {
   value: number | null;
   onChange: (value: number) => void;
   className?: string;
+  /** Id of a message about the rating, such as a validation error. */
+  'aria-describedby'?: string;
 }
 
 /**
@@ -47,9 +49,19 @@ interface IFeedbackRatingProps {
  * A radio group rather than five buttons, so arrow keys move between options
  * and a screen reader announces "3 of 5" instead of five unrelated controls.
  */
-function FeedbackRating({ value, onChange, className }: IFeedbackRatingProps) {
+function FeedbackRating({
+  value,
+  onChange,
+  className,
+  'aria-describedby': ariaDescribedby,
+}: IFeedbackRatingProps) {
   return (
-    <div role='radiogroup' aria-label='Rating' className={cn('flex gap-3', className)}>
+    <div
+      role='radiogroup'
+      aria-label='Rating'
+      aria-describedby={ariaDescribedby}
+      className={cn('flex gap-3', className)}
+    >
       {RATINGS.map(({ value: option, label, Icon }) => (
         <FeedbackRatingOption
           key={option}
@@ -233,9 +245,17 @@ function FeedbackWidget({
 
               <div>
                 <Label className='mb-2 block'>Rating (required)</Label>
-                <FeedbackRating value={value.rating} onChange={setRating} />
+                <FeedbackRating
+                  value={value.rating}
+                  onChange={setRating}
+                  aria-describedby={
+                    showErrors && missingRating ? `${formId}-rating-error` : undefined
+                  }
+                />
                 {showErrors && missingRating && (
-                  <InputMessage status='error'>Choose a rating.</InputMessage>
+                  <InputMessage id={`${formId}-rating-error`} status='error'>
+                    Choose a rating.
+                  </InputMessage>
                 )}
               </div>
 
@@ -250,14 +270,10 @@ function FeedbackWidget({
                   maxLength={maxLength}
                   showCount
                   size='s'
-                  state={showErrors && missingMessage ? 'error' : 'default'}
+                  status={showErrors && missingMessage ? 'error' : 'default'}
                   placeholder='Tell us what happened'
+                  helpText={showErrors && missingMessage && 'Tell us what you would change.'}
                 />
-                {showErrors && missingMessage && (
-                  <InputMessage size='s' status='error'>
-                    Tell us what you would change.
-                  </InputMessage>
-                )}
               </div>
             </form>
           </ModalBody>
