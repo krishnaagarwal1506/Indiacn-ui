@@ -294,11 +294,18 @@ function Button({
   ...props
 }: IButtonProps) {
   const Comp = asChild ? Slot : 'button';
+  // The element `asChild` renders onto, e.g. a link.
+  const child =
+    asChild &&
+    isValidElement<{ children?: ReactNode; className?: string; onClick?: unknown }>(children)
+      ? children
+      : null;
+  const inert = loading || (asChild && disabled);
 
   // A loading button stays focusable (so focus is not lost mid-action) but does nothing. A
   // disabled `asChild` element (e.g. a link) has no native `disabled`, so it is blocked here.
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
-    if (loading || (asChild && disabled)) {
+    if (inert) {
       event.preventDefault();
       return;
     }
@@ -315,22 +322,34 @@ function Button({
 
   // With `asChild`, Slottable marks the child as the element to render; it keeps its own props
   // and receives the button's classes, with the icons and label placed around its content.
-  const content =
-    asChild && isValidElement<{ children?: ReactNode }>(children) ? (
-      <Slottable>
-        {cloneElement(children, undefined, renderLabel(children.props.children))}
-      </Slottable>
-    ) : asChild ? (
-      <Slottable>{children}</Slottable>
-    ) : (
-      renderLabel(children)
-    );
+  // Slot would run the child's own `onClick` before ours and join its className unmerged, so
+  // both are taken off the child here: the class goes through `cn` below, and the handler is
+  // dropped while the button is inert (Slot then uses ours, which blocks the activation).
+  const content = child ? (
+    <Slottable>
+      {cloneElement(
+        child,
+        { className: undefined, ...(inert && { onClick: undefined }) },
+        renderLabel(child.props.children),
+      )}
+    </Slottable>
+  ) : asChild ? (
+    <Slottable>{children}</Slottable>
+  ) : (
+    renderLabel(children)
+  );
 
   return (
     <Comp
       data-slot='button'
-      className={cn(BUTTON_VARIANTS({ variant, color, size, iconButton, pill }), className)}
+      className={cn(
+        BUTTON_VARIANTS({ variant, color, size, iconButton, pill }),
+        className,
+        child?.props.className,
+      )}
       disabled={asChild ? undefined : disabled}
+      // A disabled link leaves the tab order, as a disabled button does.
+      tabIndex={asChild && disabled ? -1 : undefined}
       aria-disabled={disabled || loading || undefined}
       aria-busy={loading || undefined}
       data-disabled={disabled ? '' : undefined}

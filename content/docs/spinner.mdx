@@ -7,6 +7,17 @@ description: Indicates a loading state with a rotating ring, following UX4G 3.4.
 
 Spinners provide a visual cue that an action is being processed. They are built with HTML and CSS only, follow the [UX4G 3.4 Spinner](https://web.ux4g.gov.in), and include proper accessibility attributes. The ring does not rotate when the user prefers reduced motion.
 
+### Changes from the UX4G 2.0 Spinner
+
+| Before                                           | Now                                                                          |
+| ------------------------------------------------ | ---------------------------------------------------------------------------- |
+| `variant='border'`                               | `variant='full'` (default), `'split'` or `'partial'`                         |
+| `variant='grow'`                                 | Removed. UX4G 3.4 has no grow spinner                                        |
+| `theme`, 9 colours                               | `color`: `'primary'` (default), `'danger'` or `'inverse'`                    |
+| `size='sm' \| 'md' \| 'lg'` (16, 32, 48px)       | `size='xs' \| 's' \| 'm' \| 'l' \| 'xl'` (16, 20, 24, 32, 40px), default `m` |
+| Renders a `<div>`                                | Renders a `<span>`, so it is valid inside a button                           |
+| Theme keyframes `spinner-border`, `spinner-grow` | Removed; the ring uses Tailwind's `spin` at 0.9s                             |
+
 ## Installation
 
 <ComponentSource collapsible={false} code={`import { Spinner } from '@/components/ui/spinner';`} />
