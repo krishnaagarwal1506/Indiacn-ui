@@ -1,3 +1,4 @@
+import * as PopoverPrimitive from '@radix-ui/react-popover';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
@@ -9,6 +10,9 @@ import {
   DropdownCheckboxItem,
   DropdownContent,
   DropdownItem,
+  DropdownOption,
+  DropdownOptions,
+  DropdownPanel,
   DropdownTrigger,
 } from '@/components/ui/dropdown';
 import { Label } from '@/components/ui/label';
@@ -754,6 +758,39 @@ describe('Dropdown checkbox items', () => {
     expect(mixed).not.toHaveAttribute('data-active');
     expect(checked).toHaveAttribute('aria-checked', 'true');
     expect(checked).toHaveAttribute('data-active');
+  });
+});
+
+describe('Dropdown shared internals', () => {
+  it('compose a listbox panel for other components, without the select typeahead', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    const onKeyDown = vi.fn();
+    render(
+      <PopoverPrimitive.Root open>
+        <PopoverPrimitive.Anchor>Field</PopoverPrimitive.Anchor>
+        <DropdownPanel>
+          <DropdownOptions
+            aria-label='Results'
+            value=''
+            onValueChange={onValueChange}
+            onKeyDown={onKeyDown}
+          >
+            <DropdownOption value='delhi'>Delhi</DropdownOption>
+            <DropdownOption value='kerala'>Kerala</DropdownOption>
+          </DropdownOptions>
+        </DropdownPanel>
+      </PopoverPrimitive.Root>,
+    );
+
+    const delhi = screen.getByRole('option', { name: 'Delhi' });
+    delhi.focus();
+    await user.keyboard('k');
+    expect(onKeyDown).toHaveBeenCalled();
+    expect(delhi).toHaveFocus();
+
+    await user.click(screen.getByRole('option', { name: 'Kerala' }));
+    expect(onValueChange).toHaveBeenCalledWith('kerala');
   });
 });
 

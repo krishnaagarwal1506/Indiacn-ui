@@ -503,9 +503,10 @@ function DropdownShortcut({ className, children, ...props }: ComponentProps<'spa
 /* ── Select internals: panel, option rows, selected chips, help text ────────── */
 
 /**
- * The menu panel of the select: a Radix Popover portal and content, as wide as its anchor,
- * with the 3.4 menu look. It holds a `DropdownOptions` listbox. The panel is presentational
- * (not a dialog): the combobox points at the listbox inside it.
+ * The menu panel of a select-style dropdown: a Radix Popover portal and content, as wide as
+ * its anchor, with the 3.4 menu look. Use it inside a Popover root whose Anchor is the
+ * control, and put a `DropdownOptions` listbox inside. The panel is presentational (not a
+ * dialog): the combobox points at the listbox inside it. Shared with Search.
  */
 function DropdownPanel({
   className,
@@ -532,6 +533,14 @@ function DropdownPanel({
       </PopoverPrimitive.Content>
     </PopoverPrimitive.Portal>
   );
+}
+
+/**
+ * @deprecated Use `DropdownPanel`. In shadcn and Radix, `DropdownMenu` is the action-menu
+ * root, so the select panel was renamed; this alias stays until its consumers move.
+ */
+function DropdownMenu(props: ComponentProps<typeof DropdownPanel>) {
+  return <DropdownPanel {...props} />;
 }
 
 interface IDropdownOptionsBaseProps extends Omit<ComponentProps<'ul'>, 'defaultValue'> {
@@ -564,7 +573,7 @@ const TYPEAHEAD_RESET_MS = 500;
 const ENABLED_OPTION = '[role="option"]:not([aria-disabled="true"]):not(:disabled)';
 
 /**
- * Typeahead for a listbox: printable keys build a search string, and focus moves to the next
+ * Typeahead for the select's listbox: printable keys build a search string, and focus moves to the next
  * enabled option whose text starts with it. A repeated single letter cycles through matches.
  * Returns a keydown handler; Space only searches once a search has started.
  */
@@ -602,29 +611,21 @@ const SELECTED_ROW =
   'data-[active]:bg-primary-50 data-[active]:hover:bg-primary-50 data-[active]:active:bg-primary-50 data-[active]:[&_[data-slot=list-item-start]]:text-primary-600';
 
 /**
- * The listbox of the select: a `List` without its card look. It owns the selection
- * (`type`, `value`, `defaultValue`, `onValueChange`), the arrow-key navigation and
- * typeahead; fill it with `DropdownOption` rows. `size` sets the single-choice row size
+ * The listbox of a select-style dropdown: a `List` without its card look. It owns the
+ * selection (`type`, `value`, `defaultValue`, `onValueChange`) and the arrow-key
+ * navigation; fill it with `DropdownOption` rows. `size` sets the single-choice row size
  * (the 3.4 list rows); multiple-choice rows are always 4px 12px.
  */
 function DropdownOptions({
   className,
   type = 'single',
   size = 'm',
-  onKeyDown,
   ...props
 }: TDropdownOptionsProps) {
-  const typeahead = useTypeahead();
-
-  const handleKeyDown = (event: KeyboardEvent<HTMLUListElement>) => {
-    onKeyDown?.(event);
-    if (!event.defaultPrevented) typeahead(event);
-  };
-
   return (
     <OPTIONS_CONTEXT.Provider value={type}>
       <List
-        {...({ ...props, type, size, onKeyDown: handleKeyDown } as ComponentProps<typeof List>)}
+        {...({ ...props, type, size } as ComponentProps<typeof List>)}
         className={cn('rounded-none bg-transparent py-0 shadow-none dark:shadow-none', className)}
       />
     </OPTIONS_CONTEXT.Provider>
@@ -925,8 +926,13 @@ function DropdownSelect(props: TDropdownSelectProps) {
 
   // The listbox lives in a portal at the end of <body>, so the browser's Tab would leave
   // for whatever follows the portal. Close instead; Radix returns focus to the combobox.
+  const typeahead = useTypeahead();
+
   const handleListKeyDown = (event: KeyboardEvent<HTMLUListElement>) => {
-    if (event.key !== 'Tab') return;
+    if (event.key !== 'Tab') {
+      typeahead(event);
+      return;
+    }
     event.preventDefault();
     setOpen(false);
   };
@@ -1141,5 +1147,10 @@ export {
   DropdownSubContent,
   DropdownSubTrigger,
   DropdownRadioGroup,
+  // Select internals, shared with Search.
+  DropdownPanel,
+  DropdownMenu,
+  DropdownOptions,
+  DropdownOption,
 };
 export type { IDropdownOptionData, TDropdownSize, TDropdownStatus };
