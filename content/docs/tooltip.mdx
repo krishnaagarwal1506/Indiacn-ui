@@ -5,9 +5,28 @@ description: A small popup that displays information when hovering or focusing a
 
 ## Introduction
 
-Tooltips display supplementary information on hover or focus. Built on Radix UI for positioning, accessibility, and smooth animations.
+Tooltips display supplementary information on hover or focus. They follow the [UX4G 3.4 Tooltip](https://web.ux4g.gov.in/?path=/docs/ux4g-components-tooltip--introduction) and are built on Radix UI Tooltip for positioning and accessibility.
+
+### Changes in UX4G 3.4
+
+UX4G 3.4 has one neutral tooltip style and eight named placements, so the colour themes and the separate `side`/`align` props are gone.
+
+| Before 3.4                                            | Now                                                                  |
+| ----------------------------------------------------- | -------------------------------------------------------------------- |
+| `theme` (`neutral`, `primary`, `success`, `light`, …) | Removed. Every tooltip uses the 3.4 neutral style                    |
+| `side='top'` / `side='bottom'`                        | `placement='top-center'` / `placement='bottom-center'`               |
+| `side='left'` / `side='right'`                        | `placement='left-center'` / `placement='right-center'`               |
+| `side='top' align='start'` (or `end`)                 | `placement='top-left'` (or `top-right`); the same for `bottom`       |
+| `sideOffset` default `4`                              | `sideOffset` default `2` (arrow tip to trigger; the box is 8px away) |
+| No arrow, `shadow-md`                                 | 12×6 arrow, no shadow                                                |
+| `TooltipProvider` opens after 700ms                   | Opens at once (`delayDuration` defaults to `0`), as in 3.4           |
 
 ## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/tooltip.json`}
+/>
 
 <ComponentSource
   collapsible={false}
@@ -36,7 +55,9 @@ Tooltips display supplementary information on hover or focus. Built on Radix UI 
 
 ### Placements
 
-Use the `placement` prop on `TooltipContent` for any of the eight UX4G 3.4 placements.
+Use the `placement` prop on `TooltipContent` for any of the eight UX4G 3.4 placements. As in 3.4's `ux4g.js`, a tooltip with no room on its side flips to the opposite side, and it shifts along the trigger to stay inside the viewport.
+
+On the corner placements the arrow sits 16px (top) or 8px (bottom) from the aligned edge, as in 3.4. If the trigger is narrower than that, or the tooltip has been shifted to fit the viewport, the arrow moves so that it still points at the trigger.
 
 <ComponentPreview name='TooltipPlacements' />
 
@@ -46,14 +67,34 @@ Use the `placement` prop on `TooltipContent` for any of the eight UX4G 3.4 place
 
 <ComponentPreview name='TooltipSizes' />
 
+### With an icon
+
+An `svg` inside the tooltip is sized and coloured for you: 14px with a 3px top margin at size `s`, 16px with a 2px top margin at size `xs`, never shrunk, in the tooltip's text colour. Mark a decorative icon `aria-hidden`.
+
+<ComponentPreview name='TooltipWithIcon' />
+
 ## API Reference
 
-Follows the [UX4G 3.4 tooltip](https://web.ux4g.gov.in). There is one neutral style (`bg-neutral-stronger`); colour themes are not part of 3.4.
+Follows the [UX4G 3.4 tooltip](https://web.ux4g.gov.in/?path=/docs/ux4g-components-tooltip--introduction). There is one neutral style: UX4G's `bg-neutral-stronger` with `text-neutral-inverse`, which IndiaCN names `bg-inverse` and `text-inverse-foreground`. Colour themes are not part of 3.4.
+
+### TooltipProvider
+
+| Prop                | Type     | Default | Description                                                        |
+| ------------------- | -------- | ------- | ------------------------------------------------------------------ |
+| `delayDuration`     | `number` | `0`     | Milliseconds from hover to open. 3.4 opens at once                 |
+| `skipDelayDuration` | `number` | `300`   | How long after one tooltip closes another can open without a delay |
 
 ### TooltipContent
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `placement` | `'top-left' \| 'top-center' \| 'top-right' \| 'bottom-left' \| 'bottom-center' \| 'bottom-right' \| 'left-center' \| 'right-center'` | `'top-center'` | Where the tooltip opens, relative to the trigger |
-| `size` | `'xs' \| 's'` | `'s'` | Text size |
-| `sideOffset` | `number` | `2` | Gap in px between the arrow tip and the trigger. The 6px arrow puts the tooltip box 8px from the trigger, as in UX4G |
+| Prop         | Type                                                                                                                                 | Default        | Description                                                                                                          |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------ | -------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `placement`  | `'top-left' \| 'top-center' \| 'top-right' \| 'bottom-left' \| 'bottom-center' \| 'bottom-right' \| 'left-center' \| 'right-center'` | `'top-center'` | Where the tooltip opens, relative to the trigger                                                                     |
+| `size`       | `'xs' \| 's'`                                                                                                                        | `'s'`          | Text size                                                                                                            |
+| `sideOffset` | `number`                                                                                                                             | `2`            | Gap in px between the arrow tip and the trigger. The 6px arrow puts the tooltip box 8px from the trigger, as in UX4G |
+
+## Accessibility
+
+- **Hover and focus.** The tooltip opens when the trigger is hovered or receives keyboard focus, and closes when it loses both. Escape closes it and keeps focus on the trigger.
+- **Description, not name.** While open, the tooltip text is the trigger's accessible description (`aria-describedby`), so screen readers read it after the trigger's own name. An icon-only trigger still needs its own `aria-label`; don't rely on the tooltip to name it.
+- **Supplementary only.** Content in a tooltip can't be reached on touch screens and isn't interactive. Never put links, buttons or essential information in it; use a Popover instead.
+- **Reduced motion.** The fade, zoom and slide are turned off when the user prefers reduced motion.

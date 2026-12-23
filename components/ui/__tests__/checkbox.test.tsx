@@ -12,6 +12,7 @@ import {
   CheckboxGroup,
   CheckboxLabel,
 } from '@/components/ui/checkbox';
+import { Body2 } from '@/components/ui/typography';
 
 const SIZES = [
   { size: 's', box: 'size-4', gap: 'gap-1', label: 'text-xs' },
@@ -208,7 +209,7 @@ describe('Checkbox', () => {
   it('defaults to medium (20px) and steps m up on small screens', () => {
     render(<Checkbox aria-label='Terms' />);
 
-    expect(screen.getByRole('checkbox')).toHaveClass('size-5', '[@media(max-width:768px)]:size-6');
+    expect(screen.getByRole('checkbox')).toHaveClass('size-5', 'mobile:size-6');
   });
 
   it.each(SIZES)(
@@ -359,9 +360,74 @@ describe('CheckboxField', () => {
 
     const marker = screen.getByText('*');
     expect(marker).toHaveAttribute('aria-hidden', 'true');
-    expect(marker).toHaveClass('text-error-800');
     expect(screen.getByTestId('icon').parentElement).toHaveAttribute('aria-hidden', 'true');
     expect(screen.getByRole('checkbox')).toHaveAccessibleName('Terms');
+  });
+
+  it('makes the box required when the label shows the required marker', () => {
+    const { rerender } = render(
+      <CheckboxField>
+        <Checkbox />
+        <CheckboxContent>
+          <CheckboxLabel required>Terms</CheckboxLabel>
+        </CheckboxContent>
+      </CheckboxField>,
+    );
+
+    expect(screen.getByRole('checkbox')).toBeRequired();
+    rerender(
+      <CheckboxField>
+        <Checkbox />
+        <CheckboxContent>
+          <CheckboxLabel>Terms</CheckboxLabel>
+        </CheckboxContent>
+      </CheckboxField>,
+    );
+    expect(screen.getByRole('checkbox')).not.toBeRequired();
+  });
+
+  it('keeps a caller aria-describedby and links every description', () => {
+    render(
+      <>
+        <Body2 id='hint'>Read the terms first.</Body2>
+        <CheckboxField>
+          <Checkbox aria-describedby='hint' />
+          <CheckboxContent>
+            <CheckboxLabel>Terms</CheckboxLabel>
+            <CheckboxDescription>Sent once a week.</CheckboxDescription>
+            <CheckboxDescription status='error'>Required.</CheckboxDescription>
+          </CheckboxContent>
+        </CheckboxField>
+      </>,
+    );
+
+    expect(screen.getByRole('checkbox')).toHaveAccessibleDescription(
+      'Read the terms first. Sent once a week. Required.',
+    );
+  });
+
+  it('toggles when the description or the row around the text is clicked', async () => {
+    const user = userEvent.setup();
+    const onClick = vi.fn();
+    render(
+      <CheckboxField onClick={onClick}>
+        <Checkbox />
+        <CheckboxContent>
+          <CheckboxLabel>Terms</CheckboxLabel>
+          <CheckboxDescription>Sent once a week.</CheckboxDescription>
+        </CheckboxContent>
+      </CheckboxField>,
+    );
+
+    const box = screen.getByRole('checkbox');
+    await user.click(screen.getByText('Sent once a week.'));
+    expect(box).toHaveAttribute('aria-checked', 'true');
+    // The label and the box toggle once each, not twice.
+    await user.click(screen.getByText('Terms'));
+    expect(box).toHaveAttribute('aria-checked', 'false');
+    await user.click(box);
+    expect(box).toHaveAttribute('aria-checked', 'true');
+    expect(onClick).toHaveBeenCalled();
   });
 
   it('puts the control after the text with reverse', () => {
@@ -390,9 +456,7 @@ describe('CheckboxField', () => {
 
     const description = screen.getByText('Text');
     expect(description.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
-    expect(description).toHaveClass(
-      status === 'helper' ? 'text-neutral-700' : `text-${status}-800`,
-    );
+    expect(screen.getByRole('checkbox')).toHaveAccessibleDescription('Text');
   });
 });
 

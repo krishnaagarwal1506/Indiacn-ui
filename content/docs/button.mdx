@@ -61,11 +61,16 @@ The spinner is the [Spinner](/docs/spinner) at size `xs`, marked `decorative`: w
 
 ### As a link
 
-Set `asChild` to put the button styles on its single child, such as a Next.js `Link` or an `<a>`. The child keeps its own props and receives the icons and label, so there is no button nested inside a link.
+Set `asChild` to put the button styles on its single child, such as a Next.js `Link` or an `<a>`. The child keeps its own props and receives the icons and label, so there is no button nested inside a link. Classes on the child override the button's.
+
+A disabled link has no native `disabled` attribute, so `disabled` sets `aria-disabled`, takes the link out of the tab order and blocks activation, including the link's own `onClick`. A `loading` link stays focusable but is blocked the same way.
 
 <ComponentSource
   collapsible={false}
-  code={`import Link from 'next/link';
+  code={`import { ArrowRight } from 'lucide-react';
+import Link from 'next/link';
+
+import { Button } from '@/components/ui/button';
 
 <Button asChild suffixIcon={<ArrowRight />}>
   <Link href='/docs'>Get started</Link>

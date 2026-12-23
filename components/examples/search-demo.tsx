@@ -137,8 +137,9 @@ export function SearchResults() {
 }
 
 export function SearchWithTrailingActions() {
+  const handleSubmit = useCallback((e: React.FormEvent<HTMLFormElement>) => e.preventDefault(), []);
   return (
-    <div className='w-full max-w-md'>
+    <form role='search' className='w-full max-w-md' onSubmit={handleSubmit}>
       <Search
         size='l'
         label='Search for services'
@@ -155,6 +156,6 @@ export function SearchWithTrailingActions() {
         }
         trailing={<SearchButton aria-label='Search' />}
       />
-    </div>
+    </form>
   );
 }
