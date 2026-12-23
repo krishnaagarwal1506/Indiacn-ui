@@ -9,12 +9,32 @@ Avatars identify a person or organisation in lists, headers and comment threads.
 
 Built on Radix UI's Avatar primitive, so a broken or slow image resolves to the fallback rather than showing a torn image.
 
-| Size | Box  | Initials |
-| ---- | ---- | -------- |
-| `sm` | 24px | 11px     |
-| `md` | 32px | 12px     |
-| `lg` | 40px | 14px     |
-| `xl` | 48px | 16px     |
+Follows [UX4G 3.4 Avatar](https://web.ux4g.gov.in/?path=/docs/ux4g-components-avatar--introduction). With no `size` an avatar is the 40px base (`m`).
+
+| Size  | Box   | Initials | Icon |
+| ----- | ----- | -------- | ---- |
+| `xs`  | 24px  | 11px     | 12px |
+| `s`   | 32px  | 11px     | 14px |
+| `m`   | 40px  | 12px     | 18px |
+| `l`   | 48px  | 14px     | 20px |
+| `xl`  | 64px  | 16px     | 24px |
+| `2xl` | 80px  | 18px     | 32px |
+| `3xl` | 120px | 24px     | 48px |
+
+### Changes in UX4G 3.4
+
+The size names now follow UX4G's scale, so the same name can mean a different size. Check every `size` when you upgrade.
+
+| Before                                   | Now                                                                                    |
+| ---------------------------------------- | -------------------------------------------------------------------------------------- |
+| `size='sm'` (24px)                       | `size='xs'`                                                                            |
+| `size='md'` (default, 32px)              | `size='s'`. The default is now `m` (40px)                                              |
+| `size='lg'` (40px)                       | `size='m'`                                                                             |
+| `size='xl'` (48px)                       | `size='l'`. `xl` still exists but is now 64px                                          |
+| `shape='rectangular'`, `TAvatarShape`    | Removed: UX4G avatars are always round                                                 |
+| `AvatarGroup` `max` default 5            | No default: every avatar shows unless you set `max`                                    |
+| `AvatarGroup` `max` counted avatars only | `max` counts the +N avatar, as UX4G's `data-max`: `max={3}` shows two avatars and `+N` |
+| Badge placed by hand                     | `AvatarBadge`, with the `status` and `profile` variants                                |
 
 ## Installation
 
@@ -25,7 +45,14 @@ Built on Radix UI's Avatar primitive, so a broken or slow image resolves to the 
 
 <ComponentSource
   collapsible={false}
-  code={`import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';`}
+  code={`import {
+  Avatar,
+  AvatarImage,
+  AvatarFallback,
+  AvatarBadge,
+  AvatarNumber,
+  AvatarGroup,
+} from '@/components/ui/avatar';`}
 />
 
 ## Usage
@@ -50,37 +77,55 @@ Picture, initials, and icon fallbacks.
 
 <ComponentPreview name='AvatarSizes' />
 
-### Shapes
+### Colours
 
-<ComponentPreview name='AvatarShapes' />
+`primary` (the default) and `neutral`. UX4G 3.4 has no separate rule for its neutral class, so `neutral` uses the number avatar's neutral colours.
 
-### With a Status Dot
+<ComponentPreview name='AvatarColors' />
 
-UX4G's avatar has an optional status badge. Compose it with [Badge](/docs/badge) rather than duplicating the dot.
+### Status
 
-<ComponentPreview name='AvatarWithBadge' />
+`variant='status'` is for avatars with a status dot or icon. It comes in `s`, `m` and `l`; other sizes snap to `m`. Compose the dot with `AvatarBadge`, which wraps [Badge](/docs/badge).
+
+<ComponentPreview name='AvatarStatus' />
+
+### Profile
+
+`variant='profile'` carries a larger profile badge (14, 20, 24 or 32px). Icons inside stay 11px, as in UX4G. It comes in `l`, `xl`, `2xl` and `3xl`; smaller sizes snap to `l`.
+
+<ComponentPreview name='AvatarProfile' />
+
+### Number
+
+An avatar that holds a count.
+
+<ComponentPreview name='AvatarNumberDemo' />
 
 ### Group
 
-Stack multiple avatars with automatic overlap. Excess avatars beyond `max` collapse into a `+N` badge.
+Stack avatars with an 8px overlap. Groups come in `xs`, `s` and `m`; larger sizes snap to `m`. The group's size applies to every avatar in it. `max` counts the `+N` number avatar, as UX4G's `data-max` does: five avatars with `max={3}` show two avatars and `+3`. Give the group an `aria-label`.
 
 <ComponentPreview name='AvatarGroupDemo' />
 
 ## Accessibility
 
 - Always give `AvatarImage` a meaningful `alt`. If the avatar sits beside the person's name, `alt=""` is correct — repeating the name makes screen readers announce it twice.
-- Initials are decorative to a screen reader. Make sure the name appears in nearby text, or label the container.
-- A status dot carries no text. State what it means in the surrounding markup, not by colour alone.
+- Screen readers read initials as text ("AS"), which doesn't identify anyone. Show the name in nearby text. For an avatar on its own, put the name in the fallback with `sr-only` and hide the initials: `<AvatarFallback><span aria-hidden>AS</span><span className="sr-only">Aarav Sharma</span></AvatarFallback>`.
+- Give `AvatarBadge` a `label`, such as "Online". The badge is then announced as an image with that name, so the status isn't carried by colour alone. Leave `label` out only when nearby text already says the same thing; the badge is then hidden from screen readers.
+- `AvatarGroup` has the `group` role. Name it with `aria-label` ("Reviewers"). The `+N` avatar is read as "+3".
+- Avatars aren't interactive. To make one a link or a button, wrap it in one and give that element the name.
+- In a group, hovering an avatar scales it up. Under `prefers-reduced-motion` the change is instant.
 
 ## API Reference
 
 ### Avatar
 
-| Prop        | Type                           | Default      | Description                                |
-| ----------- | ------------------------------ | ------------ | ------------------------------------------ |
-| `size`      | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'`       | 24, 32, 40 or 48px. Initials scale with it |
-| `shape`     | `'circular' \| 'rectangular'`  | `'circular'` | Fully rounded, or 8px corners              |
-| `className` | `string`                       | —            | Extra Tailwind classes                     |
+| Prop        | Type                                                  | Default     | Description                                                                      |
+| ----------- | ----------------------------------------------------- | ----------- | -------------------------------------------------------------------------------- |
+| `size`      | `'xs' \| 's' \| 'm' \| 'l' \| 'xl' \| '2xl' \| '3xl'` | `'m'`       | 24 to 120px. Initials and icons scale with it. In a group, the group's size wins |
+| `color`     | `'primary' \| 'neutral'`                              | `'primary'` | Background and text colour                                                       |
+| `variant`   | `'default' \| 'status' \| 'profile'`                  | `'default'` | `status` allows s, m, l; `profile` allows l to 3xl. Others snap                  |
+| `className` | `string`                                              | —           | Extra Tailwind classes                                                           |
 
 ### AvatarImage
 
@@ -97,11 +142,27 @@ Stack multiple avatars with automatic overlap. Excess avatars beyond `max` colla
 | `delayMs`  | `number`    | —       | Wait before showing, to avoid a flash on fast connections        |
 | `children` | `ReactNode` | —       | Initials or an icon. Icons are sized to the avatar automatically |
 
+### AvatarBadge
+
+Takes every [Badge](/docs/badge) prop except `size`, which follows the avatar. Pinned to the bottom-right of the avatar.
+
+| Prop    | Type                         | Default | Description                                                               |
+| ------- | ---------------------------- | ------- | ------------------------------------------------------------------------- |
+| `type`  | `'dot' \| 'digit' \| 'icon'` | `'dot'` | Kind of badge                                                             |
+| `color` | Badge colours                | —       | Primary, secondary, tertiary, success, etc.                               |
+| `label` | `string`                     | —       | Accessible name, such as "Online". Omit only when the badge is decorative |
+
+### AvatarNumber
+
+| Prop   | Type                                                  | Default | Description                                                   |
+| ------ | ----------------------------------------------------- | ------- | ------------------------------------------------------------- |
+| `size` | `'xs' \| 's' \| 'm' \| 'l' \| 'xl' \| '2xl' \| '3xl'` | `'m'`   | Same sizes as Avatar. Ignored in a group, which sets the size |
+
 ### AvatarGroup
 
-| Prop        | Type                           | Default      | Description                                           |
-| ----------- | ------------------------------ | ------------ | ----------------------------------------------------- |
-| `size`      | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'`       | Inherited by all child avatars                        |
-| `shape`     | `'circular' \| 'rectangular'`  | `'circular'` | Inherited by all child avatars                        |
-| `max`       | `number`                       | `5`          | Maximum avatars shown; excess renders as a `+N` badge |
-| `className` | `string`                       | —            | Extra Tailwind classes on the wrapper `div`           |
+| Prop         | Type                                      | Default | Description                                                                             |
+| ------------ | ----------------------------------------- | ------- | --------------------------------------------------------------------------------------- |
+| `size`       | `'xs' \| 's' \| 'm'` (larger snap to `m`) | `'m'`   | Applies to every avatar in the group, over the avatar's own `size`                      |
+| `max`        | `number`                                  | all     | Most items shown, counting the `+N` avatar (UX4G `data-max`). At least one avatar shows |
+| `aria-label` | `string`                                  | —       | Names the group                                                                         |
+| `className`  | `string`                                  | —       | Extra Tailwind classes on the wrapper                                                   |

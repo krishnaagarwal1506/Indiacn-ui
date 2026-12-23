@@ -171,7 +171,7 @@ export function TableRichCells() {
           <TableRow key={row.name}>
             <TableRowHeader>
               <Label3 className='flex items-center gap-2.5 text-[inherit]'>
-                <Avatar size='sm'>
+                <Avatar size='xs'>
                   <AvatarFallback>{row.initials}</AvatarFallback>
                 </Avatar>
                 {row.name}
