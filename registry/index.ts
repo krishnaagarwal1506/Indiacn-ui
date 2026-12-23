@@ -50,10 +50,12 @@ import {
   BreadcrumbWithEllipsis,
 } from '@/components/examples/breadcrumb-demo';
 import {
+  ButtonColors,
   ButtonDefault,
+  ButtonIconButtons,
   ButtonLoading,
+  ButtonPill,
   ButtonSizes,
-  ButtonThemes,
   ButtonVariants,
   ButtonWithIcons,
 } from '@/components/examples/button-demo';
@@ -1196,7 +1198,7 @@ export default function Component() {
   return (
     <div className="flex items-center gap-8">
       <div className="relative inline-flex">
-        <Button theme="primary" variant="outlined" size="md" iconButton aria-label="Notifications">
+        <Button variant="outline" size="m" iconButton aria-label="Notifications">
           <Bell />
         </Button>
         <Badge type="digit" color="danger" label="5 unread notifications" className="absolute -top-1 -right-1">
@@ -1204,7 +1206,7 @@ export default function Component() {
         </Badge>
       </div>
       <div className="relative inline-flex">
-        <Button theme="primary" variant="outlined" size="md" iconButton aria-label="Inbox">
+        <Button variant="outline" size="m" iconButton aria-label="Inbox">
           <Mail />
         </Button>
         <Badge type="dot" color="danger" size="l" label="Unread messages" className="absolute top-0 right-0" />
@@ -1820,7 +1822,7 @@ export default function Component() {
         <CardDescription>Card description goes here.</CardDescription>
       </CardHeader>
       <CardContent><p className="text-sm">Card content.</p></CardContent>
-      <CardFooter><Button size="sm">Action</Button></CardFooter>
+      <CardFooter><Button size="s">Action</Button></CardFooter>
     </Card>
   );
 }`,
@@ -1844,8 +1846,8 @@ export default function Component() {
       </CardHeader>
       <CardContent><p className="text-sm">Content text.</p></CardContent>
       <CardFooter className="gap-2">
-        <Button size="sm">Primary</Button>
-        <Button size="sm" variant="outlined">Secondary</Button>
+        <Button size="s">Primary</Button>
+        <Button size="s" variant="outline">Secondary</Button>
       </CardFooter>
     </Card>
   );
@@ -2090,7 +2092,7 @@ export default function Component() {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <Button>Filled</Button>
-      <Button variant="outlined">Outlined</Button>
+      <Button variant="outline">Outline</Button>
       <Button variant="tonal">Tonal</Button>
       <Button variant="text">Text</Button>
     </div>
@@ -2098,19 +2100,58 @@ export default function Component() {
 }`,
     files: [{ path: 'components/examples/button-demo.tsx', type: 'registry:example', target: '' }],
   },
-  ButtonThemes: {
-    name: 'ButtonThemes',
-    description: 'Button theme examples',
+  ButtonPill: {
+    name: 'ButtonPill',
+    description: 'Pill-shaped buttons in every style',
     type: 'registry:example',
-    component: ButtonThemes,
+    component: ButtonPill,
     code: `import { Button } from '@/components/ui/button';
 
 export default function Component() {
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <Button theme="primary">Primary</Button>
-      <Button theme="success">Success</Button>
-      <Button theme="destructive">Destructive</Button>
+      <Button pill>Filled</Button>
+      <Button pill variant="outline">Outline</Button>
+      <Button pill variant="tonal">Tonal</Button>
+      <Button pill variant="text">Text</Button>
+      <Button pill disabled>Disabled</Button>
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/button-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  ButtonColors: {
+    name: 'ButtonColors',
+    description: 'Button colour examples',
+    type: 'registry:example',
+    component: ButtonColors,
+    code: `import { Button } from '@/components/ui/button';
+
+export default function Component() {
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center gap-3">
+        <Button>Primary</Button>
+        <Button color="danger">Danger</Button>
+      </div>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button variant="outline">Primary</Button>
+        <Button variant="outline" color="danger">
+          Danger
+        </Button>
+        <Button variant="outline" color="neutral">
+          Neutral
+        </Button>
+      </div>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button variant="text">Primary</Button>
+        <Button variant="text" color="danger">
+          Danger
+        </Button>
+        <Button variant="text" color="neutral">
+          Neutral
+        </Button>
+      </div>
     </div>
   );
 }`,
@@ -2126,9 +2167,11 @@ export default function Component() {
 export default function Component() {
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <Button size="sm">Small</Button>
-      <Button size="md">Medium</Button>
-      <Button size="lg">Large</Button>
+      <Button size="xs">Extra small</Button>
+      <Button size="s">Small</Button>
+      <Button size="m">Medium</Button>
+      <Button size="l">Large</Button>
+      <Button size="xl">Extra large</Button>
     </div>
   );
 }`,
@@ -2147,12 +2190,57 @@ export default function Component() {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <Button prefixIcon={<Search className="size-4" />}>Search</Button>
-      <Button variant="outlined" suffixIcon={<ArrowRight className="size-4" />}>
+      <Button variant="outline" suffixIcon={<ArrowRight className="size-4" />}>
         Continue
       </Button>
-      <Button iconButton aria-label="Download">
-        <Download className="size-4" />
-      </Button>
+    </div>
+  );
+}`,
+    files: [{ path: 'components/examples/button-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  ButtonIconButtons: {
+    name: 'ButtonIconButtons',
+    description: 'Icon-only and pill icon buttons',
+    type: 'registry:example',
+    component: ButtonIconButtons,
+    code: `import { Download } from 'lucide-react';
+
+import { Button } from '@/components/ui/button';
+
+export default function Component() {
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center gap-3">
+        <Button iconButton size="xs" aria-label="Download">
+          <Download />
+        </Button>
+        <Button iconButton size="s" aria-label="Download">
+          <Download />
+        </Button>
+        <Button iconButton size="m" aria-label="Download">
+          <Download />
+        </Button>
+        <Button iconButton size="l" aria-label="Download">
+          <Download />
+        </Button>
+        <Button iconButton size="xl" aria-label="Download">
+          <Download />
+        </Button>
+      </div>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button iconButton pill aria-label="Download">
+          <Download />
+        </Button>
+        <Button iconButton pill variant="outline" aria-label="Download">
+          <Download />
+        </Button>
+        <Button iconButton pill variant="tonal" aria-label="Download">
+          <Download />
+        </Button>
+        <Button iconButton pill variant="text" aria-label="Download">
+          <Download />
+        </Button>
+      </div>
     </div>
   );
 }`,
@@ -2169,7 +2257,10 @@ export default function Component() {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <Button loading>Submitting</Button>
-      <Button variant="outlined" disabled>
+      <Button variant="outline" loading>
+        Submitting
+      </Button>
+      <Button variant="outline" disabled>
         Disabled
       </Button>
     </div>
@@ -2190,9 +2281,9 @@ import { ButtonGroup } from '@/components/ui/button-group';
 export default function Component() {
   return (
     <ButtonGroup>
-      <Button variant="outlined">Left</Button>
-      <Button variant="outlined">Middle</Button>
-      <Button variant="outlined">Right</Button>
+      <Button variant="outline">Left</Button>
+      <Button variant="outline">Middle</Button>
+      <Button variant="outline">Right</Button>
     </ButtonGroup>
   );
 }`,
@@ -2215,7 +2306,7 @@ export default function Component() {
         <Button>Left</Button><Button>Middle</Button><Button>Right</Button>
       </ButtonGroup>
       <ButtonGroup>
-        <Button variant="outlined">Left</Button><Button variant="outlined">Middle</Button><Button variant="outlined">Right</Button>
+        <Button variant="outline">Left</Button><Button variant="outline">Middle</Button><Button variant="outline">Right</Button>
       </ButtonGroup>
     </div>
   );
@@ -2235,9 +2326,9 @@ import { ButtonGroup } from '@/components/ui/button-group';
 export default function Component() {
   return (
     <ButtonGroup orientation="vertical">
-      <Button variant="outlined">Top</Button>
-      <Button variant="outlined">Middle</Button>
-      <Button variant="outlined">Bottom</Button>
+      <Button variant="outline">Top</Button>
+      <Button variant="outline">Middle</Button>
+      <Button variant="outline">Bottom</Button>
     </ButtonGroup>
   );
 }`,
@@ -2257,10 +2348,10 @@ export default function Component() {
   return (
     <ButtonToolbar>
       <ButtonGroup>
-        <Button size="sm">1</Button><Button size="sm">2</Button><Button size="sm">3</Button>
+        <Button size="s">1</Button><Button size="s">2</Button><Button size="s">3</Button>
       </ButtonGroup>
       <ButtonGroup>
-        <Button size="sm" variant="outlined">4</Button><Button size="sm" variant="outlined">5</Button>
+        <Button size="s" variant="outline">4</Button><Button size="s" variant="outline">5</Button>
       </ButtonGroup>
     </ButtonToolbar>
   );
@@ -2428,7 +2519,7 @@ export default function Component() {
         <ModalHeader><ModalTitle>Modal Title</ModalTitle></ModalHeader>
         <ModalBody><p className="text-sm">Modal body content.</p></ModalBody>
         <ModalFooter>
-          <ModalClose asChild><Button variant="outlined">Cancel</Button></ModalClose>
+          <ModalClose asChild><Button variant="outline">Cancel</Button></ModalClose>
           <Button>Save Changes</Button>
         </ModalFooter>
       </ModalContent>
@@ -2450,7 +2541,7 @@ export default function Component() {
     <div className="flex flex-wrap gap-2">
       {(['sm', 'md', 'lg'] as const).map((size) => (
         <Modal key={size}>
-          <ModalTrigger asChild><Button variant="outlined">{size.toUpperCase()}</Button></ModalTrigger>
+          <ModalTrigger asChild><Button variant="outline">{size.toUpperCase()}</Button></ModalTrigger>
           <ModalContent size={size}>
             <ModalHeader><ModalTitle>{size.toUpperCase()} Modal</ModalTitle></ModalHeader>
             <ModalBody><p className="text-sm">This is a {size} sized modal.</p></ModalBody>
@@ -2483,7 +2574,7 @@ import { Dropdown, DropdownTrigger, DropdownContent, DropdownItem, DropdownLabel
 export default function Component() {
   return (
     <Dropdown>
-      <DropdownTrigger asChild><Button variant="outlined">Open Menu</Button></DropdownTrigger>
+      <DropdownTrigger asChild><Button variant="outline">Open Menu</Button></DropdownTrigger>
       <DropdownContent>
         <DropdownLabel>My Account</DropdownLabel>
         <DropdownSeparator />
@@ -2510,7 +2601,7 @@ import { Dropdown, DropdownTrigger, DropdownContent, DropdownItem, DropdownShort
 export default function Component() {
   return (
     <Dropdown>
-      <DropdownTrigger asChild><Button variant="outlined">Actions</Button></DropdownTrigger>
+      <DropdownTrigger asChild><Button variant="outline">Actions</Button></DropdownTrigger>
       <DropdownContent className="w-56">
         <DropdownItem>New Tab <DropdownShortcut>⌘T</DropdownShortcut></DropdownItem>
         <DropdownItem>Copy <DropdownShortcut>⌘C</DropdownShortcut></DropdownItem>
@@ -2533,7 +2624,7 @@ import { Dropdown, DropdownTrigger, DropdownContent, DropdownItem, DropdownSepar
 export default function Component() {
   return (
     <Dropdown>
-      <DropdownTrigger asChild><Button variant="outlined">Options</Button></DropdownTrigger>
+      <DropdownTrigger asChild><Button variant="outline">Options</Button></DropdownTrigger>
       <DropdownContent>
         <DropdownItem>Edit</DropdownItem>
         <DropdownSeparator />
@@ -2708,7 +2799,7 @@ export default function Component() {
   return (
     <TooltipProvider>
       <Tooltip>
-        <TooltipTrigger asChild><Button variant="outlined">Hover me</Button></TooltipTrigger>
+        <TooltipTrigger asChild><Button variant="outline">Hover me</Button></TooltipTrigger>
         <TooltipContent><p>This is a tooltip</p></TooltipContent>
       </Tooltip>
     </TooltipProvider>
@@ -2730,7 +2821,7 @@ export default function Component() {
       <div className="flex gap-4">
         {(['top', 'bottom', 'left', 'right'] as const).map((side) => (
           <Tooltip key={side}>
-            <TooltipTrigger asChild><Button variant="outlined" size="sm">{side}</Button></TooltipTrigger>
+            <TooltipTrigger asChild><Button variant="outline" size="s">{side}</Button></TooltipTrigger>
             <TooltipContent side={side}><p>Tooltip on {side}</p></TooltipContent>
           </Tooltip>
         ))}
@@ -2756,7 +2847,7 @@ export default function Component() {
       <div className="flex flex-wrap gap-3">
         {themes.map((theme) => (
           <Tooltip key={theme}>
-            <TooltipTrigger asChild><Button variant="outlined" size="sm">{theme}</Button></TooltipTrigger>
+            <TooltipTrigger asChild><Button variant="outline" size="s">{theme}</Button></TooltipTrigger>
             <TooltipContent theme={theme}><p>{theme} tooltip</p></TooltipContent>
           </Tooltip>
         ))}
@@ -2779,7 +2870,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 export default function Component() {
   return (
     <Popover>
-      <PopoverTrigger asChild><Button variant="outlined">Open Popover</Button></PopoverTrigger>
+      <PopoverTrigger asChild><Button variant="outline">Open Popover</Button></PopoverTrigger>
       <PopoverContent>
         <h4 className="font-medium">Popover Title</h4>
         <p className="text-sm text-neutral-500">Popover content here.</p>
@@ -2802,7 +2893,7 @@ export default function Component() {
     <div className="flex gap-4">
       {(['top', 'bottom', 'left', 'right'] as const).map((side) => (
         <Popover key={side}>
-          <PopoverTrigger asChild><Button variant="outlined" size="sm">{side}</Button></PopoverTrigger>
+          <PopoverTrigger asChild><Button variant="outline" size="s">{side}</Button></PopoverTrigger>
           <PopoverContent side={side} className="w-60"><p className="text-sm">Popover on {side}</p></PopoverContent>
         </Popover>
       ))}
@@ -2824,7 +2915,7 @@ import { Collapse, CollapseTrigger, CollapseContent } from '@/components/ui/coll
 export default function Component() {
   return (
     <Collapse className="flex flex-col gap-2">
-      <CollapseTrigger asChild><Button variant="outlined">Toggle Content</Button></CollapseTrigger>
+      <CollapseTrigger asChild><Button variant="outline">Toggle Content</Button></CollapseTrigger>
       <CollapseContent>
         <div className="rounded-md border p-4"><p className="text-sm">Collapsible content.</p></div>
       </CollapseContent>
@@ -2848,7 +2939,7 @@ import { Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, Drawer
 export default function Component() {
   return (
     <Drawer>
-      <DrawerTrigger asChild><Button variant="outlined">Open Drawer</Button></DrawerTrigger>
+      <DrawerTrigger asChild><Button variant="outline">Open Drawer</Button></DrawerTrigger>
       <DrawerContent aria-describedby={undefined}>
         <DrawerHeader><DrawerTitle>Drawer</DrawerTitle></DrawerHeader>
         <DrawerBody><p>Drawer content here.</p></DrawerBody>
@@ -2871,7 +2962,7 @@ export default function Component() {
     <div className="flex gap-2">
       {(['left', 'right', 'top', 'bottom'] as const).map((side) => (
         <Drawer key={side}>
-          <DrawerTrigger asChild><Button variant="outlined" size="sm">{side}</Button></DrawerTrigger>
+          <DrawerTrigger asChild><Button variant="outline" size="s">{side}</Button></DrawerTrigger>
           <DrawerContent side={side} aria-describedby={undefined}>
             <DrawerHeader><DrawerTitle>Drawer {side}</DrawerTitle></DrawerHeader>
             <DrawerBody><p>Slides from {side}.</p></DrawerBody>
@@ -2896,7 +2987,7 @@ import { Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, Drawer
 export default function Component() {
   return (
     <Drawer>
-      <DrawerTrigger asChild><Button variant="outlined">Open structured drawer</Button></DrawerTrigger>
+      <DrawerTrigger asChild><Button variant="outline">Open structured drawer</Button></DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle icon={<Info />}>Application details</DrawerTitle>
@@ -2904,7 +2995,7 @@ export default function Component() {
         </DrawerHeader>
         <DrawerBody><p>Drawer content here.</p></DrawerBody>
         <DrawerFooter>
-          <DrawerClose asChild><Button variant="outlined">Cancel</Button></DrawerClose>
+          <DrawerClose asChild><Button variant="outline">Cancel</Button></DrawerClose>
           <DrawerClose asChild><Button>Save</Button></DrawerClose>
         </DrawerFooter>
       </DrawerContent>
@@ -2924,7 +3015,7 @@ import { Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, Drawer
 export default function Component() {
   return (
     <Drawer modal={false}>
-      <DrawerTrigger asChild><Button variant="outlined">Open non-modal drawer</Button></DrawerTrigger>
+      <DrawerTrigger asChild><Button variant="outline">Open non-modal drawer</Button></DrawerTrigger>
       <DrawerContent aria-describedby={undefined}>
         <DrawerHeader><DrawerTitle>Filters</DrawerTitle></DrawerHeader>
         <DrawerBody><p>The page stays scrollable and usable.</p></DrawerBody>
@@ -4004,7 +4095,7 @@ export default function Component() {
         File a grievance and track its progress from this page.
       </EmptyStateDescription>
       <EmptyStateActions>
-        <Button theme='primary' variant='filled' prefixIcon={<Plus />}>
+        <Button variant='filled' prefixIcon={<Plus />}>
           File a grievance
         </Button>
       </EmptyStateActions>
@@ -4743,10 +4834,10 @@ export default function Component() {
             <Button variant='text' iconButton aria-label='Search'>
               <SearchIcon />
             </Button>
-            <Button variant='outlined' size='sm' className='hidden sm:inline-flex'>
+            <Button variant='outline' size='s' className='hidden sm:inline-flex'>
               Login
             </Button>
-            <Button size='sm' className='hidden sm:inline-flex'>
+            <Button size='s' className='hidden sm:inline-flex'>
               Signup
             </Button>
             <NavbarToggle />

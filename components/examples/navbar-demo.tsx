@@ -73,10 +73,10 @@ export function NavbarDefault() {
             <Button variant='text' iconButton aria-label='Search'>
               <SearchIcon />
             </Button>
-            <Button variant='outlined' size='sm' className='hidden sm:inline-flex'>
+            <Button variant='outline' size='s' className='hidden sm:inline-flex'>
               Login
             </Button>
-            <Button size='sm' className='hidden sm:inline-flex'>
+            <Button size='s' className='hidden sm:inline-flex'>
               Signup
             </Button>
             <NavbarToggle />

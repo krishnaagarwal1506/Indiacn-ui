@@ -73,7 +73,7 @@ const HeroPreviewCard = () => {
           <TabsContent value='button' className='w-full max-w-[280px]'>
             <div className='flex flex-col gap-3'>
               <Button className='w-full'>Apply for Aadhaar update</Button>
-              <Button className='w-full' variant='outlined'>
+              <Button className='w-full' variant='outline'>
                 View status
               </Button>
               <Button className='w-full' variant='tonal'>
@@ -152,21 +152,19 @@ export const HeroSection = () => (
           </Body1>
 
           <div className='flex flex-wrap items-center gap-3'>
-            <Link href='/docs'>
-              <Button size='lg' suffixIcon={<ArrowRight className='size-4' />}>
-                Get started
-              </Button>
-            </Link>
-            <a href={GITHUB_URL} target='_blank' rel='noopener noreferrer'>
-              <Button size='lg' variant='outlined' prefixIcon={<Github className='size-4' />}>
+            <Button asChild size='l' suffixIcon={<ArrowRight className='size-4' />}>
+              <Link href='/docs'>Get started</Link>
+            </Button>
+            <Button asChild size='l' variant='outline' prefixIcon={<Github className='size-4' />}>
+              <a href={GITHUB_URL} target='_blank' rel='noopener noreferrer'>
                 Star on GitHub
-              </Button>
-            </a>
-            <a href={UX_4G_URL} target='_blank' rel='noopener noreferrer'>
-              <Button size='lg' variant='text'>
+              </a>
+            </Button>
+            <Button asChild size='l' variant='text'>
+              <a href={UX_4G_URL} target='_blank' rel='noopener noreferrer'>
                 UX4G inspiration
-              </Button>
-            </a>
+              </a>
+            </Button>
           </div>
 
           {/* Reads like a package manifest. No character separators: at narrow

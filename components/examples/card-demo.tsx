@@ -23,7 +23,7 @@ export function CardDefault() {
         </Body2>
       </CardContent>
       <CardFooter>
-        <Button size='sm'>Action</Button>
+        <Button size='s'>Action</Button>
       </CardFooter>
     </Card>
   );
@@ -46,8 +46,8 @@ export function CardWithImage() {
         </Body2>
       </CardContent>
       <CardFooter className='gap-2'>
-        <Button size='sm'>Primary</Button>
-        <Button size='sm' variant='outlined'>
+        <Button size='s'>Primary</Button>
+        <Button size='s' variant='outline'>
           Secondary
         </Button>
       </CardFooter>

@@ -38,12 +38,12 @@ const ComponentTile = ({
 /** Homepage preview tile showing button variants. */
 const ButtonTile = () => (
   <div className='flex flex-wrap justify-center gap-2'>
-    <Button size='sm'>Primary</Button>
-    <Button size='sm' variant='outlined'>
+    <Button size='s'>Primary</Button>
+    <Button size='s' variant='outline'>
       Outlined
     </Button>
-    <Button size='sm' theme='success'>
-      Success
+    <Button size='s' variant='tonal'>
+      Tonal
     </Button>
   </div>
 );

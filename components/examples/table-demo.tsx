@@ -194,7 +194,7 @@ export function TableRichCells() {
               </Label3>
             </TableCell>
             <TableCell className='text-right'>
-              <Button variant='text' size='sm'>
+              <Button variant='text' size='s'>
                 View
               </Button>
             </TableCell>

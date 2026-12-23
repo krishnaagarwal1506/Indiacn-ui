@@ -36,14 +36,14 @@ export const CommunityCtaSection = () => (
               the standard.
             </Body1>
             <div className='flex flex-wrap gap-3'>
-              <a href={GITHUB_URL} target='_blank' rel='noopener noreferrer'>
-                <Button prefixIcon={<Github className='size-4' />}>Contribute on GitHub</Button>
-              </a>
-              <Link href='/docs'>
-                <Button variant='outlined' suffixIcon={<ArrowRight className='size-4' />}>
-                  Browse docs
-                </Button>
-              </Link>
+              <Button asChild prefixIcon={<Github className='size-4' />}>
+                <a href={GITHUB_URL} target='_blank' rel='noopener noreferrer'>
+                  Contribute on GitHub
+                </a>
+              </Button>
+              <Button asChild variant='outline' suffixIcon={<ArrowRight className='size-4' />}>
+                <Link href='/docs'>Browse docs</Link>
+              </Button>
             </div>
           </div>
 

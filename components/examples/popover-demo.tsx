@@ -6,7 +6,7 @@ export function PopoverDefault() {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant='outlined'>Open Popover</Button>
+        <Button variant='outline'>Open Popover</Button>
       </PopoverTrigger>
       <PopoverContent>
         <div className='space-y-2'>
@@ -26,7 +26,7 @@ export function PopoverPlacements() {
       {(['top', 'bottom', 'left', 'right'] as const).map(side => (
         <Popover key={side}>
           <PopoverTrigger asChild>
-            <Button variant='outlined' size='sm'>
+            <Button variant='outline' size='s'>
               {side}
             </Button>
           </PopoverTrigger>

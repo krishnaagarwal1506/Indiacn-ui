@@ -39,7 +39,7 @@ export function EmptyStateWithAction() {
         File a grievance and track its progress from this page.
       </EmptyStateDescription>
       <EmptyStateActions>
-        <Button theme='primary' variant='filled' prefixIcon={<Plus />}>
+        <Button variant='filled' prefixIcon={<Plus />}>
           File a grievance
         </Button>
       </EmptyStateActions>
