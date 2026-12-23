@@ -23,6 +23,9 @@ const nextConfig = {
       // Indicator became the 3.4 Badge (the old text-label Badge is now Tag).
       { source: '/docs/indicator', destination: '/docs/badge', permanent: false },
       { source: '/r/indicator.json', destination: '/r/badge.json', permanent: false },
+      // Offcanvas became the 3.4 Drawer.
+      { source: '/docs/offcanvas', destination: '/docs/drawer', permanent: false },
+      { source: '/r/offcanvas.json', destination: '/r/drawer.json', permanent: false },
     ];
   },
   // Serve the shadcn registry JSON files cross-origin so `npx shadcn add`
