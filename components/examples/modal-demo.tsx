@@ -25,7 +25,7 @@ export function ModalDefault() {
       <ModalTrigger asChild>
         <Button>Open Modal</Button>
       </ModalTrigger>
-      <ModalContent>
+      <ModalContent aria-describedby={undefined}>
         <ModalHeader>
           <ModalTitle>Modal Title</ModalTitle>
         </ModalHeader>
@@ -54,7 +54,7 @@ export function ModalSizes() {
           <ModalTrigger asChild>
             <Button variant='outline'>{size.toUpperCase()}</Button>
           </ModalTrigger>
-          <ModalContent size={size}>
+          <ModalContent size={size} aria-describedby={undefined}>
             <ModalHeader>
               <ModalTitle>{size.toUpperCase()} Modal</ModalTitle>
             </ModalHeader>
@@ -215,16 +215,16 @@ export function ModalScrollable() {
       <ModalTrigger asChild>
         <Button variant='outline'>Scrollable Modal</Button>
       </ModalTrigger>
-      <ModalContent scrollable>
+      <ModalContent aria-describedby={undefined}>
         <ModalHeader>
           <ModalTitle>Scrollable Content</ModalTitle>
         </ModalHeader>
-        <ModalBody scrollable>
+        <ModalBody>
           <div className='space-y-4'>
             {Array.from({ length: 10 }, (_, i) => (
               <p key={i} className='text-sm'>
-                This is paragraph {i + 1} of the scrollable content. When the content exceeds the
-                modal height, the body becomes scrollable while the header and footer remain fixed.
+                This is paragraph {i + 1} of the scrollable content. When the content is taller than
+                the viewport allows, the body scrolls while the header and footer stay in view.
               </p>
             ))}
           </div>

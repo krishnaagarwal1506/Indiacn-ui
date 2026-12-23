@@ -2877,7 +2877,7 @@ export default function Component() {
   return (
     <Modal>
       <ModalTrigger asChild><Button>Open Modal</Button></ModalTrigger>
-      <ModalContent>
+      <ModalContent aria-describedby={undefined}>
         <ModalHeader><ModalTitle>Modal Title</ModalTitle></ModalHeader>
         <ModalBody><p className="text-sm">Modal body content.</p></ModalBody>
         <ModalFooter>
@@ -2904,7 +2904,7 @@ export default function Component() {
       {(['s', 'm', 'l'] as const).map((size) => (
         <Modal key={size}>
           <ModalTrigger asChild><Button variant="outline">{size.toUpperCase()}</Button></ModalTrigger>
-          <ModalContent size={size}>
+          <ModalContent size={size} aria-describedby={undefined}>
             <ModalHeader><ModalTitle>{size.toUpperCase()} Modal</ModalTitle></ModalHeader>
             <ModalBody><p className="text-sm">This is a {size} sized modal.</p></ModalBody>
             <ModalFooter><ModalClose asChild><Button>Close</Button></ModalClose></ModalFooter>
@@ -3064,6 +3064,27 @@ export default function Component() {
     description: 'Scrollable modal example',
     type: 'registry:example',
     component: ModalScrollable,
+    code: `import { Button } from '@/components/ui/button';
+import { Modal, ModalTrigger, ModalContent, ModalHeader, ModalTitle, ModalBody, ModalFooter, ModalClose } from '@/components/ui/modal';
+
+export default function Component() {
+  return (
+    <Modal>
+      <ModalTrigger asChild><Button variant="outline">Scrollable Modal</Button></ModalTrigger>
+      <ModalContent aria-describedby={undefined}>
+        <ModalHeader><ModalTitle>Scrollable Content</ModalTitle></ModalHeader>
+        <ModalBody>
+          <div className="space-y-4">
+            {Array.from({ length: 10 }, (_, i) => (
+              <p key={i} className="text-sm">Paragraph {i + 1}. The body scrolls; the header and footer stay in view.</p>
+            ))}
+          </div>
+        </ModalBody>
+        <ModalFooter><ModalClose asChild><Button>Close</Button></ModalClose></ModalFooter>
+      </ModalContent>
+    </Modal>
+  );
+}`,
     files: [{ path: 'components/examples/modal-demo.tsx', type: 'registry:example', target: '' }],
   },
 

@@ -5,9 +5,27 @@ description: A dialog window overlaid on the primary content for critical inform
 
 ## Introduction
 
-Modals display focused content that requires user attention or interaction. Built on Radix UI Dialog for accessibility, they support multiple sizes and include header, body, and footer sections.
+Modals display focused content that requires user attention or interaction. They follow the [UX4G 3.4 Modal](https://web.ux4g.gov.in/?path=/docs/ux4g-components-modal--introduction) and are built on Radix UI Dialog, which handles the focus trap, focus return to the trigger, Escape, the scroll lock and `aria-labelledby` / `aria-describedby`. Under `prefers-reduced-motion` the slide and the backdrop fade are off.
+
+### Changes in UX4G 3.4
+
+| Before                                     | Now                                                                                       |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| `size='sm'` (300px)                        | `size='s'` (360px)                                                                        |
+| `size='md'` (default, 500px)               | `size='m'` (default, 500px)                                                               |
+| `size='lg'` (800px)                        | `size='l'` (800px)                                                                        |
+| `size='xl'` / `size='fullscreen'`          | Removed. Pass a width in `className`, e.g. `className='w-[70rem]'`                        |
+| Size sets `max-width`                      | Size sets `width`, capped at 90% of the viewport                                          |
+| `scrollable` on `ModalContent`/`ModalBody` | No longer needed: every modal fits the viewport and its body scrolls. The prop is a no-op |
+| 40px header close button named "Close"     | 24px close button named "Close dialog"; set `closeLabel`, or hide it with `showClose`     |
+| `ModalDescription` in neutral-500          | neutral-700, UX4G's secondary text                                                        |
 
 ## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/modal.json`}
+/>
 
 <ComponentSource
   collapsible={false}
@@ -27,7 +45,10 @@ Modals display focused content that requires user attention or interaction. Buil
     <Button>Open Modal</Button>
   </ModalTrigger>
   <ModalContent>
-    <ModalHeader><ModalTitle>Title</ModalTitle></ModalHeader>
+    <ModalHeader>
+      <ModalTitle>Title</ModalTitle>
+      <ModalDescription>Optional description</ModalDescription>
+    </ModalHeader>
     <ModalBody>Content here</ModalBody>
     <ModalFooter>
       <ModalClose asChild><Button variant="outline">Cancel</Button></ModalClose>
@@ -79,9 +100,23 @@ Set `status='error'` on `ModalContent` for the danger border and an error-colour
 
 <ComponentPreview name='ModalDanger' />
 
+### Without a description
+
+`ModalDescription` is the dialog's accessible description. If a modal has none, pass `aria-describedby={undefined}` to `ModalContent`. That tells Radix the description is left out on purpose, so it doesn't log a "Missing `Description`" warning. The Default, Sizes and Scrollable examples do this.
+
+<ComponentSource
+  collapsible={false}
+  code={`<ModalContent aria-describedby={undefined}>
+  <ModalHeader>
+    <ModalTitle>Title</ModalTitle>
+  </ModalHeader>
+  <ModalBody>Content here</ModalBody>
+</ModalContent>`}
+/>
+
 ### Scrollable
 
-Use the `scrollable` prop on `ModalContent` to make the modal body scrollable when content overflows, keeping the header and footer fixed.
+A modal never grows past the viewport: when the content is too tall, `ModalBody` scrolls and the header and footer stay in view. This keeps long modals usable on a phone and at 400% zoom. The old `scrollable` prop is no longer needed.
 
 <ComponentPreview name='ModalScrollable' />
 
@@ -91,26 +126,28 @@ Use the `scrollable` prop on `ModalContent` to make the modal body scrollable wh
 
 ### ModalContent
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `size` | `s \| m \| l` | `m` | Dialog width (s=360px, m=500px, l=800px) |
-| `backdrop` | `25 \| 50 \| 75 \| blur` | `50` | Backdrop behind the modal |
-| `centered` | `boolean` | `false` | Centre the header, body and footer content |
-| `status` | `default \| error` | `default` | `error` gives the modal a danger border |
-| `scrollable` | `boolean` | `false` | Enable scrollable modal body |
+| Prop         | Type                     | Default   | Description                                                |
+| ------------ | ------------------------ | --------- | ---------------------------------------------------------- |
+| `size`       | `s \| m \| l`            | `m`       | Dialog width (s=360px, m=500px, l=800px)                   |
+| `backdrop`   | `25 \| 50 \| 75 \| blur` | `50`      | Backdrop behind the modal                                  |
+| `centered`   | `boolean`                | `false`   | Centre the header, body and footer content                 |
+| `status`     | `default \| error`       | `default` | `error` gives the modal a danger border                    |
+| `scrollable` | `boolean`                | -         | Deprecated, no effect. The body always scrolls when needed |
 
 ### ModalTitle
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `icon` | `ReactNode` | - | 20px icon before the title (above it when `centered`); a `ModalDescription` lines up with the title |
+| Prop   | Type        | Default | Description                                                                                         |
+| ------ | ----------- | ------- | --------------------------------------------------------------------------------------------------- |
+| `icon` | `ReactNode` | -       | 20px icon before the title (above it when `centered`); a `ModalDescription` lines up with the title |
 
 ### ModalHeader
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `action` | `ReactNode` | - | Content before the close button, such as a `ModalSubHeading` (12px / 16px secondary text) |
+| Prop         | Type        | Default        | Description                                                                               |
+| ------------ | ----------- | -------------- | ----------------------------------------------------------------------------------------- |
+| `action`     | `ReactNode` | -              | Content before the close button, such as a `ModalSubHeading` (12px / 16px secondary text) |
+| `closeLabel` | `string`    | `Close dialog` | Accessible name of the close button. Say what closes                                      |
+| `showClose`  | `boolean`   | `true`         | Render the close button. Keep another way to close, such as a `ModalClose` in the footer  |
 
 ### ModalImage
 
-Renders an `img`: 15rem tall, full width, `object-cover`, with a 24px tonal close button in its top-right corner. Accepts all `img` props; `alt` defaults to an empty string, so pass a description when the image carries meaning.
+Renders an `img`: 15rem tall, full width, `object-cover`, with a 24px tonal close button in its top-right corner. Accepts all `img` props; `alt` defaults to an empty string, so pass a description when the image carries meaning. `closeLabel` (default `Close dialog`) names the close button.

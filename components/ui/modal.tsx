@@ -22,7 +22,10 @@ import { cn } from '@/lib/utils';
  * glyph; hover neutral-subtle at full opacity. Title icon: 20px in a 24px row,
  * 8px from the title; the subtitle lines up with the title. Danger: red-300
  * border (red-700 in dark) and a red-600 icon. Animation: translate(0,-50px)
- * -> none, 0.3s ease-out.
+ * -> none, 0.3s ease-out; reduced motion turns it and the backdrop fade off.
+ *
+ * Beyond 3.4: the box is capped at the viewport height and the body scrolls,
+ * so a long modal stays reachable on a phone or at 400% zoom (WCAG 1.4.10).
  */
 
 type TModalSize = 's' | 'm' | 'l';
@@ -66,7 +69,7 @@ function ModalOverlay({ className, backdrop = '50', ...props }: IModalOverlayPro
   return (
     <DialogPrimitive.Overlay
       className={cn(
-        'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-50',
+        'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-50 duration-300 motion-reduce:data-[state]:animate-none',
         MODAL_BACKDROP_CLASSES[backdrop],
         className,
       )}
@@ -84,6 +87,10 @@ interface IModalContentProps extends ComponentProps<typeof DialogPrimitive.Conte
   centered?: boolean;
   /** `error` gives the modal a danger border and tints a title icon. */
   status?: TModalStatus;
+  /**
+   * @deprecated Every modal now caps its height at the viewport and scrolls its
+   * body, keeping the header and footer in view. The prop has no effect.
+   */
   scrollable?: boolean;
 }
 
@@ -104,7 +111,8 @@ function ModalContent({
   backdrop = '50',
   centered = false,
   status = 'default',
-  scrollable = false,
+  // Kept out of the DOM; see the deprecation note.
+  scrollable: _scrollable,
   children,
   ...props
 }: IModalContentProps) {
@@ -116,10 +124,9 @@ function ModalContent({
         data-centered={centered ? '' : undefined}
         data-status={status}
         className={cn(
-          'group/modal bg-neutral-0 fixed top-[calc(50%+0.625rem)] left-1/2 z-50 flex -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[0.75rem] border shadow-[0_8px_16px_rgba(0,0,0,0.16),0_4px_8px_rgba(0,0,0,0.08)] duration-300 ease-out focus-visible:outline-none',
-          status === 'error' ? 'border-error-300 dark:border-error-200' : 'border-neutral-200',
-          'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:slide-out-to-top-[50px] data-[state=open]:slide-in-from-top-[50px]',
-          scrollable && 'max-h-[calc(100vh-3.5rem)]',
+          'group/modal bg-neutral-0 shadow-l3 fixed top-[calc(50%+0.625rem)] left-1/2 z-50 flex max-h-[calc(100dvh-3.5rem)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[0.75rem] border duration-300 ease-out focus-visible:outline-hidden',
+          status === 'error' ? 'border-error-border' : 'border-neutral-200',
+          'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:slide-out-to-top-[50px] data-[state=open]:slide-in-from-top-[50px] motion-reduce:data-[state]:animate-none',
           MODAL_SIZE_CLASSES[size],
           className,
         )}
@@ -131,12 +138,22 @@ function ModalContent({
   );
 }
 
+interface IModalImageProps extends ComponentProps<'img'> {
+  /** Accessible name of the image's close button. Say what closes. */
+  closeLabel?: string;
+}
+
 /**
  * Modal header image. UX4G: full width, 15rem tall, covers the box, with a
  * 24px tonal pill close button 12px from its top-right corner. Place it first
  * inside `ModalContent`; the header then drops its own close button.
  */
-function ModalImage({ className, alt = '', ...props }: ComponentProps<'img'>) {
+function ModalImage({
+  className,
+  alt = '',
+  closeLabel = 'Close dialog',
+  ...props
+}: IModalImageProps) {
   return (
     <div data-modal-image='' className='relative shrink-0'>
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -147,7 +164,7 @@ function ModalImage({ className, alt = '', ...props }: ComponentProps<'img'>) {
           pill
           size='xs'
           variant='tonal'
-          aria-label='Close'
+          aria-label={closeLabel}
           className='absolute top-3 right-3'
         >
           <X aria-hidden />
@@ -160,13 +177,25 @@ function ModalImage({ className, alt = '', ...props }: ComponentProps<'img'>) {
 interface IModalHeaderProps extends ComponentProps<'div'> {
   /** Content shown before the close button, such as a `ModalSubHeading`. */
   action?: ReactNode;
+  /** Accessible name of the close button. Say what closes. */
+  closeLabel?: string;
+  /** Render the close button. Default `true`. */
+  showClose?: boolean;
 }
 
 /**
  * Modal header. Put a `ModalTitle` and optionally a `ModalDescription` inside;
- * the close button is added on the right. UX4G: padding 1rem, 1px bottom border.
+ * the close button is added on the right unless `showClose` is false. UX4G:
+ * padding 1rem, 1px bottom border.
  */
-function ModalHeader({ className, children, action, ...props }: IModalHeaderProps) {
+function ModalHeader({
+  className,
+  children,
+  action,
+  closeLabel = 'Close dialog',
+  showClose = true,
+  ...props
+}: IModalHeaderProps) {
   return (
     <div
       className={cn(
@@ -181,12 +210,15 @@ function ModalHeader({ className, children, action, ...props }: IModalHeaderProp
       </div>
       <div className='flex shrink-0 items-center gap-1'>
         {action}
-        <DialogPrimitive.Close asChild>
-          <CloseButton
-            size='sm'
-            className='focus-visible:shadow-focus-ring size-6 rounded-[2px] text-neutral-900 opacity-50 transition-all duration-300 group-has-[[data-modal-image]]/modal:hidden hover:bg-neutral-200 hover:opacity-100 focus-visible:opacity-100 active:bg-neutral-200 dark:hover:bg-neutral-100 dark:active:bg-neutral-100 [&>svg]:size-5'
-          />
-        </DialogPrimitive.Close>
+        {showClose && (
+          <DialogPrimitive.Close asChild>
+            <CloseButton
+              size='sm'
+              label={closeLabel}
+              className='focus-visible:shadow-focus-ring hover:bg-neutral-subtle active:bg-neutral-subtle size-6 rounded-[2px] text-neutral-900 opacity-50 transition-[background-color,opacity,box-shadow] duration-300 group-has-[[data-modal-image]]/modal:hidden hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-hidden motion-reduce:transition-none [&>svg]:size-5'
+            />
+          </DialogPrimitive.Close>
+        )}
       </div>
     </div>
   );
@@ -217,7 +249,7 @@ function ModalTitle({ className, children, icon, ...props }: IModalTitleProps) {
       <div
         data-modal-icon=''
         aria-hidden
-        className='group-data-[status=error]/modal:text-error-600 dark:group-data-[status=error]/modal:text-error-300 inline-flex h-6 shrink-0 items-center justify-center text-neutral-900 [&>svg]:size-5'
+        className='group-data-[status=error]/modal:text-error-icon inline-flex h-6 shrink-0 items-center justify-center text-neutral-900 [&>svg]:size-5'
       >
         {icon}
       </div>
@@ -250,19 +282,26 @@ function ModalDescription({
   );
 }
 
+interface IModalBodyProps extends ComponentProps<'div'> {
+  /** @deprecated The body always scrolls when the modal is taller than the viewport. */
+  scrollable?: boolean;
+}
+
 /**
- * Modal body. UX4G: padding 0.75rem 1.25rem, 14px / 20px secondary text.
+ * Modal body. UX4G: padding 0.75rem 1.25rem, 14px / 20px secondary text. It
+ * scrolls when the content is taller than the viewport allows, while the
+ * header and footer stay in view.
  */
 function ModalBody({
   className,
-  scrollable,
+  // Kept out of the DOM; see the deprecation note.
+  scrollable: _scrollable,
   ...props
-}: ComponentProps<'div'> & { scrollable?: boolean }) {
+}: IModalBodyProps) {
   return (
     <div
       className={cn(
-        'flex-1 px-5 py-3 text-[0.875rem] leading-5 text-neutral-700 group-data-[centered]/modal:text-center',
-        scrollable && 'overflow-y-auto',
+        'min-h-0 flex-1 overflow-y-auto px-5 py-3 text-[0.875rem] leading-5 text-neutral-700 group-data-[centered]/modal:text-center',
         className,
       )}
       {...props}
