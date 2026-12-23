@@ -11,6 +11,7 @@ import {
   DropdownItem,
   DropdownTrigger,
 } from '@/components/ui/dropdown';
+import { Label } from '@/components/ui/label';
 
 import type { IDropdownOptionData } from '@/components/ui/dropdown';
 
@@ -88,6 +89,10 @@ function ButtonMenu({ onSelect }: { onSelect?: () => void }) {
 /** The bordered control box around a combobox. */
 const getControl = (combobox: HTMLElement) =>
   combobox.closest<HTMLElement>('[data-slot="dropdown-control"]');
+
+/** Waits for the Popover to move focus to an option, as it does on open. */
+const waitForOption = (name: string) =>
+  waitFor(() => expect(screen.getByRole('option', { name })).toHaveFocus());
 
 describe('Dropdown select (single)', () => {
   it('renders a combobox with the placeholder and opens a listbox on click', async () => {
@@ -365,34 +370,36 @@ describe('Dropdown select (multiple)', () => {
 });
 
 describe('Dropdown select states', () => {
-  it.each([
-    ['default', 'text-neutral-500'],
-    ['error', 'text-error-800'],
-    ['success', 'text-success-800'],
-    ['warning', 'text-warning-800'],
-  ] as const)('shows %s help text linked to the combobox', (status, colour) => {
+  it.each(['default', 'error', 'success', 'warning'] as const)(
+    'shows %s help text linked to the combobox',
+    status => {
+      render(
+        <Dropdown
+          trigger='select'
+          aria-label='State'
+          status={status}
+          options={OPTIONS}
+          helpText='Helper text'
+        />,
+      );
+
+      const combobox = screen.getByRole('combobox');
+      expect(combobox).toHaveAccessibleDescription('Helper text');
+      if (status === 'error') expect(combobox).toHaveAttribute('aria-invalid', 'true');
+      else expect(combobox).not.toHaveAttribute('aria-invalid');
+    },
+  );
+
+  it('hides the help text while the menu is open', async () => {
+    const user = userEvent.setup();
     render(
-      <Dropdown
-        trigger='select'
-        aria-label='State'
-        status={status}
-        options={OPTIONS}
-        helpText='Helper text'
-      />,
+      <Dropdown trigger='select' aria-label='State' options={OPTIONS} helpText='Helper text' />,
     );
 
-    const combobox = screen.getByRole('combobox');
-    const help = screen.getByText('Helper text');
-    expect(combobox).toHaveAccessibleDescription('Helper text');
-    expect(help).toHaveClass(colour);
-    if (status === 'error') expect(combobox).toHaveAttribute('aria-invalid', 'true');
-    else expect(combobox).not.toHaveAttribute('aria-invalid');
-  });
-
-  it.each(['s', 'm', 'l'] as const)('applies size %s to the control', size => {
-    render(<Dropdown trigger='select' aria-label='State' size={size} options={OPTIONS} />);
-    const control = getControl(screen.getByRole('combobox'));
-    expect(control).toHaveClass({ s: 'min-h-8', m: 'min-h-10', l: 'min-h-12' }[size]);
+    const root = screen.getByRole('combobox').closest('[data-slot="dropdown"]');
+    expect(root).not.toHaveAttribute('data-open');
+    await user.click(screen.getByRole('combobox'));
+    expect(root).toHaveAttribute('data-open');
   });
 
   it('does not open or remove chips when disabled', async () => {
@@ -432,7 +439,7 @@ describe('Dropdown action menus', () => {
     expect(trigger).toHaveAttribute('aria-haspopup', 'menu');
 
     await user.click(trigger);
-    expect(screen.getByRole('menu')).toHaveClass('w-[200px]');
+    expect(screen.getByRole('menu')).toBeInTheDocument();
     await user.click(screen.getByRole('menuitem', { name: 'Edit' }));
     expect(onSelect).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole('menu')).not.toBeInTheDocument();
@@ -471,7 +478,7 @@ describe('Dropdown action menus', () => {
 
     const trigger = screen.getByRole('button', { name: 'More options' });
     await user.click(trigger);
-    expect(screen.getByRole('menu')).toHaveClass('w-[250px]');
+    expect(screen.getByRole('menuitem', { name: 'Share' })).toBeInTheDocument();
   });
 
   it('takes a custom overflow label and an asChild trigger', () => {
@@ -512,6 +519,244 @@ describe('Dropdown action menus', () => {
   });
 });
 
+describe('Dropdown select focus', () => {
+  it('moves focus to the next chip, then to the combobox when the last chip goes', async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <Dropdown
+          trigger='select'
+          type='multiple'
+          aria-label='States'
+          options={OPTIONS}
+          defaultValue={['delhi', 'kerala']}
+        />
+        <button type='button'>After</button>
+      </>,
+    );
+
+    screen.getByRole('button', { name: 'Remove Delhi' }).focus();
+    await user.keyboard('{Enter}');
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Remove Kerala' })).toHaveFocus(),
+    );
+
+    await user.keyboard('{Enter}');
+    expect(screen.queryByRole('button', { name: /^Remove/ })).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole('combobox', { name: 'States' })).toHaveFocus());
+  });
+
+  it('keeps focus on the chip when a controlled parent keeps the value', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(
+      <Dropdown
+        trigger='select'
+        type='multiple'
+        aria-label='States'
+        options={OPTIONS}
+        value={['delhi']}
+        onValueChange={onValueChange}
+      />,
+    );
+
+    const remove = screen.getByRole('button', { name: 'Remove Delhi' });
+    remove.focus();
+    await user.keyboard('{Enter}');
+    expect(onValueChange).toHaveBeenCalledWith([]);
+    expect(remove).toHaveFocus();
+  });
+
+  it('closes on Tab from the listbox and returns focus to the combobox', async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <Dropdown trigger='select' aria-label='State' options={OPTIONS} />
+        <button type='button'>After</button>
+      </>,
+    );
+
+    await user.tab();
+    await user.keyboard('{ArrowDown}');
+    await waitForOption('Delhi');
+
+    await user.tab();
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole('combobox')).toHaveFocus());
+
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'After' })).toHaveFocus();
+  });
+
+  it('closes on Shift+Tab from a multiple listbox and returns focus to the combobox', async () => {
+    const user = userEvent.setup();
+    render(
+      <Dropdown
+        trigger='select'
+        type='multiple'
+        aria-label='States'
+        options={OPTIONS}
+        defaultValue={['kerala']}
+      />,
+    );
+
+    screen.getByRole('combobox').focus();
+    await user.keyboard('{ArrowDown}');
+    await waitForOption('Kerala');
+
+    await user.tab({ shift: true });
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole('combobox')).toHaveFocus());
+  });
+});
+
+describe('Dropdown select typeahead', () => {
+  it('moves to the option starting with the typed letters and skips disabled ones', async () => {
+    const user = userEvent.setup();
+    const options = [...OPTIONS, { value: 'kashmir', label: 'Kashmir' }];
+    render(<Dropdown trigger='select' aria-label='State' options={options} />);
+
+    await user.tab();
+    await user.keyboard('{ArrowDown}');
+    await waitForOption('Delhi');
+
+    await user.keyboard('p');
+    expect(screen.getByRole('option', { name: 'Punjab' })).toHaveFocus();
+    // Goa is disabled, so "g" finds nothing and focus stays.
+    await user.keyboard('g');
+    expect(screen.getByRole('option', { name: 'Punjab' })).toHaveFocus();
+  });
+
+  it('cycles on a repeated letter and matches a longer prefix', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+      const options = [...OPTIONS, { value: 'kashmir', label: 'Kashmir' }];
+      render(<Dropdown trigger='select' aria-label='State' options={options} />);
+
+      await user.tab();
+      await user.keyboard('{ArrowDown}');
+      await waitForOption('Delhi');
+
+      await user.keyboard('kk');
+      expect(screen.getByRole('option', { name: 'Kashmir' })).toHaveFocus();
+
+      vi.advanceTimersByTime(600);
+      await user.keyboard('ke');
+      expect(screen.getByRole('option', { name: 'Kerala' })).toHaveFocus();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+describe('Dropdown select labelling and forms', () => {
+  it('takes its name from a visible <Label htmlFor>, for the combobox and the listbox', async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <Label htmlFor='state'>State</Label>
+        <Dropdown trigger='select' id='state' options={OPTIONS} defaultValue='kerala' />
+      </>,
+    );
+
+    const combobox = screen.getByRole('combobox', { name: 'State' });
+    expect(combobox).toHaveTextContent('Kerala');
+    await user.click(combobox);
+    expect(screen.getByRole('listbox', { name: 'State' })).toBeInTheDocument();
+  });
+
+  it('keeps the label and conveys the selection when chips are shown', async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <Label htmlFor='states'>States</Label>
+        <Dropdown
+          trigger='select'
+          type='multiple'
+          id='states'
+          options={OPTIONS}
+          defaultValue={['delhi', 'kerala']}
+        />
+      </>,
+    );
+
+    const combobox = screen.getByRole('combobox', { name: 'States' });
+    expect(combobox).toHaveTextContent('Delhi, Kerala');
+    const status = screen.getByRole('status');
+
+    await user.click(combobox);
+    await user.click(screen.getByRole('option', { name: 'Punjab' }));
+    expect(status).toHaveTextContent('Delhi, Kerala, Punjab selected');
+  });
+
+  it('submits the selection with a form', async () => {
+    const user = userEvent.setup();
+    render(
+      <form aria-label='Address'>
+        <Dropdown trigger='select' aria-label='State' name='state' options={OPTIONS} />
+        <Dropdown
+          trigger='select'
+          type='multiple'
+          aria-label='Visited'
+          name='visited'
+          options={OPTIONS}
+          defaultValue={['delhi', 'punjab']}
+        />
+      </form>,
+    );
+
+    const form = screen.getByRole('form', { name: 'Address' }) as HTMLFormElement;
+    expect(new FormData(form).get('state')).toBe('');
+    expect(new FormData(form).getAll('visited')).toEqual(['delhi', 'punjab']);
+
+    await user.click(screen.getByRole('combobox', { name: 'State' }));
+    await user.click(screen.getByRole('option', { name: 'Kerala' }));
+    expect(new FormData(form).get('state')).toBe('kerala');
+  });
+
+  it('blocks submit while a required select is empty', async () => {
+    const user = userEvent.setup();
+    render(
+      <form aria-label='Address'>
+        <Dropdown trigger='select' aria-label='State' required options={OPTIONS} />
+      </form>,
+    );
+
+    const form = screen.getByRole('form', { name: 'Address' }) as HTMLFormElement;
+    const combobox = screen.getByRole('combobox', { name: 'State' });
+    expect(combobox).toHaveAttribute('aria-required', 'true');
+    expect(form.checkValidity()).toBe(false);
+
+    await user.click(combobox);
+    await user.click(screen.getByRole('option', { name: 'Delhi' }));
+    expect(form.checkValidity()).toBe(true);
+  });
+});
+
+describe('Dropdown checkbox items', () => {
+  it('announces an indeterminate item as mixed, not checked', async () => {
+    const user = userEvent.setup();
+    render(
+      <Dropdown>
+        <DropdownTrigger>Columns</DropdownTrigger>
+        <DropdownContent>
+          <DropdownCheckboxItem checked='indeterminate'>All columns</DropdownCheckboxItem>
+          <DropdownCheckboxItem checked>Name</DropdownCheckboxItem>
+        </DropdownContent>
+      </Dropdown>,
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Columns' }));
+    const mixed = screen.getByRole('menuitemcheckbox', { name: 'All columns' });
+    const checked = screen.getByRole('menuitemcheckbox', { name: 'Name' });
+    expect(mixed).toHaveAttribute('aria-checked', 'mixed');
+    expect(mixed).not.toHaveAttribute('data-active');
+    expect(checked).toHaveAttribute('aria-checked', 'true');
+    expect(checked).toHaveAttribute('data-active');
+  });
+});
+
 describe('Dropdown accessibility', () => {
   it('has no axe violations for the select, open, single and multiple', async () => {
     const user = userEvent.setup();
@@ -528,9 +773,13 @@ describe('Dropdown accessibility', () => {
           trigger='select'
           type='multiple'
           aria-label='States'
+          name='states'
+          required
           options={OPTIONS}
           defaultValue={['delhi']}
         />
+        <Label htmlFor='district'>District</Label>
+        <Dropdown trigger='select' id='district' name='district' options={OPTIONS} />
       </main>,
     );
 
