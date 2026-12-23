@@ -4909,7 +4909,7 @@ import { Search, SearchActionButton, SearchButton } from '@/components/ui/search
 
 export default function Component() {
   return (
-    <div className="w-full max-w-md">
+    <form role="search" className="w-full max-w-md" onSubmit={(e) => e.preventDefault()}>
       <Search
         size="l"
         label="Search for services"
@@ -4926,7 +4926,7 @@ export default function Component() {
         }
         trailing={<SearchButton aria-label="Search" />}
       />
-    </div>
+    </form>
   );
 }`,
     files: [{ path: 'components/examples/search-demo.tsx', type: 'registry:example', target: '' }],
