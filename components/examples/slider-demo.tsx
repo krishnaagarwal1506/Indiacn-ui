@@ -1,7 +1,7 @@
 'use client';
 
 import { Info } from 'lucide-react';
-import { useCallback, useState } from 'react';
+import { useCallback, useId, useState } from 'react';
 
 import { Label } from '@/components/ui/label';
 import {
@@ -16,34 +16,44 @@ import {
 
 export function SliderDefault() {
   const [value, setValue] = useState([40]);
+  const labelId = useId();
 
   return (
     <div className='w-full max-w-[360px]'>
-      <Label className='mb-3 block'>Household income share</Label>
-      <Slider value={value} onValueChange={setValue} showLabels />
+      <Label id={labelId} className='mb-3 block'>
+        Household income share
+      </Label>
+      <Slider aria-labelledby={labelId} value={value} onValueChange={setValue} showLabels />
     </div>
   );
 }
 
 export function SliderRange() {
   const [value, setValue] = useState([25, 75]);
+  const labelId = useId();
 
   return (
     <div className='w-full max-w-[360px]'>
-      <Label className='mb-3 block'>Age range</Label>
-      <Slider value={value} onValueChange={setValue} showLabels />
+      <Label id={labelId} className='mb-3 block'>
+        Age range
+      </Label>
+      <Slider aria-labelledby={labelId} value={value} onValueChange={setValue} showLabels />
     </div>
   );
 }
 
 export function SliderFormatted() {
   const [value, setValue] = useState([20000, 65000]);
+  const labelId = useId();
   const formatRupees = useCallback((amount: number) => `₹${amount.toLocaleString('en-IN')}`, []);
 
   return (
     <div className='w-full max-w-[360px]'>
-      <Label className='mb-3 block'>Annual income</Label>
+      <Label id={labelId} className='mb-3 block'>
+        Annual income
+      </Label>
       <Slider
+        aria-labelledby={labelId}
         value={value}
         onValueChange={setValue}
         min={0}
@@ -57,10 +67,14 @@ export function SliderFormatted() {
 }
 
 export function SliderDisabled() {
+  const labelId = useId();
+
   return (
     <div className='w-full max-w-[360px]'>
-      <Label className='mb-3 block'>Locked after submission</Label>
-      <Slider defaultValue={[30, 60]} showLabels disabled />
+      <Label id={labelId} className='mb-3 block'>
+        Locked after submission
+      </Label>
+      <Slider aria-labelledby={labelId} defaultValue={[30, 60]} showLabels disabled />
     </div>
   );
 }
