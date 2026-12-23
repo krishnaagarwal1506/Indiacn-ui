@@ -808,11 +808,12 @@
       "name": "modal",
       "type": "registry:ui",
       "title": "Modal",
-      "description": "Dialog with sm/md/lg/xl/fullscreen sizes and optional scrollable body.",
+      "description": "Dialog (UX4G 3.4 Modal): s/m/l sizes, 25/50/75/blur backdrops, header image, centred and danger variants.",
       "dependencies": ["@radix-ui/react-dialog", "lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
         "https://indiacn.in/r/typography.json",
+        "https://indiacn.in/r/button.json",
         "https://indiacn.in/r/close-button.json"
       ],
       "files": [
