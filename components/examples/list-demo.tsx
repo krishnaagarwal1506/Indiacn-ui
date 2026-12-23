@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useId, useState } from 'react';
 
+import { Badge } from '@/components/ui/badge';
 import {
   List,
   ListItem,
@@ -23,21 +24,22 @@ import {
   ListItemRow,
   ListItemStart,
 } from '@/components/ui/list';
-import { Tag } from '@/components/ui/tag';
 import { Toggle } from '@/components/ui/toggle';
 
 export function ListDefault() {
   return (
-    <List className='w-full max-w-sm'>
+    <List className='w-full max-w-sm' aria-label='Account'>
       <ListItem>
-        <ListItemRow>
-          <ListItemStart>
-            <User className='size-4' aria-hidden />
-            Profile
-          </ListItemStart>
-          <ListItemEnd>
-            <ChevronRight className='size-4' aria-hidden />
-          </ListItemEnd>
+        <ListItemRow asChild>
+          <a href='#profile'>
+            <ListItemStart>
+              <User className='size-4' aria-hidden />
+              Profile
+            </ListItemStart>
+            <ListItemEnd>
+              <ChevronRight className='size-4' aria-hidden />
+            </ListItemEnd>
+          </a>
         </ListItemRow>
       </ListItem>
       <ListItem>
@@ -50,19 +52,23 @@ export function ListDefault() {
         </ListItemRow>
       </ListItem>
       <ListItem>
-        <ListItemRow>
-          <ListItemStart>
-            <Settings className='size-4' aria-hidden />
-            Settings
-          </ListItemStart>
-          <ListItemEnd>
-            <ChevronRight className='size-4' aria-hidden />
-          </ListItemEnd>
+        <ListItemRow asChild>
+          <a href='#settings'>
+            <ListItemStart>
+              <Settings className='size-4' aria-hidden />
+              Settings
+            </ListItemStart>
+            <ListItemEnd>
+              <ChevronRight className='size-4' aria-hidden />
+            </ListItemEnd>
+          </a>
         </ListItemRow>
       </ListItem>
       <ListItem>
-        <ListItemRow disabled>
-          <ListItemStart>A disabled item</ListItemStart>
+        <ListItemRow asChild disabled>
+          <a href='#archive'>
+            <ListItemStart>A disabled item</ListItemStart>
+          </a>
         </ListItemRow>
       </ListItem>
     </List>
@@ -270,46 +276,38 @@ export function ListSwitch() {
         </ListItemRow>
       </ListItem>
       <ListItem>
-        <ListItemRow asChild interactive={false}>
-          <div>
-            <ListItemStart id={`${id}-only-label`}>Only the switch toggles</ListItemStart>
-            <ListItemEnd>
-              <Toggle aria-labelledby={`${id}-only-label`} />
-            </ListItemEnd>
-          </div>
+        <ListItemRow interactive={false}>
+          <ListItemStart id={`${id}-only-label`}>Only the switch toggles</ListItemStart>
+          <ListItemEnd>
+            <Toggle aria-labelledby={`${id}-only-label`} />
+          </ListItemEnd>
         </ListItemRow>
       </ListItem>
     </List>
   );
 }
 
-export function ListWithTags() {
+const COUNTS = [
+  { name: 'Applications', count: 14 },
+  { name: 'Payments', count: 2 },
+  { name: 'Certificates', count: 1 },
+];
+
+export function ListWithBadges() {
   return (
-    <List className='w-full max-w-sm'>
-      <ListItem>
-        <ListItemRow>
-          <ListItemStart>A list item</ListItemStart>
-          <ListItemEnd>
-            <Tag variant='filled'>14</Tag>
-          </ListItemEnd>
-        </ListItemRow>
-      </ListItem>
-      <ListItem>
-        <ListItemRow>
-          <ListItemStart>A second item</ListItemStart>
-          <ListItemEnd>
-            <Tag variant='filled'>2</Tag>
-          </ListItemEnd>
-        </ListItemRow>
-      </ListItem>
-      <ListItem>
-        <ListItemRow>
-          <ListItemStart>A third item</ListItemStart>
-          <ListItemEnd>
-            <Tag variant='filled'>1</Tag>
-          </ListItemEnd>
-        </ListItemRow>
-      </ListItem>
+    <List className='w-full max-w-sm' aria-label='Pending items'>
+      {COUNTS.map(({ name, count }) => (
+        <ListItem key={name}>
+          <ListItemRow>
+            <ListItemStart>{name}</ListItemStart>
+            <ListItemEnd>
+              <Badge type='digit' label={`${count} pending`}>
+                {count}
+              </Badge>
+            </ListItemEnd>
+          </ListItemRow>
+        </ListItem>
+      ))}
     </List>
   );
 }

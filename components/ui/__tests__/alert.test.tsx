@@ -218,6 +218,24 @@ describe('Alert', () => {
     expect(screen.getByRole('button', { name: 'Close' })).toHaveFocus();
   });
 
+  it('skips an element that is not rendered when moving focus after dismiss', async () => {
+    const user = userEvent.setup();
+    render(
+      <div>
+        <Alert dismissible>Saved</Alert>
+        <button type='button'>Hidden</button>
+        <button type='button'>After</button>
+      </div>,
+    );
+    // jsdom has no layout; stand in for a `display: none` button, as the browser reports it.
+    const hidden = screen.getByRole('button', { name: 'Hidden' });
+    hidden.checkVisibility = () => false;
+
+    await user.click(screen.getByRole('button', { name: 'Close' }));
+
+    await waitFor(() => expect(screen.getByRole('button', { name: 'After' })).toHaveFocus());
+  });
+
   it('starts hidden with defaultOpen={false}', () => {
     render(<Alert defaultOpen={false}>Hidden</Alert>);
 
@@ -587,6 +605,32 @@ describe('ToastProvider and useToast', () => {
 
     expect(stackTitles()).toEqual([]);
     expect(document.body).not.toHaveFocus();
+  });
+
+  it('updates a toast created in the same tick', async () => {
+    const user = userEvent.setup();
+    function SameTick() {
+      const { toast, update } = useToast();
+      const handleClick = () => {
+        const id = toast({ title: 'Saving', duration: 0 });
+        update(id, { title: 'Saved', status: 'success' });
+      };
+      return (
+        <button type='button' onClick={handleClick}>
+          Save
+        </button>
+      );
+    }
+    render(
+      <ToastProvider>
+        <SameTick />
+      </ToastProvider>,
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+
+    expect(stackTitles()).toEqual(['Saved']);
+    expect(screen.getByRole('status')).toHaveTextContent('Success: Saved');
   });
 
   it('dismisses by id', async () => {

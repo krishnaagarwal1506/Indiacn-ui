@@ -109,8 +109,17 @@ interface ITagProps
  *   border, so its shape does not show.
  */
 function Tag({ className, variant, color, size, shape, children, ...props }: ITagProps) {
+  // `??` rather than default parameters, so an explicit null also falls back:
+  // cva treats null as "no class", which would leave the tag unstyled.
+  const variants = {
+    variant: variant ?? 'tonal',
+    color: color ?? 'primary',
+    size: size ?? 'm',
+    shape: shape ?? 'rect',
+  } as const;
+
   return (
-    <Label2 className={cn(TAG_VARIANTS({ variant, color, size, shape }), className)} {...props}>
+    <Label2 className={cn(TAG_VARIANTS(variants), className)} {...props}>
       {children}
     </Label2>
   );

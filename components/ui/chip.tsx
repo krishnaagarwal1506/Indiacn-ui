@@ -118,10 +118,14 @@ type IChipProps = ISelectableChipProps | IInputChipProps;
 
 /**
  * After a remove, finds where focus should go: the first focusable element of the next
- * chip, else of the previous chip, among the chips of the same container.
+ * chip, else of the previous chip, among the chips of the same container. A chip wrapped in
+ * a list item counts its list as the container, so `<ul><li><Chip /></li>…</ul>` works too.
  */
 function findFocusAfterRemove(chip: HTMLElement): HTMLElement | null {
-  const container = chip.closest('[data-slot="chip-group"]') ?? chip.parentElement;
+  const parent = chip.parentElement;
+  const container =
+    chip.closest('[data-slot="chip-group"]') ??
+    (parent?.matches('li, [role="listitem"]') ? parent.parentElement : parent);
   if (!container) return null;
   const chips = Array.from(container.querySelectorAll<HTMLElement>('[data-slot="chip"]'));
   const index = chips.indexOf(chip);
@@ -152,12 +156,17 @@ function InputChip({
     e.stopPropagation();
     if (disabled || !onRemove) return;
     const chip = chipRef.current;
-    const next = chip ? findFocusAfterRemove(chip) : null;
+    // Only a remove that had focus in this chip loses it (Safari, for one, does not focus a
+    // clicked button, so a mouse remove can leave focus in the text input).
+    const hadFocus = chip?.contains(document.activeElement) ?? false;
+    const next = chip && hadFocus ? findFocusAfterRemove(chip) : null;
     onRemove();
-    // Wait for the parent to re-render. Only move focus if this chip really went away,
-    // so an onRemove that asks for confirmation first keeps focus where it is.
+    // Wait for the parent to re-render. Only move focus if this chip really went away and
+    // focus fell to the page, so an onRemove that asks for confirmation first, or that moves
+    // focus itself (e.g. to the input), keeps it where it is.
     requestAnimationFrame(() => {
-      if (chip && !chip.isConnected && next?.isConnected) next.focus();
+      const lost = !document.activeElement || document.activeElement === document.body;
+      if (chip && !chip.isConnected && lost && next?.isConnected) next.focus();
     });
   };
 
@@ -407,6 +416,8 @@ function ChipGroup(props: IChipGroupProps) {
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(e);
     if (e.defaultPrevented || type !== 'choice' || !rootRef.current) return;
+    // Leave modified keys (e.g. Alt+Arrow for history) to the browser.
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     const radios = Array.from(
       rootRef.current.querySelectorAll<HTMLButtonElement>('[role="radio"]:not(:disabled)'),
     );

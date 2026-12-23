@@ -495,6 +495,20 @@ describe('ToggleListItem', () => {
     expect(row).toHaveClass('cursor-auto', 'hover:bg-neutral-subtle', 'active:bg-neutral-300');
   });
 
+  it("uses UX4G's dark neutral-emphasis (#404040, dark neutral-200) for the pressed row and thumb", () => {
+    render(
+      <ToggleList>
+        <ToggleListItem label='Backup' />
+      </ToggleList>,
+    );
+    // The dark ramp isn't a mirror at 300: dark neutral-300 is #525252, but 3.4's
+    // dark bg-neutral-emphasis is neutral-700 (#404040), which is our dark neutral-200.
+    const row = screen.getByText('Backup').closest('label')!;
+    const thumb = screen.getByRole('switch').firstElementChild!;
+    expect(row).toHaveClass('dark:active:bg-neutral-200');
+    expect(thumb).toHaveClass('dark:group-enabled:group-active:bg-neutral-200');
+  });
+
   it('renders rows as list items reachable with Tab and Space', async () => {
     const user = userEvent.setup();
     render(

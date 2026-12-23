@@ -1,4 +1,6 @@
 /* eslint-disable eslint-frontend-rules/enforce-typography-components */
+import { Info } from 'lucide-react';
+
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
@@ -62,6 +64,28 @@ export function TooltipSizes() {
             </TooltipTrigger>
             <TooltipContent size={size}>
               <p>This is a {size} tooltip</p>
+            </TooltipContent>
+          </Tooltip>
+        ))}
+      </div>
+    </TooltipProvider>
+  );
+}
+
+export function TooltipWithIcon() {
+  return (
+    <TooltipProvider>
+      <div className='flex flex-wrap gap-4'>
+        {(['s', 'xs'] as const).map(size => (
+          <Tooltip key={size}>
+            <TooltipTrigger asChild>
+              <Button variant='outline' size='s'>
+                Icon, size {size}
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent size={size}>
+              <Info aria-hidden='true' />
+              <span>Your draft is saved every 30 seconds</span>
             </TooltipContent>
           </Tooltip>
         ))}
