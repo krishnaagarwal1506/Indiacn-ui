@@ -8,6 +8,7 @@ import {
   ComponentProps,
   KeyboardEvent,
   ReactNode,
+  Ref,
   useId,
   useRef,
   useState,
@@ -15,7 +16,6 @@ import {
 
 import { DropdownMenu, DropdownOption, DropdownOptions } from '@/components/ui/dropdown';
 import { Spinner } from '@/components/ui/spinner';
-import { Body1, Label2 } from '@/components/ui/typography';
 import { cn } from '@/lib/utils';
 
 /*
@@ -24,10 +24,11 @@ import { cn } from '@/lib/utils';
  * for a 2px primary outline. The leading icon is 16 / 18 / 20px. The actions group (spinner,
  * action buttons, clear) has a 4px gap and 12px right padding; its buttons are as big as their
  * 16 / 18 / 20px icon. The primary search button is 40px wide, flush with the right edge, with a
- * 16 / 18 / 24px icon.
+ * 16 / 18 / 24px icon. 3.4 has no disabled search, so a disabled field looks like a disabled
+ * Input: a neutral-200 fill with text and icons at 25%.
  */
 const SEARCH_VARIANTS = cva(
-  'bg-neutral-0 flex w-full items-center gap-1 overflow-hidden rounded-[0.5rem] border border-neutral-200 pl-3 text-sm text-neutral-900 transition-[color,background-color,border-color] duration-150 hover:border-neutral-300 focus-within:border-neutral-0! focus-within:outline-2 focus-within:outline-primary-600 has-[input:disabled]:pointer-events-none has-[input:disabled]:opacity-50 [&_svg]:shrink-0',
+  'bg-neutral-0 flex w-full items-center gap-1 overflow-hidden rounded-[0.5rem] border border-neutral-200 pl-3 text-sm text-neutral-900 transition-[color,background-color,border-color] duration-150 hover:border-neutral-300 focus-within:border-neutral-0! focus-within:outline-2 focus-within:outline-primary-600 has-[input:disabled]:pointer-events-none has-[input:disabled]:bg-neutral-200 has-[input:disabled]:text-neutral/25 has-[input:disabled]:select-none dark:has-[input:disabled]:bg-neutral/25 has-[input:disabled]:[&_svg]:text-neutral/25 has-[input:disabled]:[&_[data-slot=search-btn]]:bg-transparent [&_svg]:shrink-0',
   {
     variants: {
       size: {
@@ -55,6 +56,14 @@ interface ISearchOption {
   disabled?: boolean;
 }
 
+const NO_RESULTS = 'No results found';
+
+/** Sets a React 19 ref prop, whether it is a callback or an object. */
+function assignRef<T>(ref: Ref<T> | undefined, node: T | null) {
+  if (typeof ref === 'function') ref(node);
+  else if (ref) ref.current = node;
+}
+
 /** The Spinner size that sits in the field at each search size (3.4: xs, s, base). */
 const SPINNER_SIZES = { s: 'xs', m: 's', l: 'm' } as const;
 
@@ -80,16 +89,20 @@ function matchesSearch(label: string, query: string, filter: TSearchFilter): boo
   return text.includes(needle);
 }
 
-/** The label with the matched parts in bold, as UX4G 3.4 marks them. */
+/**
+ * The label with the matched parts in bold, as UX4G 3.4 marks them. `starts-with-term` marks
+ * a term only at the start of the label or after whitespace, the same word split
+ * `matchesSearch` uses (`\b` would miss words in Devanagari and other non-Latin scripts).
+ */
 function highlightMatch(label: string, query: string, filter: TSearchFilter): ReactNode {
   const needle = query.trim();
   if (filter === 'none' || needle === '') return label;
   const pattern =
     filter === 'starts-with'
-      ? new RegExp(`^(${escapeRegExp(needle)})`, 'i')
+      ? new RegExp(`^(${escapeRegExp(needle)})`, 'iu')
       : filter === 'starts-with-term'
-        ? new RegExp(`\\b(${needle.split(/\s+/).map(escapeRegExp).join('|')})`, 'gi')
-        : new RegExp(`(${escapeRegExp(needle)})`, 'gi');
+        ? new RegExp(`(?<=^|\\s)(${needle.split(/\s+/).map(escapeRegExp).join('|')})`, 'giu')
+        : new RegExp(`(${escapeRegExp(needle)})`, 'giu');
   // split() with a capture group puts the matches at the odd indexes.
   return label.split(pattern).map((part, index) =>
     index % 2 === 1 ? (
@@ -158,6 +171,7 @@ function Search({
   onKeyDown,
   disabled,
   id,
+  ref,
   ...props
 }: ISearchProps) {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -225,14 +239,31 @@ function Search({
     }
   };
 
-  /** ArrowUp on the first result returns to the field. */
+  /**
+   * ArrowUp on the first result returns to the field. Tab and Shift+Tab leave the list from
+   * the field: the list is portalled to the end of the page, so the browser's own Tab order
+   * would jump past everything after the search. Tab lets the browser move on from the field;
+   * Shift+Tab stops on it.
+   */
   const handleListKeyDown = (event: KeyboardEvent<HTMLUListElement>) => {
+    if (event.key === 'Tab') {
+      if (event.shiftKey) event.preventDefault();
+      inputRef.current?.focus();
+      setOpen(false);
+      return;
+    }
     if (event.key !== 'ArrowUp') return;
     const first = event.currentTarget.querySelector('[role="option"]:not([aria-disabled="true"])');
     if (document.activeElement === first) {
       event.preventDefault();
       inputRef.current?.focus();
     }
+  };
+
+  /** Keeps the internal ref (clear, Escape and ArrowUp refocus the input) and the caller's. */
+  const setInputRef = (node: HTMLInputElement | null) => {
+    inputRef.current = node;
+    assignRef(ref, node);
   };
 
   const handleOpenAutoFocus = (event: Event) => event.preventDefault();
@@ -262,7 +293,7 @@ function Search({
     >
       <SearchIcon data-slot='search-icon' className='text-neutral-900' aria-hidden />
       <input
-        ref={inputRef}
+        ref={setInputRef}
         id={inputId}
         type='search'
         className={cn(
@@ -290,7 +321,7 @@ function Search({
           <Spinner variant='partial' size={SPINNER_SIZES[resolvedSize]} label='Searching...' />
         )}
         {actions}
-        {hasText && (!controlled || onClear) && (
+        {hasText && !disabled && (!controlled || onClear) && (
           <SearchActionButton aria-label='Clear search' onClick={handleClear}>
             <X aria-hidden />
           </SearchActionButton>
@@ -333,12 +364,10 @@ function Search({
             ))}
           </DropdownOptions>
         ) : (
-          <Body1
-            role='status'
-            className='p-3 text-center leading-[normal] tracking-normal text-neutral-900'
-          >
-            No results found
-          </Body1>
+          // eslint-disable-next-line eslint-frontend-rules/enforce-typography-components -- 3.4's 16px "No results found" row has normal line height, which Body1 doesn't; a plain p avoids the typography dependency
+          <p className='p-3 text-center text-base leading-[normal] text-neutral-900'>
+            {NO_RESULTS}
+          </p>
         )}
       </DropdownMenu>
     </PopoverPrimitive.Root>
@@ -346,14 +375,33 @@ function Search({
     field
   );
 
-  if (!label) return withResults;
+  /*
+   * A live region that is already in the page, so "No results found" is announced. The visible
+   * row mounts inside a new portal with its text in place, which screen readers often skip.
+   */
+  const announcement = options && (
+    // eslint-disable-next-line eslint-frontend-rules/enforce-typography-components -- screen-reader-only status, never shown
+    <span role='status' className='sr-only'>
+      {open && results.length === 0 ? NO_RESULTS : ''}
+    </span>
+  );
+
+  if (!label) {
+    return (
+      <>
+        {withResults}
+        {announcement}
+      </>
+    );
+  }
 
   return (
     <div data-slot='search-container' className='flex w-full flex-col gap-1'>
-      <label htmlFor={inputId} className='w-fit'>
-        <Label2 className='tracking-normal text-neutral-900'>{label}</Label2>
+      <label htmlFor={inputId} className='w-fit text-xs leading-4 font-medium text-neutral-900'>
+        {label}
       </label>
       {withResults}
+      {announcement}
     </div>
   );
 }
@@ -365,7 +413,7 @@ function SearchActionButton({ className, type = 'button', ...props }: ComponentP
       type={type}
       data-slot='search-action'
       className={cn(
-        'focus-visible:outline-primary-600 flex shrink-0 cursor-pointer items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-neutral-100 focus-visible:outline-2 [&>svg]:size-full',
+        'focus-visible:shadow-focus-ring flex shrink-0 cursor-pointer items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-neutral-100 focus-visible:outline-hidden [&>svg]:size-full',
         className,
       )}
       {...props}
@@ -375,11 +423,15 @@ function SearchActionButton({ className, type = 'button', ...props }: ComponentP
 
 /**
  * The primary submit button of a `Search`: 40px wide, the full height of the field and flush
- * with its right edge. Pass it as `trailing`. Needs an `aria-label`.
+ * with its right edge. Pass it as `trailing`. Needs an `aria-label`. It is `type='submit'`, as
+ * in 3.4, so it submits the search form it sits in.
+ *
+ * The field clips anything outside it, so the focus ring is drawn inside the button, in the
+ * page colour, where it shows against the primary fill.
  */
 function SearchButton({
   className,
-  type = 'button',
+  type = 'submit',
   children,
   ...props
 }: ComponentProps<'button'>) {
@@ -388,7 +440,7 @@ function SearchButton({
       type={type}
       data-slot='search-btn'
       className={cn(
-        'bg-primary-600 hover:bg-primary-700 focus-visible:outline-primary-600 dark:hover:bg-primary-500 flex h-full w-10 shrink-0 cursor-pointer items-center justify-center text-white transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 dark:text-black',
+        'bg-primary-600 hover:bg-primary-hover focus-visible:outline-neutral-0 flex h-full w-10 shrink-0 cursor-pointer items-center justify-center text-white transition-colors focus-visible:outline-2 focus-visible:-outline-offset-4 dark:text-black',
         className,
       )}
       {...props}

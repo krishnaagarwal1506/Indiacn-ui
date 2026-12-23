@@ -91,6 +91,9 @@ function Controlled({ onChange }: { onChange: (value: string) => void }) {
 /** The tab with this accessible name. */
 const tab = (name: string) => screen.getByRole('tab', { name });
 
+/** The More menu button, named "More" or "More <selected menu tab>". */
+const more = () => screen.getByRole('button', { name: /^More/ });
+
 describe('Tabs', () => {
   it('renders a tablist with tabs and shows the default panel', () => {
     render(<Basic />);
@@ -290,12 +293,12 @@ describe('TabsMore', () => {
   it('renders a menu button after the tablist, not a tab', () => {
     render(<WithMore />);
 
-    const more = screen.getByRole('button', { name: 'More' });
-    expect(more).toHaveAttribute('aria-haspopup', 'menu');
-    expect(more).toHaveAttribute('aria-expanded', 'false');
-    expect(screen.getByRole('tablist')).not.toContainElement(more);
+    const moreButton = more();
+    expect(moreButton).toHaveAttribute('aria-haspopup', 'menu');
+    expect(moreButton).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getByRole('tablist')).not.toContainElement(moreButton);
     expect(screen.getAllByRole('tab')).toHaveLength(2);
-    expect(more).toHaveAttribute('data-active', 'false');
+    expect(moreButton).toHaveAttribute('data-active', 'false');
   });
 
   it('selects a hidden tab from the menu and marks More active', async () => {
@@ -303,17 +306,20 @@ describe('TabsMore', () => {
     const onValueChange = vi.fn();
     render(<WithMore onValueChange={onValueChange} />);
 
-    await user.click(screen.getByRole('button', { name: 'More' }));
+    await user.click(more());
     const menu = await screen.findByRole('menu');
     expect(menu).toBeInTheDocument();
     await user.click(screen.getByRole('menuitem', { name: 'Reports' }));
 
     expect(onValueChange).toHaveBeenCalledWith('reports');
     expect(screen.getByRole('tabpanel')).toHaveTextContent('Reports panel');
-    expect(screen.getByRole('button', { name: 'More' })).toHaveAttribute('data-active', 'true');
+    expect(more()).toHaveAttribute('data-active', 'true');
+    // The selection is announced on More, and the panel is named after its menu tab.
+    expect(more()).toHaveAccessibleName('More Reports');
+    expect(screen.getByRole('tabpanel')).toHaveAccessibleName('Reports');
     expect(tab('Overview')).toHaveAttribute('aria-selected', 'false');
 
-    await user.click(screen.getByRole('button', { name: 'More' }));
+    await user.click(more());
     expect(await screen.findByRole('menuitem', { name: 'Reports' })).toHaveAttribute(
       'aria-current',
       'true',
@@ -321,7 +327,27 @@ describe('TabsMore', () => {
     await user.keyboard('{Escape}');
 
     await user.click(tab('Details'));
-    expect(screen.getByRole('button', { name: 'More' })).toHaveAttribute('data-active', 'false');
+    expect(more()).toHaveAttribute('data-active', 'false');
+    expect(more()).toHaveAccessibleName('More');
+    expect(screen.getByRole('tabpanel')).toHaveAccessibleName('Details');
+  });
+
+  it('keeps a menu tab selected when Shift+Tab goes back from More into the list', async () => {
+    const user = userEvent.setup();
+    render(<WithMore />);
+
+    await user.click(tab('Details'));
+    await user.click(more());
+    await user.click(await screen.findByRole('menuitem', { name: 'Reports' }));
+    await waitFor(() => expect(more()).toHaveFocus());
+
+    await user.tab({ shift: true });
+    expect(tab('Details')).toHaveFocus();
+    expect(tab('Details')).toHaveAttribute('aria-selected', 'false');
+    expect(screen.getByRole('tabpanel')).toHaveTextContent('Reports panel');
+
+    await user.keyboard('{Enter}');
+    expect(tab('Details')).toHaveAttribute('aria-selected', 'true');
   });
 
   it('updates the controlled value from the menu', async () => {
@@ -329,12 +355,12 @@ describe('TabsMore', () => {
     const onChange = vi.fn();
     render(<Controlled onChange={onChange} />);
 
-    await user.click(screen.getByRole('button', { name: 'More' }));
+    await user.click(more());
     await user.click(await screen.findByRole('menuitem', { name: 'Analytics' }));
 
     expect(onChange).toHaveBeenCalledWith('analytics');
     expect(screen.getByRole('status')).toHaveTextContent('analytics');
-    expect(screen.getByRole('button', { name: 'More' })).toHaveAttribute('data-active', 'true');
+    expect(more()).toHaveAttribute('data-active', 'true');
   });
 
   it('is reached with Tab after the tablist and works from the keyboard', async () => {
@@ -344,8 +370,8 @@ describe('TabsMore', () => {
     await user.tab();
     expect(tab('Overview')).toHaveFocus();
     await user.tab();
-    const more = screen.getByRole('button', { name: 'More' });
-    expect(more).toHaveFocus();
+    const moreButton = more();
+    expect(moreButton).toHaveFocus();
 
     await user.keyboard('{Enter}');
     await screen.findByRole('menu');
@@ -356,7 +382,7 @@ describe('TabsMore', () => {
 
     expect(screen.queryByRole('menu')).not.toBeInTheDocument();
     expect(screen.getByRole('tabpanel')).toHaveTextContent('Reports panel');
-    await waitFor(() => expect(more).toHaveFocus());
+    await waitFor(() => expect(moreButton).toHaveFocus());
 
     await user.tab();
     expect(screen.getByRole('tabpanel')).toHaveFocus();
@@ -366,14 +392,14 @@ describe('TabsMore', () => {
     const user = userEvent.setup();
     render(<WithMore />);
 
-    const more = screen.getByRole('button', { name: 'More' });
-    more.focus();
+    const moreButton = more();
+    moreButton.focus();
     await user.keyboard('{ArrowDown}');
     await screen.findByRole('menu');
     await user.keyboard('{Escape}');
 
     expect(screen.queryByRole('menu')).not.toBeInTheDocument();
-    expect(more).toHaveFocus();
+    expect(moreButton).toHaveFocus();
     expect(screen.getByRole('tabpanel')).toHaveTextContent('Overview panel');
   });
 
@@ -388,14 +414,14 @@ describe('TabsMore', () => {
 
     await user.keyboard('{ArrowRight}');
     expect(tab('Details')).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getByRole('button', { name: 'More' })).toHaveAttribute('data-active', 'false');
+    expect(more()).toHaveAttribute('data-active', 'false');
   });
 
   it('skips disabled menu items', async () => {
     const user = userEvent.setup();
     render(<WithMore />);
 
-    await user.click(screen.getByRole('button', { name: 'More' }));
+    await user.click(more());
     const history = await screen.findByRole('menuitem', { name: 'History' });
     expect(history).toHaveAttribute('aria-disabled', 'true');
   });
@@ -403,15 +429,15 @@ describe('TabsMore', () => {
   it('shares the tab look and sits under the vertical list', () => {
     render(<WithMore orientation='vertical' variant='pill' size='l' />);
 
-    const more = screen.getByRole('button', { name: 'More' });
-    expect(more).toHaveClass(
+    const moreButton = more();
+    expect(moreButton).toHaveClass(
       'h-12',
       'w-full',
       'rounded-[0.5rem]',
       'data-[active=true]:bg-primary-100',
     );
-    expect(more.parentElement).toHaveClass('flex-col');
-    expect(more.querySelector('svg')).toBeInTheDocument();
+    expect(moreButton.parentElement).toHaveClass('flex-col');
+    expect(moreButton.querySelector('svg')).toBeInTheDocument();
   });
 });
 
@@ -434,7 +460,7 @@ describe('Tabs accessibility', () => {
 
     expect(await axe(container)).toHaveNoViolations();
 
-    await user.click(screen.getByRole('button', { name: 'More' }));
+    await user.click(more());
     await screen.findByRole('menu');
     // The portalled menu sits outside the test's landmarks; region is a page-level rule.
     expect(

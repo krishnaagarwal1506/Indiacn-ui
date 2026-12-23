@@ -12,6 +12,7 @@ import {
   RadioGroupItem,
   RadioGroupLabel,
 } from '@/components/ui/radio-group';
+import { Body2 } from '@/components/ui/typography';
 
 const SIZES = [
   { size: 's', mark: 'size-4', gap: 'gap-1', label: 'text-xs' },
@@ -281,7 +282,7 @@ describe('RadioGroupItem', () => {
       </RadioGroup>,
     );
 
-    expect(screen.getByRole('radio')).toHaveClass('size-5', '[@media(max-width:768px)]:size-6');
+    expect(screen.getByRole('radio')).toHaveClass('size-5', 'mobile:size-6');
   });
 
   it.each(SIZES)(
@@ -382,6 +383,66 @@ describe('RadioGroupField', () => {
     expect(radio.getAttribute('aria-describedby')).toBe(
       screen.getByText('Free, up to 5 a month.').closest('[id]')?.id,
     );
+  });
+
+  it('keeps a caller aria-describedby and links every description', () => {
+    render(
+      <>
+        <Body2 id='hint'>Pick the plan you pay for.</Body2>
+        <RadioGroup aria-label='Plan'>
+          <RadioGroupField>
+            <RadioGroupItem value='basic' aria-describedby='hint' />
+            <RadioGroupContent>
+              <RadioGroupLabel>Basic</RadioGroupLabel>
+              <RadioGroupDescription>Free, up to 5 a month.</RadioGroupDescription>
+              <RadioGroupDescription status='warning'>Ends in March.</RadioGroupDescription>
+            </RadioGroupContent>
+          </RadioGroupField>
+        </RadioGroup>
+      </>,
+    );
+
+    expect(screen.getByRole('radio', { name: 'Basic' })).toHaveAccessibleDescription(
+      'Pick the plan you pay for. Free, up to 5 a month. Ends in March.',
+    );
+  });
+
+  it('selects the option when its description or the row around the text is clicked', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(
+      <RadioGroup aria-label='Plan' onValueChange={onValueChange}>
+        <RadioGroupField>
+          <RadioGroupItem value='basic' />
+          <RadioGroupContent>
+            <RadioGroupLabel>Basic</RadioGroupLabel>
+            <RadioGroupDescription>Free, up to 5 a month.</RadioGroupDescription>
+          </RadioGroupContent>
+        </RadioGroupField>
+        <RadioGroupField>
+          <RadioGroupItem value='pro' />
+          <RadioGroupContent>
+            <RadioGroupLabel>Pro</RadioGroupLabel>
+          </RadioGroupContent>
+        </RadioGroupField>
+      </RadioGroup>,
+    );
+
+    await user.click(screen.getByText('Free, up to 5 a month.'));
+    expect(screen.getByRole('radio', { name: 'Basic' })).toBeChecked();
+    await user.click(screen.getByText('Pro'));
+    expect(screen.getByRole('radio', { name: 'Pro' })).toBeChecked();
+    expect(onValueChange.mock.calls).toEqual([['basic'], ['pro']]);
+  });
+
+  it('announces a required group with aria-required on the radiogroup', () => {
+    render(
+      <RadioGroup aria-label='Plan' required>
+        <Options />
+      </RadioGroup>,
+    );
+
+    expect(screen.getByRole('radiogroup')).toHaveAttribute('aria-required', 'true');
   });
 
   it('has no aria-describedby without a description', () => {

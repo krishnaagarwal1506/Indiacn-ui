@@ -643,10 +643,7 @@
       "title": "Badge",
       "description": "Dot, digit or icon badge that marks another element (UX4G 3.4 Badge). 3 types \u00d7 8 colours \u00d7 3 sizes.",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": [
-        "https://indiacn.in/r/theme.json",
-        "https://indiacn.in/r/typography.json"
-      ],
+      "registryDependencies": ["https://indiacn.in/r/theme.json"],
       "files": [
         {
           "path": "components/ui/badge.tsx",
@@ -748,6 +745,20 @@
       ]
     },
     {
+      "name": "divider",
+      "type": "registry:ui",
+      "title": "Divider",
+      "description": "Horizontal or vertical divider (UX4G 3.4 Divider) built on Radix Separator.",
+      "dependencies": ["@radix-ui/react-separator"],
+      "registryDependencies": ["https://indiacn.in/r/theme.json"],
+      "files": [
+        {
+          "path": "components/ui/divider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "drawer",
       "type": "registry:ui",
       "title": "Drawer",
@@ -769,7 +780,7 @@
       "name": "dropdown",
       "type": "registry:ui",
       "title": "Dropdown",
-      "description": "UX4G 3.4 dropdown: select (single or multiple with chips), button and overflow triggers, action menu items, and the shared menu, option and chips internals.",
+      "description": "UX4G 3.4 dropdown: select (single or multiple with chips, typeahead and form support), button and overflow triggers, and action menu items.",
       "dependencies": [
         "@radix-ui/react-dropdown-menu",
         "@radix-ui/react-popover",
@@ -778,9 +789,9 @@
       ],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
-        "https://indiacn.in/r/typography.json",
         "https://indiacn.in/r/button.json",
         "https://indiacn.in/r/chip.json",
+        "https://indiacn.in/r/input.json",
         "https://indiacn.in/r/list.json"
       ],
       "files": [
@@ -882,20 +893,6 @@
       "files": [
         {
           "path": "components/ui/search.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "divider",
-      "type": "registry:ui",
-      "title": "Divider",
-      "description": "Horizontal or vertical divider (UX4G 3.4 Divider) built on Radix Separator.",
-      "dependencies": ["@radix-ui/react-separator"],
-      "registryDependencies": ["https://indiacn.in/r/theme.json"],
-      "files": [
-        {
-          "path": "components/ui/divider.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1010,10 +1007,7 @@
       "title": "Radio Group",
       "description": "Mutually exclusive options in small, medium and large sizes with label, required marker, helper, error, warning, success and info descriptions, and error state, per UX4G 3.4. Built on Radix Radio Group.",
       "dependencies": ["@radix-ui/react-radio-group", "class-variance-authority", "lucide-react"],
-      "registryDependencies": [
-        "https://indiacn.in/r/theme.json",
-        "https://indiacn.in/r/typography.json"
-      ],
+      "registryDependencies": ["https://indiacn.in/r/theme.json"],
       "files": [
         {
           "path": "components/ui/radio-group.tsx",
@@ -1070,12 +1064,9 @@
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
-      "description": "Text field with sizes, validation states, leading icon and clear button.",
+      "description": "UX4G 3.4 text field with s/m/l/xl sizes, status borders, leading icon, action buttons and the shared InputMessage helper.",
       "dependencies": ["class-variance-authority", "lucide-react"],
-      "registryDependencies": [
-        "https://indiacn.in/r/theme.json",
-        "https://indiacn.in/r/typography.json"
-      ],
+      "registryDependencies": ["https://indiacn.in/r/theme.json"],
       "files": [
         {
           "path": "components/ui/input.tsx",
@@ -1087,11 +1078,11 @@
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",
-      "description": "Multi-line text field with validation states and a character counter.",
+      "description": "UX4G 3.4 multi-line text field with s/m/l sizes, status borders, help text and a character counter.",
       "dependencies": ["class-variance-authority"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
-        "https://indiacn.in/r/typography.json"
+        "https://indiacn.in/r/input.json"
       ],
       "files": [
         {
@@ -1317,8 +1308,7 @@
       "dependencies": ["@radix-ui/react-slider", "class-variance-authority"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
-        "https://indiacn.in/r/input.json",
-        "https://indiacn.in/r/typography.json"
+        "https://indiacn.in/r/input.json"
       ],
       "files": [
         {

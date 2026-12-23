@@ -12,6 +12,8 @@ import {
   ReactNode,
   useCallback,
   useContext,
+  useEffect,
+  useId,
   useMemo,
   useState,
 } from 'react';
@@ -29,17 +31,23 @@ import { cn } from '@/lib/utils';
  *   underline, a hovered one neutral-500. Vertical puts the rule and the 2px bar on the left.
  * - Pill: 8px between items, 8px radius; active is primary-100 with bold primary-600 text,
  *   hover is neutral-100.
- * - Disabled: 25% text at 40% opacity. Focus: 2px primary outline, 2px offset.
+ * - Disabled: 25% text at 40% opacity. Focus: 2px primary outline, 2px offset (a real
+ *   outline, so forced-colors mode keeps it).
  * - Panel: 14/20 neutral-700 text, 16px vertical padding (vertical: 8px horizontal).
  * - More: an item with a trailing vertical ellipsis (neutral-500, primary-600 on hover or
  *   when active) that opens a menu of further tabs; the trigger is active while one of them
  *   is selected. It is a menu button placed right after the tablist (below it when
- *   vertical), so it is its own Tab stop and the tablist keeps only real tabs.
+ *   vertical), so it is its own Tab stop and the tablist keeps only real tabs. While a
+ *   menu tab is selected, More is named "More <tab>" and that tab's panel is labelled
+ *   by the tab's text, since it has no trigger in the tablist to point at.
  */
 
 type TTabsVariant = 'underline' | 'pill';
 type TTabsSize = 's' | 'm' | 'l';
 type TTabsOrientation = 'horizontal' | 'vertical';
+
+/** Id of the hidden text that labels each More menu tab's panel, by tab value. */
+type TMoreLabels = Record<string, string>;
 
 interface ITabsContext {
   variant: TTabsVariant;
@@ -47,7 +55,11 @@ interface ITabsContext {
   orientation: TTabsOrientation;
   value: string | undefined;
   setValue: (value: string) => void;
+  moreLabels: TMoreLabels;
+  registerMoreLabels: (labels: TMoreLabels | null) => void;
 }
+
+const NO_MORE_LABELS: TMoreLabels = {};
 
 const TABS_CONTEXT = createContext<ITabsContext>({
   variant: 'underline',
@@ -55,6 +67,8 @@ const TABS_CONTEXT = createContext<ITabsContext>({
   orientation: 'horizontal',
   value: undefined,
   setValue: () => undefined,
+  moreLabels: NO_MORE_LABELS,
+  registerMoreLabels: () => undefined,
 });
 
 interface ITabsProps extends ComponentProps<typeof TabsPrimitive.Root> {
@@ -75,7 +89,12 @@ function Tabs({
   ...props
 }: ITabsProps) {
   const [innerValue, setInnerValue] = useState(defaultValue);
+  const [moreLabels, setMoreLabels] = useState<TMoreLabels>(NO_MORE_LABELS);
   const current = value ?? innerValue;
+  const registerMoreLabels = useCallback(
+    (labels: TMoreLabels | null) => setMoreLabels(labels ?? NO_MORE_LABELS),
+    [],
+  );
 
   const setValue = useCallback(
     (next: string) => {
@@ -85,8 +104,16 @@ function Tabs({
     [value, onValueChange],
   );
   const context = useMemo(
-    () => ({ variant, size, orientation, value: current, setValue }),
-    [variant, size, orientation, current, setValue],
+    () => ({
+      variant,
+      size,
+      orientation,
+      value: current,
+      setValue,
+      moreLabels,
+      registerMoreLabels,
+    }),
+    [variant, size, orientation, current, setValue, moreLabels, registerMoreLabels],
   );
 
   return (
@@ -106,13 +133,12 @@ function Tabs({
   );
 }
 
-/** Values of the tabs a `TabsList` keeps in its More menu. */
-const TABS_MORE_VALUES = createContext<string[]>([]);
-
-/** The `value` of each `TabsMoreItem` among the children of a `TabsMore`. */
-function moreValues(children: ReactNode) {
+/** The `value` and text of each `TabsMoreItem` among the children of a `TabsMore`. */
+function moreItems(children: ReactNode) {
   return Children.toArray(children).flatMap(child =>
-    isValidElement<ITabsMoreItemProps>(child) ? [child.props.value] : [],
+    isValidElement<ITabsMoreItemProps>(child)
+      ? [{ value: child.props.value, label: child.props.children }]
+      : [],
   );
 }
 
@@ -126,9 +152,6 @@ function TabsList({ className, children, ...props }: ComponentProps<typeof TabsP
   const nodes = Children.toArray(children);
   const isMore = (node: ReactNode) => isValidElement(node) && node.type === TabsMore;
   const more = nodes.filter(isMore);
-  const hidden = more.flatMap(node =>
-    isValidElement<ITabsMoreProps>(node) ? moreValues(node.props.children) : [],
-  );
 
   const layout = cn(
     'relative flex items-end',
@@ -150,19 +173,17 @@ function TabsList({ className, children, ...props }: ComponentProps<typeof TabsP
   }
 
   return (
-    <TABS_MORE_VALUES.Provider value={hidden}>
-      <div className={cn(frame, className)}>
-        <TabsPrimitive.List className={layout} {...props}>
-          {nodes.filter(node => !isMore(node))}
-        </TabsPrimitive.List>
-        {more}
-      </div>
-    </TABS_MORE_VALUES.Provider>
+    <div className={cn(frame, className)}>
+      <TabsPrimitive.List className={layout} {...props}>
+        {nodes.filter(node => !isMore(node))}
+      </TabsPrimitive.List>
+      {more}
+    </div>
   );
 }
 
 const ITEM_BASE =
-  'relative inline-flex shrink-0 cursor-pointer items-center font-normal tracking-normal whitespace-nowrap text-neutral-700 transition-[color,background-color,border-color] duration-200 ease-in-out select-none outline-none hover:text-neutral focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-primary focus-visible:rounded-[0.125rem] disabled:pointer-events-none disabled:cursor-not-allowed disabled:text-neutral/25 disabled:opacity-40 data-[state=active]:text-primary-600 data-[active=true]:text-primary-600 data-[state=active]:hover:text-primary-600 data-[active=true]:hover:text-primary-600';
+  'relative inline-flex shrink-0 cursor-pointer items-center font-normal tracking-normal whitespace-nowrap text-neutral-700 transition-[color,background-color,border-color] duration-200 ease-in-out motion-reduce:transition-none select-none outline-hidden hover:text-neutral focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-primary focus-visible:rounded-[0.125rem] disabled:pointer-events-none disabled:cursor-not-allowed disabled:text-neutral/25 disabled:opacity-40 data-[state=active]:text-primary-600 data-[active=true]:text-primary-600 data-[state=active]:hover:text-primary-600 data-[active=true]:hover:text-primary-600';
 
 const ITEM_SIZES = {
   s: 'h-8 gap-2 px-2 text-sm leading-5',
@@ -199,15 +220,18 @@ function TabsTrigger({
   onFocus,
   ...props
 }: ComponentProps<typeof TabsPrimitive.Trigger>) {
-  const { variant, size, orientation, value } = useContext(TABS_CONTEXT);
-  const hidden = useContext(TABS_MORE_VALUES);
+  const { variant, size, orientation } = useContext(TABS_CONTEXT);
 
-  // Tabbing into the list focuses its first tab when the selected one is in the More menu;
-  // that focus must not select it (Radix activates tabs on focus).
+  // Radix selects a tab when it gets focus. Only arrow-key moves inside the tablist should
+  // do that: focus arriving from outside (Tab or Shift+Tab, say from More while a menu tab
+  // is selected) lands on the roving tab stop and must not change the selection. Clicks and
+  // Enter/Space still select through Radix's own mouse and key handlers.
   const handleFocus = (event: FocusEvent<HTMLButtonElement>) => {
     onFocus?.(event);
-    const enteredList = event.relatedTarget === event.currentTarget.parentElement;
-    if (enteredList && value !== undefined && hidden.includes(value)) event.preventDefault();
+    const list = event.currentTarget.closest('[role="tablist"]');
+    const from = event.relatedTarget;
+    const enteredList = !from || from === list || !list?.contains(from);
+    if (enteredList) event.preventDefault();
   };
 
   return (
@@ -221,12 +245,17 @@ function TabsTrigger({
 
 /** Content panel displayed when its associated tab is active. */
 function TabsContent({ className, ...props }: ComponentProps<typeof TabsPrimitive.Content>) {
-  const { orientation } = useContext(TABS_CONTEXT);
+  const { orientation, moreLabels } = useContext(TABS_CONTEXT);
+  const moreLabel = moreLabels[props.value];
+  // A More menu tab has no trigger for Radix's aria-labelledby to point at. Pass the prop
+  // only then: an explicit undefined would wipe Radix's own label from the other panels.
+  const labelProps = moreLabel ? { 'aria-labelledby': moreLabel } : {};
 
   return (
     <TabsPrimitive.Content
+      {...labelProps}
       className={cn(
-        'focus-visible:outline-primary py-4 text-sm leading-5 text-neutral-700 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid',
+        'focus-visible:outline-primary py-4 text-sm leading-5 text-neutral-700 outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid',
         orientation === 'vertical' && 'flex-1 px-2 py-0',
         className,
       )}
@@ -267,36 +296,69 @@ interface ITabsMoreItemProps {
  * choosing one selects its `TabsContent`. The trigger is active while one of them is.
  */
 function TabsMore({ className, label = 'More', children, ...props }: ITabsMoreProps) {
-  const { variant, size, orientation, value } = useContext(TABS_CONTEXT);
-  const active = value !== undefined && moreValues(children).includes(value);
+  const { variant, size, orientation, value, registerMoreLabels } = useContext(TABS_CONTEXT);
+  const baseId = useId();
+  const items = moreItems(children);
+  const selected = items.findIndex(item => item.value === value);
+  const active = selected !== -1;
+  const labelId = `${baseId}-label`;
+  const itemLabelId = (index: number) => `${baseId}-item-${index}`;
+  const valuesKey = items.map(item => item.value).join('\n');
+  // 3.4 places the list 4px under the item's padding box; under a horizontal underline
+  // item that is 2px under its 2px bottom border.
+  const sideOffset = variant === 'underline' && orientation === 'horizontal' ? 2 : 4;
+
+  useEffect(() => {
+    const values = valuesKey ? valuesKey.split('\n') : [];
+    registerMoreLabels(
+      Object.fromEntries(values.map((entry, index) => [entry, `${baseId}-item-${index}`])),
+    );
+    return () => registerMoreLabels(null);
+  }, [valuesKey, baseId, registerMoreLabels]);
 
   return (
-    <Dropdown trigger='button' size={size}>
-      <DropdownTrigger asChild>
-        <button
-          type='button'
-          data-active={active}
-          // The menu trigger owns data-state (open or closed), so More is styled by data-active.
-          className={cn('group/tabs-more', itemClasses(variant, size, orientation), className)}
-          {...props}
+    <>
+      <Dropdown trigger='button' size={size}>
+        <DropdownTrigger asChild>
+          <button
+            type='button'
+            data-active={active}
+            // While a menu tab is selected, More reads "More <tab>", so the selection is announced.
+            aria-labelledby={active ? `${labelId} ${itemLabelId(selected)}` : undefined}
+            // The menu trigger owns data-state (open or closed), so More is styled by data-active.
+            className={cn('group/tabs-more', itemClasses(variant, size, orientation), className)}
+            {...props}
+          >
+            {/* eslint-disable-next-line eslint-frontend-rules/enforce-typography-components -- inherits the tab item's type */}
+            <span id={labelId}>{label}</span>
+            <EllipsisVertical
+              aria-hidden
+              // Dark: 3.4 tertiary text is neutral-300 (#d9d9d9); the theme inverts the scale.
+              className={cn(
+                'group-hover/tabs-more:text-primary-600 dark:group-hover/tabs-more:text-primary-600 shrink-0 text-neutral-500 transition-colors duration-200 ease-in-out motion-reduce:transition-none dark:text-neutral-600',
+                MORE_ICON_SIZES[size],
+                active && 'text-primary-600 dark:text-primary-600',
+              )}
+            />
+          </button>
+        </DropdownTrigger>
+        {/* 3.4 renders the More menu as a list: 12px vertical padding, square rows. */}
+        <DropdownContent
+          align='end'
+          sideOffset={sideOffset}
+          className='w-auto min-w-[8.75rem] py-3'
         >
-          {label}
-          <EllipsisVertical
-            aria-hidden
-            // Dark: 3.4 tertiary text is neutral-300 (#d9d9d9); the theme inverts the scale.
-            className={cn(
-              'group-hover/tabs-more:text-primary-600 dark:group-hover/tabs-more:text-primary-600 shrink-0 text-neutral-500 transition-colors duration-200 ease-in-out dark:text-neutral-600',
-              MORE_ICON_SIZES[size],
-              active && 'text-primary-600 dark:text-primary-600',
-            )}
-          />
-        </button>
-      </DropdownTrigger>
-      {/* 3.4 renders the More menu as a list: 12px vertical padding, square rows, 2px below. */}
-      <DropdownContent align='end' sideOffset={2} className='w-auto min-w-[8.75rem] py-3'>
-        {children}
-      </DropdownContent>
-    </Dropdown>
+          {children}
+        </DropdownContent>
+      </Dropdown>
+      {/* Text of each menu tab, kept in the DOM for aria-labelledby while the menu is closed. */}
+      {items.map((item, index) => (
+        // eslint-disable-next-line eslint-frontend-rules/enforce-typography-components -- hidden label text, never rendered
+        <span key={item.value} id={itemLabelId(index)} hidden>
+          {item.label}
+        </span>
+      ))}
+    </>
   );
 }
 

@@ -87,7 +87,7 @@ const InputTile = () => (
 const TabsTile = () => (
   <div className='w-full max-w-[260px]'>
     <Tabs defaultValue='application' size='s'>
-      <TabsList>
+      <TabsList aria-label='Application'>
         <TabsTrigger value='application'>Application</TabsTrigger>
         <TabsTrigger value='status'>Status</TabsTrigger>
         <TabsTrigger value='docs'>Documents</TabsTrigger>

@@ -63,7 +63,10 @@ const HeroPreviewCard = () => {
 
       {/* Real Tabs component from the library */}
       <Tabs value={tab} onValueChange={setTab} variant='underline'>
-        <TabsList className='bg-neutral-0 border-b border-neutral-200 px-2'>
+        <TabsList
+          aria-label='Component preview'
+          className='bg-neutral-0 border-b border-neutral-200 px-2'
+        >
           <TabsTrigger value='button'>button</TabsTrigger>
           <TabsTrigger value='alert'>alert</TabsTrigger>
           <TabsTrigger value='stepper'>stepper</TabsTrigger>
