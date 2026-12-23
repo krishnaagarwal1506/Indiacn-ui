@@ -1,7 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { ComponentProps } from 'react';
 
-import { Label2 } from '@/components/ui/typography';
 import { cn } from '@/lib/utils';
 
 /*
@@ -11,8 +10,9 @@ import { cn } from '@/lib/utils';
  * - sizes: xs 16, s 20 (stroke 3px), m 24, l 32, xl 40 (stroke 4px).
  * Colours follow 3.4 `--ux4g-spinner-*-color-1/2`: strong to soft of the colour. Inverse is white
  * 25% to white in both modes: 3.4's dark override sits in a lower cascade layer than its `:root`
- * values, so the rendered ring stays white in dark mode too. 3.4 defines no neutral spinner, so
- * `neutral` falls back to the primary colours, as 3.4's `spinner-neutral-full` does.
+ * values, so the rendered ring stays white in dark mode too. `--color-white` does not flip in dark,
+ * unlike `--color-neutral-0`. 3.4 defines no neutral spinner, so there is no `neutral` colour.
+ * Button uses this ring for its loading state, so there is one spinner implementation.
  */
 const SPINNER_VARIANTS = cva(
   [
@@ -32,7 +32,6 @@ const SPINNER_VARIANTS = cva(
       color: {
         primary: '[--spin-1:var(--color-primary-600)] [--spin-2:var(--color-primary-100)]',
         danger: '[--spin-1:var(--color-error-600)] [--spin-2:var(--color-error-100)]',
-        neutral: '[--spin-1:var(--color-primary-600)] [--spin-2:var(--color-primary-100)]',
         inverse:
           '[--spin-1:color-mix(in_srgb,var(--color-white)_25%,transparent)] [--spin-2:var(--color-white)]',
       },
@@ -53,9 +52,16 @@ const SPINNER_VARIANTS = cva(
 );
 
 interface ISpinnerProps
-  extends Omit<ComponentProps<'div'>, 'children' | 'color'>,
+  extends Omit<ComponentProps<'span'>, 'children' | 'color'>,
     VariantProps<typeof SPINNER_VARIANTS> {
+  /** Screen reader text. Ignored when `decorative`. */
   label?: string;
+  /**
+   * Hide the spinner from assistive technology (`aria-hidden`, no `role="status"`, no label). Use
+   * it when something else already reports the wait, e.g. a parent with `aria-busy` or a button's
+   * own loading state.
+   */
+  decorative?: boolean;
 }
 
 /**
@@ -64,9 +70,13 @@ interface ISpinnerProps
  *
  * Supports:
  * - Styles (`variant`): full, partial, split
- * - Colours (`color`): primary, danger, neutral, inverse
+ * - Colours (`color`): primary, danger, inverse
  * - Five sizes: xs, s, m, l, xl (16, 20, 24, 32, 40px)
- * - Accessible with screen reader label
+ * - `role="status"` with a screen reader label, or `decorative` (aria-hidden)
+ *
+ * A status region that already holds its text when it mounts is often not announced. To have the
+ * wait read out, mount the spinner inside a live region that is already on the page, or mark the
+ * busy container `aria-busy` and use a `decorative` spinner.
  */
 function Spinner({
   className,
@@ -74,16 +84,24 @@ function Spinner({
   color,
   size,
   label = 'Loading...',
+  decorative = false,
   ...props
 }: ISpinnerProps) {
+  // A span, so the spinner is valid phrasing content inside a button or a line of text.
   return (
-    <div
-      role='status'
+    // eslint-disable-next-line eslint-frontend-rules/enforce-typography-components -- the ring is a graphic; its only text is the sr-only label
+    <span
+      data-slot='spinner'
+      role={decorative ? undefined : 'status'}
+      aria-hidden={decorative || undefined}
       className={cn(SPINNER_VARIANTS({ variant, color, size }), className)}
       {...props}
     >
-      <Label2 className='sr-only'>{label}</Label2>
-    </div>
+      {decorative ? null : (
+        // eslint-disable-next-line eslint-frontend-rules/enforce-typography-components -- screen-reader-only label, never shown
+        <span className='sr-only'>{label}</span>
+      )}
+    </span>
   );
 }
 

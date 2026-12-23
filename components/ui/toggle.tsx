@@ -7,6 +7,7 @@ import {
   ComponentProps,
   createContext,
   ReactNode,
+  useCallback,
   useContext,
   useEffect,
   useId,
@@ -14,7 +15,6 @@ import {
   useState,
 } from 'react';
 
-import { Label2 } from '@/components/ui/typography';
 import { cn } from '@/lib/utils';
 
 /*
@@ -25,22 +25,24 @@ import { cn } from '@/lib/utils';
  * UX4G's CSS defines .ux4g-switch-m twice: the second block sits inside
  * @media (max-width: 768px) and gives m the l values (track, thumb, gap, type,
  * icons) on small screens. Measured on the UX4G sizes story: m is 40x22 at
- * 1280px wide and 48x28 at 375px. The [@media(max-width:768px)] classes below
- * copy that.
- * Off track is neutral-200, on track is primary (primary-700 on hover). The
- * thumb is neutral-50 with the l1 shadow, neutral-300 while pressed. Disabled
+ * 1280px wide and 48x28 at 375px. The `mobile:` classes below copy that.
+ * Off track: neutral-500, not UX4G's neutral-subtle (200). The off track is
+ * the only boundary of the control, and 200 reads at about 1.3:1 on the page;
+ * 500 is the lightest neutral that clears 3:1 (WCAG 1.4.11, see
+ * docs/theming.md). On track is primary (the -hover token on hover). The
+ * thumb is neutral-50 with shadow-l1, neutral-300 while pressed. Disabled
  * uses a neutral-200 track and a faded thumb, and the label block drops to 60%.
  * Focus ring: 1px gap + 2px primary at s and m, 2px + 4px (shadow-focus-ring) at l.
  * Label / description type: s 12/16 + 12/16, m 14/18 + 12/16, l 16/20 + 14/18.
  * Gap between control and text: 4px (s), 8px (m), 12px (l).
  */
 const TOGGLE_VARIANTS = cva(
-  'peer group relative inline-flex shrink-0 cursor-pointer items-center rounded-full bg-neutral-200 transition-[background-color,box-shadow] duration-200 ease-in-out data-[state=checked]:bg-primary data-[state=checked]:enabled:hover:bg-primary-700 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-neutral-200 disabled:data-[state=checked]:bg-neutral-200',
+  'group relative inline-flex shrink-0 cursor-pointer items-center rounded-full bg-neutral-500 transition-[background-color,box-shadow] duration-200 ease-in-out motion-reduce:transition-none data-[state=checked]:bg-primary data-[state=checked]:enabled:hover:bg-primary-hover focus-visible:outline-hidden disabled:cursor-not-allowed disabled:bg-neutral-200 disabled:data-[state=checked]:bg-neutral-200',
   {
     variants: {
       size: {
         s: 'h-[18px] w-8 focus-visible:shadow-[0_0_0_1px_var(--neutral-50),0_0_0_2px_var(--primary)]',
-        m: 'h-[22px] w-10 focus-visible:shadow-[0_0_0_1px_var(--neutral-50),0_0_0_2px_var(--primary)] [@media(max-width:768px)]:h-7 [@media(max-width:768px)]:w-12',
+        m: 'h-[22px] w-10 focus-visible:shadow-[0_0_0_1px_var(--neutral-50),0_0_0_2px_var(--primary)] mobile:h-7 mobile:w-12',
         l: 'h-7 w-12 focus-visible:shadow-focus-ring',
       },
     },
@@ -51,12 +53,12 @@ const TOGGLE_VARIANTS = cva(
 );
 
 const TOGGLE_THUMB_VARIANTS = cva(
-  'bg-neutral-50 pointer-events-none absolute top-1/2 block -translate-y-1/2 rounded-full shadow-[0_1px_2px_0_rgb(0_0_0/0.04),0_1px_2px_0_rgb(0_0_0/0.04)] transition-[translate,background-color] duration-200 ease-in-out group-enabled:group-active:bg-neutral-300 group-disabled:bg-neutral/25',
+  'bg-neutral-50 shadow-l1 pointer-events-none absolute top-1/2 block -translate-y-1/2 rounded-full transition-[translate,background-color] duration-200 ease-in-out motion-reduce:transition-none group-enabled:group-active:bg-neutral-300 group-disabled:bg-neutral/25',
   {
     variants: {
       size: {
         s: 'size-3.5 left-0.5 data-[state=checked]:translate-x-3.5',
-        m: 'size-[18px] left-0.5 data-[state=checked]:translate-x-[18px] [@media(max-width:768px)]:size-[22px] [@media(max-width:768px)]:left-[3px] [@media(max-width:768px)]:data-[state=checked]:translate-x-5',
+        m: 'size-[18px] left-0.5 data-[state=checked]:translate-x-[18px] mobile:size-[22px] mobile:left-[3px] mobile:data-[state=checked]:translate-x-5',
         l: 'size-[22px] left-[3px] data-[state=checked]:translate-x-5',
       },
     },
@@ -72,7 +74,7 @@ const TOGGLE_FIELD_VARIANTS = cva(
     variants: {
       size: {
         s: 'gap-1',
-        m: 'gap-2 [@media(max-width:768px)]:gap-3',
+        m: 'gap-2 mobile:gap-3',
         l: 'gap-3',
       },
     },
@@ -82,12 +84,29 @@ const TOGGLE_FIELD_VARIANTS = cva(
   },
 );
 
-const TOGGLE_LABEL_VARIANTS = cva('text-neutral inline-flex cursor-pointer items-center gap-1', {
+const TOGGLE_LABEL_VARIANTS = cva(
+  'text-neutral inline-flex cursor-pointer items-center gap-1 whitespace-nowrap',
+  {
+    variants: {
+      size: {
+        s: 'text-xs leading-4',
+        m: 'text-sm leading-[18px] mobile:text-base mobile:leading-5',
+        l: 'text-base leading-5',
+      },
+    },
+    defaultVariants: {
+      size: 'm',
+    },
+  },
+);
+
+/** Label icon: 16, 20 and 24px, with m stepping up to 24px on small screens. */
+const TOGGLE_LABEL_ICON_VARIANTS = cva('inline-flex shrink-0 items-center justify-center', {
   variants: {
     size: {
-      s: 'text-xs leading-4',
-      m: 'text-sm leading-[18px] [@media(max-width:768px)]:text-base [@media(max-width:768px)]:leading-5',
-      l: 'text-base leading-5',
+      s: '[&>svg]:size-4',
+      m: '[&>svg]:size-5 mobile:[&>svg]:size-6',
+      l: '[&>svg]:size-6',
     },
   },
   defaultVariants: {
@@ -95,34 +114,36 @@ const TOGGLE_LABEL_VARIANTS = cva('text-neutral inline-flex cursor-pointer items
   },
 });
 
-const TOGGLE_DESCRIPTION_VARIANTS = cva('inline-flex items-center gap-1', {
-  variants: {
-    size: {
-      s: 'text-xs leading-4 [&>svg]:size-3.5',
-      m: 'text-xs leading-4 [&>svg]:size-4 [@media(max-width:768px)]:text-sm [@media(max-width:768px)]:leading-[18px] [@media(max-width:768px)]:[&>svg]:size-[18px]',
-      l: 'text-sm leading-[18px] [&>svg]:size-[18px]',
+const TOGGLE_DESCRIPTION_VARIANTS = cva(
+  'inline-flex items-center gap-1 font-normal tracking-normal whitespace-nowrap',
+  {
+    variants: {
+      size: {
+        s: 'text-xs leading-4 [&>svg]:size-3.5',
+        m: 'text-xs leading-4 [&>svg]:size-4 mobile:text-sm mobile:leading-[18px] mobile:[&>svg]:size-[18px]',
+        l: 'text-sm leading-[18px] [&>svg]:size-[18px]',
+      },
+      status: {
+        helper: 'text-neutral-700',
+        error: 'text-error-text [&>svg]:text-error-icon',
+        warning: 'text-warning-text [&>svg]:text-warning-icon',
+        success: 'text-success-text [&>svg]:text-success-icon',
+        info: 'text-info-text [&>svg]:text-info-icon',
+      },
     },
-    status: {
-      helper: 'text-neutral-700',
-      error: 'text-error-800 [&>svg]:text-error',
-      warning: 'text-warning-800 [&>svg]:text-warning',
-      success: 'text-success-800 [&>svg]:text-success',
+    defaultVariants: {
+      size: 'm',
+      status: 'helper',
     },
   },
-  defaultVariants: {
-    size: 'm',
-    status: 'helper',
-  },
-});
-
-/** Undoes Label2's own type so a span keeps the size and colour set around it. */
-const INHERIT_TYPE = 'text-[length:inherit] leading-[inherit] font-normal tracking-normal';
+);
 
 const DESCRIPTION_ICONS = {
   helper: Info,
   error: CircleAlert,
   warning: TriangleAlert,
   success: CircleCheck,
+  info: Info,
 } as const;
 
 type TToggleSize = NonNullable<VariantProps<typeof TOGGLE_VARIANTS>['size']>;
@@ -132,8 +153,12 @@ interface IToggleFieldContext {
   id: string;
   size: TToggleSize;
   disabled: boolean;
-  descriptionId: string | undefined;
-  setDescriptionId: (id: string | undefined) => void;
+  required: boolean;
+  /** Ids of every mounted `ToggleDescription`, in mount order. */
+  descriptionIds: string[];
+  addDescription: (id: string) => void;
+  removeDescription: (id: string) => void;
+  setLabelRequired: (required: boolean) => void;
 }
 
 const TOGGLE_FIELD_CONTEXT = createContext<IToggleFieldContext | null>(null);
@@ -144,18 +169,29 @@ interface IToggleProps
 
 /**
  * On/off control for a single setting. Built on the Radix Switch primitive.
- * Inside a `ToggleField` it picks up the field's size, id, disabled state and
- * description automatically.
+ * Inside a `ToggleField` it picks up the field's size, id, disabled and
+ * required state, and its descriptions (added to any `aria-describedby` you pass).
  */
-function Toggle({ className, size, id, disabled, ...props }: IToggleProps) {
+function Toggle({
+  className,
+  size,
+  id,
+  disabled,
+  required,
+  'aria-describedby': ariaDescribedBy,
+  ...props
+}: IToggleProps) {
   const field = useContext(TOGGLE_FIELD_CONTEXT);
   const resolvedSize = size ?? field?.size ?? 'm';
+  const describedBy =
+    [ariaDescribedBy, ...(field?.descriptionIds ?? [])].filter(Boolean).join(' ') || undefined;
 
   return (
     <SwitchPrimitive.Root
       id={id ?? field?.id}
       disabled={disabled ?? field?.disabled}
-      aria-describedby={field?.descriptionId}
+      required={required ?? field?.required}
+      aria-describedby={describedBy}
       className={cn(TOGGLE_VARIANTS({ size: resolvedSize }), className)}
       {...props}
     >
@@ -171,6 +207,8 @@ interface IToggleFieldProps extends ComponentProps<'div'> {
   id?: string;
   /** Dims the label block and disables the toggle inside. */
   disabled?: boolean;
+  /** Marks the toggle inside as required. `ToggleLabel required` does the same. */
+  required?: boolean;
   /** Puts the control after the text instead of before it. */
   reverse?: boolean;
 }
@@ -181,15 +219,46 @@ function ToggleField({
   size = 'm',
   id,
   disabled = false,
+  required = false,
   reverse = false,
   ...props
 }: IToggleFieldProps) {
   const generatedId = useId();
-  const [descriptionId, setDescriptionId] = useState<string | undefined>();
+  const [descriptionIds, setDescriptionIds] = useState<string[]>([]);
+  const [labelRequired, setLabelRequired] = useState(false);
   const resolvedId = id ?? generatedId;
+
+  const addDescription = useCallback(
+    (descriptionId: string) =>
+      setDescriptionIds(ids => (ids.includes(descriptionId) ? ids : [...ids, descriptionId])),
+    [],
+  );
+  const removeDescription = useCallback(
+    (descriptionId: string) => setDescriptionIds(ids => ids.filter(i => i !== descriptionId)),
+    [],
+  );
+
   const context = useMemo(
-    () => ({ id: resolvedId, size, disabled, descriptionId, setDescriptionId }),
-    [resolvedId, size, disabled, descriptionId],
+    () => ({
+      id: resolvedId,
+      size,
+      disabled,
+      required: required || labelRequired,
+      descriptionIds,
+      addDescription,
+      removeDescription,
+      setLabelRequired,
+    }),
+    [
+      resolvedId,
+      size,
+      disabled,
+      required,
+      labelRequired,
+      descriptionIds,
+      addDescription,
+      removeDescription,
+    ],
   );
 
   return (
@@ -217,16 +286,16 @@ function ToggleContent({ className, ...props }: ComponentProps<'div'>) {
 }
 
 interface IToggleLabelProps extends ComponentProps<'label'> {
-  /** Shows the required marker after the label. */
+  /** Shows the required marker and sets `required` (`aria-required`) on the field's toggle. */
   required?: boolean;
-  /** Icon shown before the label text. */
+  /** Icon shown after the label text (and after the required marker). */
   icon?: ReactNode;
 }
 
 /** Label for the toggle. Clicking it toggles the control. The required marker and icon follow the text, as in UX4G. */
 function ToggleLabel({
   className,
-  required,
+  required = false,
   icon,
   children,
   htmlFor,
@@ -234,6 +303,12 @@ function ToggleLabel({
 }: IToggleLabelProps) {
   const field = useContext(TOGGLE_FIELD_CONTEXT);
   const size = field?.size ?? 'm';
+  const setLabelRequired = field?.setLabelRequired;
+
+  useEffect(() => {
+    setLabelRequired?.(required);
+    return () => setLabelRequired?.(false);
+  }, [required, setLabelRequired]);
 
   return (
     <label
@@ -246,26 +321,13 @@ function ToggleLabel({
       {...props}
     >
       {children}
-      {required && (
-        <Label2 aria-hidden className={INHERIT_TYPE}>
-          *
-        </Label2>
-      )}
+      {/* eslint-disable-next-line eslint-frontend-rules/enforce-typography-components -- decorative marker inside the label; it inherits the label's type */}
+      {required && <span aria-hidden>*</span>}
       {icon && (
-        <Label2
-          aria-hidden
-          className={cn(
-            INHERIT_TYPE,
-            'inline-flex shrink-0 items-center justify-center',
-            size === 's'
-              ? '[&>svg]:size-4'
-              : size === 'm'
-                ? '[&>svg]:size-5 [@media(max-width:768px)]:[&>svg]:size-6'
-                : '[&>svg]:size-6',
-          )}
-        >
+        // eslint-disable-next-line eslint-frontend-rules/enforce-typography-components -- icon box, no text
+        <span aria-hidden className={TOGGLE_LABEL_ICON_VARIANTS({ size })}>
           {icon}
-        </Label2>
+        </span>
       )}
     </label>
   );
@@ -276,7 +338,10 @@ interface IToggleDescriptionProps extends Omit<ComponentProps<'span'>, 'id'> {
   status?: TToggleStatus;
 }
 
-/** Helper, error, warning or success text under the label. Linked to the toggle with `aria-describedby`. */
+/**
+ * Helper, error, warning, success or info text under the label. Linked to the
+ * toggle with `aria-describedby`; a field can hold more than one.
+ */
 function ToggleDescription({
   className,
   status = 'helper',
@@ -287,26 +352,24 @@ function ToggleDescription({
   const generatedId = useId();
   const size = field?.size ?? 'm';
   const Icon = DESCRIPTION_ICONS[status];
-  const setDescriptionId = field?.setDescriptionId;
+  const addDescription = field?.addDescription;
+  const removeDescription = field?.removeDescription;
 
   useEffect(() => {
-    setDescriptionId?.(generatedId);
-    return () => setDescriptionId?.(undefined);
-  }, [generatedId, setDescriptionId]);
+    addDescription?.(generatedId);
+    return () => removeDescription?.(generatedId);
+  }, [generatedId, addDescription, removeDescription]);
 
   return (
-    <Label2
+    // eslint-disable-next-line eslint-frontend-rules/enforce-typography-components -- the size and status variants set the 3.4 type scale, which no typography component matches
+    <span
       id={generatedId}
-      className={cn(
-        'font-normal tracking-normal',
-        TOGGLE_DESCRIPTION_VARIANTS({ size, status }),
-        className,
-      )}
+      className={cn(TOGGLE_DESCRIPTION_VARIANTS({ size, status }), className)}
       {...props}
     >
       <Icon aria-hidden className='shrink-0' />
       {children}
-    </Label2>
+    </span>
   );
 }
 
@@ -315,7 +378,7 @@ function ToggleList({ className, ...props }: ComponentProps<'ul'>) {
   return (
     <ul
       className={cn(
-        'bg-neutral-0 m-0 list-none rounded-lg py-3 pl-0 shadow-[0_4px_8px_0_rgb(0_0_0/0.08),0_1px_2px_0_rgb(0_0_0/0.04)] [&>li]:m-0 [&>li]:p-0',
+        'bg-neutral-0 shadow-l2 m-0 list-none rounded-md py-3 pl-0 [&>li]:m-0 [&>li]:p-0',
         className,
       )}
       {...props}
@@ -332,7 +395,12 @@ interface IToggleListItemProps extends Omit<ComponentProps<'li'>, 'onChange'> {
   toggleProps?: Omit<IToggleProps, 'id' | 'aria-labelledby'>;
 }
 
-/** One row of a `ToggleList`: label at the start, `Toggle` at the end. */
+/**
+ * One row of a `ToggleList`: label at the start, `Toggle` at the end. Rows
+ * follow `.ux4g-list-default .ux4g-list-item-row` in a `.ux4g-list-switch`:
+ * neutral-subtle on hover, neutral-300 while pressed, the default cursor, and
+ * disabled text with no pointer events when the toggle is disabled.
+ */
 function ToggleListItem({
   className,
   label,
@@ -344,9 +412,10 @@ function ToggleListItem({
   const labelId = `${id}-label`;
   const disabled = toggleProps?.disabled;
   const rowClass = cn(
-    'flex min-h-10 w-full items-center justify-between gap-3 p-4 text-sm leading-5 text-neutral',
-    rowToggles && !disabled && 'cursor-pointer active:bg-neutral-300',
-    disabled && 'cursor-not-allowed opacity-60',
+    'text-neutral flex min-h-10 w-full cursor-auto items-center justify-between gap-3 p-4 text-sm leading-5 transition-colors motion-reduce:transition-none',
+    disabled
+      ? 'text-neutral/25 pointer-events-none'
+      : 'hover:bg-neutral-subtle active:bg-neutral-300',
   );
 
   const toggle = <Toggle id={id} aria-labelledby={labelId} {...toggleProps} />;
@@ -355,14 +424,14 @@ function ToggleListItem({
     <li className={className} {...props}>
       {rowToggles ? (
         <label htmlFor={id} id={labelId} className={rowClass}>
-          <Label2 className={INHERIT_TYPE}>{label}</Label2>
+          {/* eslint-disable-next-line eslint-frontend-rules/enforce-typography-components -- row text inherits the row's 3.4 list type */}
+          <span>{label}</span>
           {toggle}
         </label>
       ) : (
         <div className={rowClass}>
-          <Label2 id={labelId} className={INHERIT_TYPE}>
-            {label}
-          </Label2>
+          {/* eslint-disable-next-line eslint-frontend-rules/enforce-typography-components -- row text inherits the row's 3.4 list type */}
+          <span id={labelId}>{label}</span>
           {toggle}
         </div>
       )}
