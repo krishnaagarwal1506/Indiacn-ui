@@ -3140,7 +3140,7 @@ export default function Component() {
 export default function Component() {
   return (
     <Tabs defaultValue="overview" className="w-full max-w-md">
-      <TabsList>
+      <TabsList aria-label='Account'>
         <TabsTrigger value="overview">Overview</TabsTrigger>
         <TabsTrigger value="details">Details</TabsTrigger>
         <TabsTrigger value="settings">Settings</TabsTrigger>
@@ -3163,7 +3163,7 @@ export default function Component() {
 export default function Component() {
   return (
     <Tabs variant="pill" defaultValue="overview" className="w-full max-w-md">
-      <TabsList>
+      <TabsList aria-label='Dashboard'>
         <TabsTrigger value="overview">Overview</TabsTrigger>
         <TabsTrigger value="details">Details</TabsTrigger>
         <TabsTrigger value="settings">Settings</TabsTrigger>
@@ -3186,7 +3186,7 @@ export default function Component() {
 export default function Component() {
   return (
     <Tabs size="s" defaultValue="overview" className="w-full max-w-md">
-      <TabsList>
+      <TabsList aria-label={\`Settings, size \${size}\`}>
         <TabsTrigger value="overview">Overview</TabsTrigger>
         <TabsTrigger value="details">Details</TabsTrigger>
         <TabsTrigger value="settings">Settings</TabsTrigger>
@@ -3209,7 +3209,7 @@ export default function Component() {
 export default function Component() {
   return (
     <Tabs orientation="vertical" defaultValue="overview" className="w-full max-w-md">
-      <TabsList>
+      <TabsList aria-label='Project'>
         <TabsTrigger value="overview">Overview</TabsTrigger>
         <TabsTrigger value="details">Details</TabsTrigger>
         <TabsTrigger value="settings">Settings</TabsTrigger>
@@ -3232,7 +3232,7 @@ export default function Component() {
 export default function Component() {
   return (
     <Tabs variant="pill" orientation="vertical" defaultValue="overview" className="w-full max-w-md">
-      <TabsList>
+      <TabsList aria-label='Project'>
         <TabsTrigger value="overview">Overview</TabsTrigger>
         <TabsTrigger value="details">Details</TabsTrigger>
         <TabsTrigger value="settings">Settings</TabsTrigger>
@@ -3262,7 +3262,7 @@ export default function Component() {
 export default function Component() {
   return (
     <Tabs defaultValue="overview" className="w-full max-w-md">
-      <TabsList>
+      <TabsList aria-label='Workspace'>
         <TabsTrigger value="overview">Overview</TabsTrigger>
         <TabsMore>
           <TabsMoreItem value="analytics">Analytics</TabsMoreItem>
@@ -3287,7 +3287,7 @@ export default function Component() {
 export default function Component() {
   return (
     <Tabs defaultValue="active" className="w-full max-w-md">
-      <TabsList>
+      <TabsList aria-label='Example'>
         <TabsTrigger value="active">Active</TabsTrigger>
         <TabsTrigger value="disabled" disabled>Disabled</TabsTrigger>
         <TabsTrigger value="another">Another</TabsTrigger>

@@ -7,11 +7,37 @@ description: A set of layered sections of content displayed one at a time.
 
 Tabs organize and allow navigation between groups of content that are related and at the same level of hierarchy. Built on Radix UI for full keyboard navigation and accessibility. Follows the [UX4G 3.4 tab](https://web.ux4g.gov.in/?path=/docs/ux4g-components-tab--introduction) component.
 
+### Changes in UX4G 3.4
+
+This is a breaking change for code written against the earlier Tabs.
+
+| Before                                         | Now                                                                         |
+| ---------------------------------------------- | --------------------------------------------------------------------------- |
+| `variant='tabs'` (boxed, the default)          | Removed; 3.4 has no boxed style. The default is now `'underline'`           |
+| `variant='pills'`                              | `variant='pill'`                                                            |
+| `variant='underline'`                          | `variant='underline'` (unchanged)                                           |
+| `variant` on `TabsList` or `TabsTrigger`       | Set `variant` once on `Tabs`; the parts read it from there                  |
+| one size                                       | `size` `'s' \| 'm' \| 'l'` (32, 40 or 48px; default `'m'`)                  |
+| none                                           | `orientation='vertical'`, `TabsMore`, `TabsMoreItem`                        |
+| registry examples `TabsPills`, `TabsUnderline` | `TabsPill`, `TabsSizes`, `TabsVertical`, `TabsVerticalPill`, `TabsMoreMenu` |
+
 ## Installation
 
 <ComponentSource
   collapsible={false}
-  code={`import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';`}
+  code={`npx shadcn@latest add https://indiacn.in/r/tabs.json`}
+/>
+
+<ComponentSource
+  collapsible={false}
+  code={`import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsMore,
+  TabsMoreItem,
+  TabsTrigger,
+} from '@/components/ui/tabs';`}
 />
 
 ## Usage
@@ -64,6 +90,17 @@ For assistive technology, More is a menu button placed right after the tablist (
 
 <ComponentPreview name='TabsDisabled' />
 
+## Accessibility
+
+- Give `TabsList` an `aria-label` (or `aria-labelledby`) that says what the tabs switch between.
+- <kbd>Tab</kbd> moves into the tablist, onto the selected tab, and out again to More (if any) and
+  then the panel. Arrow keys move between tabs and select them: <kbd>←</kbd>/<kbd>→</kbd> when
+  horizontal, <kbd>↑</kbd>/<kbd>↓</kbd> when vertical. <kbd>Home</kbd> and <kbd>End</kbd> jump to
+  the first and last tab. Disabled tabs are skipped.
+- Focus that arrives from outside the tablist never changes the selection. When a More tab is selected, Tab or Shift+Tab into the list lands on a tab without selecting it; press <kbd>Enter</kbd> or <kbd>Space</kbd>, or an arrow key, to select one.
+- More is a menu button, not a tab. <kbd>Enter</kbd>, <kbd>Space</kbd> or <kbd>↓</kbd> opens the menu, and <kbd>Escape</kbd> closes it and returns focus to More. While one of its tabs is selected, More is named after it ("More Reports"), the menu item has `aria-current`, and the panel is labelled with the tab's text.
+- Focus is a 2px primary outline with a 2px offset, as in 3.4. It is a real outline, so it stays visible in forced-colors mode.
+
 ## API Reference
 
 ### Tabs
@@ -77,12 +114,22 @@ For assistive technology, More is a menu button placed right after the tablist (
 | `size`          | `'s' \| 'm' \| 'l'`          | `'m'`          | Tab height: 32, 40 or 48px                   |
 | `orientation`   | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout and arrow-key axis                    |
 
+### TabsList
+
+Holds the `TabsTrigger`s, and an optional `TabsMore` last. Pass `aria-label` here; it goes on the tablist.
+
 ### TabsTrigger
 
 | Prop       | Type      | Default | Description     |
 | ---------- | --------- | ------- | --------------- |
 | `value`    | `string`  | —       | Tab identifier  |
 | `disabled` | `boolean` | `false` | Disable the tab |
+
+### TabsContent
+
+| Prop    | Type     | Default | Description                                       |
+| ------- | -------- | ------- | ------------------------------------------------- |
+| `value` | `string` | —       | The `TabsTrigger` or `TabsMoreItem` that shows it |
 
 ### TabsMore
 
