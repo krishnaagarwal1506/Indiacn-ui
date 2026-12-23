@@ -1700,7 +1700,7 @@ export default function Component() {
     description: 'Default pagination example',
     type: 'registry:example',
     component: PaginationDefault,
-    code: `import {
+    code: `import { Pagination, PaginationContent, PaginationItem, PaginationPrevious, PaginationLink, PaginationNext } from '@/components/ui/pagination';
 import { Label1 } from '@/components/ui/typography';
 
 export default function Component() {
@@ -1737,7 +1737,7 @@ export default function Component() {
     description: 'Pagination with ellipsis',
     type: 'registry:example',
     component: PaginationWithEllipsis,
-    code: `import {
+    code: `import { Pagination, PaginationContent, PaginationItem, PaginationPrevious, PaginationLink, PaginationEllipsis, PaginationNext } from '@/components/ui/pagination';
 import { Label1 } from '@/components/ui/typography';
 
 export default function Component() {
@@ -1780,7 +1780,7 @@ export default function Component() {
     description: 'Pagination sizes example',
     type: 'registry:example',
     component: PaginationSizes,
-    code: `import {
+    code: `import { Pagination, PaginationContent, PaginationItem, PaginationLink } from '@/components/ui/pagination';
 import { Label1 } from '@/components/ui/typography';
 
 export default function Component() {
@@ -3390,7 +3390,7 @@ export default function Component() {
     type: 'registry:example',
     component: CardElevated,
     code: `import { Button } from '@/components/ui/button';
-import {
+import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Body2 } from '@/components/ui/typography';
 
 export default function Component() {
@@ -3637,7 +3637,7 @@ export default function Component() {
     description: 'Accordion without dividers',
     type: 'registry:example',
     component: AccordionBorderless,
-    code: `import {
+    code: `import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion';
 
 export default function Component() {
   return (
@@ -3776,9 +3776,12 @@ export default function Component() {
     description: 'Empty state with a primary action',
     type: 'registry:example',
     component: EmptyStateWithAction,
-    code: `import { FileSearch } from 'lucide-react';
+    code: `import { Plus } from 'lucide-react';
+
+import { Button } from '@/components/ui/button';
 import {
   EmptyState,
+  EmptyStateActions,
   EmptyStateDescription,
   EmptyStateMedia,
   EmptyStateTitle,
