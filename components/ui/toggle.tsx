@@ -30,7 +30,8 @@ import { cn } from '@/lib/utils';
  * the only boundary of the control, and 200 reads at about 1.3:1 on the page;
  * 500 is the lightest neutral that clears 3:1 (WCAG 1.4.11, see
  * docs/theming.md). On track is primary (the -hover token on hover). The
- * thumb is neutral-50 with shadow-l1, neutral-300 while pressed. Disabled
+ * thumb is neutral-50 with shadow-l1 and UX4G's bg-neutral-emphasis while
+ * pressed: neutral-300 light, 700 (#404040, our dark neutral-200) dark. Disabled
  * uses a neutral-200 track and a faded thumb, and the label block drops to 60%.
  * Focus ring: 1px gap + 2px primary at s and m, 2px + 4px (shadow-focus-ring) at l.
  * Label / description type: s 12/16 + 12/16, m 14/18 + 12/16, l 16/20 + 14/18.
@@ -53,7 +54,7 @@ const TOGGLE_VARIANTS = cva(
 );
 
 const TOGGLE_THUMB_VARIANTS = cva(
-  'bg-neutral-50 shadow-l1 pointer-events-none absolute top-1/2 block -translate-y-1/2 rounded-full transition-[translate,background-color] duration-200 ease-in-out motion-reduce:transition-none group-enabled:group-active:bg-neutral-300 group-disabled:bg-neutral/25',
+  'bg-neutral-50 shadow-l1 pointer-events-none absolute top-1/2 block -translate-y-1/2 rounded-full transition-[translate,background-color] duration-200 ease-in-out motion-reduce:transition-none group-enabled:group-active:bg-neutral-300 dark:group-enabled:group-active:bg-neutral-200 group-disabled:bg-neutral/25',
   {
     variants: {
       size: {
@@ -398,7 +399,8 @@ interface IToggleListItemProps extends Omit<ComponentProps<'li'>, 'onChange'> {
 /**
  * One row of a `ToggleList`: label at the start, `Toggle` at the end. Rows
  * follow `.ux4g-list-default .ux4g-list-item-row` in a `.ux4g-list-switch`:
- * neutral-subtle on hover, neutral-300 while pressed, the default cursor, and
+ * neutral-subtle on hover, neutral-emphasis while pressed (neutral-300, dark
+ * neutral-200, as in List and Button), the default cursor, and
  * disabled text with no pointer events when the toggle is disabled.
  */
 function ToggleListItem({
@@ -415,7 +417,7 @@ function ToggleListItem({
     'text-neutral flex min-h-10 w-full cursor-auto items-center justify-between gap-3 p-4 text-sm leading-5 transition-colors motion-reduce:transition-none',
     disabled
       ? 'text-neutral/25 pointer-events-none'
-      : 'hover:bg-neutral-subtle active:bg-neutral-300',
+      : 'hover:bg-neutral-subtle active:bg-neutral-300 dark:active:bg-neutral-200',
   );
 
   const toggle = <Toggle id={id} aria-labelledby={labelId} {...toggleProps} />;

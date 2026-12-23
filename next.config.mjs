@@ -35,6 +35,9 @@ const nextConfig = {
       // Toast folded into the 3.4 Alert (type='toast', ToastProvider, useToast).
       { source: '/docs/toast', destination: '/docs/alert#toast', permanent: false },
       { source: '/r/toast.json', destination: '/r/alert.json', permanent: false },
+      // ListGroup became the 3.4 List.
+      { source: '/docs/list-group', destination: '/docs/list', permanent: false },
+      { source: '/r/list-group.json', destination: '/r/list.json', permanent: false },
     ];
   },
   // Serve the shadcn registry JSON files cross-origin so `npx shadcn add`
