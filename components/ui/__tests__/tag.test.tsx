@@ -33,6 +33,19 @@ describe('Tag', () => {
     expect(screen.getByText('default').className).toBe(screen.getByText('explicit').className);
   });
 
+  it('falls back to the defaults when variant, colour, size and shape are null', () => {
+    render(
+      <>
+        <Tag variant={null} color={null} size={null} shape={null}>
+          from null
+        </Tag>
+        <Tag>default</Tag>
+      </>,
+    );
+
+    expect(screen.getByText('from null').className).toBe(screen.getByText('default').className);
+  });
+
   it('gives every variant and colour its own styling', () => {
     render(
       <div>

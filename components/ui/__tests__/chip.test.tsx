@@ -1,7 +1,7 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Star } from 'lucide-react';
-import { createRef, useCallback, useState } from 'react';
+import { createRef, useCallback, useRef, useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
@@ -25,19 +25,43 @@ function RemovableCity({ city, onRemove }: { city: string; onRemove: (city: stri
   );
 }
 
-/** A row of removable input chips that really unmount when removed. */
-function RemovableList({ initial }: { initial: string[] }) {
+/**
+ * A row of removable input chips that really unmount when removed. `asList` puts each chip
+ * in a list item; `focusInputOnRemove` moves focus to the text input in `onRemove`.
+ */
+function RemovableList({
+  initial,
+  asList = false,
+  focusInputOnRemove = false,
+}: {
+  initial: string[];
+  asList?: boolean;
+  focusInputOnRemove?: boolean;
+}) {
   const [items, setItems] = useState(initial);
+  const inputRef = useRef<HTMLInputElement>(null);
   const handleRemove = useCallback(
-    (city: string) => setItems(prev => prev.filter(i => i !== city)),
-    [],
+    (city: string) => {
+      setItems(prev => prev.filter(i => i !== city));
+      if (focusInputOnRemove) inputRef.current?.focus();
+    },
+    [focusInputOnRemove],
   );
 
   return (
     <div>
-      {items.map(city => (
-        <RemovableCity key={city} city={city} onRemove={handleRemove} />
-      ))}
+      {asList ? (
+        <ul>
+          {items.map(city => (
+            <li key={city}>
+              <RemovableCity city={city} onRemove={handleRemove} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        items.map(city => <RemovableCity key={city} city={city} onRemove={handleRemove} />)
+      )}
+      {focusInputOnRemove && <input ref={inputRef} aria-label='City' />}
     </div>
   );
 }
@@ -306,6 +330,46 @@ describe('Chip', () => {
       expect(onRemove).toHaveBeenCalledTimes(1);
       expect(screen.getByRole('button', { name: 'Remove Delhi' })).toHaveFocus();
     });
+
+    it('move focus within a list when each chip sits in a list item', async () => {
+      const user = userEvent.setup();
+      render(<RemovableList initial={['Delhi', 'Mumbai', 'Chennai']} asList />);
+
+      await user.click(screen.getByRole('button', { name: 'Remove Mumbai' }));
+
+      await waitFor(() =>
+        expect(screen.getByRole('button', { name: 'Remove Chennai' })).toHaveFocus(),
+      );
+    });
+
+    it('leave focus where onRemove put it, e.g. back in the text input', async () => {
+      const user = userEvent.setup();
+      render(<RemovableList initial={['Delhi', 'Mumbai']} focusInputOnRemove />);
+
+      await user.click(screen.getByRole('button', { name: 'Remove Delhi' }));
+      await new Promise(resolve => requestAnimationFrame(resolve));
+
+      expect(screen.queryByText('Delhi')).toBeNull();
+      expect(screen.getByRole('textbox', { name: 'City' })).toHaveFocus();
+    });
+
+    it('do not take focus when the removed chip did not have it', async () => {
+      render(
+        <>
+          <input aria-label='City' />
+          <RemovableList initial={['Delhi', 'Mumbai']} />
+        </>,
+      );
+      const input = screen.getByRole('textbox', { name: 'City' });
+      input.focus();
+
+      // A click that does not focus the button, as in Safari.
+      fireEvent.click(screen.getByRole('button', { name: 'Remove Delhi' }));
+      await new Promise(resolve => requestAnimationFrame(resolve));
+
+      expect(screen.queryByText('Delhi')).toBeNull();
+      expect(input).toHaveFocus();
+    });
   });
 });
 
@@ -419,6 +483,24 @@ describe('ChipGroup', () => {
     expect(weekly).toHaveAttribute('tabindex', '0');
     expect(daily).toHaveAttribute('tabindex', '-1');
     expect(monthly).toHaveAttribute('tabindex', '-1');
+  });
+
+  it('leaves modified arrow keys to the browser', async () => {
+    const user = userEvent.setup();
+    render(
+      <ChipGroup type='choice' aria-label='Period' defaultValue='Daily'>
+        {SIZES.map(label => (
+          <Chip key={label} value={label}>
+            {label}
+          </Chip>
+        ))}
+      </ChipGroup>,
+    );
+
+    await user.tab();
+    await user.keyboard('{Alt>}{ArrowRight}{/Alt}');
+    expect(screen.getByRole('radio', { name: 'Daily' })).toHaveFocus();
+    expect(screen.getByRole('radio', { name: 'Daily' })).toBeChecked();
   });
 
   it('puts the tab stop on the first enabled chip when none is checked, and skips disabled chips', async () => {

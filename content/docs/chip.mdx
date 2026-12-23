@@ -46,7 +46,7 @@ Use the `icon` prop to add a leading icon.
 
 Pass `onRemove` to an input chip to show its remove icon. The icon is 20px (16px at `xs`), but its hit area is 24×24px.
 
-**Focus after removing.** When the focused remove button's chip unmounts, focus moves to the next chip's remove button, or the previous one if it was the last chip, so keyboard users don't land on the page body. If `onRemove` doesn't remove the chip straight away (for example, it asks for confirmation first), focus stays where it is. When the last chip goes there is nothing left to focus in the row, so move focus yourself in `onRemove`, usually to the text input that adds chips.
+**Focus after removing.** When the focused remove button's chip unmounts, focus moves to the next chip's remove button, or the previous one if it was the last chip, so keyboard users don't land on the page body. The chips can sit side by side or each in a list item (`<ul><li><Chip /></li></ul>`). If `onRemove` doesn't remove the chip straight away (for example, it asks for confirmation first), or moves focus itself, focus stays where it is, and a remove that didn't have focus never takes it. When the last chip goes there is nothing left to focus in the row, so move focus yourself in `onRemove`, usually to the text input that adds chips.
 
 <ComponentPreview name='ChipRemovable' />
 
