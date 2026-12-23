@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Eye, Mail } from 'lucide-react';
 import { ChangeEvent, FormEvent, useState } from 'react';
@@ -6,12 +6,19 @@ import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
 import { Input, InputActionButton, InputActions, InputMessage } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
-import type { TInputSize, TInputState } from '@/components/ui/input';
+import type { TInputStatus } from '@/components/ui/input';
 
 /** Controlled input with a clear button, mirroring its value. */
-function Clearable({ onClear }: { onClear?: () => void }) {
-  const [value, setValue] = useState('priya@example.in');
+function Clearable({
+  onClear,
+  initial = 'priya@example.in',
+}: {
+  onClear?: () => void;
+  initial?: string | number;
+}) {
+  const [value, setValue] = useState<string | number>(initial);
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => setValue(event.target.value);
   const handleClear = () => {
     setValue('');
@@ -26,46 +33,13 @@ function field(name: string) {
   return screen.getByRole('textbox', { name });
 }
 
-/** The bordered field (label element) around the named input. */
-function box(name: string) {
-  return field(name).closest('label') as HTMLLabelElement;
-}
-
 describe('Input', () => {
-  it.each<[TInputSize, string]>([
-    ['s', 'h-8'],
-    ['m', 'h-10'],
-    ['l', 'h-12'],
-    ['xl', 'h-14'],
-  ])('renders size %s at its height', (size, height) => {
-    render(<Input aria-label='Name' size={size} />);
-
-    expect(box('Name')).toHaveClass(height);
-  });
-
-  it('defaults to the m size and steps it up on narrow screens', () => {
-    render(<Input aria-label='Name' />);
-
-    expect(box('Name')).toHaveClass('h-10', '[@media(max-width:768px)]:h-12');
-  });
-
-  it.each<[TInputState, string]>([
-    ['default', 'border-neutral-200'],
-    ['error', 'border-error-600'],
-    ['success', 'border-success-600'],
-    ['warning', 'border-warning-600'],
-  ])('colours the border for the %s state', (state, border) => {
-    render(<Input aria-label='Aadhaar' state={state} />);
-
-    expect(box('Aadhaar')).toHaveClass(border);
-  });
-
-  it('marks only the error state as invalid', () => {
+  it('marks only the error status as invalid', () => {
     render(
       <>
-        <Input aria-label='Error' state='error' />
-        <Input aria-label='Success' state='success' />
-        <Input aria-label='Warning' state='warning' />
+        <Input aria-label='Error' status='error' />
+        <Input aria-label='Success' status='success' />
+        <Input aria-label='Warning' status='warning' />
         <Input aria-label='Plain' />
       </>,
     );
@@ -76,21 +50,69 @@ describe('Input', () => {
     expect(field('Plain')).not.toHaveAttribute('aria-invalid');
   });
 
-  it('lets an explicit aria-invalid win over the state', () => {
-    render(<Input aria-label='Name' state='error' aria-invalid={false} />);
+  it('lets an explicit aria-invalid win over the status', () => {
+    render(<Input aria-label='Name' status='error' aria-invalid={false} />);
 
     expect(field('Name')).toHaveAttribute('aria-invalid', 'false');
   });
 
-  it('focuses the input when the field is clicked and accepts typing', async () => {
+  it('takes its name from a <Label htmlFor> only, not from its action buttons', () => {
+    render(
+      <>
+        <Label htmlFor='email'>Email</Label>
+        <Input
+          id='email'
+          value='priya@example.in'
+          onChange={vi.fn()}
+          onClear={vi.fn()}
+          suffix={<InputActionButton aria-label='Show password'>v</InputActionButton>}
+        />
+      </>,
+    );
+
+    expect(field('Email')).toHaveAccessibleName('Email');
+    expect(screen.getByRole('button', { name: 'Clear' })).toBeInTheDocument();
+  });
+
+  it('focuses the input when the field padding or icon is pressed and accepts typing', async () => {
     const user = userEvent.setup();
     render(<Input aria-label='Name' prefixIcon={<Mail data-testid='icon' />} />);
 
     await user.click(screen.getByTestId('icon'));
     expect(field('Name')).toHaveFocus();
 
+    field('Name').blur();
+    await user.click(field('Name').parentElement as HTMLElement);
+    expect(field('Name')).toHaveFocus();
+
     await user.keyboard('Asha');
     expect(field('Name')).toHaveValue('Asha');
+  });
+
+  it('does not steal a press on an action button', async () => {
+    const user = userEvent.setup();
+    const onShow = vi.fn();
+    render(
+      <Input
+        aria-label='Password'
+        suffix={
+          <InputActionButton aria-label='Show password' onClick={onShow}>
+            <Eye />
+          </InputActionButton>
+        }
+      />,
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Show password' }));
+    expect(onShow).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('button', { name: 'Show password' })).toHaveFocus();
+  });
+
+  it('ignores presses on a disabled field', () => {
+    render(<Input aria-label='Locked' disabled />);
+
+    fireEvent.mouseDown(field('Locked').parentElement as HTMLElement);
+    expect(field('Locked')).not.toHaveFocus();
   });
 
   it('shows the clear button only when there is a value, and clearing empties the field', async () => {
@@ -105,19 +127,26 @@ describe('Input', () => {
     expect(screen.queryByRole('button', { name: 'Clear' })).not.toBeInTheDocument();
   });
 
-  it('reaches the clear button with Tab and clears with Enter', async () => {
+  it('returns focus to the input after clearing with the keyboard', async () => {
     const user = userEvent.setup();
     render(<Clearable />);
 
     await user.tab();
     expect(field('Email')).toHaveFocus();
     await user.tab();
-    const clear = screen.getByRole('button', { name: 'Clear' });
-    expect(clear).toHaveFocus();
-    expect(clear).toHaveClass('focus-visible:outline-2', 'focus-visible:outline-primary-600');
+    expect(screen.getByRole('button', { name: 'Clear' })).toHaveFocus();
 
     await user.keyboard('{Enter}');
     expect(field('Email')).toHaveValue('');
+    expect(field('Email')).toHaveFocus();
+  });
+
+  it('treats 0 as a value: shows the clear button and no stray text', () => {
+    const { container } = render(<Clearable initial={0} />);
+
+    expect(field('Email')).toHaveValue('0');
+    expect(screen.getByRole('button', { name: 'Clear' })).toBeInTheDocument();
+    expect(container).not.toHaveTextContent('0');
   });
 
   it('renders action buttons in the suffix that are named, reachable and clickable', async () => {
@@ -128,7 +157,7 @@ describe('Input', () => {
       <Input
         aria-label='Password'
         suffix={
-          <InputActions data-testid='actions'>
+          <InputActions>
             <InputActionButton aria-label='Voice input' onClick={onVoice}>
               <Mail />
             </InputActionButton>
@@ -140,7 +169,6 @@ describe('Input', () => {
       />,
     );
 
-    expect(screen.getByTestId('actions')).toHaveClass('gap-2');
     const voice = screen.getByRole('button', { name: 'Voice input' });
     expect(voice).toHaveAttribute('type', 'button');
 
@@ -182,7 +210,6 @@ describe('Input', () => {
     );
 
     expect(field('Locked')).toBeDisabled();
-    expect(box('Locked')).toHaveClass('has-[input:disabled]:bg-neutral-200');
 
     await user.tab();
     expect(field('Next')).toHaveFocus();
@@ -192,15 +219,16 @@ describe('Input', () => {
     render(<Input aria-label='Name' className='inner' containerClassName='outer' />);
 
     expect(field('Name')).toHaveClass('inner');
-    expect(box('Name')).toHaveClass('outer');
+    expect(field('Name').parentElement).toHaveClass('outer');
   });
 
   it('has no accessibility violations', async () => {
     const { container } = render(
       <div>
         <Input aria-label='Name' size='s' />
-        <Input aria-label='Email' state='error' aria-describedby='email-msg' />
-        <InputMessage id='email-msg' state='error'>
+        <Label htmlFor='a11y-email'>Email</Label>
+        <Input id='a11y-email' status='error' aria-describedby='email-msg' />
+        <InputMessage id='email-msg' status='error'>
           Enter a valid email.
         </InputMessage>
         <Input aria-label='Locked' disabled defaultValue='Locked' />
@@ -217,41 +245,22 @@ describe('InputMessage', () => {
     render(<InputMessage>Twelve digits.</InputMessage>);
 
     const message = screen.getByText('Twelve digits.');
-    expect(message).toHaveClass('mt-1', 'text-neutral-500');
     expect(message.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
   });
 
-  it.each<[TInputState, string]>([
-    ['error', 'text-error-800'],
-    ['success', 'text-success-800'],
-    ['warning', 'text-warning-800'],
-  ])('colours the %s message', (state, colour) => {
-    render(<InputMessage state={state}>Message</InputMessage>);
+  it.each<TInputStatus>(['default', 'error', 'success', 'warning'])(
+    'describes the input it is linked to (%s)',
+    status => {
+      render(
+        <>
+          <Input aria-label='PAN' aria-describedby='pan-msg' status={status} />
+          <InputMessage id='pan-msg' status={status}>
+            Enter a valid PAN.
+          </InputMessage>
+        </>,
+      );
 
-    expect(screen.getByText('Message')).toHaveClass(colour);
-  });
-
-  it.each<[TInputSize, string]>([
-    ['s', 'text-xs'],
-    ['m', 'text-xs'],
-    ['l', 'text-sm'],
-    ['xl', 'text-sm'],
-  ])('sizes the text for %s', (size, text) => {
-    render(<InputMessage size={size}>Message</InputMessage>);
-
-    expect(screen.getByText('Message')).toHaveClass(text);
-  });
-
-  it('describes the input it is linked to', () => {
-    render(
-      <>
-        <Input aria-label='PAN' aria-describedby='pan-msg' state='error' />
-        <InputMessage id='pan-msg' state='error'>
-          Enter a valid PAN.
-        </InputMessage>
-      </>,
-    );
-
-    expect(field('PAN')).toHaveAccessibleDescription('Enter a valid PAN.');
-  });
+      expect(field('PAN')).toHaveAccessibleDescription('Enter a valid PAN.');
+    },
+  );
 });

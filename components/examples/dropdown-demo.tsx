@@ -1,7 +1,7 @@
 'use client';
 
 import { Globe, MapPin, Settings, User } from 'lucide-react';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 
 import {
   Dropdown,
@@ -15,6 +15,7 @@ import {
   DropdownShortcut,
   DropdownTrigger,
 } from '@/components/ui/dropdown';
+import { Label } from '@/components/ui/label';
 import { Body2 } from '@/components/ui/typography';
 
 const STATES = [
@@ -133,11 +134,15 @@ export function DropdownOverflow() {
 }
 
 export function DropdownSelectSingle() {
+  const id = useId();
+
   return (
-    <div className='w-full max-w-xs'>
+    <div className='flex w-full max-w-xs flex-col gap-2'>
+      <Label htmlFor={id}>State</Label>
       <Dropdown
         trigger='select'
-        aria-label='State'
+        id={id}
+        name='state'
         placeholder='Select a state'
         options={STATES}
         helpText='Choose where you live.'

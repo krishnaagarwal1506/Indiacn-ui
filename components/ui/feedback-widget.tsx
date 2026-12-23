@@ -235,7 +235,7 @@ function FeedbackWidget({
                 <Label className='mb-2 block'>Rating (required)</Label>
                 <FeedbackRating value={value.rating} onChange={setRating} />
                 {showErrors && missingRating && (
-                  <InputMessage state='error'>Choose a rating.</InputMessage>
+                  <InputMessage status='error'>Choose a rating.</InputMessage>
                 )}
               </div>
 
@@ -254,7 +254,7 @@ function FeedbackWidget({
                   placeholder='Tell us what happened'
                 />
                 {showErrors && missingMessage && (
-                  <InputMessage size='s' state='error'>
+                  <InputMessage size='s' status='error'>
                     Tell us what you would change.
                   </InputMessage>
                 )}

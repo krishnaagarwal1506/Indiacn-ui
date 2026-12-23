@@ -31,15 +31,19 @@ Changed for UX4G 3.4: `DropdownContent` no longer has `variant="dark"` (the menu
   </DropdownContent>
 </Dropdown>
 
-// Select
+// Select, named by a visible label
 
+<Label htmlFor='state'>State</Label>
 <Dropdown
   trigger='select'
-  aria-label='State'
+  id='state'
+  name='state'
   placeholder='Select a state'
   options={[{ value: 'delhi', label: 'Delhi' }]}
 />
 `} />
+
+Name every select. The usual pattern is a visible `<Label htmlFor={id}>` paired with the dropdown's `id`, which names both the combobox and its listbox. Use `aria-label` only where the purpose is clear without a visible label.
 
 ## Examples
 
@@ -113,6 +117,9 @@ Changed for UX4G 3.4: `DropdownContent` no longer has `variant="dark"` (the menu
 | `icon`                                  | `ReactNode`                              | —                 | Leading icon                                      |
 | `disabled`                              | `boolean`                                | `false`           | Disables the control                              |
 | `open` / `defaultOpen` / `onOpenChange` | —                                        | —                 | Menu state                                        |
+| `id`                                    | `string`                                 | —                 | Id of the combobox, for `<Label htmlFor>`         |
+| `name` / `form`                         | `string`                                 | —                 | Submits the selection with a form                 |
+| `required`                              | `boolean`                                | `false`           | Blocks submit until something is chosen           |
 | `aria-label` / `aria-labelledby`        | `string`                                 | —                 | Accessible name of the control                    |
 
 ### DropdownTrigger
@@ -142,6 +149,16 @@ The menu is 200px wide for `button` and 250px for `overflow`.
 | `inset`    | `boolean` | `false` | Add left padding for alignment |
 | `disabled` | `boolean` | —       | Disable the item               |
 
-### Shared internals
+## Accessibility
 
-`DropdownMenu` (select-style popup panel), `DropdownOptions` (listbox with `type`, `size`, `value`, `onValueChange`), `DropdownOption` (row with a single check or a checkbox), `DropdownSelectedChips` (removable chips row), `DropdownHelpText` and `DROPDOWN_MENU_CLASSES` are exported for components built on the same menu, such as Select Option and Combobox.
+- The select is a combobox button that opens a listbox. ArrowDown, ArrowUp, Enter and Space open it; inside, the arrow keys, Home and End move between options, and typing jumps to the option whose label starts with the typed letters.
+- Enter or Space picks an option. Escape and Tab close the menu and return focus to the combobox.
+- With multiple choice, the selected values are part of the combobox's value and are announced through a polite live region as they change. Removing a chip moves focus to the next chip, or to the combobox when none are left.
+- The help text is linked with `aria-describedby`, and `status='error'` sets `aria-invalid`.
+- `name` and `required` add a hidden native `select`, so the value is submitted with the form and the browser's required check applies.
+- Menu rows show a 2px primary focus ring drawn inside the row, which also shows in forced-colors mode.
+
+## Left on purpose
+
+- 3.4's button and overflow stories end every action row with a `chevron_right`. A trailing chevron reads as "opens a submenu", so only `DropdownSubTrigger` draws one.
+- The `xl` size and the search field, which no 3.4 Dropdown story uses.

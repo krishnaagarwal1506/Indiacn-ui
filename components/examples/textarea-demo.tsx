@@ -65,14 +65,14 @@ export function TextareaStates() {
           Error
         </Label>
         <Textarea id='ta-error' state='error' defaultValue='Too short' />
-        <InputMessage state='error'>Give at least 50 characters of detail.</InputMessage>
+        <InputMessage status='error'>Give at least 50 characters of detail.</InputMessage>
       </div>
       <div>
         <Label htmlFor='ta-success' className='mb-2'>
           Success
         </Label>
         <Textarea id='ta-success' state='success' defaultValue='Saved as draft.' />
-        <InputMessage state='success'>Draft saved.</InputMessage>
+        <InputMessage status='success'>Draft saved.</InputMessage>
       </div>
       <div>
         <Label htmlFor='ta-warning' className='mb-2'>

@@ -3016,23 +3016,28 @@ export default function Component() {
   },
   DropdownSelectSingle: {
     name: 'DropdownSelectSingle',
-    description: 'Single select dropdown with help text',
+    description: 'Single select dropdown with a visible label and help text',
     type: 'registry:example',
     component: DropdownSelectSingle,
     code: `import { Dropdown } from '@/components/ui/dropdown';
+import { Label } from '@/components/ui/label';
 
 export default function Component() {
   return (
-    <Dropdown
-      trigger="select"
-      aria-label="State"
-      placeholder="Select a state"
-      options={[
-        { value: 'delhi', label: 'Delhi' },
-        { value: 'kerala', label: 'Kerala' },
-      ]}
-      helpText="Choose where you live."
-    />
+    <div className="flex flex-col gap-2">
+      <Label htmlFor="state">State</Label>
+      <Dropdown
+        trigger="select"
+        id="state"
+        name="state"
+        placeholder="Select a state"
+        options={[
+          { value: 'delhi', label: 'Delhi' },
+          { value: 'kerala', label: 'Kerala' },
+        ]}
+        helpText="Choose where you live."
+      />
+    </div>
   );
 }`,
     files: [
@@ -4545,8 +4550,8 @@ export default function Component() {
       <Label htmlFor='aadhaar' className='mb-2'>
         Aadhaar number
       </Label>
-      <Input id='aadhaar' placeholder='XXXX XXXX XXXX' />
-      <InputMessage>Twelve digits, as printed on your card.</InputMessage>
+      <Input id='aadhaar' placeholder='XXXX XXXX XXXX' aria-describedby='aadhaar-help' />
+      <InputMessage id='aadhaar-help'>Twelve digits, as printed on your card.</InputMessage>
     </div>
   );
 }`,
@@ -4567,29 +4572,37 @@ export default function Component() {
         <Label htmlFor='size-s' className='mb-2'>
           Small — 32px
         </Label>
-        <Input id='size-s' size='s' placeholder='Placeholder' />
-        <InputMessage size='s'>Helper text</InputMessage>
+        <Input id='size-s' size='s' placeholder='Placeholder' aria-describedby='size-s-help' />
+        <InputMessage id='size-s-help' size='s'>
+          Helper text
+        </InputMessage>
       </div>
       <div>
         <Label htmlFor='size-m' className='mb-2'>
           Medium — 40px
         </Label>
-        <Input id='size-m' size='m' placeholder='Placeholder' />
-        <InputMessage size='m'>Helper text</InputMessage>
+        <Input id='size-m' size='m' placeholder='Placeholder' aria-describedby='size-m-help' />
+        <InputMessage id='size-m-help' size='m'>
+          Helper text
+        </InputMessage>
       </div>
       <div>
         <Label htmlFor='size-l' className='mb-2'>
           Large — 48px
         </Label>
-        <Input id='size-l' size='l' placeholder='Placeholder' />
-        <InputMessage size='l'>Helper text</InputMessage>
+        <Input id='size-l' size='l' placeholder='Placeholder' aria-describedby='size-l-help' />
+        <InputMessage id='size-l-help' size='l'>
+          Helper text
+        </InputMessage>
       </div>
       <div>
         <Label htmlFor='size-xl' className='mb-2'>
           Extra large — 56px
         </Label>
-        <Input id='size-xl' size='xl' placeholder='Placeholder' />
-        <InputMessage size='xl'>Helper text</InputMessage>
+        <Input id='size-xl' size='xl' placeholder='Placeholder' aria-describedby='size-xl-help' />
+        <InputMessage id='size-xl-help' size='xl'>
+          Helper text
+        </InputMessage>
       </div>
     </div>
   );
@@ -4611,22 +4624,38 @@ export default function Component() {
         <Label htmlFor='st-error' className='mb-2'>
           Error
         </Label>
-        <Input id='st-error' state='error' defaultValue='1234' />
-        <InputMessage state='error'>Enter all twelve digits.</InputMessage>
+        <Input id='st-error' status='error' defaultValue='1234' aria-describedby='st-error-help' />
+        <InputMessage id='st-error-help' status='error'>
+          Enter all twelve digits.
+        </InputMessage>
       </div>
       <div>
         <Label htmlFor='st-success' className='mb-2'>
           Success
         </Label>
-        <Input id='st-success' state='success' defaultValue='2345 6789 0123' />
-        <InputMessage state='success'>Verified with UIDAI.</InputMessage>
+        <Input
+          id='st-success'
+          status='success'
+          defaultValue='2345 6789 0123'
+          aria-describedby='st-success-help'
+        />
+        <InputMessage id='st-success-help' status='success'>
+          Verified with UIDAI.
+        </InputMessage>
       </div>
       <div>
         <Label htmlFor='st-warning' className='mb-2'>
           Warning
         </Label>
-        <Input id='st-warning' state='warning' defaultValue='2345 6789 0123' />
-        <InputMessage state='warning'>This number is already linked to a claim.</InputMessage>
+        <Input
+          id='st-warning'
+          status='warning'
+          defaultValue='2345 6789 0123'
+          aria-describedby='st-warning-help'
+        />
+        <InputMessage id='st-warning-help' status='warning'>
+          This number is already linked to a claim.
+        </InputMessage>
       </div>
       <div>
         <Label htmlFor='st-disabled' className='mb-2'>
@@ -4647,39 +4676,58 @@ export default function Component() {
     code: `import { Eye, EyeOff, Mail, Search as SearchIcon } from 'lucide-react';
 import { ChangeEvent, useCallback, useState } from 'react';
 import { Input, InputActionButton, InputActions } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
 export default function Component() {
-  const [value, setValue] = useState('priya@example.in');
-  const handleChange = useCallback((e: ChangeEvent<HTMLInputElement>) => setValue(e.target.value), []);
+  const [value, setValue] = useState('PM Kisan');
+  const handleChange = useCallback(
+    (e: ChangeEvent<HTMLInputElement>) => setValue(e.target.value),
+    [],
+  );
   const handleClear = useCallback(() => setValue(''), []);
   const [visible, setVisible] = useState(false);
   const toggleVisible = useCallback(() => setVisible(v => !v), []);
 
   return (
     <div className='flex w-full max-w-[360px] flex-col gap-5'>
-      <Input prefixIcon={<Mail />} placeholder='Email address' />
-      <Input
-        prefixIcon={<SearchIcon />}
-        value={value}
-        onChange={handleChange}
-        onClear={handleClear}
-        placeholder='Clearable'
-      />
-      <Input
-        type={visible ? 'text' : 'password'}
-        defaultValue='secret-pass'
-        aria-label='Password'
-        suffix={
-          <InputActions>
-            <InputActionButton
-              aria-label={visible ? 'Hide password' : 'Show password'}
-              onClick={toggleVisible}
-            >
-              {visible ? <EyeOff /> : <Eye />}
-            </InputActionButton>
-          </InputActions>
-        }
-      />
+      <div>
+        <Label htmlFor='icon-email' className='mb-2'>
+          Email address
+        </Label>
+        <Input id='icon-email' type='email' prefixIcon={<Mail />} placeholder='name@example.in' />
+      </div>
+      <div>
+        <Label htmlFor='icon-search' className='mb-2'>
+          Search schemes
+        </Label>
+        <Input
+          id='icon-search'
+          prefixIcon={<SearchIcon />}
+          value={value}
+          onChange={handleChange}
+          onClear={handleClear}
+        />
+      </div>
+      <div>
+        <Label htmlFor='icon-password' className='mb-2'>
+          Password
+        </Label>
+        <Input
+          id='icon-password'
+          type={visible ? 'text' : 'password'}
+          defaultValue='secret-pass'
+          suffix={
+            <InputActions>
+              <InputActionButton
+                aria-label={visible ? 'Hide password' : 'Show password'}
+                onClick={toggleVisible}
+              >
+                {visible ? <EyeOff /> : <Eye />}
+              </InputActionButton>
+            </InputActions>
+          }
+        />
+      </div>
     </div>
   );
 }`,
@@ -4788,14 +4836,14 @@ export default function Component() {
           Error
         </Label>
         <Textarea id='ta-error' state='error' defaultValue='Too short' />
-        <InputMessage state='error'>Give at least 50 characters of detail.</InputMessage>
+        <InputMessage status='error'>Give at least 50 characters of detail.</InputMessage>
       </div>
       <div>
         <Label htmlFor='ta-success' className='mb-2'>
           Success
         </Label>
         <Textarea id='ta-success' state='success' defaultValue='Saved as draft.' />
-        <InputMessage state='success'>Draft saved.</InputMessage>
+        <InputMessage status='success'>Draft saved.</InputMessage>
       </div>
       <div>
         <Label htmlFor='ta-warning' className='mb-2'>
