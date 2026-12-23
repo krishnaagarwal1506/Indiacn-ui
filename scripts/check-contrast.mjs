@@ -148,6 +148,11 @@ const PAIRS = [
   ['ui track unfilled', 'neutral-0', 'neutral-500', UI],
   ['ui track filled', 'neutral-subtle', 'primary', UI],
   ['ui error border', 'neutral-0', 'error', UI],
+  // Toggle: the off track is the control's only boundary, and the thumb must
+  // stand out from both tracks so its position (the state) is visible.
+  ['ui toggle off track on page', 'neutral-0', 'neutral-500', UI],
+  ['ui toggle thumb on off track', 'neutral-500', 'neutral-50', UI],
+  ['ui toggle thumb on on track', 'primary', 'neutral-50', UI],
 ];
 
 /**
