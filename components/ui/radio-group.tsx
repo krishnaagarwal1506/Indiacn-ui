@@ -6,7 +6,9 @@ import { CircleAlert, CircleCheck, Info, TriangleAlert } from 'lucide-react';
 import {
   ComponentProps,
   createContext,
+  MouseEvent,
   ReactNode,
+  useCallback,
   useContext,
   useEffect,
   useId,
@@ -14,7 +16,6 @@ import {
   useState,
 } from 'react';
 
-import { Label2 } from '@/components/ui/typography';
 import { cn } from '@/lib/utils';
 
 /*
@@ -22,19 +23,19 @@ import { cn } from '@/lib/utils';
  * s 16, m 20 (the base, used when no size is given) or l 24px, with a dot of 50% of the
  * mark. UX4G's CSS defines .ux4g-radio-m twice: the second block sits inside
  * @media (max-width: 768px) and gives m the l values (mark, gap, label 16/20,
- * description 14/18, icons) on small screens. The [@media(max-width:768px)] classes
- * below copy that.
+ * description 14/18, icons) on small screens. The `mobile:` classes below copy that.
  * Unchecked: neutral-50 fill, neutral-200 border; hover neutral-200 fill with a
  * neutral-300 border; pressed neutral-300 fill with a neutral-400 border (no ring).
- * Checked: primary fill and border with a light dot, primary-700 on hover
- * and primary-800 pressed. Hover and pressed also follow the whole field row (label
- * and description), as in UX4G where the hover target is the row.
+ * Checked: primary fill and border with a light dot, primary-hover on hover and
+ * primary-stronger pressed. The whole field row (label and description) is the target,
+ * as in UX4G where the row is a <label>: hover and pressed follow it, and a click
+ * anywhere on it selects the option.
  * Error: a red-600 border on the unchecked mark, red-200 hover fill and a red focus ring;
  * all three are !important in UX4G.
  * Disabled: neutral-200 fill, neutral-300 border, a faded dot; the label block drops
  * to 60% and its text to neutral/25.
  * Focus ring: 2px gap + 2px primary (shadow-focus-ring), in place of the mark's l1 shadow
- * (0 1px 2px black at 4%, 20% in dark, twice), which every other state keeps.
+ * (shadow-l1), which every other state keeps.
  * The required marker has no colour of its own in UX4G's radio, so it follows the label.
  * Label / description type: s 12/16 + 12/16, m 14/18 + 12/16, l 16/20 + 14/18.
  * Gap between control and text: 4px (s), 8px (m), 12px (l). Label weight is 500.
@@ -43,19 +44,19 @@ import { cn } from '@/lib/utils';
 const RADIO_ITEM_VARIANTS = cva(
   [
     'group peer relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full border',
-    'transition-[color,background-color,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] focus-visible:outline-none focus-visible:shadow-focus-ring',
+    'transition-[color,background-color,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none focus-visible:outline-hidden focus-visible:shadow-focus-ring',
     // 3.4 l1 elevation on the mark
-    '[--radio-l1:rgb(0_0_0/0.04)] dark:[--radio-l1:rgb(0_0_0/0.2)] shadow-[0_1px_2px_0_var(--radio-l1),0_1px_2px_0_var(--radio-l1)]',
+    'shadow-l1',
     // checked is the base look; unchecked overrides it
     'border-primary bg-primary text-neutral-50',
-    'hover:border-primary-700 hover:bg-primary-700 group-hover/radio-field:border-primary-700 group-hover/radio-field:bg-primary-700',
-    // 3.4 dark: hover fill primary-400 (#8670ff) under a primary-200 (#c0b3ff) border
-    'dark:hover:bg-primary-500 dark:group-hover/radio-field:bg-primary-500',
-    'active:border-primary-800 active:bg-primary-800 group-active/radio-field:border-primary-800 group-active/radio-field:bg-primary-800',
-    'dark:active:border-primary-700 dark:active:bg-primary-700 dark:group-active/radio-field:border-primary-700 dark:group-active/radio-field:bg-primary-700',
+    // 3.4 dark: hover fill primary-400 (bg-primary-hover) under a primary-200 border (the
+    // mirrored primary-700)
+    'hover:border-primary-700 hover:bg-primary-hover group-hover/radio-field:border-primary-700 group-hover/radio-field:bg-primary-hover',
+    'active:border-primary-stronger active:bg-primary-stronger group-active/radio-field:border-primary-stronger group-active/radio-field:bg-primary-stronger',
     'data-[state=unchecked]:border-neutral-200 data-[state=unchecked]:bg-neutral-50',
-    'data-[state=unchecked]:hover:border-neutral-300 data-[state=unchecked]:hover:bg-neutral-200 data-[state=unchecked]:group-hover/radio-field:border-neutral-300 data-[state=unchecked]:group-hover/radio-field:bg-neutral-200',
-    'dark:data-[state=unchecked]:hover:border-neutral-200 dark:data-[state=unchecked]:hover:bg-neutral-100 dark:data-[state=unchecked]:group-hover/radio-field:border-neutral-200 dark:data-[state=unchecked]:group-hover/radio-field:bg-neutral-100',
+    'data-[state=unchecked]:hover:border-neutral-300 data-[state=unchecked]:hover:bg-neutral-subtle data-[state=unchecked]:group-hover/radio-field:border-neutral-300 data-[state=unchecked]:group-hover/radio-field:bg-neutral-subtle',
+    // 3.4 dark: border-color-neutral-hover is neutral-700, which no semantic token covers
+    'dark:data-[state=unchecked]:hover:border-neutral-200 dark:data-[state=unchecked]:group-hover/radio-field:border-neutral-200',
     'data-[state=unchecked]:active:border-neutral-400 data-[state=unchecked]:active:bg-neutral-300 data-[state=unchecked]:group-active/radio-field:border-neutral-400 data-[state=unchecked]:group-active/radio-field:bg-neutral-300',
     'dark:data-[state=unchecked]:active:border-neutral-300 dark:data-[state=unchecked]:active:bg-neutral-200 dark:data-[state=unchecked]:group-active/radio-field:border-neutral-300 dark:data-[state=unchecked]:group-active/radio-field:bg-neutral-200',
     // error (only the unchecked mark changes, as in UX4G)
@@ -72,7 +73,7 @@ const RADIO_ITEM_VARIANTS = cva(
     variants: {
       size: {
         s: 'size-4',
-        m: 'size-5 [@media(max-width:768px)]:size-6',
+        m: 'size-5 mobile:size-6',
         l: 'size-6',
       },
     },
@@ -88,7 +89,7 @@ const RADIO_FIELD_VARIANTS = cva(
     variants: {
       size: {
         s: 'gap-1',
-        m: 'gap-2 [@media(max-width:768px)]:gap-3',
+        m: 'gap-2 mobile:gap-3',
         l: 'gap-3',
       },
     },
@@ -104,7 +105,7 @@ const RADIO_LABEL_VARIANTS = cva(
     variants: {
       size: {
         s: 'text-xs leading-4',
-        m: 'text-sm leading-[18px] [@media(max-width:768px)]:text-base [@media(max-width:768px)]:leading-5',
+        m: 'text-sm leading-[18px] mobile:text-base mobile:leading-5',
         l: 'text-base leading-5',
       },
     },
@@ -114,22 +115,36 @@ const RADIO_LABEL_VARIANTS = cva(
   },
 );
 
-const RADIO_DESCRIPTION_VARIANTS = cva('flex items-start gap-1', {
+const RADIO_LABEL_ICON_VARIANTS = cva(
+  'inline-flex shrink-0 items-center justify-center text-neutral-700',
+  {
+    variants: {
+      size: {
+        s: '[&>svg]:size-4',
+        m: '[&>svg]:size-5 mobile:[&>svg]:size-6',
+        l: '[&>svg]:size-6',
+      },
+    },
+    defaultVariants: {
+      size: 'm',
+    },
+  },
+);
+
+const RADIO_DESCRIPTION_VARIANTS = cva('flex items-start gap-1 font-normal', {
   variants: {
     size: {
       s: 'text-xs leading-4 [&>svg]:size-3.5',
-      m: 'text-xs leading-4 [&>svg]:size-4 [@media(max-width:768px)]:text-sm [@media(max-width:768px)]:leading-[18px] [@media(max-width:768px)]:[&>svg]:size-[18px]',
+      m: 'text-xs leading-4 [&>svg]:size-4 mobile:text-sm mobile:leading-[18px] mobile:[&>svg]:size-[18px]',
       l: 'text-sm leading-[18px] [&>svg]:size-[18px]',
     },
     status: {
       helper: 'text-neutral-700 [&>svg]:text-neutral-700',
-      // 3.4 dark: text is the status base colour and the icon the -600 step of the light scale
-      error: 'text-error-800 dark:text-error [&>svg]:text-error dark:[&>svg]:text-error-300',
-      warning:
-        'text-warning-800 dark:text-warning [&>svg]:text-warning dark:[&>svg]:text-warning-300',
-      success:
-        'text-success-800 dark:text-success [&>svg]:text-success dark:[&>svg]:text-success-300',
-      info: 'text-info-800 dark:text-info [&>svg]:text-info dark:[&>svg]:text-info-300',
+      // 3.4 text-status-* (800 light, 300 dark) and icon-status-* (600 in both)
+      error: 'text-error-text [&>svg]:text-error-icon',
+      warning: 'text-warning-text [&>svg]:text-warning-icon',
+      success: 'text-success-text [&>svg]:text-success-icon',
+      info: 'text-info-text [&>svg]:text-info-icon',
     },
   },
   defaultVariants: {
@@ -137,9 +152,6 @@ const RADIO_DESCRIPTION_VARIANTS = cva('flex items-start gap-1', {
     status: 'helper',
   },
 });
-
-/** Undoes Label2's own type so a span keeps the size and colour set around it. */
-const INHERIT_TYPE = 'text-[length:inherit] leading-[inherit] font-normal tracking-normal';
 
 const DESCRIPTION_ICONS = {
   helper: Info,
@@ -157,8 +169,10 @@ interface IRadioFieldContext {
   size: TRadioSize | undefined;
   disabled: boolean | undefined;
   error: boolean | undefined;
-  descriptionId: string | undefined;
-  setDescriptionId: (id: string | undefined) => void;
+  /** Ids of every mounted `RadioGroupDescription`, in mount order. */
+  descriptionIds: string[];
+  addDescription: (id: string) => void;
+  removeDescription: (id: string) => void;
 }
 
 const RADIO_FIELD_CONTEXT = createContext<IRadioFieldContext | null>(null);
@@ -211,21 +225,32 @@ interface IRadioGroupItemProps
 
 /**
  * Single radio option built on the Radix Radio Group item. Inside a `RadioGroupField`
- * it picks up the field's size, id, error and disabled state and description. Otherwise
- * it follows the group's size, error and disabled state.
+ * it picks up the field's size, id, error and disabled state, and its descriptions
+ * (added to any `aria-describedby` you pass). Otherwise it follows the group's size,
+ * error and disabled state.
  */
-function RadioGroupItem({ className, size, id, disabled, error, ...props }: IRadioGroupItemProps) {
+function RadioGroupItem({
+  className,
+  size,
+  id,
+  disabled,
+  error,
+  'aria-describedby': ariaDescribedBy,
+  ...props
+}: IRadioGroupItemProps) {
   const field = useContext(RADIO_FIELD_CONTEXT);
   const group = useContext(RADIO_GROUP_CONTEXT);
   const resolvedSize = size ?? field?.size ?? group?.size ?? 'm';
   const resolvedDisabled = disabled ?? field?.disabled ?? group?.disabled;
   const resolvedError = (error ?? field?.error ?? group?.error) && !resolvedDisabled;
+  const describedBy =
+    [ariaDescribedBy, ...(field?.descriptionIds ?? [])].filter(Boolean).join(' ') || undefined;
 
   return (
     <RadioGroupPrimitive.Item
       id={id ?? field?.id}
       disabled={resolvedDisabled}
-      aria-describedby={field?.descriptionId}
+      aria-describedby={describedBy}
       data-error={resolvedError ? '' : undefined}
       className={cn(RADIO_ITEM_VARIANTS({ size: resolvedSize }), className)}
       {...props}
@@ -237,7 +262,7 @@ function RadioGroupItem({ className, size, id, disabled, error, ...props }: IRad
           'flex size-full items-center justify-center',
           "after:size-1/2 after:rounded-full after:bg-neutral-50 after:content-['']",
           'after:transition-[opacity,scale] after:duration-200 after:ease-[cubic-bezier(0.175,0.885,0.32,1.275)]',
-          'group-disabled:after:bg-neutral/25 group-data-[state=unchecked]:after:scale-50 group-data-[state=unchecked]:after:opacity-0',
+          'group-disabled:after:bg-neutral/25 group-data-[state=unchecked]:after:scale-50 group-data-[state=unchecked]:after:opacity-0 motion-reduce:after:transition-none',
         )}
       />
     </RadioGroupPrimitive.Item>
@@ -255,39 +280,79 @@ interface IRadioGroupFieldProps extends ComponentProps<'div'> {
   error?: boolean;
 }
 
-/** Layout for a radio with its label and description. Wrap `RadioGroupItem` and `RadioGroupContent`. */
+/** Controls a click on the row passes by: they handle their own clicks. */
+const INTERACTIVE = 'button, a, input, select, textarea, label, [role=radio]';
+
+/**
+ * Layout for a radio with its label and description. Wrap `RadioGroupItem` and
+ * `RadioGroupContent`. As in UX4G, where the row is a `<label>`, a click anywhere on the
+ * row selects the option.
+ */
 function RadioGroupField({
   className,
   size,
   id,
   disabled,
   error,
+  onClick,
   ...props
 }: IRadioGroupFieldProps) {
   const group = useContext(RADIO_GROUP_CONTEXT);
   const generatedId = useId();
-  const [descriptionId, setDescriptionId] = useState<string | undefined>();
+  const [descriptionIds, setDescriptionIds] = useState<string[]>([]);
   const resolvedId = id ?? generatedId;
   const resolvedSize = size ?? group?.size;
   const resolvedDisabled = disabled ?? group?.disabled;
   const resolvedError = error ?? group?.error;
+
+  const addDescription = useCallback(
+    (descriptionId: string) =>
+      setDescriptionIds(ids => (ids.includes(descriptionId) ? ids : [...ids, descriptionId])),
+    [],
+  );
+  const removeDescription = useCallback(
+    (descriptionId: string) => setDescriptionIds(ids => ids.filter(i => i !== descriptionId)),
+    [],
+  );
+
   const context = useMemo(
     () => ({
       id: resolvedId,
       size: resolvedSize,
       disabled: resolvedDisabled,
       error: resolvedError,
-      descriptionId,
-      setDescriptionId,
+      descriptionIds,
+      addDescription,
+      removeDescription,
     }),
-    [resolvedId, resolvedSize, resolvedDisabled, resolvedError, descriptionId],
+    [
+      resolvedId,
+      resolvedSize,
+      resolvedDisabled,
+      resolvedError,
+      descriptionIds,
+      addDescription,
+      removeDescription,
+    ],
+  );
+
+  const handleClick = useCallback(
+    (event: MouseEvent<HTMLDivElement>) => {
+      onClick?.(event);
+      if (event.defaultPrevented) return;
+      if (event.target instanceof Element && event.target.closest(INTERACTIVE)) return;
+      event.currentTarget.querySelector<HTMLButtonElement>('button[role=radio]')?.click();
+    },
+    [onClick],
   );
 
   return (
     <RADIO_FIELD_CONTEXT.Provider value={context}>
+      {/* eslint-disable-next-line eslint-frontend-rules/no-focusable-non-interactive-elements -- a pointer convenience, as 3.4's row <label>: the radio inside stays the one keyboard target */}
       <div
         data-disabled={resolvedDisabled ? '' : undefined}
         className={cn(RADIO_FIELD_VARIANTS({ size: resolvedSize ?? 'm' }), className)}
+        onClick={handleClick}
         {...props}
       />
     </RADIO_FIELD_CONTEXT.Provider>
@@ -308,7 +373,10 @@ function RadioGroupContent({ className, ...props }: ComponentProps<'div'>) {
 }
 
 interface IRadioGroupLabelProps extends ComponentProps<'label'> {
-  /** Shows the required marker after the label. */
+  /**
+   * Shows the required marker after the label. It is visual only: a single radio can't be
+   * required, so set `required` on the `RadioGroup` (announced as `aria-required`).
+   */
   required?: boolean;
   /** Icon shown after the label text. */
   icon?: ReactNode;
@@ -338,26 +406,13 @@ function RadioGroupLabel({
       {...props}
     >
       {children}
-      {required && (
-        <Label2 aria-hidden className={INHERIT_TYPE}>
-          *
-        </Label2>
-      )}
+      {/* eslint-disable-next-line eslint-frontend-rules/enforce-typography-components -- decorative marker inside the label; it inherits the label's type */}
+      {required && <span aria-hidden>*</span>}
       {icon && (
-        <Label2
-          aria-hidden
-          className={cn(
-            INHERIT_TYPE,
-            'inline-flex shrink-0 items-center justify-center text-neutral-700',
-            size === 's'
-              ? '[&>svg]:size-4'
-              : size === 'm'
-                ? '[&>svg]:size-5 [@media(max-width:768px)]:[&>svg]:size-6'
-                : '[&>svg]:size-6',
-          )}
-        >
+        // eslint-disable-next-line eslint-frontend-rules/enforce-typography-components -- icon box, no text
+        <span aria-hidden className={RADIO_LABEL_ICON_VARIANTS({ size })}>
           {icon}
-        </Label2>
+        </span>
       )}
     </label>
   );
@@ -368,7 +423,10 @@ interface IRadioGroupDescriptionProps extends Omit<ComponentProps<'span'>, 'id'>
   status?: TRadioStatus;
 }
 
-/** Helper, error, warning, success or info text under the label. Linked to the radio with `aria-describedby`. */
+/**
+ * Helper, error, warning, success or info text under the label. Linked to the radio
+ * with `aria-describedby`; a field can hold more than one.
+ */
 function RadioGroupDescription({
   className,
   status = 'helper',
@@ -380,26 +438,24 @@ function RadioGroupDescription({
   const generatedId = useId();
   const size = field?.size ?? group?.size ?? 'm';
   const Icon = DESCRIPTION_ICONS[status];
-  const setDescriptionId = field?.setDescriptionId;
+  const addDescription = field?.addDescription;
+  const removeDescription = field?.removeDescription;
 
   useEffect(() => {
-    setDescriptionId?.(generatedId);
-    return () => setDescriptionId?.(undefined);
-  }, [generatedId, setDescriptionId]);
+    addDescription?.(generatedId);
+    return () => removeDescription?.(generatedId);
+  }, [generatedId, addDescription, removeDescription]);
 
   return (
-    <Label2
+    // eslint-disable-next-line eslint-frontend-rules/enforce-typography-components -- the size and status variants set the 3.4 type scale, which no typography component matches
+    <span
       id={generatedId}
-      className={cn(
-        'font-normal tracking-normal',
-        RADIO_DESCRIPTION_VARIANTS({ size, status }),
-        className,
-      )}
+      className={cn(RADIO_DESCRIPTION_VARIANTS({ size, status }), className)}
       {...props}
     >
       <Icon aria-hidden className='shrink-0' />
       {children}
-    </Label2>
+    </span>
   );
 }
 
