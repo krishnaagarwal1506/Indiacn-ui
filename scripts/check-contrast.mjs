@@ -153,6 +153,15 @@ const PAIRS = [
   ['ui toggle off track on page', 'neutral-0', 'neutral-500', UI],
   ['ui toggle thumb on off track', 'neutral-500', 'neutral-50', UI],
   ['ui toggle thumb on on track', 'primary', 'neutral-50', UI],
+  // Slider: the unfilled track is #737373 in both themes (neutral-500 light,
+  // neutral-400 dark), so it outlines the control on the page and the thumb
+  // stands out from it and from the primary range.
+  ['ui slider track on page', 'neutral-0', 'neutral-500', UI, ['light']],
+  ['ui slider track on page (dark)', 'neutral-0', 'neutral-400', UI, ['dark']],
+  ['ui slider thumb on track', 'neutral-500', 'neutral-0', UI, ['light']],
+  ['ui slider thumb on track (dark)', 'neutral-400', 'neutral-0', UI, ['dark']],
+  ['ui slider thumb on range', 'primary', 'neutral-0', UI],
+  ['ui slider thumb border on page', 'neutral-0', 'neutral-500', UI],
 ];
 
 /**
