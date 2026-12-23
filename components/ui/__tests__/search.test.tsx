@@ -1,7 +1,7 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Mic } from 'lucide-react';
-import { ChangeEvent, useState } from 'react';
+import { ChangeEvent, createRef, FormEvent, useState } from 'react';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
@@ -165,12 +165,41 @@ describe('Search', () => {
     const names = screen.getAllByRole('button').map(button => button.getAttribute('aria-label'));
     expect(names).toEqual(['Voice search', 'Clear search', 'Submit search']);
     const submit = screen.getByRole('button', { name: 'Submit search' });
-    expect(submit).toHaveAttribute('type', 'button');
+    expect(submit).toHaveAttribute('type', 'submit');
     await user.click(submit);
     expect(onSearch).toHaveBeenCalledTimes(1);
     submit.focus();
     await user.keyboard('{Enter}');
     expect(onSearch).toHaveBeenCalledTimes(2);
+  });
+
+  it('hides the clear button while disabled', () => {
+    render(<Search aria-label='Search' defaultValue='abc' disabled />);
+    expect(screen.getByRole('searchbox')).toBeDisabled();
+    expect(screen.queryByRole('button', { name: 'Clear search' })).not.toBeInTheDocument();
+  });
+
+  it('forwards ref to the input and still refocuses it after clearing', async () => {
+    const user = userEvent.setup();
+    const ref = createRef<HTMLInputElement>();
+    render(<Search aria-label='Search' ref={ref} defaultValue='abc' />);
+    const input = screen.getByRole('searchbox');
+    expect(ref.current).toBe(input);
+    await user.click(screen.getByRole('button', { name: 'Clear search' }));
+    expect(input).toHaveValue('');
+    expect(input).toHaveFocus();
+  });
+
+  it('submits its form from the search button', async () => {
+    const user = userEvent.setup();
+    const onSubmit = vi.fn((event: FormEvent) => event.preventDefault());
+    render(
+      <form role='search' onSubmit={onSubmit}>
+        <Search aria-label='Search' trailing={<SearchButton aria-label='Submit search' />} />
+      </form>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Submit search' }));
+    expect(onSubmit).toHaveBeenCalledTimes(1);
   });
 
   it('applies the size classes', () => {
@@ -217,12 +246,31 @@ describe('Search results', () => {
     expect(marks.map(mark => mark.textContent)).toEqual(['Ap', 'Ap']);
   });
 
-  it('says "No results found" when nothing matches', async () => {
+  it('marks terms after whitespace in any script, not after punctuation', async () => {
+    const user = userEvent.setup();
+    const options = [
+      { value: 'aadhaar', label: 'आधार कार्ड' },
+      { value: 'mail', label: 'Mail e-mail' },
+    ];
+    render(<Search aria-label='Service' options={options} filter='starts-with-term' />);
+    await user.type(screen.getByRole('combobox'), 'का');
+    const marks = [...screen.getByRole('listbox').querySelectorAll('strong')];
+    expect(marks.map(mark => mark.textContent)).toEqual(['का']);
+    await user.clear(screen.getByRole('combobox'));
+    await user.type(screen.getByRole('combobox'), 'ma');
+    // The filter splits words on whitespace, so the "ma" in "e-mail" isn't a word start.
+    const words = [...screen.getByRole('listbox').querySelectorAll('strong')];
+    expect(words.map(mark => mark.textContent)).toEqual(['Ma']);
+  });
+
+  it('says "No results found" in a live region that is in the page before it changes', async () => {
     const user = userEvent.setup();
     render(<Search aria-label='Fruit' options={FRUITS} />);
+    const status = screen.getByRole('status');
+    expect(status).toBeEmptyDOMElement();
     const input = screen.getByRole('combobox');
     await user.type(input, 'kiwi');
-    expect(screen.getByRole('status')).toHaveTextContent('No results found');
+    expect(status).toHaveTextContent('No results found');
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
     expect(input).toHaveAttribute('aria-expanded', 'false');
   });
@@ -246,6 +294,28 @@ describe('Search results', () => {
     await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
     expect(input).toHaveValue('Pineapple');
     expect(input).toHaveFocus();
+  });
+
+  it('leaves the list from the field with Tab and Shift+Tab', async () => {
+    const user = userEvent.setup();
+    render(<Search aria-label='Fruit' options={FRUITS} />);
+    const input = screen.getByRole('combobox');
+    await user.type(input, 'app');
+    await user.keyboard('{ArrowDown}');
+    const apple = await screen.findByRole('option', { name: 'Apple' });
+    await waitFor(() => expect(apple).toHaveFocus());
+    // Shift+Tab stops on the field and closes the list.
+    expect(fireEvent.keyDown(apple, { key: 'Tab', shiftKey: true })).toBe(false);
+    expect(input).toHaveFocus();
+    await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
+    // Tab also returns to the field, then lets the browser move on from there.
+    await user.type(input, 'l');
+    await user.keyboard('{ArrowDown}');
+    const option = await screen.findByRole('option', { name: 'Apple' });
+    await waitFor(() => expect(option).toHaveFocus());
+    expect(fireEvent.keyDown(option, { key: 'Tab' })).toBe(true);
+    expect(input).toHaveFocus();
+    await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
   });
 
   it('puts the chosen label in an uncontrolled field on click', async () => {
