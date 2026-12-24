@@ -47,7 +47,9 @@ describe('DraftLanding', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Keep my draft' }));
     expect(screen.getByRole('link', { name: 'Resume Income certificate' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Discard Income certificate' })).toHaveFocus();
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Discard Income certificate' })).toHaveFocus(),
+    );
   });
 });
 

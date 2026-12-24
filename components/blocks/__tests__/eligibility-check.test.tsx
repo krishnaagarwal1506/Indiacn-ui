@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
@@ -21,7 +21,6 @@ const RESULT: IEligibilityResult = {
   criteria: [{ label: 'Lives here', status: 'met' }],
 };
 
-/** Renders the block with sample props, plus overrides. */
 /** The rules always pass. */
 const checkAll = () => RESULT;
 
@@ -69,7 +68,8 @@ describe('EligibilityCheck', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Check eligibility' }));
 
     expect(onCheck).toHaveBeenCalledWith({ resident: 'yes', adult: 'yes' });
-    expect(await screen.findByRole('heading', { name: "You're eligible" })).toHaveFocus();
+    const target = await screen.findByRole('heading', { name: "You're eligible" });
+    await waitFor(() => expect(target).toHaveFocus());
     expect(screen.getByRole('link', { name: 'Apply now' })).toHaveAttribute('href', '#apply');
   });
 

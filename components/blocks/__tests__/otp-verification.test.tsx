@@ -81,7 +81,7 @@ describe('OtpVerification', () => {
       screen.getByText('Attempt 2 of 3. This is your last attempt before a 30-minute lockout.'),
     ).toBeInTheDocument();
     expect(field()).toHaveValue('');
-    expect(field()).toHaveFocus();
+    await waitFor(() => expect(field()).toHaveFocus());
   });
 
   it('reports a request that failed', async () => {

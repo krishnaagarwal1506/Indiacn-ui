@@ -22,7 +22,6 @@ const VALID = {
   termsAccepted: true,
 };
 
-/** Renders the block with sample props, plus overrides. */
 /** The server accepts everything. */
 const accept = () => undefined;
 
@@ -128,7 +127,8 @@ describe('GovernmentForm', () => {
     expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining(VALID));
 
     finish();
-    expect(await screen.findByRole('heading', { name: 'Application sent' })).toHaveFocus();
+    const target = await screen.findByRole('heading', { name: 'Application sent' });
+    await waitFor(() => expect(target).toHaveFocus());
   });
 
   it('saves the current answers as a draft', () => {
