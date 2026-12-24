@@ -1,0 +1,75 @@
+---
+title: India Map
+description: Map of India's states and union territories, coloured by value, with selectable regions.
+---
+
+## Introduction
+
+Use the map to compare a figure across states, or to let people choose their state. UX4G lists a Map of India but has not published a 3.4 design for it, so this is an IndiaCN design in the same visual language. It needs no map library.
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/india-map.json`}
+/>
+
+<ComponentSource
+  collapsible={false}
+  code={`import { IndiaMap } from '@/components/ui/india-map';`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<IndiaMap label="Applications received" data={{ KA: 26300, KL: 19700, MH: 34800 }} />`}
+/>
+
+## Examples
+
+### Values by state
+
+The figures here are samples, not real statistics.
+
+<ComponentPreview name='IndiaMapDefault' />
+
+### Choosing a state
+
+`onSelect` turns each region into a button.
+
+<ComponentPreview name='IndiaMapSelectable' />
+
+### Your own steps
+
+By default the range is split into five equal steps. One very large state can then push the rest into the lowest step, so set `thresholds` when your data is uneven.
+
+<ComponentPreview name='IndiaMapThresholds' />
+
+## Boundaries and credit
+
+The outlines come from the [DataMeet India community](https://github.com/datameet/maps) under CC BY 4.0, simplified for the web. They follow India's official outer boundary. Check with your department before you use the map in an official publication.
+
+The licence needs a credit, so the component shows one. If you set `hideCredit`, put the credit elsewhere on the page.
+
+## Accessibility
+
+- Every value is also in a table for screen readers, so colour is not the only way to read the map.
+- With `onSelect`, the map is one tab stop. Arrow keys, Home and End move between regions in alphabetical order. Enter or Space chooses one.
+- Chandigarh, Delhi, Lakshadweep, Puducherry, and Dadra and Nagar Haveli and Daman and Diu have round markers, as their outlines are too small to tap.
+- On a small screen the regions are still small targets. When choosing a state is a required step, offer a [Select](/docs/select) as well.
+
+## API Reference
+
+| Prop          | Type                               | Default         | Description                                          |
+| ------------- | ---------------------------------- | --------------- | ---------------------------------------------------- |
+| `data`        | `Partial<Record<code, number>>`    | —               | Value per two-letter state code                      |
+| `label`       | `string`                           | —               | What the values are. Names the map and the table     |
+| `onSelect`    | `(code: TIndiaStateCode) => void`  | —               | Makes the regions selectable                         |
+| `selected`    | `TIndiaStateCode \| null`          | `null`          | The chosen region                                    |
+| `formatValue` | `(value: number) => string`        | Indian grouping | Formats values in the text, the legend and the table |
+| `thresholds`  | `[number, number, number, number]` | even steps      | Cut-offs between the five colours                    |
+| `noDataLabel` | `string`                           | `'No data'`     | Text for regions with no value                       |
+| `hideCredit`  | `boolean`                          | `false`         | Hides the credit line                                |
+
+`INDIA_STATES` in `@/lib/india-map-data` lists every region's code and name.

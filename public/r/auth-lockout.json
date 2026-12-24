@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "auth-lockout",
+  "title": "Auth Error and Lockout",
+  "description": "Shows wrong attempts, the lockout, the unlock and a check after a suspicious sign-in.",
+  "registryDependencies": [
+    "https://indiacn.in/r/theme.json",
+    "https://indiacn.in/r/alert.json",
+    "https://indiacn.in/r/otp-verification.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/auth-lockout.tsx",
+      "content": "'use client';\n\nimport { type IOtpVerificationProps, OtpVerification } from '@/components/blocks/otp-verification';\nimport { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';\n\n/*\n * UX4G 3.4 Auth Error and Lockout: the OTP page with its attempt count, the last attempt, the\n * lockout, the unlock, and a check after a suspicious sign-in. The step itself is OtpStep.\n */\n\ninterface IAuthLockoutProps extends Omit<IOtpVerificationProps, 'notice' | 'initialStep'> {\n  /** Explains that this check was added because of an unusual sign-in. */\n  suspicious?: boolean;\n  suspiciousTitle?: string;\n  suspiciousDescription?: string;\n}\n\n/** OTP check that shows attempts, lockout and unlock (UX4G 3.4 Auth Error and Lockout). */\nfunction AuthLockout({\n  suspicious = false,\n  suspiciousTitle = 'Suspicious activity detected',\n  suspiciousDescription = 'We noticed a sign-in from a new device. Verify your identity before you continue.',\n  title = 'OTP verification',\n  ...props\n}: IAuthLockoutProps) {\n  return (\n    <OtpVerification\n      title={title}\n      notice={\n        suspicious && (\n          <Alert status='warning'>\n            <AlertTitle>{suspiciousTitle}</AlertTitle>\n            <AlertDescription className='text-sm'>{suspiciousDescription}</AlertDescription>\n          </Alert>\n        )\n      }\n      {...props}\n    />\n  );\n}\n\nexport type { IAuthLockoutProps };\nexport { AuthLockout };\n",
+      "type": "registry:component",
+      "target": "components/blocks/auth-lockout.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,79 @@
+---
+title: Journey Progress
+description: Shows where someone is in an application, above the form of the current step.
+---
+
+## Introduction
+
+Shows the steps of a long application, which one is open, and what needs attention. Use `JourneyStep` for a whole step page, or `JourneyProgress` for the indicator alone. This is UX4G 3.4's **Journey Progress Indicator** pattern ([Storybook](https://web.ux4g.gov.in/?path=/story/ux4g-patterns-application-submission-journey-progress-indicator-card--01-default)).
+
+Your app supplies the steps, the fields and the checks. Set `errors` when a field needs a change, and mark the field too, for example with [Form Field](/docs/form-field).
+
+## Preview
+
+<BlockPreview name='journey-progress' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/journey-progress.json`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`import { JourneyStep } from '@/components/blocks/journey-progress';
+import { FormField } from '@/components/ui/form-field';
+import { Input } from '@/components/ui/input';
+
+<JourneyStep
+  steps={['Eligibility', 'Personal', 'Documents', 'Submit']}
+  current={2}
+  title='Verify your details'
+  errors={errors}
+  onContinue={data => saveStep(data)}
+  onBack={goBack}
+>
+  <FormField required label='Full name'>
+    <Input id='full-name' name='fullName' />
+  </FormField>
+</JourneyStep>
+`} />
+
+## Accessibility
+
+- The steps are an ordered list. The current one has `aria-current="step"`, and each says its status in text.
+- "Step 3 of 4" is also written out, so the position does not depend on the graphic.
+- Errors are read out, and each is a link to its field. After Continue, focus goes to the first field with `aria-invalid`.
+- On small screens the list of steps scrolls sideways inside its own area.
+
+## API Reference
+
+### JourneyStep
+
+| Prop               | Type                                                     | Default             | Description                                                                   |
+| ------------------ | -------------------------------------------------------- | ------------------- | ----------------------------------------------------------------------------- |
+| `steps`            | `string[]`                                               | Required            | Names of the steps, in order                                                  |
+| `current`          | `number`                                                 | Required            | Position of the current step, from 0                                          |
+| `title`            | `string`                                                 | Required            | Page heading                                                                  |
+| `children`         | `ReactNode`                                              | Required            | The fields                                                                    |
+| `onContinue`       | `(data: FormData) => string \| void`, or a promise of it | Required            | Check or save the step. Return a message if it failed                         |
+| `onBack`           | `() => void`                                             | —                   | Shows a Back button                                                           |
+| `description`      | `string`                                                 | —                   | Text under the heading                                                        |
+| `errors`           | `{ fieldId: string; message: string }[]`                 | `[]`                | Problems with the fields                                                      |
+| `resumed`          | `boolean`                                                | `false`             | Says that the answers come from a saved draft                                 |
+| `focusOnMount`     | `boolean`                                                | `false`             | Move focus to the heading. Set it when this replaces another step on the page |
+| `layout`           | `'card' \| 'column' \| 'full'`                           | `'card'`            | Page layout                                                                   |
+| `aside`            | `ReactNode`                                              | —                   | Panel beside the form in the `column` layout. Hidden on small screens         |
+| `header`, `footer` | `ReactNode`                                              | Portal header, none | Replace or add page parts                                                     |
+
+### JourneyProgress
+
+| Prop       | Type       | Default                  | Description                                 |
+| ---------- | ---------- | ------------------------ | ------------------------------------------- |
+| `steps`    | `string[]` | Required                 | Names of the steps, in order                |
+| `current`  | `number`   | Required                 | Position of the current step, from 0        |
+| `hasError` | `boolean`  | `false`                  | Marks the current step as needing attention |
+| `label`    | `string`   | `'Application progress'` | Names the list                              |

@@ -1,0 +1,59 @@
+---
+title: Auth Error and Lockout
+description: Shows wrong attempts, the lockout, the unlock and a check after a suspicious sign-in.
+---
+
+## Introduction
+
+Use this when a sign-in needs an OTP and wrong codes lead to a lockout. This is UX4G 3.4's **Auth Error and Lockout** pattern ([Storybook](https://web.ux4g.gov.in/?path=/story/ux4g-patterns-identity-access-auth-error-lockout-card--01-otp-verification)). It is [OTP Verification](/docs/blocks/otp-verification) with its own heading and a notice for suspicious activity.
+
+## Preview
+
+<BlockPreview name='auth-lockout' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/auth-lockout.json`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<AuthLockout
+  suspicious={signIn.isNewDevice}
+  description="Enter the 6-digit code sent to +91 98XXX XXXXX"
+  initialLockedUntil={signIn.lockedUntil}
+  onVerify={code => api.verifyOtp(code)}
+  onResend={() => api.resendOtp()}
+/>`}
+/>
+
+Your app must supply:
+
+- The attempts left and the end of the lockout, in what `onVerify` returns.
+- `initialLockedUntil` when the page loads during a lockout, so a reload does not skip it.
+- The decision that a sign-in is suspicious.
+
+When the countdown ends, the citizen can try again. The server still decides if that is allowed.
+
+## Accessibility
+
+- The OTP is one field, so paste, SMS autofill and screen readers work as in any text field.
+- The waiting time and the lockout are timers, which are not read out every second.
+- The attempts left are written out and announced, with what happens after the last one.
+- The lockout says how long it lasts and who can help.
+- When the lockout ends, focus moves to the heading of the OTP screen.
+
+## API Reference
+
+| Prop                    | Type        | Default                                         | Description                        |
+| ----------------------- | ----------- | ----------------------------------------------- | ---------------------------------- |
+| `suspicious`            | `boolean`   | `false`                                         | Shows why an extra check was added |
+| `suspiciousTitle`       | `string`    | `'Suspicious activity detected'`                | Title of that notice               |
+| `suspiciousDescription` | `string`    | `'We noticed a sign-in from a new device. ...'` | Text of that notice                |
+| `title`                 | `ReactNode` | `'OTP verification'`                            | Heading                            |
+
+It also takes every prop of [OtpVerification](/docs/blocks/otp-verification), except `notice` and `initialStep`.

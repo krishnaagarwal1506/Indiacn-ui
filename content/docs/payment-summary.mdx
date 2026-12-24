@@ -1,0 +1,97 @@
+---
+title: Payment Summary
+description: Fee lines with a total in rupees, waived amounts, and the transaction details of a receipt.
+---
+
+## Introduction
+
+A payment summary shows what a citizen pays and why, before and after the payment. It is the card of UX4G 3.4's **Payment and Confirmation** pattern ([Storybook](https://web.ux4g.gov.in/?path=/story/ux4g-patterns-payment-transactions-payment-confirmation-card--01-summary)).
+
+For the whole flow, use the [Payment](/docs/blocks/payment) block.
+
+<ComponentPreview name='PaymentSummaryDefault' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/payment-summary.json`}
+/>
+
+<ComponentSource
+  collapsible={false}
+  code={`import {
+  formatRupees,
+  PaymentSummary,
+  PaymentSummaryDetail,
+  PaymentSummaryLine,
+  PaymentSummaryTotal,
+} from '@/components/ui/payment-summary';`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<PaymentSummary title="Income Certificate Application">
+  <PaymentSummaryLine label="Application fee" amount={30} />
+  <PaymentSummaryLine label="GST (18%)" amount={5.4} />
+  <PaymentSummaryTotal amount={35.4} />
+</PaymentSummary>`}
+/>
+
+Amounts are numbers in rupees. The component does not add them up: pass the total that your server worked out.
+
+## Examples
+
+### Waived fee
+
+`originalAmount` is struck through beside the new amount.
+
+<ComponentPreview name='PaymentSummaryWaived' />
+
+### Receipt
+
+<ComponentPreview name='PaymentSummaryReceipt' />
+
+### Failed payment
+
+<ComponentPreview name='PaymentSummaryFailed' />
+
+## Accessibility
+
+- The lines are a description list, so each amount is read with its label.
+- Amounts use `Intl.NumberFormat` for India, with the ₹ sign and Indian digit groups. UX4G writes "Rs".
+- A replaced amount has the hidden word "Was", because many screen readers do not announce struck-through text.
+- The colour of a receipt or a failed payment is not the only sign. Say the result in the title or heading too.
+- The copy button needs a name that says what it copies. It announces "Copied". The text can also be selected.
+
+## API Reference
+
+### PaymentSummary
+
+| Prop         | Type                                | Default     | Description                |
+| ------------ | ----------------------------------- | ----------- | -------------------------- |
+| `title`      | `ReactNode`                         | —           | What the payment is for    |
+| `titleLevel` | `2 \| 3 \| 4`                       | `2`         | Heading level of the title |
+| `tone`       | `'default' \| 'success' \| 'error'` | `'default'` | Colour of the box          |
+
+### PaymentSummaryLine and PaymentSummaryTotal
+
+| Prop             | Type        | Default  | Description                                     |
+| ---------------- | ----------- | -------- | ----------------------------------------------- |
+| `label`          | `ReactNode` | Required | Name of the fee. The total defaults to "Total"  |
+| `amount`         | `number`    | Required | Amount in rupees. Negative for a waiver         |
+| `originalAmount` | `number`    | —        | Amount it replaces, struck through              |
+| `originalLabel`  | `string`    | `'Was'`  | Word that screen readers hear before the amount |
+
+### PaymentSummaryDetail
+
+| Prop          | Type        | Default    | Description                         |
+| ------------- | ----------- | ---------- | ----------------------------------- |
+| `label`       | `ReactNode` | Required   | Name of the value                   |
+| `copyText`    | `string`    | —          | Adds a button that copies this text |
+| `copyLabel`   | `string`    | `'Copy'`   | Name of the copy button             |
+| `copiedLabel` | `string`    | `'Copied'` | Announced after copying             |
+
+`formatRupees(amount)` returns the amount as text, such as ₹1,25,000.00.

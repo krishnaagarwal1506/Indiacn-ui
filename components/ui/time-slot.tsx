@@ -451,7 +451,7 @@ function TimeSlotWeekly({
           className='mobile:flex mobile:flex-col mobile:gap-4 grid gap-2'
           style={{ gridTemplateColumns: `5rem repeat(${days.length}, minmax(7.5rem, 1fr))` }}
         >
-          <div role='row' className='contents'>
+          <div role='row' className='mobile:hidden contents'>
             <div
               role='columnheader'
               className='bg-neutral-0 mobile:hidden sticky left-0 z-2 min-h-15'

@@ -1,0 +1,67 @@
+---
+title: Session Timeout
+description: Warns before a session ends, lets people stay signed in, and says when it has ended.
+---
+
+## Introduction
+
+Use this in a signed-in area whose sessions end after a while. This is UX4G 3.4's **Session Timeout** pattern ([Storybook](https://web.ux4g.gov.in/?path=/story/ux4g-patterns-identity-access-session-timeout--01-expiring)), as a dialog over the page. The countdown is [Session Timer](/docs/session-timer).
+
+## Preview
+
+<BlockPreview name='session-timeout' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/session-timeout.json`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<SessionTimeout
+  deadline={session.expiresAt}
+  onStay={async () => {
+    const next = await api.extendSession();
+    setSession(next);
+  }}
+  onSignOut={() => signOut()}
+  onExpire={() => clearPrivateData()}
+  signInHref="/sign-in?next=/application"
+/>`}
+/>
+
+Your app must supply:
+
+- The deadline, from your server. Pass the new one after each request that extends the session. The dialog opens and closes by itself.
+- A rejected promise from `onStay` if the session could not be extended. The dialog then says so.
+- The real end of the session, on the server. This dialog only tells people about it.
+- In `onExpire`, the removal of private data from the page. The blur behind the dialog does not remove it.
+- `endedDescription`, if work was saved. Only say so if it was.
+
+Render it once, near the root of the signed-in area.
+
+## Accessibility
+
+- The dialog holds focus and starts on "Stay signed in". Escape and a click outside do nothing, because the person has to choose.
+- The time left is announced at 2 minutes, 1 minute, 30 seconds and 10 seconds, not every second.
+- The urgent and ended states change the title and icon, not only the colour.
+- Give people enough time: `warnBefore` is 5 minutes at the start.
+
+## API Reference
+
+| Prop                  | Type                          | Default                                           | Description                                               |
+| --------------------- | ----------------------------- | ------------------------------------------------- | --------------------------------------------------------- |
+| `deadline`            | `number`                      | Required                                          | When the session ends, in milliseconds since 1970         |
+| `onStay`              | `() => void \| Promise<void>` | Required                                          | Extends the session                                       |
+| `onSignOut`           | `() => void \| Promise<void>` | Required                                          | Signs out now                                             |
+| `signInHref`          | `string`                      | Required                                          | Where "Sign in to continue" goes                          |
+| `onExpire`            | `() => void`                  | —                                                 | Called once when the deadline passes                      |
+| `warnBefore`          | `number`                      | `300`                                             | Seconds before the end at which the dialog opens          |
+| `urgentBefore`        | `number`                      | `60`                                              | Seconds before the end at which it turns urgent           |
+| `expiringDescription` | `ReactNode`                   | —                                                 | Text of the first warning                                 |
+| `soonDescription`     | `ReactNode`                   | `'You will be signed out in less than a minute.'` | Text of the urgent warning. Change it with `urgentBefore` |
+| `endedDescription`    | `ReactNode`                   | `'Sign in again to continue.'`                    | Text when the session has ended                           |

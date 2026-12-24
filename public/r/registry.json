@@ -7,7 +7,7 @@
       "name": "theme",
       "type": "registry:theme",
       "title": "IndiaCN UX4G theme",
-      "description": "UX4G 3.4 design tokens \u2014 8 semantic colour scales (50\u2013900) with per-theme hover and status roles, WCAG 2.1 AA foregrounds, focus ring, elevation shadows, radius ladder, the mobile: variant and keyframes. Required by every IndiaCN component.",
+      "description": "UX4G 3.4 design tokens — 8 semantic colour scales (50–900) with per-theme hover and status roles, WCAG 2.1 AA foregrounds, focus ring, elevation shadows, radius ladder, the mobile: variant and keyframes. Required by every IndiaCN component.",
       "cssVars": {
         "theme": {
           "shadow-xs": "0px 2px 3px 1px rgb(from var(--neutral) r g b / 0.12)",
@@ -624,7 +624,7 @@
       "name": "tag",
       "type": "registry:ui",
       "title": "Tag",
-      "description": "Small label for categorising or marking content (UX4G 3.4 Tag). 4 variants (tonal, filled, outline, text) \u00d7 6 colours, 2 sizes (m, s), rectangular or pill.",
+      "description": "Small label for categorising or marking content (UX4G 3.4 Tag). 4 variants (tonal, filled, outline, text) × 6 colours, 2 sizes (m, s), rectangular or pill.",
       "dependencies": ["class-variance-authority"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
@@ -641,7 +641,7 @@
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
-      "description": "Dot, digit or icon badge that marks another element (UX4G 3.4 Badge). 3 types \u00d7 8 colours \u00d7 3 sizes.",
+      "description": "Dot, digit or icon badge that marks another element (UX4G 3.4 Badge). 3 types × 8 colours × 3 sizes.",
       "dependencies": ["class-variance-authority"],
       "registryDependencies": ["https://indiacn.in/r/theme.json"],
       "files": [
@@ -1705,6 +1705,1175 @@
         {
           "path": "components/ui/biometric-capture.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "consent-item",
+      "type": "registry:ui",
+      "title": "Consent Item",
+      "description": "Data items or purposes that a citizen agrees to one by one, with sub-items and a required mark.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/checkbox.json",
+        "https://indiacn.in/r/collapse.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/consent-item.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "payment-summary",
+      "type": "registry:ui",
+      "title": "Payment Summary",
+      "description": "Fee lines with a total in rupees, waived amounts, and the transaction details of a receipt.",
+      "dependencies": ["class-variance-authority", "lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/payment-summary.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stat-card",
+      "type": "registry:ui",
+      "title": "Stat Card",
+      "description": "A figure and what it counts, per the UX4G 3.4 dashboard overview card. Optional attention mark, trend, icon and link, with a responsive group.",
+      "dependencies": ["class-variance-authority", "lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/badge.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/stat-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "session-timer",
+      "type": "registry:ui",
+      "title": "Session Timer",
+      "description": "Large countdown to a deadline, with a bar and a warning state near the end.",
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/progress.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/session-timer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "india-map",
+      "type": "registry:ui",
+      "title": "India Map",
+      "description": "Map of India's states and union territories, coloured by value, with selectable regions.",
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/india-map.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/india-map-data.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "notification-item",
+      "type": "registry:ui",
+      "title": "Notification Item",
+      "description": "One notification with its kind, time, read state and action, in a list grouped by date.",
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/badge.json",
+        "https://indiacn.in/r/close-button.json",
+        "https://indiacn.in/r/tag.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/notification-item.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "escalation-path",
+      "type": "registry:ui",
+      "title": "Escalation Path",
+      "description": "Levels a case moves through if it is not resolved in time (UX4G 3.4 escalation path), with officer, due date and state.",
+      "dependencies": ["class-variance-authority", "lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/tag.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/escalation-path.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "portal-shell",
+      "type": "registry:block",
+      "title": "Portal Shell",
+      "description": "Page layouts for service portals: government header, citizen flow (card, column, full) and signed-in dashboard.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/avatar.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/drawer.json",
+        "https://indiacn.in/r/navbar.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/portal-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/portal-shell.tsx"
+        }
+      ]
+    },
+    {
+      "name": "eligibility-check",
+      "type": "registry:block",
+      "title": "Eligibility Check",
+      "description": "Asks one question per screen and says whether someone can apply.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/input.json",
+        "https://indiacn.in/r/journey-progress.json",
+        "https://indiacn.in/r/link.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/progress.json",
+        "https://indiacn.in/r/radio-group.json",
+        "https://indiacn.in/r/tag.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/eligibility-check.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/eligibility-check.tsx"
+        }
+      ]
+    },
+    {
+      "name": "journey-progress",
+      "type": "registry:block",
+      "title": "Journey Progress",
+      "description": "Shows where someone is in an application, above the form of the current step.",
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/alert.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/draft-status.json",
+        "https://indiacn.in/r/link.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/status-pipeline.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/journey-progress.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/journey-progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "government-form",
+      "type": "registry:block",
+      "title": "Government Form",
+      "description": "Personal details form with inline errors, an error summary and a success screen.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/checkbox.json",
+        "https://indiacn.in/r/draft-status.json",
+        "https://indiacn.in/r/form-field.json",
+        "https://indiacn.in/r/input.json",
+        "https://indiacn.in/r/input-aadhaar.json",
+        "https://indiacn.in/r/journey-progress.json",
+        "https://indiacn.in/r/link.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/radio-group.json",
+        "https://indiacn.in/r/select.json",
+        "https://indiacn.in/r/slider.json",
+        "https://indiacn.in/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/government-form.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/government-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "document-upload",
+      "type": "registry:block",
+      "title": "Document Upload",
+      "description": "Checklist of documents to upload, with progress and quality warnings.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/file-upload.json",
+        "https://indiacn.in/r/input.json",
+        "https://indiacn.in/r/journey-progress.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/progress.json",
+        "https://indiacn.in/r/tag.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/document-upload.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/document-upload.tsx"
+        }
+      ]
+    },
+    {
+      "name": "save-resume",
+      "type": "registry:block",
+      "title": "Save and Resume",
+      "description": "Offers a saved draft, shows its progress, saves as people type and guards unsaved changes.",
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/draft-status.json",
+        "https://indiacn.in/r/journey-progress.json",
+        "https://indiacn.in/r/modal.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/status-pipeline.json",
+        "https://indiacn.in/r/tag.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/save-resume.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/save-resume.tsx"
+        }
+      ]
+    },
+    {
+      "name": "submission-acknowledgement",
+      "type": "registry:block",
+      "title": "Submission Acknowledgement",
+      "description": "Confirms an application with its reference number, or says why it is not in yet.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/journey-progress.json",
+        "https://indiacn.in/r/link.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/status-pipeline.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/submission-acknowledgement.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/submission-acknowledgement.tsx"
+        }
+      ]
+    },
+    {
+      "name": "consent-capture",
+      "type": "registry:block",
+      "title": "Consent Capture",
+      "description": "Ask for consent item by item, show what was shared, and let the citizen withdraw it.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/alert.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/chip.json",
+        "https://indiacn.in/r/consent-item.json",
+        "https://indiacn.in/r/link.json",
+        "https://indiacn.in/r/modal.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/table.json",
+        "https://indiacn.in/r/tag.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/consent-capture.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/consent-capture.tsx"
+        }
+      ]
+    },
+    {
+      "name": "declaration",
+      "type": "registry:block",
+      "title": "Declaration",
+      "description": "A declaration the citizen reads to the end, agrees to and signs with their typed name.",
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/alert.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/checkbox.json",
+        "https://indiacn.in/r/form-field.json",
+        "https://indiacn.in/r/input.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/declaration.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/declaration.tsx"
+        }
+      ]
+    },
+    {
+      "name": "payment",
+      "type": "registry:block",
+      "title": "Payment",
+      "description": "Fee summary, payment method, redirect to the gateway, then a receipt, a retry or a fee waiver.",
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/alert.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/input.json",
+        "https://indiacn.in/r/modal.json",
+        "https://indiacn.in/r/payment-summary.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/radio-group.json",
+        "https://indiacn.in/r/spinner.json",
+        "https://indiacn.in/r/tag.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/payment.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/payment.tsx"
+        }
+      ]
+    },
+    {
+      "name": "my-applications",
+      "type": "registry:block",
+      "title": "My Applications",
+      "description": "A citizen's applications with totals, status filters, search, bulk selection, rows that open and an empty state with popular services.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/alert.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/checkbox.json",
+        "https://indiacn.in/r/chip.json",
+        "https://indiacn.in/r/empty-state.json",
+        "https://indiacn.in/r/link.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/result-list.json",
+        "https://indiacn.in/r/search.json",
+        "https://indiacn.in/r/sla-progress.json",
+        "https://indiacn.in/r/stat-card.json",
+        "https://indiacn.in/r/tag.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/my-applications.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/my-applications.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pending-tasks",
+      "type": "registry:block",
+      "title": "Pending Tasks",
+      "description": "What a citizen still has to do, with due dates, an overdue alert, status filters and an all-clear state.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/alert.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/chip.json",
+        "https://indiacn.in/r/empty-state.json",
+        "https://indiacn.in/r/link.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/result-list.json",
+        "https://indiacn.in/r/tag.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/pending-tasks.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/pending-tasks.tsx"
+        }
+      ]
+    },
+    {
+      "name": "citizen-profile",
+      "type": "registry:block",
+      "title": "Citizen Profile",
+      "description": "Account details with an edit form, linked services, notification switches and account deletion behind a confirmation dialog.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/alert.json",
+        "https://indiacn.in/r/avatar.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/form-field.json",
+        "https://indiacn.in/r/input.json",
+        "https://indiacn.in/r/link.json",
+        "https://indiacn.in/r/modal.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/select.json",
+        "https://indiacn.in/r/tag.json",
+        "https://indiacn.in/r/toggle.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/citizen-profile.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/citizen-profile.tsx"
+        }
+      ]
+    },
+    {
+      "name": "officer-dashboard",
+      "type": "registry:block",
+      "title": "Officer Dashboard",
+      "description": "A department officer's page with key figures, workload charts and an application queue to search, filter, sort and assign. An IndiaCN addition, not a UX4G pattern.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/alert.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/card.json",
+        "https://indiacn.in/r/chart.json",
+        "https://indiacn.in/r/checkbox.json",
+        "https://indiacn.in/r/dropdown.json",
+        "https://indiacn.in/r/empty-state.json",
+        "https://indiacn.in/r/form-field.json",
+        "https://indiacn.in/r/link.json",
+        "https://indiacn.in/r/modal.json",
+        "https://indiacn.in/r/pagination.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/search.json",
+        "https://indiacn.in/r/select.json",
+        "https://indiacn.in/r/sla-progress.json",
+        "https://indiacn.in/r/stat-card.json",
+        "https://indiacn.in/r/table.json",
+        "https://indiacn.in/r/tag.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/officer-dashboard.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/officer-dashboard.tsx"
+        }
+      ]
+    },
+    {
+      "name": "help-centre",
+      "type": "registry:block",
+      "title": "Help Centre",
+      "description": "Help articles, contact options, live chat, complaints and a searchable list of service centres.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/accordion.json",
+        "https://indiacn.in/r/alert.json",
+        "https://indiacn.in/r/breadcrumb.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/card.json",
+        "https://indiacn.in/r/empty-state.json",
+        "https://indiacn.in/r/form-field.json",
+        "https://indiacn.in/r/input.json",
+        "https://indiacn.in/r/label.json",
+        "https://indiacn.in/r/link.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/search.json",
+        "https://indiacn.in/r/select.json",
+        "https://indiacn.in/r/textarea.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/help-centre.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/help-centre.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inline-feedback",
+      "type": "registry:block",
+      "title": "Inline Feedback",
+      "description": "Field messages, an officer's note and live document checks shown next to what they are about.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/alert.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/file-upload.json",
+        "https://indiacn.in/r/form-field.json",
+        "https://indiacn.in/r/input.json",
+        "https://indiacn.in/r/input-aadhaar.json",
+        "https://indiacn.in/r/label.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/progress.json",
+        "https://indiacn.in/r/select.json",
+        "https://indiacn.in/r/tag.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/inline-feedback.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/inline-feedback.tsx"
+        }
+      ]
+    },
+    {
+      "name": "service-feedback",
+      "type": "registry:block",
+      "title": "Service Feedback",
+      "description": "Service completed, rating with comments, and thank-you screens.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/chip.json",
+        "https://indiacn.in/r/feedback-widget.json",
+        "https://indiacn.in/r/form-field.json",
+        "https://indiacn.in/r/input.json",
+        "https://indiacn.in/r/link.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/textarea.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/service-feedback.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-feedback.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sign-in",
+      "type": "registry:block",
+      "title": "Sign In",
+      "description": "Sign in with a mobile OTP, a password or Aadhaar, with a lockout and a success screen.",
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/aadhaar-authentication.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/divider.json",
+        "https://indiacn.in/r/form-field.json",
+        "https://indiacn.in/r/input.json",
+        "https://indiacn.in/r/link.json",
+        "https://indiacn.in/r/otp-verification.json",
+        "https://indiacn.in/r/portal-shell.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/sign-in.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/sign-in.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sign-up",
+      "type": "registry:block",
+      "title": "Sign Up",
+      "description": "Create an account: verify a mobile number, fill in a profile and set a password.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/form-field.json",
+        "https://indiacn.in/r/input.json",
+        "https://indiacn.in/r/link.json",
+        "https://indiacn.in/r/otp-verification.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/select.json",
+        "https://indiacn.in/r/tag.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/sign-up.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/sign-up.tsx"
+        }
+      ]
+    },
+    {
+      "name": "otp-verification",
+      "type": "registry:block",
+      "title": "OTP Verification",
+      "description": "Enter, resend and verify an OTP, with attempts left, a lockout and success.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/alert.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/form-field.json",
+        "https://indiacn.in/r/input.json",
+        "https://indiacn.in/r/input-otp.json",
+        "https://indiacn.in/r/link.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/session-timer.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/otp-verification.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/otp-verification.tsx"
+        }
+      ]
+    },
+    {
+      "name": "forgot-password",
+      "type": "registry:block",
+      "title": "Forgot Password",
+      "description": "Reset a password after an OTP, or recover the account with Aadhaar.",
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/aadhaar-authentication.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/otp-verification.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/sign-up.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/forgot-password.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/forgot-password.tsx"
+        }
+      ]
+    },
+    {
+      "name": "aadhaar-authentication",
+      "type": "registry:block",
+      "title": "Aadhaar Authentication",
+      "description": "Consent, OTP or face authentication, and every result, with an operator-assisted mode.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/alert.json",
+        "https://indiacn.in/r/biometric-capture.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/checkbox.json",
+        "https://indiacn.in/r/form-field.json",
+        "https://indiacn.in/r/input.json",
+        "https://indiacn.in/r/input-aadhaar.json",
+        "https://indiacn.in/r/otp-verification.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/radio-group.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/aadhaar-authentication.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/aadhaar-authentication.tsx"
+        }
+      ]
+    },
+    {
+      "name": "auth-lockout",
+      "type": "registry:block",
+      "title": "Auth Error and Lockout",
+      "description": "Shows wrong attempts, the lockout, the unlock and a check after a suspicious sign-in.",
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/alert.json",
+        "https://indiacn.in/r/otp-verification.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/auth-lockout.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/auth-lockout.tsx"
+        }
+      ]
+    },
+    {
+      "name": "session-timeout",
+      "type": "registry:block",
+      "title": "Session Timeout",
+      "description": "Warns before a session ends, lets people stay signed in, and says when it has ended.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/input.json",
+        "https://indiacn.in/r/modal.json",
+        "https://indiacn.in/r/session-timer.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/session-timeout.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/session-timeout.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ministry-hero",
+      "type": "registry:block",
+      "title": "Ministry Hero",
+      "description": "Banner with important information, a latest updates ticker that can be paused, and key figures.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/card.json",
+        "https://indiacn.in/r/link.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/tag.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/ministry-hero.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/ministry-hero.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ministry-about",
+      "type": "registry:block",
+      "title": "Ministry About",
+      "description": "What the ministry does and who its ministers are.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/avatar.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/card.json",
+        "https://indiacn.in/r/link.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/ministry-about.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/ministry-about.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ministry-services",
+      "type": "registry:block",
+      "title": "Ministry Services",
+      "description": "Grid of services with one tab per category.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/card.json",
+        "https://indiacn.in/r/link.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/tabs.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/ministry-services.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/ministry-services.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ministry-media",
+      "type": "registry:block",
+      "title": "Ministry Media",
+      "description": "Press releases, photos with a viewer, and videos.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/image.json",
+        "https://indiacn.in/r/link.json",
+        "https://indiacn.in/r/modal.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/tabs.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/ministry-media.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/ministry-media.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ministry-homepage",
+      "type": "registry:block",
+      "title": "Ministry Homepage",
+      "description": "Full ministry home page with header, banner, about, services, media and footer.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/card.json",
+        "https://indiacn.in/r/footer.json",
+        "https://indiacn.in/r/link.json",
+        "https://indiacn.in/r/ministry-about.json",
+        "https://indiacn.in/r/ministry-hero.json",
+        "https://indiacn.in/r/ministry-media.json",
+        "https://indiacn.in/r/ministry-services.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/social-link.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/ministry-homepage.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/ministry-homepage.tsx"
+        }
+      ]
+    },
+    {
+      "name": "notification-centre",
+      "type": "registry:block",
+      "title": "Notification Centre",
+      "description": "A header bell with an unread count and a drawer that lists every alert for the person.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/alert.json",
+        "https://indiacn.in/r/badge.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/chip.json",
+        "https://indiacn.in/r/drawer.json",
+        "https://indiacn.in/r/empty-state.json",
+        "https://indiacn.in/r/link.json",
+        "https://indiacn.in/r/notification-item.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/notification-centre.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/notification-centre.tsx"
+        }
+      ]
+    },
+    {
+      "name": "notification-preferences",
+      "type": "registry:block",
+      "title": "Notification Preferences",
+      "description": "A settings page for channels, frequency, services and WhatsApp consent.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/accordion.json",
+        "https://indiacn.in/r/alert.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/checkbox.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/radio-group.json",
+        "https://indiacn.in/r/tabs.json",
+        "https://indiacn.in/r/tag.json",
+        "https://indiacn.in/r/toggle.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/notification-preferences.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/notification-preferences.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status-updates",
+      "type": "registry:block",
+      "title": "Proactive Status Updates",
+      "description": "An application status page that updates itself and says when it cannot.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/alert.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/journey-timeline.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/sla-progress.json",
+        "https://indiacn.in/r/tag.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/status-updates.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/status-updates.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reminders",
+      "type": "registry:block",
+      "title": "Reminders",
+      "description": "Cards that remind people of appointments, certificates and drafts before a date passes.",
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/alert.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/reminders.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/reminders.tsx"
+        }
+      ]
+    },
+    {
+      "name": "message-templates",
+      "type": "registry:block",
+      "title": "SMS and Email Templates",
+      "description": "Functions that build the email, its plain-text part and the SMS, with a preview.",
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/tabs.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/message-templates.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/message-templates.tsx"
+        }
+      ]
+    },
+    {
+      "name": "service-discovery",
+      "type": "registry:block",
+      "title": "Service Discovery",
+      "description": "Portal homepage, category directory with filters, and a service page with documents, fees and steps (UX4G Global Service Discovery).",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/card.json",
+        "https://indiacn.in/r/link.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/service-search.json",
+        "https://indiacn.in/r/tag.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/service-discovery.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-discovery.tsx"
+        }
+      ]
+    },
+    {
+      "name": "service-search",
+      "type": "registry:block",
+      "title": "Service Search",
+      "description": "Search home with suggestions, results with filters in a sidebar or drawer, and a no-results page (UX4G Search & Browse).",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/breadcrumb.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/card.json",
+        "https://indiacn.in/r/checkbox.json",
+        "https://indiacn.in/r/chip.json",
+        "https://indiacn.in/r/drawer.json",
+        "https://indiacn.in/r/empty-state.json",
+        "https://indiacn.in/r/form-field.json",
+        "https://indiacn.in/r/label.json",
+        "https://indiacn.in/r/link.json",
+        "https://indiacn.in/r/pagination.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/radio-group.json",
+        "https://indiacn.in/r/result-list.json",
+        "https://indiacn.in/r/search.json",
+        "https://indiacn.in/r/select.json",
+        "https://indiacn.in/r/tag.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/service-search.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-search.tsx"
+        }
+      ]
+    },
+    {
+      "name": "consultation-booking",
+      "type": "registry:block",
+      "title": "Consultation Booking",
+      "description": "Appointment flow with providers, date and time, summary, confirmation and reschedule (UX4G Consultation Slot Booking).",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/alert.json",
+        "https://indiacn.in/r/avatar.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/card.json",
+        "https://indiacn.in/r/form-field.json",
+        "https://indiacn.in/r/input.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/radio-group.json",
+        "https://indiacn.in/r/tag.json",
+        "https://indiacn.in/r/textarea.json",
+        "https://indiacn.in/r/time-slot.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/consultation-booking.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/consultation-booking.tsx"
+        }
+      ]
+    },
+    {
+      "name": "language-switcher",
+      "type": "registry:block",
+      "title": "Language Switcher",
+      "description": "Interface language selector, inline form language toggle and a content-not-available notice (UX4G Language Switcher).",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/alert.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/chip.json",
+        "https://indiacn.in/r/dropdown.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/language-switcher.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/language-switcher.tsx"
+        }
+      ]
+    },
+    {
+      "name": "application-tracker",
+      "type": "registry:block",
+      "title": "Application Tracker",
+      "description": "Where an application stands (UX4G 3.4 Application Status Tracker): under review, action needed, rejected, delayed or approved, with every stage and the next step.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/alert.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/journey-timeline.json",
+        "https://indiacn.in/r/link.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/sla-progress.json",
+        "https://indiacn.in/r/tag.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/application-tracker.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/application-tracker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "grievance-tracker",
+      "type": "registry:block",
+      "title": "Grievance Tracker",
+      "description": "Follows a grievance (UX4G 3.4 Grievance Status Tracker): details, timeline, officer, escalation path, resolution feedback and reopening.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/application-tracker.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/escalation-path.json",
+        "https://indiacn.in/r/feedback-widget.json",
+        "https://indiacn.in/r/form-field.json",
+        "https://indiacn.in/r/link.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/select.json",
+        "https://indiacn.in/r/tabs.json",
+        "https://indiacn.in/r/textarea.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/grievance-tracker.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/grievance-tracker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inspection-slot",
+      "type": "registry:block",
+      "title": "Inspection Slot",
+      "description": "Books a field inspection or test (UX4G 3.4 Inspection and Test Slot): notice, slot, confirmation, reschedule and a slot picked by the officer.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/application-tracker.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/form-field.json",
+        "https://indiacn.in/r/input.json",
+        "https://indiacn.in/r/link.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/select.json",
+        "https://indiacn.in/r/status-pipeline.json",
+        "https://indiacn.in/r/time-slot.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/inspection-slot.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/inspection-slot.tsx"
         }
       ]
     }

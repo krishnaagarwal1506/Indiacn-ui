@@ -1,0 +1,96 @@
+---
+title: Application Tracker
+description: Where an application stands, why, and what to do next.
+---
+
+## Introduction
+
+The page a citizen opens to check an application by its number. It shows the state, the time left, every stage with its date, and the one action that state needs. This is UX4G 3.4's **Application Status Tracker** pattern ([Storybook](https://web.ux4g.gov.in/?path=/story/ux4g-patterns-status-tracker-application-status-tracker-card--01-under-review)).
+
+## Preview
+
+<BlockPreview name='application-tracker' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/application-tracker.json`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<ApplicationTracker
+  serviceName="Income Certificate"
+  applicationId="INC-2026-MH-04127"
+  status="action-needed"
+  sla={{ value: 27, label: '11 days left', status: 'warning' }}
+  notice={{ title: 'Upload your income proof' }}
+  stages={[
+    { title: 'Application submitted', date: '07 Apr 2026', status: 'completed' },
+    { title: 'Officer review', date: '10 Apr 2026', status: 'active' },
+    { title: 'Certificate issued', date: 'Expected 22 Apr 2026', status: 'pending' },
+  ]}
+  onAction={() => router.push('/upload')}
+/>`}
+/>
+
+Your app supplies the state, the stages, the reason for a delay or rejection, and what the button does. `onAction` can be async: the button shows it is working, a second click does nothing, and a returned `error` is shown above the button.
+
+| Status          | Button                    | Contact link |
+| --------------- | ------------------------- | ------------ |
+| `under-review`  | None                      | No           |
+| `action-needed` | Upload documents          | No           |
+| `rejected`      | Reapply                   | Yes          |
+| `delayed`       | Escalate this application | No           |
+| `approved`      | Download certificate      | Yes          |
+
+## Accessibility
+
+- The state is a tag with text, and a change to it is announced. Each stage says whether it is completed, current or not started, and the current one has `aria-current="step"`.
+- The application number is plain text that can be selected. The button beside it copies it and says so.
+- Give the reason for a delay in plain words, with the new date. Put the steps to fix a rejection in `notice.steps`.
+- The service name is the page's `h1`.
+- UX4G keeps the "days left" bar on approved and rejected applications. Leave `sla` out there, as no time limit is running.
+
+## API Reference
+
+### ApplicationTracker
+
+| Prop            | Type                                                                         | Default                | Description                                   |
+| --------------- | ---------------------------------------------------------------------------- | ---------------------- | --------------------------------------------- |
+| `serviceName`   | `string`                                                                     | Required               | Name of the service                           |
+| `applicationId` | `string`                                                                     | Required               | Application number                            |
+| `status`        | `'under-review' \| 'action-needed' \| 'rejected' \| 'delayed' \| 'approved'` | Required               | State of the application                      |
+| `stages`        | `ITrackerStage[]`                                                            | Required               | Every stage, in order                         |
+| `sla`           | `ITrackerSla`                                                                | —                      | Time used and time left                       |
+| `notice`        | `ITrackerMessage`                                                            | —                      | `title`, `description` and `steps` at the top |
+| `onAction`      | `(status) => result`                                                         | —                      | The action of the state. May be async         |
+| `actionLabel`   | `string`                                                                     | From status            | Text of the button                            |
+| `contactHref`   | `string`                                                                     | —                      | Office page or `tel:` link                    |
+| `contactLabel`  | `string`                                                                     | `'Contact the office'` | Text of that link                             |
+| `backHref`      | `string`                                                                     | —                      | Shows a Back link                             |
+
+`layout`, `aside`, `header`, `footer` and `className` go to `FlowShell`.
+
+### ITrackerStage
+
+| Field         | Type                                   | Description                                        |
+| ------------- | -------------------------------------- | -------------------------------------------------- |
+| `title`       | `string`                               | Name of the stage                                  |
+| `date`        | `string`                               | Date in words. Say when it is an estimate          |
+| `status`      | `'completed' \| 'active' \| 'pending'` | Where the stage stands                             |
+| `description` | `string`                               | More about the stage                               |
+| `note`        | `string`                               | Deadline or sub-status, such as "2 days remaining" |
+
+### ITrackerSla
+
+| Field    | Type         | Description                            |
+| -------- | ------------ | -------------------------------------- |
+| `value`  | `number`     | Share of the time limit used, 0 to 100 |
+| `label`  | `string`     | Time left in words. Names the bar      |
+| `status` | `TSlaStatus` | Colour of the bar                      |
+
+The file also exports the parts it is built from, such as `TrackerSummary`, `TrackerTimeline` and `ReferenceNumber`. [Grievance Tracker](/docs/blocks/grievance-tracker) and [Inspection Slot](/docs/blocks/inspection-slot) use them.

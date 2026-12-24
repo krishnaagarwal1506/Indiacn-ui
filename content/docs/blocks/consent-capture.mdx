@@ -1,0 +1,116 @@
+---
+title: Consent Capture
+description: Ask for consent item by item, show what was shared, and let the citizen withdraw it.
+---
+
+## Introduction
+
+This block covers two UX4G 3.4 patterns: **Consent Capture** ([Storybook](https://web.ux4g.gov.in/?path=/story/ux4g-patterns-consent-declaration-consent-capture-card--01-default)) and the Data Sharing Consent flow on the UX4G website. It has three parts:
+
+- `ConsentCapture` asks for consent. With `details` on each item, it is also the data sharing screen: who gets the data, why, and for how long.
+- `ConsentLog` shows what the citizen agreed to, and lets them withdraw it.
+- `ConsentHistory` lists past consents, with a filter by scheme.
+
+## Preview
+
+<BlockPreview name='consent-capture' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/consent-capture.json`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<ConsentCapture
+  description="The Revenue Department needs these details to check your application."
+  items={[
+    { id: 'profile', title: 'Profile information', description: 'Name, Date of Birth', required: true },
+    { id: 'email', title: 'Email', description: 'To send you updates' },
+  ]}
+  onAllow={async ids => {
+    const { error } = await saveConsent(ids);
+    if (error) return error;
+    router.push('/next-step');
+  }}
+  onDeny={() => recordRefusal()}
+/>`}
+/>
+
+Your app must supply:
+
+- The items, in plain words, with the purpose, the receiver and how long the data is kept.
+- A server that stores each answer with its date and time, and checks the required items again.
+- A real stop to the data sharing when `onWithdrawItem` or `onWithdrawAll` runs. Update `items` before the promise resolves.
+- Legal review of the text. The block makes no claim that your page meets the DPDP Act.
+
+An action can return a message. The block shows it as an error, and also shows a general error if the promise fails.
+
+## Accessibility
+
+- Nothing is ticked at the start, and no prop can change that.
+- Allow and Deny are the same size. Withdrawing takes one button and one confirmation.
+- If a required item is not ticked, focus moves to it and the reason is linked to the checkbox.
+- The confirm dialog says what will stop. Escape cancels it. After a withdrawal, the result is announced and focus moves to the page heading.
+- Each status is written in words, not shown by colour alone.
+- On small screens the history table scrolls inside its own box.
+
+## API Reference
+
+All three parts take `title`, `description`, `layout`, `size`, `aside`, `header` and `footer`. The last five go to `FlowShell`.
+
+### ConsentCapture
+
+| Prop             | Type                                                | Default     | Description                                              |
+| ---------------- | --------------------------------------------------- | ----------- | -------------------------------------------------------- |
+| `items`          | `IConsentRequestItem[]`                             | Required    | What you ask for                                         |
+| `onAllow`        | `(ids: string[]) => string \| void \| Promise<...>` | Required    | Gets the ids of the ticked items and sub-items           |
+| `onDeny`         | `() => string \| void \| Promise<...>`              | Required    | Records the refusal                                      |
+| `scheme`         | `string`                                            | —           | Scheme or service the consent is for                     |
+| `validUntil`     | `ReactNode`                                         | —           | End date of the consent, already formatted               |
+| `validityNote`   | `string`                                            | —           | How the date was worked out                              |
+| `onEditValidity` | `() => void`                                        | —           | Adds an Edit button beside the date                      |
+| `notes`          | `ReactNode`                                         | A sentence  | Legal note above the buttons                             |
+| `initialStep`    | `'request' \| 'denied'`                             | `'request'` | `denied` opens with the "You have not given consent" box |
+
+### IConsentRequestItem
+
+| Field         | Type                                                  | Description                            |
+| ------------- | ----------------------------------------------------- | -------------------------------------- |
+| `id`          | `string`                                              | Sent to `onAllow`                      |
+| `title`       | `string`                                              | Name of the data, purpose or receiver  |
+| `description` | `ReactNode`                                           | What it covers                         |
+| `icon`        | `ReactNode`                                           | 24px icon                              |
+| `required`    | `boolean`                                             | The citizen cannot continue without it |
+| `subItems`    | `{ id: string; label: string; required?: boolean }[]` | Parts that can be ticked one by one    |
+| `details`     | `{ label: string; value: ReactNode }[]`               | Purpose, receiver, how long it is kept |
+
+### ConsentLog
+
+It also takes `scheme`, `validUntil`, `validityNote` and `onEditValidity`.
+
+| Prop                | Type                                             | Default    | Description                                             |
+| ------------------- | ------------------------------------------------ | ---------- | ------------------------------------------------------- |
+| `items`             | `IConsentLogItem[]`                              | Required   | Items with a `status`, `required` and `withdrawImpact`  |
+| `givenOn`           | `ReactNode`                                      | —          | When consent was given                                  |
+| `historyHref`       | `string`                                         | —          | Link to all past consents                               |
+| `onWithdrawItem`    | `(id: string) => string \| void \| Promise<...>` | —          | Withdraws one item. Adds a button to each optional item |
+| `onWithdrawAll`     | `() => string \| void \| Promise<...>`           | —          | Withdraws everything. Adds one button                   |
+| `withdrawAllImpact` | `string`                                         | A sentence | What stops when everything is withdrawn                 |
+| `withdrawNote`      | `string`                                         | —          | Extra text in the dialog                                |
+| `onClose`           | `() => void`                                     | —          | Adds a Close button                                     |
+| `initialWithdraw`   | `string`                                         | —          | Item id, or `all`, whose dialog is open at the start    |
+
+`status` is `active`, `shared`, `partly-shared`, `not-shared`, `withdrawn` or `expired`.
+
+### ConsentHistory
+
+| Prop           | Type               | Default  | Description                                                                               |
+| -------------- | ------------------ | -------- | ----------------------------------------------------------------------------------------- |
+| `records`      | `IConsentRecord[]` | Required | Rows with `id`, `scheme`, `recipient`, `data`, `givenOn`, `status` and an optional `href` |
+| `backHref`     | `string`           | —        | Back link                                                                                 |
+| `downloadHref` | `string`           | —        | PDF of the history                                                                        |

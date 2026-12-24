@@ -1,7 +1,7 @@
 /**
  * Catches registry items that would not compile once installed with `shadcn add`:
  *
- * 1. Every `@/components/ui/<name>` import in an item's files must be listed in
+ * 1. Every `@/components/ui/<name>` or `@/components/blocks/<name>` import in an item's files must be listed in
  *    that item's `registryDependencies`, or the CLI writes a file whose import
  *    does not resolve in a fresh project.
  * 2. Every `code` snippet in `registry/index.ts` must import (or declare) each
@@ -35,10 +35,12 @@ for (const item of registry.items) {
   const deps = new Set((item.registryDependencies ?? []).map(depName));
   for (const file of item.files) {
     const source = read(file.path);
-    for (const [, name] of source.matchAll(/from\s+['"]@\/components\/ui\/([\w-]+)['"]/g)) {
+    for (const [, dir, name] of source.matchAll(
+      /from\s+['"]@\/components\/(ui|blocks)\/([\w-]+)['"]/g,
+    )) {
       if (name === item.name || deps.has(name)) continue;
       problems.push(
-        `${item.name}: ${file.path} imports @/components/ui/${name} but registryDependencies ` +
+        `${item.name}: ${file.path} imports @/components/${dir}/${name} but registryDependencies ` +
           `has no ${REGISTRY_URL}/${name}.json`,
       );
     }

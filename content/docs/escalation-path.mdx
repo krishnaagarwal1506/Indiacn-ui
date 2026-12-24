@@ -1,0 +1,76 @@
+---
+title: Escalation Path
+description: The levels a grievance or request moves through if it is not resolved in time.
+---
+
+## Introduction
+
+An escalation path shows who handles a case now, by when, and who gets it next. It is the escalation tree of UX4G 3.4's [Grievance Status Tracker](https://web.ux4g.gov.in/?path=/story/ux4g-patterns-status-tracker-grievance-status-tracker-card--04-escalation-tree) pattern.
+
+For the dated steps of one case, use [Journey Timeline](/docs/journey-timeline).
+
+<ComponentPreview name='EscalationPathDefault' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/escalation-path.json`}
+/>
+
+<ComponentSource
+  collapsible={false}
+  code={`import {
+  EscalationLevel,
+  EscalationLevels,
+  EscalationPath,
+  EscalationPathDescription,
+  EscalationPathTitle,
+} from '@/components/ui/escalation-path';`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<EscalationPath>
+  <EscalationPathTitle>Escalation path</EscalationPathTitle>
+  <EscalationLevels aria-label="Escalation path">
+    <EscalationLevel level={1} officer="District Grievance Officer" due="14 Apr 2026" status="current" />
+    <EscalationLevel level={2} officer="State Appellate Authority" />
+  </EscalationLevels>
+</EscalationPath>`}
+/>
+
+## Examples
+
+### After an escalation
+
+`EscalationLevels` also works without the card. Use `statusLabel` to say what happened at a level.
+
+<ComponentPreview name='EscalationPathEscalated' />
+
+## Accessibility
+
+- The levels are an ordered list. Name it with `aria-label` or `aria-labelledby`.
+- Each level says its state in a tag with text and an icon, so colour is never the only sign. The level that has the case is also marked `aria-current="step"`.
+- `EscalationPathTitle` is a level 3 heading. Pass `aria-level` to fit your page's outline.
+- Write dates in words, and say what the date is with `dueLabel`.
+
+## API Reference
+
+### EscalationLevel
+
+| Prop          | Type                                     | Default      | Description                               |
+| ------------- | ---------------------------------------- | ------------ | ----------------------------------------- |
+| `level`       | `number`                                 | Required     | Position of the level, starting at 1      |
+| `officer`     | `string`                                 | Required     | Designation of the officer or authority   |
+| `office`      | `ReactNode`                              | —            | Office or department                      |
+| `due`         | `ReactNode`                              | —            | When this level has to act by, or acted   |
+| `dueLabel`    | `string`                                 | `'Due'`      | Words before `due`                        |
+| `status`      | `'completed' \| 'current' \| 'upcoming'` | `'upcoming'` | Where the case stands                     |
+| `statusLabel` | `string`                                 | From status  | Text of the state tag                     |
+| `levelLabel`  | `string`                                 | `'Level'`    | Word before the number                    |
+| `children`    | `ReactNode`                              | —            | Anything else, such as when it takes over |
+
+`EscalationPath`, `EscalationPathTitle`, `EscalationPathDescription` and `EscalationLevels` take the props of the element they render.

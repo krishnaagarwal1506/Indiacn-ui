@@ -139,6 +139,12 @@ import {
   ComboboxStatuses,
 } from '@/components/examples/combobox-demo';
 import {
+  ConsentItemDefault,
+  ConsentItemError,
+  ConsentItemPurpose,
+  ConsentItemStatus,
+} from '@/components/examples/consent-item-demo';
+import {
   DatePickerDefault,
   DatePickerTriggers,
   DateRangePickerDefault,
@@ -180,6 +186,10 @@ import {
   EmptyStateWithDescription,
 } from '@/components/examples/empty-state-demo';
 import {
+  EscalationPathDefault,
+  EscalationPathEscalated,
+} from '@/components/examples/escalation-path-demo';
+import {
   FeedbackRatingDefault,
   FeedbackWidgetDefault,
 } from '@/components/examples/feedback-widget-demo';
@@ -210,6 +220,11 @@ import {
   ImageRatios,
   ImageRounded,
 } from '@/components/examples/image-demo';
+import {
+  IndiaMapDefault,
+  IndiaMapSelectable,
+  IndiaMapThresholds,
+} from '@/components/examples/india-map-demo';
 import {
   InputAadhaarDefault,
   InputAadhaarMasked,
@@ -282,11 +297,22 @@ import {
 } from '@/components/examples/modal-demo';
 import { NavbarDefault } from '@/components/examples/navbar-demo';
 import {
+  NotificationItemDefault,
+  NotificationItemDismissible,
+  NotificationItemTones,
+} from '@/components/examples/notification-item-demo';
+import {
   PaginationDefault,
   PaginationJoined,
   PaginationSizes,
   PaginationWithEllipsis,
 } from '@/components/examples/pagination-demo';
+import {
+  PaymentSummaryDefault,
+  PaymentSummaryFailed,
+  PaymentSummaryReceipt,
+  PaymentSummaryWaived,
+} from '@/components/examples/payment-summary-demo';
 import { PopoverDefault, PopoverPlacements } from '@/components/examples/popover-demo';
 import {
   ProgressCircleDefault,
@@ -334,6 +360,12 @@ import {
   SelectStates,
 } from '@/components/examples/select-demo';
 import {
+  SessionTimerDefault,
+  SessionTimerExpire,
+  SessionTimerInline,
+  SessionTimerWarning,
+} from '@/components/examples/session-timer-demo';
+import {
   SidebarCollapsed,
   SidebarDefault,
   SidebarProfile,
@@ -372,6 +404,12 @@ import {
   SpinnerSizes,
   SpinnerVariants,
 } from '@/components/examples/spinner-demo';
+import {
+  StatCardDefault,
+  StatCardIcon,
+  StatCardLink,
+  StatCardTrend,
+} from '@/components/examples/stat-card-demo';
 import {
   StatusPipelineDefault,
   StatusPipelineLabelPositions,
@@ -11312,5 +11350,849 @@ export default function Component() {
   );
 }`,
     files: [{ path: 'components/examples/sidebar-demo.tsx', type: 'registry:example', target: '' }],
+  },
+  ConsentItemDefault: {
+    name: 'ConsentItemDefault',
+    description: 'Consent list with sub-items and a Select all checkbox',
+    type: 'registry:example',
+    component: ConsentItemDefault,
+    registryDependencies: ['consent-item'],
+    code: `import { Mail, MapPin, UserRound } from 'lucide-react';
+import { ConsentItem, ConsentList } from '@/components/ui/consent-item';
+
+const DOCUMENTS = [
+  { value: 'aadhaar', label: 'Aadhaar Card', required: true },
+  { value: 'pan', label: 'PAN' },
+  { value: 'driving-licence', label: 'Driving Licence' },
+];
+
+export default function Component() {
+  return (
+    <ConsentList aria-label='Information to share' className='max-w-lg'>
+      <ConsentItem title='Documents' subItems={DOCUMENTS} />
+      <ConsentItem
+        value='profile'
+        icon={<UserRound />}
+        title='Profile information'
+        description='Name, Date of Birth, Gender'
+      />
+      <ConsentItem value='email' icon={<Mail />} title='Get your email' />
+      <ConsentItem value='location' icon={<MapPin />} title='Location' />
+    </ConsentList>
+  );
+}`,
+    files: [
+      { path: 'components/examples/consent-item-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  ConsentItemPurpose: {
+    name: 'ConsentItemPurpose',
+    description: 'Consent items with the purpose and how long data is kept',
+    type: 'registry:example',
+    component: ConsentItemPurpose,
+    registryDependencies: ['consent-item'],
+    code: `import { ConsentItem, ConsentList } from '@/components/ui/consent-item';
+import { Body2 } from '@/components/ui/typography';
+
+export default function Component() {
+  return (
+    <ConsentList aria-label='Who gets your data' className='max-w-lg'>
+      <ConsentItem
+        required
+        value='bank'
+        title='Bank of India'
+        description='Gets your Aadhaar and name'
+      >
+        <Body2 className='text-neutral-700'>To match your account. Kept for 1 year.</Body2>
+      </ConsentItem>
+      <ConsentItem value='sms' title='SMS Gateway' description='Gets your mobile number'>
+        <Body2 className='text-neutral-700'>
+          To send status alerts. Kept until the scheme ends.
+        </Body2>
+      </ConsentItem>
+    </ConsentList>
+  );
+}`,
+    files: [
+      { path: 'components/examples/consent-item-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  ConsentItemError: {
+    name: 'ConsentItemError',
+    description: 'Required consent item with an error',
+    type: 'registry:example',
+    component: ConsentItemError,
+    registryDependencies: ['consent-item'],
+    code: `import { FileText } from 'lucide-react';
+import { ConsentItem, ConsentList } from '@/components/ui/consent-item';
+
+export default function Component() {
+  return (
+    <ConsentList aria-label='Information needed' className='max-w-lg'>
+      <ConsentItem
+        required
+        value='income'
+        icon={<FileText />}
+        title='Income records'
+        description='From the Income Tax Department'
+        error='Tick this to continue with your application.'
+      />
+    </ConsentList>
+  );
+}`,
+    files: [
+      { path: 'components/examples/consent-item-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  ConsentItemStatus: {
+    name: 'ConsentItemStatus',
+    description: 'Read-only consent list with the status of each item',
+    type: 'registry:example',
+    component: ConsentItemStatus,
+    registryDependencies: ['consent-item'],
+    code: `import { MapPin, UserRound } from 'lucide-react';
+import { ConsentItem, ConsentList } from '@/components/ui/consent-item';
+import { Tag } from '@/components/ui/tag';
+
+const SHARED_DOCUMENTS = [
+  { value: 'aadhaar', label: 'Aadhaar Card', end: <Tag color='success'>Shared</Tag> },
+  { value: 'pan', label: 'PAN', end: <Tag color='neutral'>Not shared</Tag> },
+];
+
+export default function Component() {
+  return (
+    <ConsentList aria-label='Information you shared' className='max-w-lg'>
+      <ConsentItem
+        title='Documents'
+        end={<Tag color='warning'>Partly shared</Tag>}
+        subItems={SHARED_DOCUMENTS}
+      />
+      <ConsentItem
+        icon={<UserRound />}
+        title='Profile information'
+        description='Name, Date of Birth, Gender'
+        end={<Tag color='success'>Shared</Tag>}
+      />
+      <ConsentItem icon={<MapPin />} title='Location' end={<Tag color='neutral'>Not shared</Tag>} />
+    </ConsentList>
+  );
+}`,
+    files: [
+      { path: 'components/examples/consent-item-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  PaymentSummaryDefault: {
+    name: 'PaymentSummaryDefault',
+    description: 'Fee lines with a total',
+    type: 'registry:example',
+    component: PaymentSummaryDefault,
+    registryDependencies: ['payment-summary'],
+    code: `import { PaymentSummary, PaymentSummaryLine, PaymentSummaryTotal } from '@/components/ui/payment-summary';
+
+export default function Component() {
+  return (
+    <PaymentSummary title='Income Certificate Application' className='max-w-md'>
+      <PaymentSummaryLine label='Application fee' amount={30} />
+      <PaymentSummaryLine label='Processing charge' amount={5} />
+      <PaymentSummaryLine label='GST (18%)' amount={6.3} />
+      <PaymentSummaryTotal amount={41.3} />
+    </PaymentSummary>
+  );
+}`,
+    files: [
+      {
+        path: 'components/examples/payment-summary-demo.tsx',
+        type: 'registry:example',
+        target: '',
+      },
+    ],
+  },
+  PaymentSummaryWaived: {
+    name: 'PaymentSummaryWaived',
+    description: 'Waived fees with the old amounts struck through',
+    type: 'registry:example',
+    component: PaymentSummaryWaived,
+    registryDependencies: ['payment-summary'],
+    code: `import { PaymentSummary, PaymentSummaryLine, PaymentSummaryTotal } from '@/components/ui/payment-summary';
+
+export default function Component() {
+  return (
+    <PaymentSummary tone='success' title='Fee waived' className='max-w-md'>
+      <PaymentSummaryLine label='Application fee' amount={0} originalAmount={30} />
+      <PaymentSummaryLine label='Processing charge' amount={0} originalAmount={5} />
+      <PaymentSummaryLine label='GST (18%)' amount={0} originalAmount={6.3} />
+      <PaymentSummaryTotal label='Total payable' amount={0} originalAmount={41.3} />
+    </PaymentSummary>
+  );
+}`,
+    files: [
+      {
+        path: 'components/examples/payment-summary-demo.tsx',
+        type: 'registry:example',
+        target: '',
+      },
+    ],
+  },
+  PaymentSummaryReceipt: {
+    name: 'PaymentSummaryReceipt',
+    description: 'Receipt with a copyable transaction ID',
+    type: 'registry:example',
+    component: PaymentSummaryReceipt,
+    registryDependencies: ['payment-summary'],
+    code: `import { PaymentSummary, PaymentSummaryDetail, PaymentSummaryLine } from '@/components/ui/payment-summary';
+
+export default function Component() {
+  return (
+    <PaymentSummary tone='success' title='Payment receipt' className='max-w-md'>
+      <PaymentSummaryLine label='Amount paid' amount={41.3} />
+      <PaymentSummaryDetail
+        label='Transaction ID'
+        copyText='PG2026MH04127TX'
+        copyLabel='Copy transaction ID'
+      >
+        PG2026MH04127TX
+      </PaymentSummaryDetail>
+      <PaymentSummaryDetail label='Method'>UPI</PaymentSummaryDetail>
+      <PaymentSummaryDetail label='Date and time'>12 Apr 2026, 2:34 PM IST</PaymentSummaryDetail>
+    </PaymentSummary>
+  );
+}`,
+    files: [
+      {
+        path: 'components/examples/payment-summary-demo.tsx',
+        type: 'registry:example',
+        target: '',
+      },
+    ],
+  },
+  PaymentSummaryFailed: {
+    name: 'PaymentSummaryFailed',
+    description: 'Details of a failed payment',
+    type: 'registry:example',
+    component: PaymentSummaryFailed,
+    registryDependencies: ['payment-summary'],
+    code: `import { PaymentSummary, PaymentSummaryDetail, PaymentSummaryLine } from '@/components/ui/payment-summary';
+
+export default function Component() {
+  return (
+    <PaymentSummary tone='error' title='Failed payment' className='max-w-md'>
+      <PaymentSummaryDetail label='Reason'>Bank declined</PaymentSummaryDetail>
+      <PaymentSummaryLine label='Attempted amount' amount={41.3} />
+      <PaymentSummaryDetail label='Method'>UPI</PaymentSummaryDetail>
+      <PaymentSummaryDetail label='Date and time'>12 Apr 2026, 2:34 PM IST</PaymentSummaryDetail>
+    </PaymentSummary>
+  );
+}`,
+    files: [
+      {
+        path: 'components/examples/payment-summary-demo.tsx',
+        type: 'registry:example',
+        target: '',
+      },
+    ],
+  },
+  StatCardDefault: {
+    name: 'StatCardDefault',
+    description: 'Totals with an attention mark',
+    type: 'registry:example',
+    component: StatCardDefault,
+    registryDependencies: ['stat-card'],
+    code: `import { StatCard, StatCardGroup } from '@/components/ui/stat-card';
+
+export default function Component() {
+  return (
+    <StatCardGroup aria-label='Your applications' className='w-full'>
+      <StatCard value={2} label='Active' />
+      <StatCard value={1} label='Needs attention' attention />
+      <StatCard value={5} label='Completed' />
+      <StatCard value={8} label='Total' />
+    </StatCardGroup>
+  );
+}`,
+    files: [
+      { path: 'components/examples/stat-card-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  StatCardIcon: {
+    name: 'StatCardIcon',
+    description: 'With an icon',
+    type: 'registry:example',
+    component: StatCardIcon,
+    registryDependencies: ['stat-card'],
+    code: `import { CircleCheck, Clock, Inbox } from 'lucide-react';
+import { StatCard, StatCardGroup } from '@/components/ui/stat-card';
+
+export default function Component() {
+  return (
+    <StatCardGroup aria-label='Applications by stage' className='w-full'>
+      <StatCard value={24} label='New' icon={<Inbox />} />
+      <StatCard value={61} label='In review' icon={<Clock />} />
+      <StatCard value={148} label='Decided' icon={<CircleCheck />} />
+    </StatCardGroup>
+  );
+}`,
+    files: [
+      { path: 'components/examples/stat-card-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  StatCardTrend: {
+    name: 'StatCardTrend',
+    description: 'With a trend since last week',
+    type: 'registry:example',
+    component: StatCardTrend,
+    registryDependencies: ['stat-card'],
+    code: `import { StatCard, StatCardGroup } from '@/components/ui/stat-card';
+
+export default function Component() {
+  return (
+    <StatCardGroup aria-label='This week' className='w-full'>
+      <StatCard
+        value='1,284'
+        label='Applications received'
+        trend={{ label: '12% more than last week', direction: 'up' }}
+      />
+      <StatCard
+        value={7}
+        label='Past the time limit'
+        attention='Needs attention'
+        trend={{ label: '3 more than last week', direction: 'up', tone: 'negative' }}
+      />
+      <StatCard
+        value='6 days'
+        label='Average time to decide'
+        trend={{ label: '2 days less than last week', direction: 'down', tone: 'positive' }}
+      />
+    </StatCardGroup>
+  );
+}`,
+    files: [
+      { path: 'components/examples/stat-card-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  StatCardLink: {
+    name: 'StatCardLink',
+    description: 'The whole card as a link',
+    type: 'registry:example',
+    component: StatCardLink,
+    registryDependencies: ['stat-card'],
+    code: `import { Clock, FileText } from 'lucide-react';
+import { StatCard, StatCardGroup } from '@/components/ui/stat-card';
+
+export default function Component() {
+  return (
+    <StatCardGroup aria-label='Go to a list' className='w-full'>
+      <StatCard value={3} label='Pending tasks' icon={<Clock />} href='#pending-tasks' />
+      <StatCard value={8} label='Applications' icon={<FileText />} href='#applications' />
+    </StatCardGroup>
+  );
+}`,
+    files: [
+      { path: 'components/examples/stat-card-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  SessionTimerDefault: {
+    name: 'SessionTimerDefault',
+    description: 'Countdown with a bar.',
+    type: 'registry:example',
+    component: SessionTimerDefault,
+    registryDependencies: ['session-timer'],
+    code: `import { useCallback, useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { SessionTimer } from '@/components/ui/session-timer';
+
+/** A real deadline comes from your server. */
+const inSeconds = (seconds: number) => Date.now() + seconds * 1000;
+
+export default function Component() {
+  const [deadline, setDeadline] = useState(() => inSeconds(287));
+  const handleRestart = useCallback(() => setDeadline(inSeconds(287)), []);
+
+  return (
+    <div className='flex w-full max-w-sm flex-col items-center gap-6'>
+      <SessionTimer deadline={deadline} duration={600} />
+      <Button variant='outline' onClick={handleRestart}>
+        Restart
+      </Button>
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/session-timer-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  SessionTimerWarning: {
+    name: 'SessionTimerWarning',
+    description: 'Warning state in the last minute.',
+    type: 'registry:example',
+    component: SessionTimerWarning,
+    registryDependencies: ['session-timer'],
+    code: `import { useState } from 'react';
+import { SessionTimer } from '@/components/ui/session-timer';
+
+/** A real deadline comes from your server. */
+const inSeconds = (seconds: number) => Date.now() + seconds * 1000;
+
+export default function Component() {
+  const [deadline] = useState(() => inSeconds(57));
+
+  return (
+    <div className='w-full max-w-sm'>
+      <SessionTimer deadline={deadline} duration={300} />
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/session-timer-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  SessionTimerExpire: {
+    name: 'SessionTimerExpire',
+    description: 'Calls onExpire once when the time is up.',
+    type: 'registry:example',
+    component: SessionTimerExpire,
+    registryDependencies: ['session-timer'],
+    code: `import { useCallback, useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { SessionTimer } from '@/components/ui/session-timer';
+import { Body2 } from '@/components/ui/typography';
+
+/** A real deadline comes from your server. */
+const inSeconds = (seconds: number) => Date.now() + seconds * 1000;
+
+export default function Component() {
+  const [deadline, setDeadline] = useState(() => inSeconds(10));
+  const [expired, setExpired] = useState(false);
+  const handleExpire = useCallback(() => setExpired(true), []);
+  const handleRestart = useCallback(() => {
+    setExpired(false);
+    setDeadline(inSeconds(10));
+  }, []);
+
+  return (
+    <div className='flex w-full max-w-sm flex-col items-center gap-4 text-center'>
+      <SessionTimer deadline={deadline} duration={10} onExpire={handleExpire} />
+      <Body2>{expired ? 'onExpire was called once.' : 'Waiting for the deadline.'}</Body2>
+      <Button variant='outline' onClick={handleRestart}>
+        Restart
+      </Button>
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/session-timer-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  SessionTimerInline: {
+    name: 'SessionTimerInline',
+    description: 'Only the time, inside a line of text.',
+    type: 'registry:example',
+    component: SessionTimerInline,
+    registryDependencies: ['session-timer'],
+    code: `import { useState } from 'react';
+import { SessionCountdown } from '@/components/ui/session-timer';
+
+/** A real deadline comes from your server. */
+const inSeconds = (seconds: number) => Date.now() + seconds * 1000;
+
+export default function Component() {
+  const [deadline] = useState(() => inSeconds(1723));
+
+  return (
+    <div className='text-neutral text-sm'>
+      Locked for <SessionCountdown deadline={deadline} className='font-semibold' />
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/session-timer-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  IndiaMapDefault: {
+    name: 'IndiaMapDefault',
+    description: 'Values by state.',
+    type: 'registry:example',
+    component: IndiaMapDefault,
+    registryDependencies: ['india-map'],
+    code: `import { IndiaMap } from '@/components/ui/india-map';
+import type { TIndiaMapData } from '@/components/ui/india-map';
+
+/** Sample figures, not real statistics. */
+const APPLICATIONS: TIndiaMapData = {
+  AN: 420,
+  AP: 18200,
+  AR: 910,
+  AS: 9600,
+  BR: 24100,
+  CG: 8800,
+  CH: 760,
+  DH: 540,
+  DL: 16900,
+  GA: 1300,
+  GJ: 21400,
+  HP: 4100,
+  HR: 11800,
+  JH: 9900,
+  JK: 5200,
+  KA: 26300,
+  KL: 19700,
+  LA: 310,
+  LD: 90,
+  MH: 34800,
+  ML: 1500,
+  MN: 1700,
+  MP: 20600,
+  MZ: 870,
+  NL: 980,
+  OD: 13300,
+  PB: 12100,
+  PY: 1100,
+  RJ: 22900,
+  SK: 620,
+  TN: 28400,
+  TR: 2100,
+  TS: 17600,
+  UK: 5900,
+  UP: 38200,
+  WB: 23700,
+};
+
+export default function Component() {
+  return <IndiaMap label='Applications received' data={APPLICATIONS} />;
+}`,
+    files: [
+      { path: 'components/examples/india-map-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  IndiaMapSelectable: {
+    name: 'IndiaMapSelectable',
+    description: 'Choosing a state.',
+    type: 'registry:example',
+    component: IndiaMapSelectable,
+    registryDependencies: ['india-map'],
+    code: `import { useState } from 'react';
+import { IndiaMap } from '@/components/ui/india-map';
+import { Body2 } from '@/components/ui/typography';
+import { INDIA_STATES } from '@/lib/india-map-data';
+import type { TIndiaMapData } from '@/components/ui/india-map';
+import type { TIndiaStateCode } from '@/lib/india-map-data';
+
+/** Sample figures, not real statistics. */
+const APPLICATIONS: TIndiaMapData = {
+  AN: 420,
+  AP: 18200,
+  AR: 910,
+  AS: 9600,
+  BR: 24100,
+  CG: 8800,
+  CH: 760,
+  DH: 540,
+  DL: 16900,
+  GA: 1300,
+  GJ: 21400,
+  HP: 4100,
+  HR: 11800,
+  JH: 9900,
+  JK: 5200,
+  KA: 26300,
+  KL: 19700,
+  LA: 310,
+  LD: 90,
+  MH: 34800,
+  ML: 1500,
+  MN: 1700,
+  MP: 20600,
+  MZ: 870,
+  NL: 980,
+  OD: 13300,
+  PB: 12100,
+  PY: 1100,
+  RJ: 22900,
+  SK: 620,
+  TN: 28400,
+  TR: 2100,
+  TS: 17600,
+  UK: 5900,
+  UP: 38200,
+  WB: 23700,
+};
+
+export default function Component() {
+  const [selected, setSelected] = useState<TIndiaStateCode | null>('KA');
+  const name = INDIA_STATES.find(({ code }) => code === selected)?.name;
+
+  return (
+    <div className='flex w-full flex-col gap-4'>
+      <IndiaMap
+        label='Choose a state'
+        data={APPLICATIONS}
+        selected={selected}
+        onSelect={setSelected}
+      />
+      <Body2 role='status' className='text-neutral text-center'>
+        Showing services for {name}
+      </Body2>
+    </div>
+  );
+}`,
+    files: [
+      { path: 'components/examples/india-map-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  IndiaMapThresholds: {
+    name: 'IndiaMapThresholds',
+    description: 'Custom colour steps and missing values.',
+    type: 'registry:example',
+    component: IndiaMapThresholds,
+    registryDependencies: ['india-map'],
+    code: `import { IndiaMap } from '@/components/ui/india-map';
+import type { TIndiaMapData } from '@/components/ui/india-map';
+
+/** Service delivery rate where it has been reported. */
+const ON_TIME: TIndiaMapData = { KA: 94, KL: 97, MH: 88, TN: 91, GJ: 83, RJ: 72, UP: 68, AS: 76 };
+
+const ON_TIME_STEPS: [number, number, number, number] = [70, 80, 90, 95];
+
+/** 94 becomes 94%. */
+const formatPercent = (value: number) => \`\${value}%\`;
+
+export default function Component() {
+  return (
+    <IndiaMap
+      label='Services delivered on time'
+      data={ON_TIME}
+      thresholds={ON_TIME_STEPS}
+      formatValue={formatPercent}
+      noDataLabel='Not reported'
+    />
+  );
+}`,
+    files: [
+      { path: 'components/examples/india-map-demo.tsx', type: 'registry:example', target: '' },
+    ],
+  },
+  NotificationItemDefault: {
+    name: 'NotificationItemDefault',
+    description: 'Notifications grouped by date, with an unread one',
+    type: 'registry:example',
+    component: NotificationItemDefault,
+    registryDependencies: ['notification-item'],
+    code: `import { Link } from '@/components/ui/link';
+import { NotificationGroup, NotificationItem, NotificationList } from '@/components/ui/notification-item';
+
+export default function Component() {
+  return (
+    <NotificationList className='max-w-lg'>
+      <NotificationGroup label='Today'>
+        <NotificationItem
+          unread
+          tone='error'
+          category='Action required'
+          title='Income Certificate: income proof needed'
+          time='10:24 AM'
+          dateTime='2026-04-10T10:24+05:30'
+          action={
+            <Link href='#upload' size='s'>
+              Upload now
+            </Link>
+          }
+        >
+          Upload your income proof by 15 Apr to avoid rejection.
+        </NotificationItem>
+        <NotificationItem
+          category='Status update'
+          title='Income Certificate: under review'
+          time='8:03 AM'
+          dateTime='2026-04-10T08:03+05:30'
+        >
+          Your documents were verified. An officer is reviewing the application.
+        </NotificationItem>
+      </NotificationGroup>
+      <NotificationGroup label='Yesterday'>
+        <NotificationItem
+          tone='warning'
+          category='Reminder'
+          title='Draft expiring: Income Certificate'
+          time='8:03 AM'
+          dateTime='2026-04-09T08:03+05:30'
+        >
+          Your draft expires in 5 days.
+        </NotificationItem>
+      </NotificationGroup>
+    </NotificationList>
+  );
+}`,
+    files: [
+      {
+        path: 'components/examples/notification-item-demo.tsx',
+        type: 'registry:example',
+        target: '',
+      },
+    ],
+  },
+  NotificationItemTones: {
+    name: 'NotificationItemTones',
+    description: 'The five tones of the dot',
+    type: 'registry:example',
+    component: NotificationItemTones,
+    registryDependencies: ['notification-item'],
+    code: `import { NotificationGroup, NotificationItem, NotificationList } from '@/components/ui/notification-item';
+
+export default function Component() {
+  return (
+    <NotificationList className='max-w-lg'>
+      <NotificationGroup label='Kinds of notification'>
+        <NotificationItem
+          tone='error'
+          category='Action required'
+          title='Upload your income proof'
+        />
+        <NotificationItem tone='warning' category='Reminder' title='Your draft expires in 5 days' />
+        <NotificationItem category='Status update' title='Your documents were verified' />
+        <NotificationItem tone='success' category='Approved' title='Your certificate is ready' />
+        <NotificationItem tone='info' category='Info' title='PAN Correction: under review' />
+      </NotificationGroup>
+    </NotificationList>
+  );
+}`,
+    files: [
+      {
+        path: 'components/examples/notification-item-demo.tsx',
+        type: 'registry:example',
+        target: '',
+      },
+    ],
+  },
+  NotificationItemDismissible: {
+    name: 'NotificationItemDismissible',
+    description: 'Notifications that can be dismissed',
+    type: 'registry:example',
+    component: NotificationItemDismissible,
+    registryDependencies: ['notification-item'],
+    code: `import { useCallback, useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { NotificationGroup, NotificationItem, NotificationList } from '@/components/ui/notification-item';
+
+const INITIAL_ITEMS = [
+  { id: 'income', title: 'Income Certificate: under review' },
+  { id: 'birth', title: 'Birth Certificate: submitted' },
+  { id: 'pan', title: 'PAN Correction: under review' },
+];
+
+export default function Component() {
+  const [items, setItems] = useState(INITIAL_ITEMS);
+  const handleReset = useCallback(() => setItems(INITIAL_ITEMS), []);
+  const dismiss = (id: string) => setItems(current => current.filter(item => item.id !== id));
+
+  if (items.length === 0) {
+    return (
+      <Button variant='outline' onClick={handleReset}>
+        Show the notifications again
+      </Button>
+    );
+  }
+
+  return (
+    <NotificationList className='max-w-lg'>
+      <NotificationGroup label='Earlier this week'>
+        {items.map(({ id, title }) => (
+          <NotificationItem
+            key={id}
+            tone='info'
+            category='Info'
+            title={title}
+            time='8:03 AM'
+            onDismiss={dismiss.bind(null, id)}
+          />
+        ))}
+      </NotificationGroup>
+    </NotificationList>
+  );
+}`,
+    files: [
+      {
+        path: 'components/examples/notification-item-demo.tsx',
+        type: 'registry:example',
+        target: '',
+      },
+    ],
+  },
+  EscalationPathDefault: {
+    name: 'EscalationPathDefault',
+    description: 'Card with a heading and three levels, the first one active',
+    type: 'registry:example',
+    component: EscalationPathDefault,
+    registryDependencies: ['escalation-path'],
+    code: `import { EscalationLevel, EscalationLevels, EscalationPath, EscalationPathDescription, EscalationPathTitle } from '@/components/ui/escalation-path';
+
+export default function Component() {
+  return (
+    <EscalationPath className='max-w-xl'>
+      <EscalationPathTitle>Escalation path</EscalationPathTitle>
+      <EscalationPathDescription>
+        Your grievance moves up a level if it is not resolved in time.
+      </EscalationPathDescription>
+      <EscalationLevels aria-label='Escalation path'>
+        <EscalationLevel
+          level={1}
+          officer='District Grievance Officer'
+          office='Revenue Department, Pune'
+          due='14 Apr 2026'
+          status='current'
+        />
+        <EscalationLevel level={2} officer='State Appellate Authority'>
+          Takes over if level 1 misses its due date.
+        </EscalationLevel>
+        <EscalationLevel level={3} officer='CPGRAMS (national portal)'>
+          Final escalation level.
+        </EscalationLevel>
+      </EscalationLevels>
+    </EscalationPath>
+  );
+}`,
+    files: [
+      {
+        path: 'components/examples/escalation-path-demo.tsx',
+        type: 'registry:example',
+        target: '',
+      },
+    ],
+  },
+  EscalationPathEscalated: {
+    name: 'EscalationPathEscalated',
+    description: 'Levels only, after the case moved up from level 1',
+    type: 'registry:example',
+    component: EscalationPathEscalated,
+    registryDependencies: ['escalation-path'],
+    code: `import { EscalationLevel, EscalationLevels } from '@/components/ui/escalation-path';
+
+export default function Component() {
+  return (
+    <EscalationLevels aria-label='Escalation of GRV-2026-MH-04127' className='w-full max-w-xl'>
+      <EscalationLevel
+        level={1}
+        officer='District Grievance Officer'
+        office='Revenue Department, Pune'
+        due='14 Apr 2026'
+        status='completed'
+        statusLabel='Not resolved in time'
+      />
+      <EscalationLevel
+        level={2}
+        officer='State Appellate Authority'
+        office='Revenue Department, Mumbai'
+        due='29 Apr 2026'
+        status='current'
+      />
+      <EscalationLevel level={3} officer='CPGRAMS (national portal)' />
+    </EscalationLevels>
+  );
+}`,
+    files: [
+      {
+        path: 'components/examples/escalation-path-demo.tsx',
+        type: 'registry:example',
+        target: '',
+      },
+    ],
   },
 };

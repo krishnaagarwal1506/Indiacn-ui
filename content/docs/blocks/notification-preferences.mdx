@@ -1,0 +1,84 @@
+---
+title: Notification Preferences
+description: A settings page for channels, frequency, services and WhatsApp consent.
+---
+
+## Introduction
+
+This page lets people choose how the portal contacts them: which channels, how often, and for which services. Notices they must receive are shown but cannot be turned off, and WhatsApp needs consent first. It follows UX4G 3.4's **Notification Preferences** pattern ([Storybook](https://web.ux4g.gov.in/?path=/story/ux4g-patterns-notifications-notification-preferences--01-notification-preferences)).
+
+## Preview
+
+<BlockPreview name='notification-preferences' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/notification-preferences.json`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`import { NotificationPreferences } from '@/components/blocks/notification-preferences';
+<NotificationPreferences
+  defaultValue={preferences}
+  frequencies={frequencies}
+  mandatory={mandatoryNotices}
+  whatsappNumber='+91 98765 43210'
+  whatsappContents={['Application status changes']}
+  onChange={change => savePreference(change)}
+/>`}
+/>
+
+Your app supplies the current preferences and saves each change. A switch moves at once and `onChange` gets that one change. Return `{ error }` or throw if it was not saved: only that switch goes back, and the message is shown.
+
+A `whatsapp` change is a consent. Store when it was given or withdrawn and the words the person saw. Use masked contact details in the channel descriptions where you can.
+
+## Accessibility
+
+- Every switch has a visible label, and its description is linked to it. The whole row can be pressed.
+- "Saving" and "Changes saved" are announced politely. Errors are announced at once.
+- Mandatory notices say "Always on" in text, and the page gives the reason.
+- The WhatsApp box is never ticked in advance. If it is missed, focus moves to it with an error.
+- WhatsApp has no switch among the channels, so it cannot be turned on without the consent step. The button there moves to the consent panel and puts focus on its heading.
+- The sections are vertical tabs that work with the arrow keys. Below 1024px they sit above the content.
+
+## API Reference
+
+### NotificationPreferences
+
+| Prop               | Type                                                                                      | Default                                           | Description                                |
+| ------------------ | ----------------------------------------------------------------------------------------- | ------------------------------------------------- | ------------------------------------------ |
+| `defaultValue`     | `INotificationPreferences`                                                                | Required                                          | Preferences to start with                  |
+| `frequencies`      | `IPreferenceOption[]`                                                                     | Required                                          | Choices for how often to send              |
+| `mandatory`        | `IPreferenceOption[]`                                                                     | Required                                          | Notices that stay on                       |
+| `whatsappNumber`   | `string`                                                                                  | Required                                          | Number the messages go to                  |
+| `whatsappContents` | `string[]`                                                                                | Required                                          | What is sent on WhatsApp                   |
+| `onChange`         | `(change: TPreferenceChange) => void \| { error } \| Promise`                             | —                                                 | Saves one change                           |
+| `mandatoryReason`  | `string`                                                                                  | `'Government policy requires that they stay on.'` | Why mandatory notices cannot be turned off |
+| `defaultTab`       | `'channels' \| 'frequency' \| 'services' \| 'mandatory' \| 'whatsapp' \| 'subscriptions'` | `'channels'`                                      | Section shown first                        |
+| `header`           | `ReactNode`                                                                               | `PortalHeader`                                    | Page header                                |
+
+### INotificationPreferences
+
+| Field           | Type                           | Description                                  |
+| --------------- | ------------------------------ | -------------------------------------------- |
+| `channels`      | `IPreferenceToggle[]`          | SMS, email and so on, without WhatsApp       |
+| `frequency`     | `string`                       | Id of the chosen frequency                   |
+| `services`      | `{ id, label, preferences }[]` | Switches for each service                    |
+| `subscriptions` | `IPreferenceToggle[]`          | Optional types across all services           |
+| `whatsapp`      | `boolean`                      | Whether the person has consented to WhatsApp |
+
+`IPreferenceOption` is `{ id, label, description? }`. `IPreferenceToggle` adds `enabled`.
+
+### TPreferenceChange
+
+| `type`                          | Other fields                 |
+| ------------------------------- | ---------------------------- |
+| `'channel'` or `'subscription'` | `id`, `enabled`              |
+| `'service'`                     | `serviceId`, `id`, `enabled` |
+| `'frequency'`                   | `id`                         |
+| `'whatsapp'`                    | `enabled`                    |

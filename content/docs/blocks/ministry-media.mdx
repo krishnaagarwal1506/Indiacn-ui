@@ -1,0 +1,53 @@
+---
+title: Ministry Media
+description: Press releases, photos with a viewer, and videos.
+---
+
+## Introduction
+
+Press releases next to a gallery of photos and videos. It is based on the gallery of UX4G's [website template 1](https://www.ux4g.gov.in/assets/images/web-templates/html-template-1/index.html). UX4G's website templates are older than UX4G 3.4, so this block keeps their content and draws it again in the 3.4 style. The template is a slider inside two rows of tabs. Here the photos are a grid, and a photo opens in a [Modal](/docs/modal).
+
+## Preview
+
+<BlockPreview name='ministry-media' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/ministry-media.json`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<MinistryMedia
+  allReleasesHref="/press-releases"
+  galleryHref="/gallery"
+  releases={[{ id: '1', title: 'New scheme', href: '/r/1.pdf', date: '10 June 2026', note: 'PDF, 240 KB' }]}
+  photos={[{ id: '1', title: 'Workshop', alt: 'People in a hall', date: '9 June 2026', src: '/1.jpg' }]}
+/>`}
+/>
+
+Your app supplies the files. A photo without `src` gets a placeholder. A video is a link to the page that plays it, where you can offer captions and a transcript.
+
+## Accessibility
+
+- In the viewer, use the Previous and Next buttons or the left and right arrow keys. The position is announced.
+- When the viewer closes, focus returns to the photo that was shown last.
+- The description of a photo is its alt text and is also shown under it.
+- Press releases can show the type and size of the file, so nobody downloads a large file by surprise.
+
+## API Reference
+
+### MinistryMedia
+
+| Prop              | Type               | Default   | Description                                               |
+| ----------------- | ------------------ | --------- | --------------------------------------------------------- |
+| `releases`        | `IPressRelease[]`  | `[]`      | `id`, `title`, `href`, `date` and `note`                  |
+| `photos`          | `IMinistryPhoto[]` | `[]`      | `id`, `title`, `alt`, `date`, `src` and `thumbnail`       |
+| `videos`          | `IMinistryVideo[]` | `[]`      | `id`, `title`, `href`, `date`, `duration` and `thumbnail` |
+| `title`           | `ReactNode`        | `'Media'` | Heading                                                   |
+| `allReleasesHref` | `string`           | —         | Page with every press release                             |
+| `galleryHref`     | `string`           | —         | Page with the whole gallery                               |

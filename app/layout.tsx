@@ -1,13 +1,8 @@
 import { RootProvider } from 'fumadocs-ui/provider/next';
-import {
-  Noto_Sans,
-  Noto_Sans_Bengali,
-  Noto_Sans_Tamil,
-  Noto_Sans_Telugu,
-} from 'next/font/google';
+import { Noto_Sans, Noto_Sans_Bengali, Noto_Sans_Tamil, Noto_Sans_Telugu } from 'next/font/google';
 import { ReactNode } from 'react';
 
-import { AccessibilityWidget } from '@/components/ui/accessibility-widget';
+import { SiteAccessibilityWidget } from '@/components/docs/site-accessibility-widget';
 import {
   GITHUB_URL,
   SITE_DESCRIPTION,
@@ -199,7 +194,7 @@ export default function RootLayout({
         <RootProvider>{children}</RootProvider>
         {/* The library's own accessibility panel, running on the site that
             documents it. Adjustments apply to this page too. */}
-        <AccessibilityWidget />
+        <SiteAccessibilityWidget />
       </body>
     </html>
   );

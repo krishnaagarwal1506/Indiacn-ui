@@ -1,0 +1,82 @@
+---
+title: Stat Card
+description: A figure and what it counts, with an optional attention mark, trend, icon and link.
+---
+
+## Introduction
+
+A stat card shows one number at the top of a dashboard, such as how many applications are active. This is the **dashboard overview card** from UX4G 3.4's [My Application pattern](https://web.ux4g.gov.in/?path=/story/ux4g-patterns-dashboard-my-applications-my-application--01-default). UX4G has the value, the label and the red dot; the icon, the trend and the link are IndiaCN additions.
+
+To show how much of a time limit has gone, use [SLA Progress](/docs/sla-progress).
+
+<ComponentPreview name='StatCardDefault' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/stat-card.json`}
+/>
+
+<ComponentSource
+  collapsible={false}
+  code={`import { StatCard, StatCardGroup } from '@/components/ui/stat-card';`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<StatCardGroup aria-label="Your applications">
+  <StatCard value={2} label="Active" />
+  <StatCard value={1} label="Needs attention" attention />
+</StatCardGroup>`}
+/>
+
+## Examples
+
+### With an icon
+
+<ComponentPreview name='StatCardIcon' />
+
+### With a trend
+
+Say the change in words. Set `tone` to show whether it is good or bad: more late applications go up, but that is negative.
+
+<ComponentPreview name='StatCardTrend' />
+
+### As a link
+
+The whole card is the target.
+
+<ComponentPreview name='StatCardLink' />
+
+## Accessibility
+
+- `StatCardGroup` is a group. Give it an `aria-label`.
+- The value comes before the label, so a link reads as "3 Pending tasks".
+- The red dot is decorative when `attention` is `true`. Pass a string when the label does not already say what is wrong.
+- The trend arrow and colour are decorative. The text must say the direction.
+
+## API Reference
+
+### StatCard
+
+| Prop        | Type                | Default  | Description                                         |
+| ----------- | ------------------- | -------- | --------------------------------------------------- |
+| `value`     | `ReactNode`         | Required | The figure, already formatted                       |
+| `label`     | `string`            | Required | What the figure counts                              |
+| `icon`      | `ReactNode`         | —        | Decorative icon at the end of the card              |
+| `attention` | `boolean \| string` | `false`  | Shows the red dot. A string is read out as its name |
+| `trend`     | `IStatTrend`        | —        | A change since an earlier time                      |
+| `href`      | `string`            | —        | Makes the whole card a link                         |
+
+### IStatTrend
+
+| Field       | Type                                    | Default     | Description                |
+| ----------- | --------------------------------------- | ----------- | -------------------------- |
+| `label`     | `string`                                | Required    | The change in words        |
+| `direction` | `'up' \| 'down' \| 'flat'`              | Required    | Which way the arrow points |
+| `tone`      | `'positive' \| 'negative' \| 'neutral'` | `'neutral'` | Whether the change is good |
+
+`StatCardGroup` takes the props of a `div`.

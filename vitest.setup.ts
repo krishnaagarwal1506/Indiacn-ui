@@ -1,9 +1,12 @@
 import '@testing-library/jest-dom/vitest';
-import { cleanup } from '@testing-library/react';
+import { cleanup, configure } from '@testing-library/react';
 import { afterEach, expect } from 'vitest';
 import * as axeMatchers from 'vitest-axe/matchers';
 
 import type { AxeMatchers } from 'vitest-axe/matchers';
+
+/* How long findBy and waitFor keep trying. The default 1s is too short on a busy machine. */
+configure({ asyncUtilTimeout: 5_000 });
 
 /* axe runs on jsdom, which has no layout or computed colours, so its
  * color-contrast rule cannot evaluate anything here. Contrast is covered by
