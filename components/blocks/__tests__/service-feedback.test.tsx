@@ -12,18 +12,21 @@ import {
 
 type TProps = ComponentProps<typeof ServiceFeedback>;
 
-/** Root-level function "renderFeedback" should have a JSDoc comment */
+/** Handler that does nothing. */
+const noop = () => undefined;
+
+/** Renders the block with sample props, plus overrides. */
 const renderFeedback = (props: Partial<TProps> = {}) =>
   render(
     <ServiceFeedback
       header={null}
       document={{ name: 'a.pdf', note: '28 KB', viewHref: '#v', downloadHref: '#d' }}
-      onSubmit={() => undefined}
-      onClose={() => undefined}
+      onSubmit={noop}
+      onClose={noop}
       {...props}
     />,
   );
-/** Root-level function "click" should have a JSDoc comment */
+/** Clicks a control by its accessible name and waits for updates. */
 const click = async (role: 'button' | 'radio', name: string) => {
   await act(async () => fireEvent.click(screen.getByRole(role, { name })));
 };

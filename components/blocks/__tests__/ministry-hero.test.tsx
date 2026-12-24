@@ -16,7 +16,7 @@ const setReducedMotion = (matches: boolean) =>
     'matchMedia',
     () => ({ matches, addEventListener: vi.fn(), removeEventListener: vi.fn() }) as never,
   );
-/** Root-level function "wait" should have a JSDoc comment */
+/** Moves the fake clock forward. */
 const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms));
 
 describe('MinistryTicker', () => {

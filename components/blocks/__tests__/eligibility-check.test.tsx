@@ -21,11 +21,11 @@ const RESULT: IEligibilityResult = {
   criteria: [{ label: 'Lives here', status: 'met' }],
 };
 
-/** Root-level function "renderCheck" should have a JSDoc comment */
+/** Renders the block with sample props, plus overrides. */
 /** The rules always pass. */
 const checkAll = () => RESULT;
 
-/** Root-level function "renderCheck" should have a JSDoc comment */
+/** Renders the block with sample props, plus overrides. */
 const renderCheck = (props: Partial<Parameters<typeof EligibilityCheck>[0]> = {}) =>
   render(
     <EligibilityCheck
@@ -39,7 +39,7 @@ const renderCheck = (props: Partial<Parameters<typeof EligibilityCheck>[0]> = {}
     />,
   );
 
-/** Root-level function "heading" should have a JSDoc comment */
+/** The page heading. */
 const heading = () => screen.getByRole('heading', { level: 1 });
 
 /** jsdom has no ResizeObserver, which the Radix radio, checkbox and slider need. */

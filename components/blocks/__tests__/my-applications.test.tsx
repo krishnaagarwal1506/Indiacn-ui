@@ -27,7 +27,7 @@ const FULL: ICitizenApplication = {
   defaultOpen: true,
 };
 
-/** Root-level function "renderPage" should have a JSDoc comment */
+/** Renders the block with sample props, plus overrides. */
 const renderPage = (props: Partial<Parameters<typeof MyApplications>[0]> = {}) =>
   render(
     <MyApplications
@@ -39,7 +39,7 @@ const renderPage = (props: Partial<Parameters<typeof MyApplications>[0]> = {}) =
     />,
   );
 
-/** Root-level function "rows" should have a JSDoc comment */
+/** Rows of the list on the page. */
 const rows = () =>
   within(screen.getByRole('list', { name: 'Your applications' })).getAllByRole('heading');
 

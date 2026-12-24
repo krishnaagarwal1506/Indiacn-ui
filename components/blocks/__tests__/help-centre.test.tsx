@@ -43,13 +43,13 @@ const PROPS: TProps = {
   onSubmitComplaint: () => undefined,
 };
 
-/** Root-level function "renderHelp" should have a JSDoc comment */
+/** Renders the block with sample props, plus overrides. */
 const renderHelp = (props: Partial<TProps> = {}) => render(<HelpCentre {...PROPS} {...props} />);
-/** Root-level function "click" should have a JSDoc comment */
+/** Clicks a control by its accessible name and waits for updates. */
 const click = async (name: string | RegExp) => {
   await act(async () => fireEvent.click(screen.getByRole('button', { name })));
 };
-/** Root-level function "type" should have a JSDoc comment */
+/** Types into a field found by its label. */
 const type = (name: string | RegExp, value: string) =>
   fireEvent.change(screen.getByLabelText(name), { target: { value } });
 

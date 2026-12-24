@@ -19,7 +19,7 @@ const INCOME: IDocumentRequirement = {
 };
 const PDF = new File(['x'], 'slip.pdf', { type: 'application/pdf' });
 
-/** Root-level function "renderUpload" should have a JSDoc comment */
+/** Renders the block with sample props, plus overrides. */
 const renderUpload = (props: Partial<Parameters<typeof DocumentUpload>[0]> = {}) => {
   const handlers = { onUpload: vi.fn(), onRemove: vi.fn(), onContinue: vi.fn() };
   const view = render(

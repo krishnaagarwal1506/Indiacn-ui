@@ -22,11 +22,11 @@ const VALID = {
   termsAccepted: true,
 };
 
-/** Root-level function "renderForm" should have a JSDoc comment */
+/** Renders the block with sample props, plus overrides. */
 /** The server accepts everything. */
 const accept = () => undefined;
 
-/** Root-level function "renderForm" should have a JSDoc comment */
+/** Renders the block with sample props, plus overrides. */
 const renderForm = (props: Partial<Parameters<typeof GovernmentForm>[0]> = {}) =>
   render(
     <GovernmentForm
@@ -40,7 +40,7 @@ const renderForm = (props: Partial<Parameters<typeof GovernmentForm>[0]> = {}) =
     />,
   );
 
-/** Root-level function "submit" should have a JSDoc comment */
+/** Presses Continue. */
 const submit = () => fireEvent.click(screen.getByText('Continue'));
 
 /** jsdom has no ResizeObserver, which the Radix radio, checkbox and slider need. */

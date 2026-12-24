@@ -21,11 +21,11 @@ import {
 /** The sample the input-aadhaar tests use. */
 const TEST_AADHAAR = '234123412346';
 
-/** Root-level function "click" should have a JSDoc comment */
+/** Clicks a control by its accessible name and waits for updates. */
 const click = async (name: string) => {
   await act(async () => fireEvent.click(screen.getByRole('button', { name })));
 };
-/** Root-level function "type" should have a JSDoc comment */
+/** Types into a field found by its label. */
 const type = (name: RegExp, value: string) =>
   fireEvent.change(screen.getByLabelText(name), { target: { value } });
 

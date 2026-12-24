@@ -9,7 +9,7 @@ import {
   CitizenProfileEditing,
 } from '@/components/examples/blocks/citizen-profile-demo';
 
-/** Root-level function "renderPage" should have a JSDoc comment */
+/** Renders the block with sample props, plus overrides. */
 const renderPage = (props: Partial<Parameters<typeof CitizenProfile>[0]> = {}) =>
   render(
     <CitizenProfile
@@ -27,7 +27,7 @@ const renderPage = (props: Partial<Parameters<typeof CitizenProfile>[0]> = {}) =
     />,
   );
 
-/** Root-level function "click" should have a JSDoc comment */
+/** Clicks a control by its accessible name and waits for updates. */
 const click = (name: string) =>
   act(async () => {
     fireEvent.click(screen.getByRole('button', { name }));

@@ -10,7 +10,7 @@ vi.mock('@/components/ui/chart', () => ({
   Chart: ({ title }: { title: string }) => <figure aria-label={title} />,
 }));
 
-/** Root-level function "application" should have a JSDoc comment */
+/** Builds one application for the queue. */
 const application = (
   id: string,
   daysLeft: number,
@@ -33,7 +33,7 @@ const APPLICATIONS = [
   application('D-4', -9, '2026-03-01', 'approved'),
 ];
 
-/** Root-level function "renderPage" should have a JSDoc comment */
+/** Renders the block with sample props, plus overrides. */
 const renderPage = (props: Partial<Parameters<typeof OfficerDashboard>[0]> = {}) =>
   render(
     <OfficerDashboard
@@ -52,7 +52,7 @@ const renderPage = (props: Partial<Parameters<typeof OfficerDashboard>[0]> = {})
 
 /** The reference in each row, in order. */
 const references = () => [...document.querySelectorAll('tbody th')].map(cell => cell.textContent);
-/** Root-level function "click" should have a JSDoc comment */
+/** Clicks a control by its accessible name and waits for updates. */
 const click = (name: string) =>
   act(async () => {
     fireEvent.click(screen.getByRole('button', { name }));
