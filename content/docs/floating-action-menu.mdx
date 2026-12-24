@@ -1,0 +1,91 @@
+---
+title: Floating Action Menu
+description: A floating round button that opens a short menu of actions.
+---
+
+## Introduction
+
+A floating action menu keeps a page's main actions within reach. This is UX4G 3.4's **Floating Action Menu** component ([Storybook](https://web.ux4g.gov.in/?path=/docs/ux4g-components-floating-action-menu--introduction)). Use one per page, with about three to five actions.
+
+For a menu in the flow of the page, use [Dropdown](/docs/dropdown).
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/floating-action-menu.json`}
+/>
+
+<ComponentSource
+  collapsible={false}
+  code={`import {
+  FloatingActionMenu,
+  FloatingActionMenuContent,
+  FloatingActionMenuItem,
+  FloatingActionMenuTrigger,
+} from '@/components/ui/floating-action-menu';`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<FloatingActionMenu>
+  <FloatingActionMenuTrigger aria-label="Quick actions" className="fixed right-6 bottom-6 z-40" />
+  <FloatingActionMenuContent>
+    <FloatingActionMenuItem label="Share" icon={<Share2 />} onSelect={share} />
+    <FloatingActionMenuItem label="Call" icon={<Phone />} onSelect={call} />
+  </FloatingActionMenuContent>
+</FloatingActionMenu>`}
+/>
+
+## Examples
+
+The trigger sits where you place it. Position it with `className` to make it float.
+
+### Joined
+
+The default. Icons share one pill.
+
+<ComponentPreview name='FloatingActionMenuDefault' />
+
+### Spaced
+
+Each icon has its own circle.
+
+<ComponentPreview name='FloatingActionMenuSpaced' />
+
+### Labelled
+
+Icon and text. Prefer this one when an icon alone could be misread.
+
+<ComponentPreview name='FloatingActionMenuLabelled' />
+
+## Accessibility
+
+- Give the trigger an `aria-label` that says what the menu holds.
+- Enter, Space or Down opens the menu, the arrow keys move through it, and typing a letter jumps to an item. Escape closes it and returns focus to the trigger.
+- `label` names every item. In the icon-only variants it is also the native tooltip.
+- Make sure the button does not cover content at the end of the page.
+
+## API Reference
+
+### FloatingActionMenu
+
+| Prop           | Type                                 | Default     | Description                                 |
+| -------------- | ------------------------------------ | ----------- | ------------------------------------------- |
+| `variant`      | `'joined' \| 'spaced' \| 'labelled'` | `'joined'`  | Layout of the items                         |
+| `color`        | `'primary' \| 'light'`               | `'primary'` | Colour of the trigger and of labelled items |
+| `open`         | `boolean`                            | —           | Open state, when controlled                 |
+| `onOpenChange` | `(open: boolean) => void`            | —           | Called when it opens or closes              |
+
+### FloatingActionMenuItem
+
+| Prop       | Type                     | Default | Description        |
+| ---------- | ------------------------ | ------- | ------------------ |
+| `label`    | `string`                 | —       | Name of the action |
+| `icon`     | `ReactNode`              | —       | Icon               |
+| `onSelect` | `(event: Event) => void` | —       | Runs the action    |
+| `disabled` | `boolean`                | `false` | Disables the item  |
+
+`FloatingActionMenuTrigger` shows a plus by default; pass another icon as its child. `FloatingActionMenuContent` takes the Radix Dropdown Menu content props, such as `side`.

@@ -1,0 +1,63 @@
+---
+title: Input PAN Card
+description: Text field for a 10-character PAN, typed in capitals.
+---
+
+## Introduction
+
+Collects a Permanent Account Number. Letters turn into capitals and anything that cannot be in a PAN is dropped. This is UX4G 3.4's **Input Pan-Card** component ([Storybook](https://web.ux4g.gov.in/?path=/docs/ux4g-components-input-pan-card--introduction)), built on [Input](/docs/input).
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/input-pan-card.json`}
+/>
+
+<ComponentSource
+  collapsible={false}
+  code={`import { InputPanCard, isValidPan } from '@/components/ui/input-pan-card';`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<FormField label="PAN" required>
+  <InputPanCard name="pan" />
+</FormField>`}
+/>
+
+## Examples
+
+### Default
+
+<ComponentPreview name='InputPanCardDefault' />
+
+### Validation
+
+`isValidPan` checks for five letters, four digits and a letter, and that the fourth letter is a known holder type, such as P for a person.
+
+<ComponentPreview name='InputPanCardValidation' />
+
+## Accessibility
+
+- Say what a PAN looks like in the helper text, not only in the placeholder, which goes away as you type.
+- A valid format does not show that the PAN was issued. Check it with the Income Tax Department.
+
+## API Reference
+
+### InputPanCard
+
+Takes every [Input](/docs/input) prop except `type`, `maxLength`, `pattern` and `onClear`.
+
+| Prop            | Type                    | Default | Description                    |
+| --------------- | ----------------------- | ------- | ------------------------------ |
+| `value`         | `string`                | —       | The PAN                        |
+| `defaultValue`  | `string`                | —       | Starting PAN when uncontrolled |
+| `onValueChange` | `(pan: string) => void` | —       | Called with the cleaned-up PAN |
+
+### Helpers
+
+- `isValidPan(value)`: whether the format is right
+- `formatPan(text)`: capitals and digits only, at most ten

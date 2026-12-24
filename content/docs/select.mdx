@@ -1,0 +1,68 @@
+---
+title: Select
+description: A native select in the UX4G look, in three sizes.
+---
+
+## Introduction
+
+A select lets people choose one option from a list. This is the **form select** of UX4G 3.4's Select Option component ([Storybook](https://web.ux4g.gov.in/?path=/docs/ux4g-components-select-option--introduction)): the browser's own `select`, styled. It opens the system picker on phones and needs no JavaScript.
+
+UX4G's custom single and multiple selects are [Dropdown](/docs/dropdown) with `trigger='select'`. To type and filter a long list, use [Combobox](/docs/combobox).
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/select.json`}
+/>
+
+<ComponentSource collapsible={false} code={`import { Select } from '@/components/ui/select';`} />
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<Select aria-label="State" name="state" placeholder="Choose a state">
+  <option value="KA">Karnataka</option>
+  <option value="KL">Kerala</option>
+</Select>`}
+/>
+
+## Examples
+
+### Default
+
+<ComponentPreview name='SelectDefault' />
+
+### Sizes
+
+`s` is 36px, `m` 40px (48px on phones) and `l` 48px tall.
+
+<ComponentPreview name='SelectSizes' />
+
+### Grouped options
+
+<ComponentPreview name='SelectGroups' />
+
+### States
+
+<ComponentPreview name='SelectStates' />
+
+## Accessibility
+
+- Label every select with a `Label`, `FormField` or `aria-label`. The placeholder is not a label.
+- The placeholder cannot be chosen again. With `required`, the form does not submit while it shows.
+- `status` is an IndiaCN addition, with the same colours as `Input`. `error` sets `aria-invalid`.
+
+## API Reference
+
+### Select
+
+Any other `select` prop is forwarded, except `multiple`.
+
+| Prop                 | Type                                     | Default   | Description                                      |
+| -------------------- | ---------------------------------------- | --------- | ------------------------------------------------ |
+| `size`               | `s \| m \| l`                            | `m`       | 36, 40 or 48px tall                              |
+| `status`             | `default \| error \| success \| warning` | `default` | Border colour                                    |
+| `placeholder`        | `string`                                 | —         | Text shown until something is chosen             |
+| `containerClassName` | `string`                                 | —         | Classes for the wrapper rather than the `select` |

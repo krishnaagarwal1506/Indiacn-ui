@@ -1,0 +1,77 @@
+---
+title: Input Aadhaar
+description: Text field for a 12-digit Aadhaar number, with validation and masking helpers.
+---
+
+## Introduction
+
+Collects an Aadhaar number, grouped in fours as it is typed or pasted. This is UX4G 3.4's **Input Aadhaar** component ([Storybook](https://web.ux4g.gov.in/?path=/docs/ux4g-components-input-aadhaar--introduction)), built on [Input](/docs/input).
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/input-aadhaar.json`}
+/>
+
+<ComponentSource
+  collapsible={false}
+  code={`import { InputAadhaar, isValidAadhaar, maskAadhaar } from '@/components/ui/input-aadhaar';`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<FormField label="Aadhaar number" required>
+  <InputAadhaar name="aadhaar" />
+</FormField>`}
+/>
+
+## Examples
+
+### Default
+
+<ComponentPreview name='InputAadhaarDefault' />
+
+### Validation
+
+`isValidAadhaar` checks the last digit, which is worked out from the other eleven. It catches a mistyped digit and two swapped neighbours.
+
+<ComponentPreview name='InputAadhaarValidation' />
+
+### Masked
+
+`maskAadhaar` hides all but the last four digits, for showing a saved number.
+
+<ComponentPreview name='InputAadhaarMasked' />
+
+## Value
+
+`value` may have spaces. `onValueChange` and the submitted form value are the bare digits: the field shows `2341 2341 2346` and the form sends `234123412346`.
+
+A valid check digit does not show that the number was issued or belongs to the person. Only UIDAI can confirm that.
+
+## Privacy
+
+- Ask for an Aadhaar number only when your service is allowed to collect it.
+- Show it back masked. The field turns browser autofill off.
+
+## API Reference
+
+### InputAadhaar
+
+Takes every [Input](/docs/input) prop except `type`, `inputMode`, `maxLength`, `pattern` and `onClear`.
+
+| Prop            | Type                       | Default | Description                             |
+| --------------- | -------------------------- | ------- | --------------------------------------- |
+| `value`         | `string`                   | —       | The number, with or without spaces      |
+| `defaultValue`  | `string`                   | —       | Starting number when uncontrolled       |
+| `onValueChange` | `(digits: string) => void` | —       | Called with the bare digits             |
+| `name`          | `string`                   | —       | Submits the bare digits under this name |
+
+### Helpers
+
+- `isValidAadhaar(value)`: 12 digits, not starting with 0 or 1, with a correct check digit
+- `formatAadhaar(value)`: groups the digits in fours
+- `maskAadhaar(value)`: `XXXX XXXX 2346`

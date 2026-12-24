@@ -1,0 +1,84 @@
+---
+title: Social Link
+description: Icon links to social media profiles, in brand, neutral or inverse colours.
+---
+
+## Introduction
+
+Social links take people to an organisation's profiles, most often from the footer. This follows UX4G's **Social Links** component ([UX4G](https://www.ux4g.gov.in/components/social-links)). It covers Facebook, X, Instagram, YouTube, LinkedIn, GitHub and WhatsApp.
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/social-link.json`}
+/>
+
+<ComponentSource
+  collapsible={false}
+  code={`import { SocialLink, SocialLinkList } from '@/components/ui/social-link';`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<SocialLinkList aria-label="Follow us">
+  <SocialLink platform="x" href="https://x.com/your-handle" />
+  <SocialLink platform="youtube" href="https://www.youtube.com/@your-channel" />
+</SocialLinkList>`}
+/>
+
+## Examples
+
+### Default
+
+<ComponentPreview name='SocialLinkDefault' />
+
+### Brand colours
+
+<ComponentPreview name='SocialLinkBrand' />
+
+### Variants
+
+`filled`, `outline` and `tonal` sit in a box.
+
+<ComponentPreview name='SocialLinkVariants' />
+
+### Sizes and shapes
+
+`s`, `m` and `l`, then the square shape.
+
+<ComponentPreview name='SocialLinkSizes' />
+
+### Inverse
+
+For dark surfaces, such as a footer on `bg-inverse`.
+
+<ComponentPreview name='SocialLinkInverse' />
+
+## Accessibility
+
+- Each link is named after its platform, such as "Visit us on YouTube (opens in a new tab)". Set `label` to translate it.
+- Give `SocialLinkList` an `aria-label`, so screen readers say what the list is for.
+- WhatsApp uses its darker brand green (`#128c7e`), because the bright one is only 2:1 on white. The black X and GitHub marks follow the theme's neutral, so they show in dark mode.
+
+## API Reference
+
+### SocialLink
+
+Also takes every `<a>` prop.
+
+| Prop       | Type                                                                                    | Default    | Description                             |
+| ---------- | --------------------------------------------------------------------------------------- | ---------- | --------------------------------------- |
+| `platform` | `'facebook' \| 'x' \| 'instagram' \| 'youtube' \| 'linkedin' \| 'github' \| 'whatsapp'` | Required   | Which icon and name to use              |
+| `href`     | `string`                                                                                | Required   | Address of the profile                  |
+| `variant`  | `'plain' \| 'filled' \| 'outline' \| 'tonal'`                                           | `'plain'`  | Icon only, or in a box                  |
+| `color`    | `'mono' \| 'brand' \| 'inverse'`                                                        | `'mono'`   | Colour                                  |
+| `size`     | `'s' \| 'm' \| 'l'`                                                                     | `'m'`      | 16, 20 or 24px icon; 32, 40 or 48px box |
+| `shape`    | `'circle' \| 'square'`                                                                  | `'circle'` | Shape of the box                        |
+| `label`    | `string`                                                                                | —          | Accessible name                         |
+
+### SocialLinkList
+
+A `<ul>` that wraps each child in a list item.

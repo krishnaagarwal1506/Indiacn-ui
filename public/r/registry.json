@@ -1319,6 +1319,394 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "form-field",
+      "type": "registry:ui",
+      "title": "Form Field",
+      "description": "UX4G 3.4 form field: label, required or optional mark and helper text linked to any control, plus a fieldset group.",
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/input.json",
+        "https://indiacn.in/r/label.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/form-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "UX4G 3.4 form select: a styled native select with s/m/l sizes, status borders and a placeholder.",
+      "dependencies": ["class-variance-authority", "lucide-react"],
+      "registryDependencies": ["https://indiacn.in/r/theme.json"],
+      "files": [
+        {
+          "path": "components/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-aadhaar",
+      "type": "registry:ui",
+      "title": "Input Aadhaar",
+      "description": "UX4G 3.4 Aadhaar number input, grouped in fours, with check digit validation and masking helpers.",
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/input-aadhaar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-pan-card",
+      "type": "registry:ui",
+      "title": "Input PAN Card",
+      "description": "UX4G 3.4 PAN input that types in capitals, with a format check.",
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/input-pan-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "Input OTP",
+      "description": "UX4G 3.4 one-time password input with SMS autofill, success, error and locked states, and a resend timer.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/input-otp.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "UX4G 3.4 combobox: a field that filters a list as you type, with single or multiple choice, three filter modes and form support.",
+      "dependencies": ["@radix-ui/react-popover", "class-variance-authority", "lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/chip.json",
+        "https://indiacn.in/r/dropdown.json",
+        "https://indiacn.in/r/input.json",
+        "https://indiacn.in/r/search.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "link",
+      "type": "registry:ui",
+      "title": "Link",
+      "description": "Text link per UX4G 3.4 Link. 2 colours, 2 sizes, icons, a new-tab notice, disabled and asChild.",
+      "dependencies": ["@radix-ui/react-slot", "class-variance-authority", "lucide-react"],
+      "registryDependencies": ["https://indiacn.in/r/theme.json"],
+      "files": [
+        {
+          "path": "components/ui/link.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "image",
+      "type": "registry:ui",
+      "title": "Image",
+      "description": "Responsive image per UX4G 3.4 Image. Sharp or rounded, 4 ratios, and a top, bottom or full-height text overlay.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/image.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "social-link",
+      "type": "registry:ui",
+      "title": "Social Link",
+      "description": "Icon links to social media profiles per UX4G Social Links. 7 platforms, 4 variants, brand, mono or inverse colour, 3 sizes.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["https://indiacn.in/r/theme.json"],
+      "files": [
+        {
+          "path": "components/ui/social-link.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "draft-status",
+      "type": "registry:ui",
+      "title": "Draft Status",
+      "description": "Auto-save status bar and resume-draft banner per UX4G 3.4 Draft Status. Saving, saved, success and error.",
+      "dependencies": ["class-variance-authority", "lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/spinner.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/draft-status.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sla-progress",
+      "type": "registry:ui",
+      "title": "SLA Progress",
+      "description": "Time used against a service limit per UX4G 3.4 Progress SLA Indicator. Circle, linear and badge layouts in 6 statuses.",
+      "dependencies": ["class-variance-authority", "lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/badge.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sla-progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "File Upload",
+      "description": "File picker with drag and drop per UX4G 3.4 File Upload. Type and size checks, per-file progress, retry, and scanning.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/progress.json",
+        "https://indiacn.in/r/spinner.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/file-upload.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "journey-timeline",
+      "type": "registry:ui",
+      "title": "Journey Timeline",
+      "description": "Stages of an application in order (UX4G 3.4 Journey Timeline). Vertical with a card per step, or horizontal.",
+      "dependencies": ["class-variance-authority", "lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/journey-timeline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "status-pipeline",
+      "type": "registry:ui",
+      "title": "Status Pipeline",
+      "description": "Numbered steps of a process (UX4G 3.4 Status Pipeline). Horizontal or vertical, 2 sizes, 3 label positions.",
+      "dependencies": ["class-variance-authority", "lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/status-pipeline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "result-list",
+      "type": "registry:ui",
+      "title": "Result List",
+      "description": "Rows for applications, documents, services, grievances and payments with expandable details (UX4G 3.4 Result List).",
+      "dependencies": ["class-variance-authority", "lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/collapse.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/result-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "time-slot",
+      "type": "registry:ui",
+      "title": "Time Slot",
+      "description": "Appointment slots as a week grid or a month calendar with times (UX4G 3.4 Time Slot).",
+      "dependencies": ["class-variance-authority", "lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/calendar.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/time-slot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "voice-recorder",
+      "type": "registry:ui",
+      "title": "Voice Recorder",
+      "description": "Card for recording a spoken answer, with all 8 UX4G 3.4 Voice Recorder states. Your app owns the microphone.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/badge.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/slider.json",
+        "https://indiacn.in/r/spinner.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/voice-recorder.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "mega-menu",
+      "type": "registry:ui",
+      "title": "Mega Menu",
+      "description": "Site navigation with large link panels (UX4G 3.4 Mega Menu). Categories, divided columns, grid, promotional cards and framed layouts.",
+      "dependencies": [
+        "@radix-ui/react-navigation-menu",
+        "@radix-ui/react-tabs",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/mega-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "Side navigation for dashboards (UX4G 3.4 Sidebar). Organization and profile layouts, nested items and a collapsed icon rail with flyouts.",
+      "dependencies": [
+        "@radix-ui/react-collapsible",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/avatar.json",
+        "https://indiacn.in/r/dropdown.json",
+        "https://indiacn.in/r/tooltip.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "floating-action-menu",
+      "type": "registry:ui",
+      "title": "Floating Action Menu",
+      "description": "Floating button that opens a short menu of actions (UX4G 3.4 Floating Action Menu). Joined, spaced and labelled, in 2 colours.",
+      "dependencies": ["@radix-ui/react-dropdown-menu", "class-variance-authority", "lucide-react"],
+      "registryDependencies": ["https://indiacn.in/r/theme.json"],
+      "files": [
+        {
+          "path": "components/ui/floating-action-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "mobile-app-header",
+      "type": "registry:ui",
+      "title": "Mobile App Header",
+      "description": "Top bar for mobile and installed web apps (UX4G Mobile App Header). 3 surfaces, home, menu and back layouts.",
+      "dependencies": ["class-variance-authority", "lucide-react"],
+      "registryDependencies": ["https://indiacn.in/r/theme.json"],
+      "files": [
+        {
+          "path": "components/ui/mobile-app-header.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "biometric-capture",
+      "type": "registry:ui",
+      "title": "Biometric Capture",
+      "description": "Screens of a face verification, from consent to result (UX4G Biometric Capture). Presentational: the app owns the camera and verification.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/spinner.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/biometric-capture.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

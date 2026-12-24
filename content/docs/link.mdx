@@ -1,0 +1,93 @@
+---
+title: Link
+description: A text link in two colours and two sizes, with icons and a new-tab notice.
+---
+
+## Introduction
+
+Links take people to another page or to a place on the same page. This is UX4G 3.4's **Link** component ([Storybook](https://web.ux4g.gov.in/?path=/docs/ux4g-components-link--introduction)): medium-weight text at 14px (`s`) or 16px (`m`, the default), in primary or neutral, underlined on hover.
+
+To start an action such as submitting a form, use [Button](/docs/button).
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/link.json`}
+/>
+
+<ComponentSource collapsible={false} code={`import { Link } from '@/components/ui/link';`} />
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<Link href="/services">Services</Link>
+<Link external href="https://www.india.gov.in">National Portal of India</Link>`}
+/>
+
+## Examples
+
+### Default
+
+<ComponentPreview name='LinkDefault' />
+
+### Colours
+
+<ComponentPreview name='LinkColors' />
+
+### Sizes
+
+<ComponentPreview name='LinkSizes' />
+
+### With icons
+
+Icons are 16px. Mark them `aria-hidden` when the text already says the same thing.
+
+<ComponentPreview name='LinkWithIcons' />
+
+### External
+
+`external` opens a new tab, adds an icon and tells screen reader users.
+
+<ComponentPreview name='LinkExternal' />
+
+### Inside text
+
+Use `underline='always'` inside a sentence, so the link does not rely on colour. `className='inline'` lets it wrap with the text.
+
+<ComponentPreview name='LinkInText' />
+
+### Disabled
+
+<ComponentPreview name='LinkDisabled' />
+
+### With the Next.js Link
+
+`asChild` puts the styles on its single child.
+
+<ComponentPreview name='LinkAsChild' />
+
+## Accessibility
+
+- Write link text that makes sense on its own. Avoid "click here".
+- A disabled link has no `href`, is out of the tab order and has `aria-disabled`. UX4G's `<a disabled>` can still be followed from the keyboard.
+- UX4G shows no underline at rest. That is fine in menus and lists, but inside running text it fails WCAG 1.4.1, so use `underline='always'` there.
+
+## API Reference
+
+### Link
+
+Also takes every `<a>` prop.
+
+| Prop            | Type                     | Default                  | Description                                  |
+| --------------- | ------------------------ | ------------------------ | -------------------------------------------- |
+| `color`         | `'primary' \| 'neutral'` | `'primary'`              | Colour                                       |
+| `size`          | `'s' \| 'm'`             | `'m'`                    | 14px or 16px text                            |
+| `underline`     | `'hover' \| 'always'`    | `'hover'`                | When the underline shows                     |
+| `prefixIcon`    | `ReactNode`              | —                        | Icon before the text                         |
+| `suffixIcon`    | `ReactNode`              | —                        | Icon after the text                          |
+| `external`      | `boolean`                | `false`                  | Open in a new tab, with an icon and a notice |
+| `externalLabel` | `string`                 | `'(opens in a new tab)'` | Screen reader text for `external`            |
+| `disabled`      | `boolean`                | `false`                  | Take the link out of use                     |
+| `asChild`       | `boolean`                | `false`                  | Render onto the single child                 |

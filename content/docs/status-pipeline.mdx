@@ -1,0 +1,84 @@
+---
+title: Status Pipeline
+description: A strip of numbered steps that shows how far a multi-step process has got.
+---
+
+## Introduction
+
+A status pipeline shows completed, current and upcoming stages at a glance. This is UX4G 3.4's **Status Pipeline** ([Storybook](https://web.ux4g.gov.in/?path=/docs/ux4g-components-status-pipeline--introduction)), covering its horizontal and vertical versions. It is read-only.
+
+To give each stage a card of details, use [Journey Timeline](/docs/journey-timeline).
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/status-pipeline.json`}
+/>
+
+<ComponentSource
+  collapsible={false}
+  code={`import { StatusPipeline, StatusPipelineStep } from '@/components/ui/status-pipeline';`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<StatusPipeline aria-label="Application status">
+  <StatusPipelineStep status="completed" label="Submitted" description="30 Mar" />
+  <StatusPipelineStep status="active" label="Verification" description="In progress" />
+  <StatusPipelineStep label="Issued" description="Est. 20 Apr" />
+</StatusPipeline>`}
+/>
+
+## Examples
+
+### Default
+
+Steps number themselves. The strip scrolls sideways when it does not fit.
+
+<ComponentPreview name='StatusPipelineDefault' />
+
+### Label positions
+
+Labels can sit centred below the head, or below it at the start. The last step here has the `error` status.
+
+<ComponentPreview name='StatusPipelineLabelPositions' />
+
+### Small, without labels
+
+`hideLabel` hides the text on screen only.
+
+<ComponentPreview name='StatusPipelineSmall' />
+
+### Vertical
+
+<ComponentPreview name='StatusPipelineVertical' />
+
+## Accessibility
+
+- The pipeline is an ordered list. Name it with `aria-label`.
+- Each step says its status after its label, and the active one has `aria-current="step"`. Pass `statusLabel` to translate it.
+- When a horizontal strip overflows, it becomes a tab stop so the arrow keys can scroll it.
+- Pending numbers and labels use `neutral-600`. UX4G's own colours for them are too pale to read.
+
+## API Reference
+
+### StatusPipeline
+
+| Prop            | Type                             | Default        | Description                                  |
+| --------------- | -------------------------------- | -------------- | -------------------------------------------- |
+| `orientation`   | `'horizontal' \| 'vertical'`     | `'horizontal'` | Direction of the steps                       |
+| `size`          | `'m' \| 's'`                     | `'m'`          | 40px heads, or 20px (24px when vertical)     |
+| `labelPosition` | `'after' \| 'center' \| 'start'` | `'after'`      | Where the text goes in a horizontal pipeline |
+
+### StatusPipelineStep
+
+| Prop          | Type                                              | Default      | Description                 |
+| ------------- | ------------------------------------------------- | ------------ | --------------------------- |
+| `label`       | `string`                                          | Required     | Name of the step            |
+| `status`      | `'completed' \| 'active' \| 'pending' \| 'error'` | `'pending'`  | Where the step stands       |
+| `description` | `ReactNode`                                       | —            | Second line, such as a date |
+| `hideLabel`   | `boolean`                                         | `false`      | Show only the head          |
+| `statusLabel` | `string`                                          | English text | Spoken form of `status`     |

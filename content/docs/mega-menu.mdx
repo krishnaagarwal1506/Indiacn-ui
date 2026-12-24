@@ -1,0 +1,159 @@
+---
+title: Mega Menu
+description: Site navigation whose items open large panels of grouped links.
+---
+
+## Introduction
+
+A mega menu shows many destinations at once, grouped under titles. This is UX4G 3.4's **Mega Menu** component ([Storybook](https://web.ux4g.gov.in/?path=/docs/ux4g-components-mega-menu--introduction)). UX4G's six variants are built from the same parts, so you can mix them.
+
+For a short list of actions, use [Dropdown](/docs/dropdown). For the site header around the menu, use [Navbar](/docs/navbar).
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/mega-menu.json`}
+/>
+
+<ComponentSource
+  collapsible={false}
+  code={`import {
+  MegaMenu,
+  MegaMenuContent,
+  MegaMenuGroup,
+  MegaMenuGroupItem,
+  MegaMenuGroups,
+  MegaMenuItem,
+  MegaMenuList,
+  MegaMenuTrigger,
+} from '@/components/ui/mega-menu';`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<header className="relative">
+  <MegaMenu>
+    <MegaMenuList>
+      <MegaMenuItem>
+        <MegaMenuTrigger>Services</MegaMenuTrigger>
+        <MegaMenuContent>
+          <MegaMenuGroups columns={3} divided>
+            <MegaMenuGroup title="Certificates">
+              <MegaMenuGroupItem href="/birth">Birth certificate</MegaMenuGroupItem>
+            </MegaMenuGroup>
+          </MegaMenuGroups>
+        </MegaMenuContent>
+      </MegaMenuItem>
+    </MegaMenuList>
+  </MegaMenu>
+</header>`}
+/>
+
+## Examples
+
+A `full` panel spans the nearest positioned ancestor, so give the header `relative`. `MegaMenu` is its own `<nav>`: put it beside `NavbarNav`, not inside it.
+
+### Categories
+
+UX4G variant 1. A category list switches the columns beside it.
+
+<ComponentPreview name='MegaMenuDefault' />
+
+### Columns with details
+
+Variant 2. Items take an `icon`, a `description` and a `tag`.
+
+<ComponentPreview name='MegaMenuColumns' />
+
+### Grid
+
+Variant 3. Four columns without rules.
+
+<ComponentPreview name='MegaMenuGrid' />
+
+### With promotional cards
+
+Variant 4. `MegaMenuPromo` holds the cards.
+
+<ComponentPreview name='MegaMenuWithPromo' />
+
+### Framed with categories
+
+Variant 5. `layout='framed'` boxes each region, and `iconStyle='boxed'` tints the icons.
+
+<ComponentPreview name='MegaMenuFramedCategories' />
+
+### Framed with promotional cards
+
+Variant 6.
+
+<ComponentPreview name='MegaMenuFramedPromo' />
+
+### Dropdown
+
+`width='dropdown'` opens a 900px panel under the menu. Below 1024px it spans the header, like `full`, so keep the header `relative`. Set `align='end'` near the right edge.
+
+<ComponentPreview name='MegaMenuDropdown' />
+
+## Accessibility
+
+- Panels open on hover, click, Enter or Space. Escape closes them and returns focus to the trigger.
+- Left and Right move between top-level items. In a category list, Up and Down change the category.
+- Each column title names its list. Titles are not headings, so the menu does not change the outline of your pages.
+- Set `active` on the link of the current page to get `aria-current="page"`.
+- If the page has more than one `<nav>`, give the menu an `aria-label`.
+- An image in a promotional card needs alt text, because the card is a link.
+
+## API Reference
+
+### MegaMenu
+
+| Prop            | Type                      | Default   | Description                                             |
+| --------------- | ------------------------- | --------- | ------------------------------------------------------- |
+| `width`         | `'full' \| 'dropdown'`    | `'full'`  | Full width of the positioned ancestor, or a 900px panel |
+| `align`         | `'start' \| 'end'`        | `'start'` | Edge a dropdown panel lines up with                     |
+| `delayDuration` | `number`                  | `200`     | Hover delay before opening, in milliseconds             |
+| `value`         | `string`                  | —         | Open item, when controlled                              |
+| `onValueChange` | `(value: string) => void` | —         | Called when the open item changes                       |
+
+### MegaMenuContent
+
+| Prop     | Type                    | Default     | Description                                 |
+| -------- | ----------------------- | ----------- | ------------------------------------------- |
+| `layout` | `'default' \| 'framed'` | `'default'` | Framed pads the panel and boxes each region |
+
+### MegaMenuGroups
+
+| Prop      | Type          | Default | Description                                              |
+| --------- | ------------- | ------- | -------------------------------------------------------- |
+| `columns` | `2 \| 3 \| 4` | `3`     | Columns from 1024px. Fewer on tablets, stacked on phones |
+| `divided` | `boolean`     | `false` | Rule between columns                                     |
+
+### MegaMenuGroup
+
+| Prop    | Type        | Default | Description                             |
+| ------- | ----------- | ------- | --------------------------------------- |
+| `title` | `ReactNode` | —       | Column title, which also names the list |
+
+### MegaMenuGroupItem
+
+| Prop          | Type                 | Default   | Description                                 |
+| ------------- | -------------------- | --------- | ------------------------------------------- |
+| `href`        | `string`             | —         | Destination                                 |
+| `active`      | `boolean`            | `false`   | Marks the current page                      |
+| `icon`        | `ReactNode`          | —         | Leading icon                                |
+| `iconStyle`   | `'plain' \| 'boxed'` | `'plain'` | Boxed puts the icon in a 40px tinted square |
+| `description` | `ReactNode`          | —         | Text under the label                        |
+| `tag`         | `ReactNode`          | —         | Content beside the label                    |
+
+### MegaMenuSection
+
+| Prop          | Type        | Default | Description           |
+| ------------- | ----------- | ------- | --------------------- |
+| `title`       | `ReactNode` | —       | Title above the links |
+| `description` | `ReactNode` | —       | Text under the title  |
+
+`MegaMenuCategories` takes `defaultValue` or `value`. Each `MegaMenuCategory` and `MegaMenuCategoryPanel` pair shares a `value`.

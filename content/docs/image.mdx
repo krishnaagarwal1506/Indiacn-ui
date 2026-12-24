@@ -1,0 +1,107 @@
+---
+title: Image
+description: A responsive image with square or rounded corners, fixed ratios and text overlays.
+---
+
+## Introduction
+
+Image shows a picture at full width, cropped to fit. This is UX4G 3.4's **Image** component ([Storybook](https://web.ux4g.gov.in/?path=/docs/ux4g-components-image--introduction)). It comes with square or 12px corners, four ratios, and a text overlay at the top, the bottom or over the full height.
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/image.json`}
+/>
+
+<ComponentSource
+  collapsible={false}
+  code={`import {
+  Image,
+  ImageFrame,
+  ImageOverlay,
+  ImageOverlayDescription,
+  ImageOverlayTitle,
+} from '@/components/ui/image';`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<Image src="/fort.jpg" alt="Red Fort at sunrise" ratio="4:3" />
+
+<ImageFrame ratio='4:3' shape='rounded'>
+  <Image src='/fort.jpg' alt='Red Fort at sunrise' />
+  <ImageOverlay>
+    <ImageOverlayTitle>Red Fort</ImageOverlayTitle>
+    <ImageOverlayDescription>Open every day except Monday.</ImageOverlayDescription>
+  </ImageOverlay>
+</ImageFrame>
+`} />
+
+## Examples
+
+### Default
+
+<ComponentPreview name='ImageDefault' />
+
+### Rounded
+
+<ComponentPreview name='ImageRounded' />
+
+### Ratios
+
+`1:1`, `4:3`, `3:1` and `5:2`. The image is cropped to fit.
+
+<ComponentPreview name='ImageRatios' />
+
+### Overlay at the bottom
+
+<ComponentPreview name='ImageOverlayBottom' />
+
+### Overlay at the top
+
+<ComponentPreview name='ImageOverlayTop' />
+
+### Full-height overlay
+
+In the wide ratios, use the 12px description so the text fits.
+
+<ComponentPreview name='ImageOverlayFull' />
+
+## Accessibility
+
+- `alt` is required. Describe what matters in the picture, or pass an empty string when it is decorative.
+- The overlay is a 70% inverse layer (60% in dark mode), so its text stays above 4.5:1 on any photo.
+- The frame clips its content. Keep overlay text short so that it fits on a phone and at 200% text size.
+- `Image` renders a plain `<img>`. For Next.js image optimisation, give `next/image` the class from `IMAGE_VARIANTS()`.
+
+## API Reference
+
+### Image
+
+Also takes every `<img>` prop.
+
+| Prop    | Type                                         | Default   | Description                     |
+| ------- | -------------------------------------------- | --------- | ------------------------------- |
+| `alt`   | `string`                                     | Required  | Text alternative                |
+| `shape` | `'sharp' \| 'rounded'`                       | `'sharp'` | Square corners or a 12px radius |
+| `ratio` | `'auto' \| '1:1' \| '4:3' \| '3:1' \| '5:2'` | `'auto'`  | Fixed ratio                     |
+
+### ImageFrame
+
+A `<figure>` that holds an image and its overlay. Takes `shape` and `ratio`, as above.
+
+### ImageOverlay
+
+| Prop       | Type                          | Default    | Description            |
+| ---------- | ----------------------------- | ---------- | ---------------------- |
+| `position` | `'top' \| 'bottom' \| 'full'` | `'bottom'` | Where the overlay sits |
+| `icon`     | `ReactNode`                   | —          | 20px icon on the right |
+
+### ImageOverlayDescription
+
+| Prop   | Type         | Default | Description       |
+| ------ | ------------ | ------- | ----------------- |
+| `size` | `'s' \| 'm'` | `'m'`   | 12px or 14px text |

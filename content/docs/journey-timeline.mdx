@@ -1,0 +1,92 @@
+---
+title: Journey Timeline
+description: The stages of an application or request in order, with a card of details for each.
+---
+
+## Introduction
+
+A journey timeline shows where someone is in a process that takes days or weeks, such as an application moving from submission to approval. This is UX4G 3.4's **Journey Timeline** ([Storybook](https://web.ux4g.gov.in/?path=/docs/ux4g-components-journey-timeline--introduction)). Vertical timelines put a card beside each step; horizontal ones show the steps in a row.
+
+For a compact strip of numbered steps, use [Status Pipeline](/docs/status-pipeline). For a form the user moves through, use [Stepper](/docs/stepper).
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/journey-timeline.json`}
+/>
+
+<ComponentSource
+  collapsible={false}
+  code={`import {
+  JourneyTimeline,
+  JourneyTimelineCard,
+  JourneyTimelineDate,
+  JourneyTimelineItem,
+  JourneyTimelineTitle,
+} from '@/components/ui/journey-timeline';`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<JourneyTimeline aria-label="Application progress">
+  <JourneyTimelineItem status="completed">
+    <JourneyTimelineCard header={<JourneyTimelineDate>1 Apr 2026</JourneyTimelineDate>}>
+      <JourneyTimelineTitle>Submitted</JourneyTimelineTitle>
+    </JourneyTimelineCard>
+  </JourneyTimelineItem>
+</JourneyTimeline>`}
+/>
+
+## Examples
+
+### Vertical
+
+<ComponentPreview name='JourneyTimelineDefault' />
+
+### Horizontal
+
+The steps show no text, so give each one a `label` for screen readers and put the current step's card underneath.
+
+<ComponentPreview name='JourneyTimelineHorizontal' />
+
+## Accessibility
+
+- The timeline is an ordered list. Name it with `aria-label` or `aria-labelledby`.
+- Each step says its status in text ("Completed", "Current step", "Not started"), and the active one has `aria-current="step"`. UX4G 3.4 shows status by colour and icon only.
+- Pass `statusLabel` to translate the spoken status.
+- Dates and descriptions use `neutral-600`, one step darker than UX4G, to pass WCAG 2.1 AA on the active card.
+
+## API Reference
+
+### JourneyTimeline
+
+| Prop          | Type                         | Default      | Description                                 |
+| ------------- | ---------------------------- | ------------ | ------------------------------------------- |
+| `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | Cards beside the steps, or steps in one row |
+
+### JourneyTimelineItem
+
+| Prop          | Type                                   | Default      | Description                                               |
+| ------------- | -------------------------------------- | ------------ | --------------------------------------------------------- |
+| `status`      | `'completed' \| 'active' \| 'pending'` | `'pending'`  | Where the step stands                                     |
+| `label`       | `string`                               | —            | Step name for screen readers, when the step shows no text |
+| `statusLabel` | `string`                               | English text | Spoken form of `status`                                   |
+
+### JourneyTimelineCard
+
+| Prop       | Type        | Default | Description                                 |
+| ---------- | ----------- | ------- | ------------------------------------------- |
+| `header`   | `ReactNode` | —       | Start of the first row, usually the date    |
+| `action`   | `ReactNode` | —       | End of the first row, usually a `Tag`       |
+| `children` | `ReactNode` | —       | Title, description or `JourneyTimelineNote` |
+
+### JourneyTimelineNote
+
+| Prop    | Type                                                       | Default     | Description                  |
+| ------- | ---------------------------------------------------------- | ----------- | ---------------------------- |
+| `color` | `'neutral' \| 'success' \| 'warning' \| 'error' \| 'info'` | `'warning'` | Colour of the decorative dot |
+
+`JourneyTimelineContainer` and `JourneyTimelineHeader` build the outer card. `JourneyTimelineDate`, `JourneyTimelineTitle` and `JourneyTimelineDescription` set the text styles.

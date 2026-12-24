@@ -1,0 +1,94 @@
+---
+title: Biometric Capture
+description: The screens of a face verification, from consent to result.
+---
+
+## Introduction
+
+Biometric capture guides a person through a face verification: consent, camera permission, a device check, capture and the result. This is UX4G's **Biometric Capture** ([UX4G page](https://www.ux4g.gov.in/components/biometric-capture)).
+
+**This component does not verify anyone.** It draws the `stage` you give it. Your app opens the camera, runs the liveness check and calls the verification service. Set `success` only after your server has a confirmed result.
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/biometric-capture.json`}
+/>
+
+<ComponentSource
+  collapsible={false}
+  code={`import { BiometricCapture } from '@/components/ui/biometric-capture';`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<BiometricCapture
+  stage={stage}
+  video={<video ref={videoRef} autoPlay muted playsInline />}
+  description={consentText}
+  checks={checks}
+  onAllow={requestCamera}
+  onDecline={useOtpInstead}
+  onStart={startCapture}
+  onRetry={startCapture}
+  onFallback={useOtpInstead}
+  onContinue={goToNextStep}
+/>`}
+/>
+
+## Examples
+
+### Consent
+
+Write `description` for your own service. The component has no default text about matching or storage.
+
+<ComponentPreview name='BiometricCaptureDefault' />
+
+### Permission and device check
+
+The start button stays disabled until every check is `ready`.
+
+<ComponentPreview name='BiometricCaptureDeviceCheck' />
+
+### Capture
+
+Pass your live `<video>` to `video`. These examples have no camera.
+
+<ComponentPreview name='BiometricCaptureStages' />
+
+### Results
+
+Say what happens next in `notice`. The component states no lockout rule of its own.
+
+<ComponentPreview name='BiometricCaptureResults' />
+
+## Accessibility
+
+- `message` and `description` are in a live region, so each change of stage is announced.
+- When a stage removes the focused button, focus moves to the component instead of the top of the page.
+- Always offer another method with `onDecline` and `onFallback`. Some people cannot blink on request, hold still or use a camera.
+- Do not rely on the border colour of the oval: keep `message` accurate at every stage.
+- Mirror the video in CSS if you want a selfie view, and mute it.
+
+## API Reference
+
+### BiometricCapture
+
+| Prop          | Type                               | Default | Description                                                                                                                                          |
+| ------------- | ---------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `stage`       | `TBiometricCaptureStage`           | —       | `consent`, `camera-permission`, `device-check`, `aligning`, `face-detected`, `liveness-check`, `processing`, `success`, `failure` or `failure-final` |
+| `message`     | `ReactNode`                        | —       | Main text. Each stage has an English default                                                                                                         |
+| `description` | `ReactNode`                        | —       | Supporting text                                                                                                                                      |
+| `notice`      | `ReactNode`                        | —       | Consequence shown with a failure                                                                                                                     |
+| `video`       | `ReactNode`                        | —       | Your `<video>` element                                                                                                                               |
+| `checks`      | `IBiometricCheck[]`                | `[]`    | Device tests: `id`, `label` and `status` (`pending`, `ready` or `failed`)                                                                            |
+| `labels`      | `Partial<IBiometricCaptureLabels>` | —       | Button and status text                                                                                                                               |
+| `onAllow`     | `() => void`                       | —       | Consent given                                                                                                                                        |
+| `onDecline`   | `() => void`                       | —       | Consent refused. Shows the decline button                                                                                                            |
+| `onStart`     | `() => void`                       | —       | Device check passed and capture requested                                                                                                            |
+| `onContinue`  | `() => void`                       | —       | Shows the continue button on success                                                                                                                 |
+| `onRetry`     | `() => void`                       | —       | Shows the retry button on failure                                                                                                                    |
+| `onFallback`  | `() => void`                       | —       | Shows the other-method button on failure                                                                                                             |

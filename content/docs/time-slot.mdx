@@ -1,0 +1,94 @@
+---
+title: Time Slot
+description: Appointment booking as a week of slots or a month calendar with times.
+---
+
+## Introduction
+
+Time slots let someone book an appointment and see how many places are left. This is UX4G 3.4's **Time Slot** ([Storybook](https://web.ux4g.gov.in/?path=/docs/ux4g-components-time-slot--introduction)), listed as Slot Grid in the UX4G catalogue. `TimeSlotWeekly` shows a week at once; `TimeSlotCompact` shows a month and the times of one day.
+
+To pick any date or time, not one from a list of openings, use [Date Picker](/docs/date-picker) or [Time Picker](/docs/time-picker).
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/time-slot.json`}
+/>
+
+<ComponentSource
+  collapsible={false}
+  code={`import { TimeSlotCompact, TimeSlotWeekly } from '@/components/ui/time-slot';`}
+/>
+
+## Usage
+
+Both take the same `days`. Times are 24-hour `HH:mm`.
+
+<ComponentSource
+  collapsible={false}
+  code={`const days = [
+  { date: new Date(2026, 3, 13), slots: [{ time: '09:00', available: 4 }] },
+  { date: new Date(2026, 3, 14), closed: 'holiday', closedReason: 'Ambedkar Jayanti' },
+  { date: new Date(2026, 3, 18), closed: 'weekly-off' },
+];
+
+<TimeSlotWeekly days={days} onConfirm={({ date, time }) => book(date, time)} />
+`} />
+
+## Examples
+
+### Weekly
+
+On small screens it shows one day at a time.
+
+<ComponentPreview name='TimeSlotWeeklyDemo' />
+
+### Compact
+
+On small screens the times replace the calendar once a day is picked.
+
+<ComponentPreview name='TimeSlotCompactDemo' />
+
+## Accessibility
+
+- Every slot is a button named with its day, time and places left, for example "Mon 13 Apr, 9:00 AM, 4 slots".
+- The weekly grid and the calendar are one tab stop each. In the week, arrow keys move between free slots, skipping full and closed ones, and Home and End go to the first and last free day of that time.
+- In the calendar, arrow keys move by day and week, Home and End to the ends of the week, and Page Up and Page Down by month. Unavailable days can be focused, so their reason is read out.
+- Limited slots use `warning-text`, as UX4G's orange fails WCAG 2.1 AA. The number of places is always written out, so colour is never the only sign.
+- Pass `labels` and `locale` to translate everything.
+
+## API Reference
+
+### TimeSlotWeekly and TimeSlotCompact
+
+| Prop            | Type                                      | Default     | Description                                       |
+| --------------- | ----------------------------------------- | ----------- | ------------------------------------------------- |
+| `days`          | `ITimeSlotDay[]`                          | Required    | Days on offer, with slots or a closure            |
+| `value`         | `ITimeSlotValue \| null`                  | —           | Chosen slot, when controlled                      |
+| `defaultValue`  | `ITimeSlotValue \| null`                  | `null`      | Chosen slot to start with                         |
+| `onValueChange` | `(value: ITimeSlotValue \| null) => void` | —           | Called when the choice changes                    |
+| `onConfirm`     | `(value: ITimeSlotValue) => void`         | —           | Adds a Confirm button                             |
+| `onCancel`      | `() => void`                              | —           | Adds a Cancel button                              |
+| `limitedAt`     | `number`                                  | `2`         | Slots with this many places or fewer look limited |
+| `locale`        | `string`                                  | `'en-IN'`   | Locale for day and month names                    |
+| `formatTime`    | `(time: string) => string`                | 12-hour     | Formats a slot's time                             |
+| `labels`        | `Partial<ITimeSlotLabels>`                | English     | Texts, for translation                            |
+| `today`         | `Date`                                    | Current day | Day to mark as today                              |
+
+### TimeSlotCompact only
+
+| Prop            | Type                    | Default           | Description                                 |
+| --------------- | ----------------------- | ----------------- | ------------------------------------------- |
+| `defaultMonth`  | `Date`                  | First day's month | Month to show first                         |
+| `onMonthChange` | `(month: Date) => void` | —                 | Called on a month change, to load more days |
+| `weekStartsOn`  | `number`                | `1`               | First day of the week, 0 for Sunday         |
+
+### ITimeSlotDay
+
+| Field          | Type                                    | Description                              |
+| -------------- | --------------------------------------- | ---------------------------------------- |
+| `date`         | `Date`                                  | The day                                  |
+| `slots`        | `{ time: string; available: number }[]` | Its slots. `available: 0` shows as full  |
+| `closed`       | `'holiday' \| 'weekly-off'`             | Closes the whole day                     |
+| `closedReason` | `string`                                | Name of the closure, such as the holiday |

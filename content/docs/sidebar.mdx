@@ -1,0 +1,146 @@
+---
+title: Sidebar
+description: Side navigation for dashboards and service portals, with nested items and a collapsed icon rail.
+---
+
+## Introduction
+
+A sidebar holds the main navigation of a signed-in area. This is UX4G 3.4's **Sidebar** component ([Storybook](https://web.ux4g.gov.in/?path=/docs/ux4g-components-sidebar--introduction)). It is 288px wide, or an 80px rail of icons when collapsed.
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/sidebar.json`}
+/>
+
+<ComponentSource
+  collapsible={false}
+  code={`import {
+  Sidebar,
+  SidebarBrand,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarHeader,
+  SidebarItem,
+  SidebarSub,
+  SidebarToggle,
+  SidebarUser,
+} from '@/components/ui/sidebar';`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<Sidebar>
+  <SidebarHeader>
+    <SidebarBrand logo={<img src="/emblem.svg" alt="" />} title="Revenue Department" />
+    <SidebarToggle />
+  </SidebarHeader>
+  <SidebarContent>
+    <SidebarGroup label="Services">
+      <SidebarItem href="/" icon={<LayoutGrid />} active>Dashboard</SidebarItem>
+      <SidebarSub label="Applications" icon={<ClipboardList />}>
+        <SidebarItem href="/applications/approved">Approved</SidebarItem>
+      </SidebarSub>
+    </SidebarGroup>
+  </SidebarContent>
+  <SidebarFooter>
+    <SidebarUser name="Asha Rao" description="District Officer" avatar="AR" />
+  </SidebarFooter>
+</Sidebar>`}
+/>
+
+## Examples
+
+### Organization
+
+The department at the top and the signed-in person at the bottom.
+
+<ComponentPreview name='SidebarDefault' />
+
+### Profile
+
+The same parts with `SidebarUser` in the header and `SidebarBrand` in the footer.
+
+<ComponentPreview name='SidebarProfile' />
+
+### Collapsed
+
+Start on the rail with `defaultCollapsed`. Nested items open in a flyout.
+
+<ComponentPreview name='SidebarCollapsed' />
+
+### With a router link
+
+`asChild` renders the row onto your own link.
+
+<ComponentSource
+  collapsible={false}
+  code={`<SidebarItem asChild icon={<LayoutGrid />}>
+  <Link href="/dashboard">Dashboard</Link>
+</SidebarItem>`}
+/>
+
+### On small screens
+
+UX4G defines no mobile layout for the sidebar. Hide it below your breakpoint and show the same navigation in a [Drawer](/docs/drawer).
+
+## Accessibility
+
+- `SidebarContent` is a `<nav>`. Give it an `aria-label` that says what it navigates.
+- `active` sets `aria-current="page"`. Set `active` on a `SidebarSub` too when one of its children is the current page, so the rail shows it.
+- On the rail, labels stay available to screen readers and appear as tooltips on hover and focus. Give every top-level item an `icon`.
+- Put each `SidebarItem` inside a `SidebarGroup` or `SidebarSub`, as it renders an `<li>`.
+- Focus stays on the toggle when the sidebar collapses. Escape closes a flyout and returns focus to its row.
+
+## API Reference
+
+### Sidebar
+
+| Prop                | Type                           | Default | Description                      |
+| ------------------- | ------------------------------ | ------- | -------------------------------- |
+| `collapsed`         | `boolean`                      | —       | Collapsed state, when controlled |
+| `defaultCollapsed`  | `boolean`                      | `false` | Initial state                    |
+| `onCollapsedChange` | `(collapsed: boolean) => void` | —       | Called when the toggle is used   |
+
+### SidebarItem
+
+| Prop      | Type        | Default | Description                          |
+| --------- | ----------- | ------- | ------------------------------------ |
+| `href`    | `string`    | —       | Renders a link. Without it, a button |
+| `icon`    | `ReactNode` | —       | Leading icon                         |
+| `active`  | `boolean`   | `false` | Marks the current page               |
+| `badge`   | `ReactNode` | —       | Trailing content, such as a `Badge`  |
+| `asChild` | `boolean`   | `false` | Renders onto the single child        |
+
+### SidebarSub
+
+| Prop          | Type        | Default | Description                             |
+| ------------- | ----------- | ------- | --------------------------------------- |
+| `label`       | `string`    | —       | Text of the row and title of the flyout |
+| `icon`        | `ReactNode` | —       | Leading icon                            |
+| `active`      | `boolean`   | `false` | Highlights the parent on the rail       |
+| `defaultOpen` | `boolean`   | `false` | Starts unfolded                         |
+
+### SidebarUser
+
+| Prop          | Type        | Default             | Description                          |
+| ------------- | ----------- | ------------------- | ------------------------------------ |
+| `name`        | `string`    | —                   | Name of the person                   |
+| `avatar`      | `ReactNode` | —                   | Initials, or your own `Avatar`       |
+| `description` | `ReactNode` | —                   | Role or department                   |
+| `menuLabel`   | `string`    | `'Account options'` | Accessible name of the menu button   |
+| `children`    | `ReactNode` | —                   | `DropdownItem`s for the account menu |
+
+### SidebarBrand
+
+| Prop       | Type        | Default | Description               |
+| ---------- | ----------- | ------- | ------------------------- |
+| `logo`     | `ReactNode` | —       | Emblem or logo, 40px tall |
+| `title`    | `ReactNode` | —       | Department name           |
+| `subtitle` | `ReactNode` | —       | Text under the name       |
+
+`SidebarGroup` takes a `label`. `SidebarToggle` takes `collapseLabel` and `expandLabel`. `SidebarExpanded` shows its children only while expanded, and `useSidebar()` returns `collapsed` and `setCollapsed`.
