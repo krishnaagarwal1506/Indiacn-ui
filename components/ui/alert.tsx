@@ -58,7 +58,12 @@ const ALERT_VARIANTS = cva('group/alert relative box-border', {
   compoundVariants: [
     { type: 'system', status: 'info', className: 'bg-info-100' },
     { type: 'system', status: 'success', className: 'bg-success-100' },
-    { type: 'system', status: 'warning', className: 'bg-warning-100' },
+    {
+      type: 'system',
+      status: 'warning',
+      /* neutral-700 on this orange is 4.31:1 in dark mode. */
+      className: 'bg-warning-100 **:data-[slot=alert-description]:text-neutral-800',
+    },
     { type: 'system', status: 'error', className: 'bg-error-100' },
     {
       type: 'system',

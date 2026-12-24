@@ -1,0 +1,49 @@
+import { MinistryAboutDefault } from '@/components/examples/blocks/ministry-about-demo';
+import {
+  MinistryHeroBannerOnly,
+  MinistryHeroDefault,
+} from '@/components/examples/blocks/ministry-hero-demo';
+import { MinistryHomepageDefault } from '@/components/examples/blocks/ministry-homepage-demo';
+import { MinistryMediaDefault } from '@/components/examples/blocks/ministry-media-demo';
+import {
+  MinistryServicesDefault,
+  MinistryServicesSingle,
+} from '@/components/examples/blocks/ministry-services-demo';
+
+import type { IBlock } from '@/registry/blocks/types';
+
+export const MINISTRY_BLOCKS: IBlock[] = [
+  {
+    name: 'ministry-hero',
+    title: 'Ministry Hero',
+    screens: [
+      { id: 'default', title: 'With notices, updates and figures', component: MinistryHeroDefault },
+      { id: 'banner', title: 'Banner only', component: MinistryHeroBannerOnly },
+    ],
+  },
+  {
+    name: 'ministry-about',
+    title: 'Ministry About',
+    screens: [{ id: 'default', title: 'About and ministers', component: MinistryAboutDefault }],
+  },
+  {
+    name: 'ministry-services',
+    title: 'Ministry Services',
+    screens: [
+      { id: 'default', title: 'With categories', component: MinistryServicesDefault },
+      { id: 'single', title: 'One category', component: MinistryServicesSingle },
+    ],
+  },
+  {
+    name: 'ministry-media',
+    title: 'Ministry Media',
+    screens: [{ id: 'default', title: 'Media and gallery', component: MinistryMediaDefault }],
+  },
+  {
+    name: 'ministry-homepage',
+    title: 'Ministry Homepage',
+    screens: [
+      { id: 'default', title: 'Home page', component: MinistryHomepageDefault, height: 900 },
+    ],
+  },
+];

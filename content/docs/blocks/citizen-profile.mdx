@@ -1,0 +1,78 @@
+---
+title: Citizen Profile
+description: Account details with an edit form, linked services, notification settings and account deletion.
+---
+
+## Introduction
+
+Where a citizen sees and changes their contact details, links other services, picks how to be told about updates, and deletes the account. This is UX4G 3.4's **Citizen Profile** pattern ([Storybook](https://web.ux4g.gov.in/?path=/story/ux4g-patterns-dashboard-my-applications-citizen-profile--01-citizen-profile)).
+
+## Preview
+
+<BlockPreview name='citizen-profile' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/citizen-profile.json`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<CitizenProfile
+  nav={nav}
+  user={{ name: 'Ramesh Kumar', avatar: 'RK' }}
+  citizen={{ name: 'Ramesh Kumar', initials: 'RK' }}
+  contact={contact}
+  languages={languages}
+  onSave={saveContact}
+/>`}
+/>
+
+Your app supplies:
+
+- `onSave`, and the new `contact` once it is saved. Verify a new email address or mobile number, for example with an OTP, before you store it.
+- The Aadhaar number already masked. The block shows the text you pass.
+- `onConnect`, `onNotificationChange` and `onDelete`. Return `{ error }` to show a message.
+- `deletePolicy`: what deleting does and how long it can be undone. The 30 days in the preview are UX4G's sample text, so use your own policy.
+
+### Differences from UX4G
+
+- UX4G shows one screen with the fields open. Here the page starts read-only and "Edit" opens the form, with the buttons after the fields.
+- Aadhaar-linked details are plain text, not fields, because they cannot be changed here.
+
+## Accessibility
+
+- "Edit" moves focus to the first field. "Save changes" and "Cancel" move it back to "Edit".
+- Errors are tied to their field, and focus goes to the first one.
+- A notification switch goes back if the change could not be saved, and the reason is announced.
+- The delete dialog keeps focus inside, closes with Escape and cannot be closed while the request runs.
+
+## API Reference
+
+### CitizenProfile
+
+`TResult` is `void` or `{ error: string }`, or a promise of either.
+
+| Prop                   | Type                                        | Default  | Description                                               |
+| ---------------------- | ------------------------------------------- | -------- | --------------------------------------------------------- |
+| `citizen`              | `ICitizen`                                  | Required | Name, initials, and optional `photo` and `verifications`  |
+| `contact`              | `IContactDetails`                           | Required | `email`, ten-digit `mobile` and `language` code           |
+| `languages`            | `{ code: string; label: string }[]`         | Required | Languages to choose from                                  |
+| `onSave`               | `(contact: IContactDetails) => TResult`     | Required | Saves the contact details                                 |
+| `nav`                  | `IDashboardNavItem[]`                       | Required | Sidebar links                                             |
+| `user`                 | `IDashboardUser`                            | Required | Name and avatar in the sidebar                            |
+| `identity`             | `{ title, note, items, action }`            | —        | Details that cannot be changed here                       |
+| `linkedAccounts`       | `ILinkedAccount[]`                          | —        | Services and whether they are linked                      |
+| `onConnect`            | `(id: string) => TResult`                   | —        | Adds "Connect" to accounts that are not linked            |
+| `notifications`        | `INotificationChannel[]`                    | —        | Channels. Needs `onNotificationChange`                    |
+| `onNotificationChange` | `(id: string, enabled: boolean) => TResult` | —        | Saves one switch                                          |
+| `deletePolicy`         | `string`                                    | —        | What deleting does. The section needs this and `onDelete` |
+| `onDelete`             | `() => TResult`                             | —        | Deletes the account                                       |
+| `defaultEditing`       | `boolean`                                   | `false`  | Starts with the form open                                 |
+| `defaultDeleteOpen`    | `boolean`                                   | `false`  | Starts with the delete dialog open                        |
+
+It also takes the other `DashboardShell` props, such as `header` and `navFooter`.

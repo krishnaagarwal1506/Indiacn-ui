@@ -1,0 +1,78 @@
+---
+title: Government Form
+description: Personal details form with inline errors, an error summary and a success screen.
+---
+
+## Introduction
+
+A personal details step for a government service. It checks each field when it is left, lists every problem when the form is sent, and confirms when it worked. This is UX4G 3.4's **Government Form** pattern ([Storybook](https://web.ux4g.gov.in/?path=/story/ux4g-patterns-application-submission-government-form-card--01-default)).
+
+Your app supplies the verified name, the list of states, and `onSubmit`. The fields and their checks are in the block, so edit them to fit your service. Checks in the browser help people but are not a security control: check everything again on the server.
+
+## Preview
+
+<BlockPreview name='government-form' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/government-form.json`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`import { GovernmentForm } from '@/components/blocks/government-form';
+
+<GovernmentForm
+  fullName='Ramesh Kumar'
+  states={['Karnataka', 'Maharashtra', 'Tamil Nadu']}
+  onSubmit={async values => {
+    const response = await sendApplication(values);
+    if (!response.ok) return 'The server did not respond. Try again.';
+  }}
+  dashboardHref='/dashboard'
+  applicationHref='/applications/1'
+/>
+`} />
+
+## Aadhaar number
+
+Once a complete number is entered, only its last four digits stay visible. **Change** clears it, so the full number is never shown again. `onSubmit` and `onSaveDraft` get the twelve digits: send them over HTTPS and do not log them.
+
+## Accessibility
+
+- Every field has a label, and its error is linked with `aria-describedby`.
+- The error summary is read out, and each error is a link to its field. Focus goes to the first field that needs a change.
+- An error goes as soon as the answer is right. A new one waits until the field is left.
+- If sending fails, the message is read out and the answers stay in place.
+
+## API Reference
+
+### GovernmentForm
+
+| Prop                   | Type                                             | Default                                | Description                                                                   |
+| ---------------------- | ------------------------------------------------ | -------------------------------------- | ----------------------------------------------------------------------------- |
+| `fullName`             | `string`                                         | Required                               | Verified name. It cannot be edited                                            |
+| `states`               | `string[]`                                       | Required                               | Options of the state list                                                     |
+| `onSubmit`             | `(values) => string \| void`, or a promise of it | Required                               | Sends the form. Return a message if it failed                                 |
+| `dashboardHref`        | `string`                                         | Required                               | Link on the success screen                                                    |
+| `applicationHref`      | `string`                                         | Required                               | Link on the success screen                                                    |
+| `onSaveDraft`          | `(values) => void`                               | —                                      | Shows Save as draft                                                           |
+| `draftStatus`          | `'saving' \| 'saved' \| 'success' \| 'error'`    | —                                      | State of the draft                                                            |
+| `draftTime`            | `string`                                         | —                                      | When it was saved, already formatted                                          |
+| `progress`             | `{ steps: string[]; current: number }`           | —                                      | Steps of the application, shown above the heading                             |
+| `backHref`             | `string`                                         | —                                      | Adds a Back link                                                              |
+| `nameUpdateHref`       | `string`                                         | —                                      | Where to correct the name                                                     |
+| `title`, `description` | `string`                                         | Personal information                   | Heading and text                                                              |
+| `successDescription`   | `string`                                         | `'We will review it and contact you.'` | Text on the success screen                                                    |
+| `initialValues`        | `Partial<IGovernmentFormValues>`                 | —                                      | Answers from a saved draft                                                    |
+| `initialStep`          | `'form' \| 'errors' \| 'success'`                | `'form'`                               | Screen to open. `errors` checks the answers at once                           |
+| `initialTouched`       | field names                                      | —                                      | Check only these fields at once                                               |
+| `initialError`         | `string`                                         | —                                      | Message of a submission that already failed                                   |
+| `focusOnMount`         | `boolean`                                        | `false`                                | Move focus to the heading. Set it when this replaces another step on the page |
+| `layout`               | `'card' \| 'column' \| 'full'`                   | `'card'`                               | Page layout                                                                   |
+| `aside`                | `ReactNode`                                      | —                                      | Panel beside the form in the `column` layout. Hidden on small screens         |
+| `header`, `footer`     | `ReactNode`                                      | Portal header, none                    | Replace or add page parts                                                     |

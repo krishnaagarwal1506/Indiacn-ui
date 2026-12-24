@@ -1,0 +1,96 @@
+---
+title: Notification Item
+description: One notification with its kind, time, read state and action, in a list grouped by date.
+---
+
+## Introduction
+
+A notification item says what happened, when, and what to do about it. Items sit in groups, usually by date. This is UX4G 3.4's **notification item**, from its Notification Centre pattern ([Storybook](https://web.ux4g.gov.in/?path=/story/ux4g-patterns-notifications-notification-centre--01-notification-list)).
+
+For the bell and drawer around the list, use the [Notification Centre](/docs/blocks/notification-centre) block.
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/notification-item.json`}
+/>
+
+<ComponentSource
+  collapsible={false}
+  code={`import {
+  NotificationGroup,
+  NotificationItem,
+  NotificationList,
+} from '@/components/ui/notification-item';`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<NotificationList>
+  <NotificationGroup label="Today">
+    <NotificationItem
+      unread
+      tone="error"
+      category="Action required"
+      title="Income Certificate: income proof needed"
+      time="10:24 AM"
+      action={<Link href="/upload" size="s">Upload now</Link>}
+    >
+      Upload your income proof by 15 Apr to avoid rejection.
+    </NotificationItem>
+  </NotificationGroup>
+</NotificationList>`}
+/>
+
+## Examples
+
+### Default
+
+<ComponentPreview name='NotificationItemDefault' />
+
+### Tones
+
+The dot repeats the category in colour. Always write the category too.
+
+<ComponentPreview name='NotificationItemTones' />
+
+### Dismissible
+
+<ComponentPreview name='NotificationItemDismissible' />
+
+## Accessibility
+
+- Each group is a list named by its heading. Set `headingLevel` to fit your page.
+- The kind and the unread state are text. The dot is hidden from screen readers.
+- The dismiss button is named after the notification. When the item goes away, focus moves to the next one, or to the previous one after the last. If the list becomes empty, move focus yourself.
+- Pass `dateTime` so the time has a value that machines can read.
+
+## API Reference
+
+### NotificationItem
+
+| Prop           | Type                                                       | Default              | Description                             |
+| -------------- | ---------------------------------------------------------- | -------------------- | --------------------------------------- |
+| `category`     | `string`                                                   | Required             | Kind of notification, in words          |
+| `title`        | `string`                                                   | Required             | What happened                           |
+| `children`     | `ReactNode`                                                | —                    | Message under the title                 |
+| `tone`         | `'primary' \| 'success' \| 'warning' \| 'error' \| 'info'` | `'primary'`          | Colour of the dot                       |
+| `time`         | `string`                                                   | —                    | Time as shown                           |
+| `dateTime`     | `string`                                                   | —                    | The same time in ISO 8601               |
+| `unread`       | `boolean`                                                  | `false`              | Shows the unread tag and a bolder title |
+| `unreadLabel`  | `string`                                                   | `'Unread'`           | Text of the tag                         |
+| `action`       | `ReactNode`                                                | —                    | Links or buttons under the message      |
+| `onDismiss`    | `() => void`                                               | —                    | Shows the dismiss button                |
+| `dismissLabel` | `string`                                                   | `'Dismiss: <title>'` | Name of the dismiss button              |
+
+### NotificationGroup
+
+| Prop           | Type                    | Default  | Description          |
+| -------------- | ----------------------- | -------- | -------------------- |
+| `label`        | `string`                | Required | Heading of the group |
+| `headingLevel` | `2 \| 3 \| 4 \| 5 \| 6` | `3`      | Level of the heading |
+
+`NotificationList` takes the props of a `div`.

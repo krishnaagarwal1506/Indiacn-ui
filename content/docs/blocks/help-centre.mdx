@@ -1,0 +1,103 @@
+---
+title: Help Centre
+description: Help articles, contact options, live chat, complaints and a searchable list of service centres.
+---
+
+## Introduction
+
+The help centre lets a citizen find an answer, or reach a person when there is none. It follows UX4G 3.4's **Contact & Support** pattern ([Storybook](https://web.ux4g.gov.in/?path=/story/ux4g-patterns-feedback-communication-contact-support-card--01-help-centre-landing)): landing, article, contact options, live chat, complaint and service centre screens.
+
+UX4G does not show the conversation of an active chat, a reply to a complaint or an empty search. This block adds them.
+
+## Preview
+
+<BlockPreview name='help-centre' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/help-centre.json`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<HelpCentre
+  categories={categories}
+  channels={{
+    phone: { number: '1800-000-0000', note: 'Toll free, 9 AM to 6 PM' },
+    chat: { available: true, note: 'Estimated wait: 1 to 2 minutes' },
+    email: { address: 'support@example.gov.in', note: 'We reply within 2 working days' },
+  }}
+  centres={centres}
+  messages={messages}
+  onSendMessage={sendMessage}
+  onSubmitComplaint={submitComplaint}
+/>`}
+/>
+
+Your app supplies the articles, the list of centres, the chat service and the complaint API:
+
+- `messages` is yours. Add the citizen's message in `onSendMessage`, and the agent's replies as they arrive.
+- A callback can be async. The button shows that it is working and cannot be pressed twice. Return an object with `error` to show a message and stay on the screen.
+- The block keeps the current screen in state. To give each screen its own address, use the exported screens (`HelpLanding`, `HelpArticleScreen`, `ContactOptions`, `LiveChatStart`, `LiveChat`, `LiveChatEnded`, `ComplaintForm`, `CentreLocator`) inside a `FlowShell` on your routes.
+
+## Accessibility
+
+- Focus moves to the heading of each new screen.
+- The chat is a `log` region, so new messages are read out when the screen reader is free. It can be scrolled with the keyboard.
+- The chat follows new messages, unless you have scrolled up to read.
+- The complaint form lists its errors with a link to each field, and focus moves to the first one.
+- Service centres are a list and not only a map. The number of results is announced.
+
+## API Reference
+
+### HelpCentre
+
+| Prop                  | Type                                | Default            | Description                                                       |
+| --------------------- | ----------------------------------- | ------------------ | ----------------------------------------------------------------- |
+| `categories`          | `IHelpCategory[]`                   | Required           | Categories with `id`, `title` and `articles`                      |
+| `channels`            | `IHelpChannels`                     | Required           | `phone`, `email` and `chat`. Leave one out to hide it             |
+| `messages`            | `IChatMessage[]`                    | Required           | The conversation, oldest first                                    |
+| `centres`             | `IServiceCentre[]`                  | Required           | Service centres to list                                           |
+| `onSendMessage`       | `(text: string) => result`          | Required           | Send a chat message                                               |
+| `onSubmitComplaint`   | `(complaint: IComplaint) => result` | Required           | Save a complaint. Return its `reference`                          |
+| `defaultView`         | `THelpView`                         | `'landing'`        | Screen to start on                                                |
+| `defaultArticleId`    | `string`                            | —                  | Article to start on, with the `article` view                      |
+| `onViewChange`        | `(view, articleId?) => void`        | —                  | Called when the screen changes                                    |
+| `homeHref`            | `string`                            | `'/'`              | Home link of the breadcrumb                                       |
+| `complaintCategories` | `string[]`                          | Four categories    | Choices in the complaint form                                     |
+| `complaintNote`       | `string`                            | A short line       | Text under the complaint heading                                  |
+| `onStartChat`         | `() => result`                      | —                  | Open the chat. Return `error` to stay                             |
+| `onEndChat`           | `() => void`                        | —                  | The citizen ended the chat                                        |
+| `onRateChat`          | `(helpful: boolean) => void`        | —                  | Adds the Yes and No question                                      |
+| `agentTyping`         | `string`                            | —                  | Name of the agent who is typing                                   |
+| `onSearchCentres`     | `(query: string) => result`         | —                  | Search on the server. Without it the list is filtered on the page |
+| `layout`              | `'card' \| 'column' \| 'full'`      | `'card'`           | Page layout                                                       |
+| `aside`               | `ReactNode`                         | —                  | Brand panel of the column layout, from 1024px                     |
+| `header`              | `ReactNode`                         | `<PortalHeader />` | Page header. `null` for none                                      |
+| `footer`              | `ReactNode`                         | —                  | Line under the content                                            |
+
+`result` is nothing, or an object with an optional `error`, or a promise of either.
+
+### IChatMessage
+
+| Field    | Type                   | Description  |
+| -------- | ---------------------- | ------------ |
+| `id`     | `string`               | Unique id    |
+| `from`   | `'citizen' \| 'agent'` | Who wrote it |
+| `author` | `string`               | Name to show |
+| `text`   | `string`               | The message  |
+| `time`   | `string`               | Time to show |
+
+### IServiceCentre
+
+| Field            | Type     | Description                        |
+| ---------------- | -------- | ---------------------------------- |
+| `id`             | `string` | Unique id                          |
+| `name`           | `string` | Name of the centre                 |
+| `address`        | `string` | Address with PIN code              |
+| `note`           | `string` | Distance and opening hours         |
+| `directionsHref` | `string` | Link to a map, opened in a new tab |

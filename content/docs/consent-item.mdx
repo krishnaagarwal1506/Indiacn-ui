@@ -1,0 +1,98 @@
+---
+title: Consent Item
+description: Data items or purposes that a citizen agrees to one by one, with sub-items and a required mark.
+---
+
+## Introduction
+
+A consent list asks for each data item or purpose on its own, so the citizen can agree to some and not to others. It uses the `consent-item` styles of UX4G 3.4's **Consent Capture** pattern ([Storybook](https://web.ux4g.gov.in/?path=/story/ux4g-patterns-consent-declaration-consent-capture-card--01-default)).
+
+For the whole page, with Allow, Deny and withdrawal, use the [Consent Capture](/docs/blocks/consent-capture) block.
+
+<ComponentPreview name='ConsentItemDefault' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/consent-item.json`}
+/>
+
+<ComponentSource
+  collapsible={false}
+  code={`import { ConsentItem, ConsentList } from '@/components/ui/consent-item';`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`const [agreed, setAgreed] = useState<string[]>([]);
+
+<fieldset>
+  <legend>Information to share</legend>
+  <ConsentList value={agreed} onValueChange={setAgreed}>
+    <ConsentItem
+      title='Documents'
+      subItems={[
+        { value: 'aadhaar', label: 'Aadhaar Card', required: true },
+        { value: 'pan', label: 'PAN' },
+      ]}
+    />
+    <ConsentItem value='email' title='Email' description='To send you updates' />
+  </ConsentList>
+</fieldset>
+`} />
+
+## Examples
+
+### Purpose
+
+Put the purpose, the receiver and how long the data is kept in `children`.
+
+<ComponentPreview name='ConsentItemPurpose' />
+
+### Error
+
+<ComponentPreview name='ConsentItemError' />
+
+### Status
+
+Use `end` to show what was shared, in place of the checkbox.
+
+<ComponentPreview name='ConsentItemStatus' />
+
+## Accessibility
+
+- Nothing is ticked at the start, and `ConsentList` has no `defaultValue`. UX4G's own example ticks three items. Its guidance says consent is never pre-ticked, so this component follows the guidance.
+- Every checkbox has a visible label. "Select all" is read with the name of its row, such as "Select all Documents", and is mixed when some sub-items are ticked.
+- Required items have an asterisk and `aria-required`. Say why they are needed in the description.
+- An error is linked to its checkbox. A closed row opens when a sub-item in it has an error.
+- Put the list in a `fieldset` with a `legend`, or name it with `aria-label`.
+
+## API Reference
+
+### ConsentList
+
+| Prop            | Type                        | Default | Description                            |
+| --------------- | --------------------------- | ------- | -------------------------------------- |
+| `value`         | `string[]`                  | —       | Values of the ticked items             |
+| `onValueChange` | `(value: string[]) => void` | —       | Called with the new list on any change |
+| `disabled`      | `boolean`                   | `false` | Disables every checkbox                |
+
+### ConsentItem
+
+| Prop             | Type                | Default        | Description                                                |
+| ---------------- | ------------------- | -------------- | ---------------------------------------------------------- |
+| `title`          | `ReactNode`         | Required       | Name of the data item or purpose                           |
+| `value`          | `string`            | —              | Value of its checkbox. Not needed with `subItems` or `end` |
+| `description`    | `ReactNode`         | —              | What it covers, or why it is needed                        |
+| `icon`           | `ReactNode`         | —              | 24px icon. Not shown with `subItems`                       |
+| `required`       | `boolean`           | `false`        | Shows the required mark                                    |
+| `error`          | `ReactNode`         | —              | Error text under the item                                  |
+| `end`            | `ReactNode`         | —              | Shown in place of the checkbox, such as a status tag       |
+| `subItems`       | `IConsentSubItem[]` | —              | Parts that can be ticked one by one                        |
+| `defaultOpen`    | `boolean`           | `true`         | Whether the sub-items start open                           |
+| `selectAllLabel` | `string`            | `'Select all'` | Label of the checkbox over the sub-items                   |
+
+Each sub-item has a `value` and a `label`, and can have `required`, `error` and `end`.

@@ -1,0 +1,128 @@
+---
+title: Service Search
+description: Search home with suggestions, results with filters, and a helpful page when nothing is found.
+---
+
+## Introduction
+
+A search-first way into a government portal. People can type everyday words, pick a suggestion, browse by category, narrow the results, and get useful next steps when a search finds nothing. This is UX4G 3.4's **Search & Browse** pattern ([Storybook](https://web.ux4g.gov.in/?path=/story/ux4g-patterns-search-discovery-search-browse--01-browse)).
+
+For a category directory and a page about one service, add [Service Discovery](/docs/blocks/service-discovery), which uses the same cards and filters.
+
+## Preview
+
+<BlockPreview name='service-search' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/service-search.json`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`import { ServiceSearchResults } from '@/components/blocks/service-search';
+
+const search = {
+action: '/search',
+suggestions: [{ id: 'income', label: 'Income Certificate', detail: 'Revenue Dept' }],
+};
+
+export function Results({ query, services }) {
+  return (
+    <ServiceSearchResults
+      query={query}
+      services={services}
+      search={search}
+      browseHref="/services"
+    />
+  );
+}`}
+/>
+
+Your app supplies:
+
+- **The search.** The form is a plain GET form that sends the text to `action` as `?q=`, so it works before JavaScript loads. Read `q` on that page and pass the services you found. To search without loading a page, pass `onSearch`.
+- **The suggestions.** Pass a fixed list, or load them in `onQueryChange`. If your server picks them, set `suggestionFilter` to `none`.
+- **Every match of the search.** Filters, sorting and pages run in the browser over the `services` you pass.
+
+To keep the filters in the URL, pass `filters` and `onFiltersChange`. With no `services`, the results page shows the "no services found" page on its own.
+
+## Accessibility
+
+- The search field is a combobox with a name. Arrow keys and Enter choose a suggestion, and the number of suggestions is announced.
+- The number of results sits in a polite live region, so it is announced when a filter changes, also while the filter drawer is open.
+- Below 1024px the filters move from the sidebar to a drawer. It traps focus and gives it back to the Filters button.
+- After a change of page, focus moves to the heading of the list, which says the page number.
+- Each result is a heading with a link. Each Apply link has the name of its service.
+- Fees and "No services found" are text, never colour or an icon alone.
+
+## API Reference
+
+### ServiceSearchHome
+
+| Prop                   | Type                     | Default       | Description                                           |
+| ---------------------- | ------------------------ | ------------- | ----------------------------------------------------- |
+| `search`               | `IServiceSearchBoxProps` | required      | Props of the search box.                              |
+| `categories`           | `IServiceCategory[]`     | required      | Name, link, icon and number of services.              |
+| `popular`              | `IService[]`             | required      | Cards under "Popular services".                       |
+| `title`, `description` | `string`                 | UX4G copy     | Heading and the line under it.                        |
+| `featured`, `help`     | `IServicePromo`          | -             | A promoted scheme, and a card at the end of the page. |
+| `children`             | `ReactNode`              | -             | Sections before `help`.                               |
+| `header`, `footer`     | `ReactNode`              | portal header | Page frame.                                           |
+
+### ServiceSearchResults
+
+Takes the props of `ServiceResults`, and:
+
+| Prop               | Type                     | Default       | Description                                      |
+| ------------------ | ------------------------ | ------------- | ------------------------------------------------ |
+| `query`            | `string`                 | required      | Words the person searched for.                   |
+| `search`           | `IServiceSearchBoxProps` | required      | Props of the search box, without `defaultQuery`. |
+| `browseHref`       | `string`                 | required      | Page that lists every service.                   |
+| `didYouMean`       | `{ label, href }[]`      | -             | Close matches, shown when nothing is found.      |
+| `popular`          | `IService[]`             | -             | Services to offer when nothing is found.         |
+| `header`, `footer` | `ReactNode`              | portal header | Page frame.                                      |
+
+### ServiceSearchBox
+
+| Prop                 | Type                      | Default      | Description                                                        |
+| -------------------- | ------------------------- | ------------ | ------------------------------------------------------------------ |
+| `action`             | `string`                  | required     | Page that shows the results.                                       |
+| `defaultQuery`       | `string`                  | `''`         | Text to start with.                                                |
+| `suggestions`        | `IServiceSuggestion[]`    | -            | `id`, `label` and an optional `detail`.                            |
+| `suggestionFilter`   | `'contains' \| 'none'`    | `'contains'` | How typed text filters the suggestions.                            |
+| `onQueryChange`      | `(query: string) => void` | -            | Called as the person types.                                        |
+| `onSearch`           | `(query: string) => void` | -            | Handles the search in the page.                                    |
+| `onSuggestionSelect` | `(suggestion) => void`    | -            | Handles a chosen suggestion. Without it, its name is searched for. |
+| `onVoiceSearch`      | `() => void`              | -            | Adds a voice search button.                                        |
+| `loading`            | `boolean`                 | -            | Shows a spinner in the field.                                      |
+
+### ServiceResults
+
+| Prop              | Type                       | Default  | Description                                       |
+| ----------------- | -------------------------- | -------- | ------------------------------------------------- |
+| `services`        | `IService[]`               | required | Every service to filter and page through.         |
+| `defaultFilters`  | `Partial<IServiceFilters>` | -        | Filters to start with.                            |
+| `filters`         | `IServiceFilters`          | -        | Filters in effect, when your app keeps them.      |
+| `onFiltersChange` | `(filters) => void`        | -        | Called with every change.                         |
+| `pageSize`        | `number`                   | `10`     | Results on a page.                                |
+| `defaultPage`     | `number`                   | `1`      | Page to start on.                                 |
+| `getPageHref`     | `(page: number) => string` | `?page=` | Address of a page, for links opened in a new tab. |
+
+### IService
+
+| Field                      | Type        | Description                                         |
+| -------------------------- | ----------- | --------------------------------------------------- |
+| `id`, `name`, `department` | `string`    | What it is and who runs it.                         |
+| `href`, `applyHref`        | `string`    | Page about it, and the start of the application.    |
+| `fee`                      | `number`    | Rupees. `0` shows as "Free".                        |
+| `time`                     | `string`    | Delivery time as people read it.                    |
+| `days`                     | `number`    | Delivery time for the filter, `0` for the same day. |
+| `state`                    | `string`    | State it is offered in. Leave out for all states.   |
+| `kind`                     | `string`    | Group in the row of chips.                          |
+| `benefit`                  | `string`    | Shown on cards in place of the time.                |
+| `icon`                     | `ReactNode` | Icon of the row.                                    |

@@ -1,0 +1,81 @@
+---
+title: Session Timer
+description: Large countdown to a deadline, with a bar and a warning state near the end.
+---
+
+## Introduction
+
+A session timer shows how long is left before something ends, such as a session. This is the timer of UX4G 3.4's **Session Timeout** pattern ([Storybook](https://web.ux4g.gov.in/?path=/story/ux4g-patterns-identity-access-session-timeout--01-expiring)). For the whole dialog use the [Session Timeout](/docs/blocks/session-timeout) block.
+
+It counts to a `deadline`, not down from a number, so it is right after the tab was in the background or the device slept.
+
+<ComponentPreview name='SessionTimerDefault' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/session-timer.json`}
+/>
+
+<ComponentSource
+  collapsible={false}
+  code={`import { SessionCountdown, SessionTimer } from '@/components/ui/session-timer';`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<SessionTimer deadline={session.expiresAt} duration={300} onExpire={handleExpire} />`}
+/>
+
+## Examples
+
+### Warning
+
+The colours change at `warningAt`, 60 seconds at the start.
+
+<ComponentPreview name='SessionTimerWarning' />
+
+### When the time is up
+
+`onExpire` is called once for each deadline.
+
+<ComponentPreview name='SessionTimerExpire' />
+
+### Inside text
+
+`SessionCountdown` is only the time, in the text size around it.
+
+<ComponentPreview name='SessionTimerInline' />
+
+## Accessibility
+
+- The time is a `timer`, which screen readers do not read out every second.
+- The time left is announced only when it passes a number in `announceAt`, and when it is up.
+- The bar is hidden from screen readers, because it repeats the time.
+- Colour is not the only sign of the warning state: say it in the text around the timer too.
+- The deadline is compared with the clock of the device. If that clock is wrong, so is the time shown, so the server must decide when a session ends.
+
+## API Reference
+
+### SessionTimer
+
+| Prop           | Type                              | Default                  | Description                                             |
+| -------------- | --------------------------------- | ------------------------ | ------------------------------------------------------- |
+| `deadline`     | `number`                          | Required                 | When the time is up, in milliseconds since 1970         |
+| `duration`     | `number`                          | —                        | Length of the whole countdown in seconds. Draws the bar |
+| `warningAt`    | `number`                          | `60`                     | Seconds left when the warning colours start             |
+| `announceAt`   | `number[]`                        | `[300, 120, 60, 30, 10]` | Seconds left when the time is announced                 |
+| `announcement` | `(secondsLeft: number) => string` | —                        | Text of the announcements, for a translation            |
+| `onExpire`     | `() => void`                      | —                        | Called once when the deadline passes                    |
+| `aria-label`   | `string`                          | `'Time left'`            | Name of the time                                        |
+
+### SessionCountdown
+
+Takes `deadline`, `onExpire` and `aria-label`.
+
+### useSecondsLeft
+
+`useSecondsLeft(deadline)` gives the whole seconds left, or `null` while the page is rendered on the server.

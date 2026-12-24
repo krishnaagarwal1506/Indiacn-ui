@@ -1,0 +1,55 @@
+---
+title: Ministry About
+description: What the ministry does and who its ministers are.
+---
+
+## Introduction
+
+A short text about the ministry with a picture, and a card for each minister. It is based on UX4G's [website template 1](https://www.ux4g.gov.in/assets/images/web-templates/html-template-1/index.html). UX4G's website templates are older than UX4G 3.4, so this block keeps their content and draws it again in the 3.4 style. The template puts names on top of the photos. Here they are under the photo, so they are always easy to read.
+
+## Preview
+
+<BlockPreview name='ministry-about' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/ministry-about.json`}
+/>
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<MinistryAbout
+  title="About the ministry"
+  aboutHref="/about"
+  ministers={[
+    { name: "Minister's name", role: 'Cabinet Minister', photo: '/minister.jpg', href: '/minister' },
+  ]}
+>
+  <Body1>What the ministry does.</Body1>
+</MinistryAbout>`}
+/>
+
+Your app supplies the text, the names and the photos. A minister without a photo gets an icon.
+
+## Accessibility
+
+- The headings are level 2, and each minister's name is level 3. Put the block under the `h1` of the page.
+- Each profile link has the name and role in it, so the links can be told apart.
+- Photos are decorative, because the name is next to them. Give the picture in `image` its own alt text.
+
+## API Reference
+
+### MinistryAbout
+
+| Prop             | Type          | Default           | Description                        |
+| ---------------- | ------------- | ----------------- | ---------------------------------- |
+| `title`          | `ReactNode`   | Required          | Heading                            |
+| `children`       | `ReactNode`   | Required          | What the ministry does             |
+| `image`          | `ReactNode`   | —                 | Picture beside the text            |
+| `aboutHref`      | `string`      | —                 | Page with more about the ministry  |
+| `ministers`      | `IMinister[]` | `[]`              | `name`, `role`, `photo` and `href` |
+| `ministersTitle` | `string`      | `'Our ministers'` | Heading of the ministers           |

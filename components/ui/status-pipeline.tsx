@@ -79,7 +79,7 @@ const LIST_VARIANTS = cva(
       layout: {
         vertical: 'flex flex-col',
         after: 'flex w-max min-w-full justify-between gap-3',
-        center: 'grid w-max min-w-full auto-cols-fr grid-flow-col gap-3',
+        center: 'mobile:gap-0 grid w-max min-w-full auto-cols-fr grid-flow-col gap-3',
         start: 'grid w-max min-w-full auto-cols-fr grid-flow-col gap-3',
       },
     },
@@ -170,13 +170,13 @@ const STEP_VARIANTS = cva('relative m-0 p-0 [counter-increment:pipeline-step]', 
       layout: 'center',
       size: 'm',
       className:
-        'after:top-4.5 after:left-[calc(50%+1.5rem)] after:h-1 after:w-[calc(100%-2.25rem)]',
+        'after:top-4.5 after:left-[calc(50%+1.5rem)] after:h-1 after:w-[calc(100%-2.25rem)] mobile:after:w-[calc(100%-3rem)]',
     },
     {
       layout: 'center',
       size: 's',
       className:
-        'after:top-2 after:left-[calc(50%+1.125rem)] after:h-1 after:w-[calc(100%-1.5rem)]',
+        'after:top-2 after:left-[calc(50%+1.125rem)] after:h-1 after:w-[calc(100%-1.5rem)] mobile:after:w-[calc(100%-2.25rem)]',
     },
     {
       layout: 'start',
