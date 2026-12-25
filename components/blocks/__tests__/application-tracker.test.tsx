@@ -5,7 +5,7 @@ import { axe } from 'vitest-axe';
 import {
   ApplicationTracker,
   type IApplicationTrackerProps,
-} from '@/components/blocks/application-tracker';
+} from '@/components/blocks/application-tracker/application-tracker';
 import {
   ApplicationTrackerActionNeeded,
   ApplicationTrackerApproved,

@@ -1,7 +1,10 @@
 'use client';
 
-import { type IMinistryHeroProps, MinistryHero } from '@/components/blocks/ministry-hero';
-import { PortalShell } from '@/components/blocks/portal-shell';
+import {
+  type IMinistryHeroProps,
+  MinistryHero,
+} from '@/components/blocks/ministry-hero/ministry-hero';
+import { PortalShell } from '@/components/blocks/portal-shell/portal-shell';
 import { Button } from '@/components/ui/button';
 
 const HERO: IMinistryHeroProps = {

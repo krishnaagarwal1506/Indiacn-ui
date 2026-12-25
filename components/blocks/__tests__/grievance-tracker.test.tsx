@@ -6,7 +6,7 @@ import { axe } from 'vitest-axe';
 import {
   GrievanceTracker,
   type IGrievanceTrackerProps,
-} from '@/components/blocks/grievance-tracker';
+} from '@/components/blocks/grievance-tracker/grievance-tracker';
 import {
   GrievanceTrackerEscalation,
   GrievanceTrackerFeedback,

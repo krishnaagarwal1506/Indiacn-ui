@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import { MinistryMedia } from '@/components/blocks/ministry-media';
+import { MinistryMedia } from '@/components/blocks/ministry-media/ministry-media';
 import { MinistryMediaDefault } from '@/components/examples/blocks/ministry-media-demo';
 
 const PHOTOS = [

@@ -7,7 +7,7 @@ import {
   type INotification,
   type INotificationCentreProps,
   NotificationCentre,
-} from '@/components/blocks/notification-centre';
+} from '@/components/blocks/notification-centre/notification-centre';
 import {
   NotificationCentreEmpty,
   NotificationCentreUnread,

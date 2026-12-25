@@ -1,0 +1,123 @@
+---
+title: Inline Feedback
+description: Field messages, an officer's note and live document checks shown next to what they are about.
+---
+
+## Introduction
+
+Inline feedback tells a citizen what happened, right where it happened. This block has the six frames of UX4G 3.4's **Inline Feedback & Status** pattern ([Storybook](https://web.ux4g.gov.in/?path=/story/ux4g-patterns-feedback-communication-inline-feedback-status-card--01-frame-1)). They are separate screens and not one flow, so use the ones you need.
+
+## Preview
+
+<BlockPreview name='inline-feedback' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/inline-feedback.json`}
+/>
+
+The files go to `components/blocks/inline-feedback/`.
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<IncomeFeedback onSubmit={saveIncome} onBack={goBack} />
+
+<MobileFeedback onSubmit={sendOtp} />
+
+<AadhaarFeedback onSubmit={verifyAadhaar} />
+
+<DocumentVerification
+  documentName='income certificate'
+  documentNote='PDF, 1.2 MB'
+  checks={checks}
+  trackHref='/applications/42'
+/>
+`} />
+
+Your app supplies the servers behind these screens:
+
+- `onSubmit` can be async. Return an object with `error` to show a message at the field.
+- `CategoryFeedback` does not upload files. Upload them in `onFilesAdded` and keep `files` up to date.
+- `DocumentVerification` does not ask for updates itself. Change `checks` as each result arrives.
+- The Aadhaar check on the page only finds typing mistakes. Verify the number on your server, and do not store or log it on the page.
+
+## Accessibility
+
+- The message under a field is always on the page and is a live region, so a change is read out.
+- An error is linked to its field, and focus moves to the first field with an error.
+- Errors wait until you leave the field, so they do not appear while you type.
+- A complete Aadhaar number is masked when the field loses focus. A button shows it again to edit it.
+- Each check has a word and an icon as well as a colour. The number of finished checks is announced.
+
+## API Reference
+
+### Every frame
+
+| Prop           | Type                           | Default            | Description                                                        |
+| -------------- | ------------------------------ | ------------------ | ------------------------------------------------------------------ |
+| `onBack`       | `() => void`                   | —                  | Adds a Back button                                                 |
+| `focusOnMount` | `boolean`                      | `false`            | Move focus to the heading. Set it when the screen replaces another |
+| `layout`       | `'card' \| 'column' \| 'full'` | `'card'`           | Page layout                                                        |
+| `aside`        | `ReactNode`                    | —                  | Brand panel of the column layout, from 1024px                      |
+| `header`       | `ReactNode`                    | `<PortalHeader />` | Page header. `null` for none                                       |
+| `footer`       | `ReactNode`                    | —                  | Line under the content                                             |
+
+### IncomeFeedback
+
+| Prop           | Type                         | Default                      | Description                      |
+| -------------- | ---------------------------- | ---------------------------- | -------------------------------- |
+| `onSubmit`     | `(amount: number) => result` | Required                     | Called with the amount in rupees |
+| `defaultValue` | `number`                     | —                            | Amount at the start              |
+| `title`        | `string`                     | `'Enter your annual income'` | Heading                          |
+| `description`  | `string`                     | A short line                 | Text under the heading           |
+
+### MobileFeedback
+
+| Prop           | Type                         | Default  | Description                |
+| -------------- | ---------------------------- | -------- | -------------------------- |
+| `onSubmit`     | `(mobile: string) => result` | Required | Called with the ten digits |
+| `defaultValue` | `string`                     | `''`     | Number at the start        |
+
+### AadhaarFeedback
+
+| Prop       | Type                          | Default  | Description                   |
+| ---------- | ----------------------------- | -------- | ----------------------------- |
+| `onSubmit` | `(aadhaar: string) => result` | Required | Called with the twelve digits |
+
+### CategoryFeedback
+
+| Prop           | Type                           | Default  | Description                                                                                                     |
+| -------------- | ------------------------------ | -------- | --------------------------------------------------------------------------------------------------------------- |
+| `categories`   | `ISocialCategory[]`            | Required | Choices with `value`, `label` and the `certificate` they need                                                   |
+| `onSubmit`     | `(category: string) => result` | Required | Called with the value                                                                                           |
+| `files`        | `IUploadFile[]`                | `[]`     | Uploaded certificates                                                                                           |
+| `defaultValue` | `string`                       | `''`     | Category at the start                                                                                           |
+| `maxSizeMB`    | `number`                       | `5`      | Largest file allowed                                                                                            |
+| `onFilesAdded` | `(files: File[]) => void`      | —        | Upload the files here                                                                                           |
+| `onRemove`     | `(file: IUploadFile) => void`  | —        | Remove a file. In `CategoryFeedback` it also runs for each file when the new category needs another certificate |
+| `onRetry`      | `(file: IUploadFile) => void`  | —        | Try an upload again                                                                                             |
+
+### OfficerNote
+
+| Prop           | Type        | Default  | Description                                |
+| -------------- | ----------- | -------- | ------------------------------------------ |
+| `officer`      | `string`    | Required | Role of the officer                        |
+| `date`         | `string`    | Required | Date and time to show                      |
+| `children`     | `ReactNode` | Required | What the officer wrote                     |
+| `resubmitHref` | `string`    | Required | Page where the documents can be sent again |
+
+### DocumentVerification
+
+| Prop           | Type               | Default  | Description                                               |
+| -------------- | ------------------ | -------- | --------------------------------------------------------- |
+| `documentName` | `string`           | Required | Name of the document                                      |
+| `checks`       | `IDocumentCheck[]` | Required | Checks with `id`, `label`, `status`, `date` and `message` |
+| `documentNote` | `string`           | —        | Type and size                                             |
+| `trackHref`    | `string`           | —        | Page that tracks the application                          |
+| `uploadHref`   | `string`           | —        | Page to upload again. Shown when a check fails            |
+
+`status` of a check is `waiting`, `checking`, `passed` or `failed`.

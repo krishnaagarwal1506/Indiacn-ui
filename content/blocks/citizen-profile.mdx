@@ -1,0 +1,105 @@
+---
+title: Citizen Profile
+description: Account details with an edit form, linked services, notification settings and account deletion.
+---
+
+## Introduction
+
+Where a citizen sees and changes their contact details, links other services, picks how to be told about updates, and deletes the account. This is UX4G 3.4's **Citizen Profile** pattern ([Storybook](https://web.ux4g.gov.in/?path=/story/ux4g-patterns-dashboard-my-applications-citizen-profile--01-citizen-profile)).
+
+## Preview
+
+<BlockPreview name='citizen-profile' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/citizen-profile.json`}
+/>
+
+This adds the page `app/citizen-profile/page.tsx`, filled with sample data from `data`, and its parts in `components/blocks/citizen-profile/`.
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<DashboardShell nav={nav} user={{ name: 'Ramesh Kumar', avatar: 'RK' }}>
+  <PageTitle>Profile</PageTitle>
+  <ProfileSummary citizen={{ name: 'Ramesh Kumar', initials: 'RK' }} />
+  <ContactCard contact={contact} languages={languages} onSave={saveContact} />
+  <NotificationSettings channels={channels} onChange={saveChannel} />
+  <DeleteAccount policy={deletePolicy} onDelete={deleteAccount} />
+</DashboardShell>`}
+/>
+
+Your app supplies:
+
+- `onSave`, and the new `contact` once it is saved. Verify a new email address or mobile number, for example with an OTP, before you store it.
+- The Aadhaar number already masked. The block shows the text you pass.
+- `onConnect`, `onChange` and `onDelete`. Return `{ error }` to show a message.
+- The delete `policy`: what deleting does and how long it can be undone. The 30 days in the preview are UX4G's sample text, so use your own policy.
+
+### Differences from UX4G
+
+- UX4G shows one screen with the fields open. Here the page starts read-only and "Edit" opens the form, with the buttons after the fields.
+- Aadhaar-linked details are plain text, not fields, because they cannot be changed here.
+
+## Accessibility
+
+- "Edit" moves focus to the first field. "Save changes" and "Cancel" move it back to "Edit".
+- Errors are tied to their field, and focus goes to the first one.
+- A notification switch goes back if the change could not be saved, and the reason is announced.
+- The delete dialog keeps focus inside, closes with Escape and cannot be closed while the request runs.
+
+## API Reference
+
+The page puts these sections in a `DashboardShell`, which takes `nav`, `user`, `navFooter` and `header`. Leave out the sections you do not need.
+
+`TResult` is `void` or `{ error: string }`, or a promise of either.
+
+### ProfileSummary
+
+| Prop      | Type       | Default  | Description                                              |
+| --------- | ---------- | -------- | -------------------------------------------------------- |
+| `citizen` | `ICitizen` | Required | Name, initials, and optional `photo` and `verifications` |
+
+### IdentityCard
+
+| Prop     | Type                                 | Default  | Description                            |
+| -------- | ------------------------------------ | -------- | -------------------------------------- |
+| `title`  | `string`                             | Required | Heading of the card                    |
+| `note`   | `string`                             | Required | Why the details cannot be changed here |
+| `items`  | `{ label: string; value: string }[]` | Required | The details                            |
+| `action` | `{ label: string; href: string }`    | —        | Where to change them                   |
+
+### ContactCard
+
+| Prop             | Type                                    | Default  | Description                                     |
+| ---------------- | --------------------------------------- | -------- | ----------------------------------------------- |
+| `contact`        | `IContactDetails`                       | Required | `email`, ten-digit `mobile` and `language` code |
+| `languages`      | `{ code: string; label: string }[]`     | Required | Languages to choose from                        |
+| `onSave`         | `(contact: IContactDetails) => TResult` | Required | Saves the contact details                       |
+| `defaultEditing` | `boolean`                               | `false`  | Starts with the form open                       |
+
+### LinkedAccounts
+
+| Prop        | Type                      | Default  | Description                                    |
+| ----------- | ------------------------- | -------- | ---------------------------------------------- |
+| `accounts`  | `ILinkedAccount[]`        | Required | Services and whether they are linked           |
+| `onConnect` | `(id: string) => TResult` | —        | Adds "Connect" to accounts that are not linked |
+
+### NotificationSettings
+
+| Prop       | Type                                        | Default  | Description                      |
+| ---------- | ------------------------------------------- | -------- | -------------------------------- |
+| `channels` | `INotificationChannel[]`                    | Required | Channels and whether they are on |
+| `onChange` | `(id: string, enabled: boolean) => TResult` | Required | Saves one switch                 |
+
+### DeleteAccount
+
+| Prop          | Type            | Default  | Description                 |
+| ------------- | --------------- | -------- | --------------------------- |
+| `policy`      | `string`        | Required | What deleting does          |
+| `onDelete`    | `() => TResult` | Required | Deletes the account         |
+| `defaultOpen` | `boolean`       | `false`  | Starts with the dialog open |

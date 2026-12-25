@@ -1,3 +1,4 @@
+import { DistrictWebsiteDefault } from '@/components/examples/blocks/district-website-demo';
 import { MinistryAboutDefault } from '@/components/examples/blocks/ministry-about-demo';
 import {
   MinistryHeroBannerOnly,
@@ -9,6 +10,9 @@ import {
   MinistryServicesDefault,
   MinistryServicesSingle,
 } from '@/components/examples/blocks/ministry-services-demo';
+import { MunicipalWebsiteDefault } from '@/components/examples/blocks/municipal-website-demo';
+import { NoticeBoardDefault } from '@/components/examples/blocks/notice-board-demo';
+import { SchemeWebsiteDefault } from '@/components/examples/blocks/scheme-website-demo';
 
 import type { IBlock } from '@/registry/blocks/types';
 
@@ -45,5 +49,27 @@ export const MINISTRY_BLOCKS: IBlock[] = [
     screens: [
       { id: 'default', title: 'Home page', component: MinistryHomepageDefault, height: 900 },
     ],
+  },
+  {
+    name: 'municipal-website',
+    title: 'Municipal Website',
+    screens: [
+      { id: 'default', title: 'Default', component: MunicipalWebsiteDefault, height: 1800 },
+    ],
+  },
+  {
+    name: 'district-website',
+    title: 'District Website',
+    screens: [{ id: 'default', title: 'Default', component: DistrictWebsiteDefault, height: 2200 }],
+  },
+  {
+    name: 'scheme-website',
+    title: 'Scheme Website',
+    screens: [{ id: 'default', title: 'Default', component: SchemeWebsiteDefault, height: 2000 }],
+  },
+  {
+    name: 'notice-board',
+    title: 'Notice Board',
+    screens: [{ id: 'default', title: 'Default', component: NoticeBoardDefault, height: 1200 }],
   },
 ];

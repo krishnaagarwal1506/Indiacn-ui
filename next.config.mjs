@@ -54,9 +54,9 @@ const nextConfig = {
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
         ],
       },
-      // The docs show these full-page previews in an iframe on the same site.
+      // The block pages show these full-page previews in an iframe on the same site.
       {
-        source: '/blocks/:path*',
+        source: '/view/:path*',
         headers: [{ key: 'X-Frame-Options', value: 'SAMEORIGIN' }],
       },
       {

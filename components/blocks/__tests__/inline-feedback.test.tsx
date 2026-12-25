@@ -2,13 +2,11 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import {
-  AadhaarFeedback,
-  CategoryFeedback,
-  DocumentVerification,
-  IncomeFeedback,
-  MobileFeedback,
-} from '@/components/blocks/inline-feedback';
+import { AadhaarFeedback } from '@/components/blocks/inline-feedback/aadhaar-feedback';
+import { CategoryFeedback } from '@/components/blocks/inline-feedback/category-feedback';
+import { DocumentVerification } from '@/components/blocks/inline-feedback/document-verification';
+import { IncomeFeedback } from '@/components/blocks/inline-feedback/income-feedback';
+import { MobileFeedback } from '@/components/blocks/inline-feedback/mobile-feedback';
 import {
   InlineFeedbackAadhaar,
   InlineFeedbackCategory,

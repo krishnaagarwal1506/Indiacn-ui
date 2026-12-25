@@ -6,8 +6,10 @@ import {
   type INotification,
   NotificationCentre,
   type TNotificationFilter,
-} from '@/components/blocks/notification-centre';
-import { PageTitle, PortalHeader, PortalShell } from '@/components/blocks/portal-shell';
+} from '@/components/blocks/notification-centre/notification-centre';
+import { PortalHeader } from '@/components/blocks/portal-shell/portal-header';
+import { PortalShell } from '@/components/blocks/portal-shell/portal-shell';
+import { PageTitle } from '@/components/blocks/portal-shell/titles';
 import { Body1 } from '@/components/ui/typography';
 
 const NOTIFICATIONS: INotification[] = [

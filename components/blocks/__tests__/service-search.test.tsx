@@ -2,19 +2,16 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import {
-  filterServices,
-  ServiceResults,
-  ServiceSearchBox,
-  type IService,
-  type IServiceFilters,
-} from '@/components/blocks/service-search';
+import { filterServices, ServiceResults } from '@/components/blocks/service-search/service-results';
+import { ServiceSearchBox } from '@/components/blocks/service-search/service-search-box';
 import {
   ServiceSearchBrowse,
   ServiceSearchEmpty,
   ServiceSearchResultsDemo,
   ServiceSearchSuggestions,
 } from '@/components/examples/blocks/service-search-demo';
+
+import type { IService, IServiceFilters } from '@/components/blocks/service-search/types';
 
 /** A service with only the fields a test cares about. */
 const service = (id: string, overrides: Partial<IService> = {}): IService => ({

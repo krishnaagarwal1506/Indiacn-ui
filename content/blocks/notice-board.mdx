@@ -1,0 +1,69 @@
+---
+title: Notice Board
+description: 'Tenders, jobs, circulars and public notices with a search, a type filter and last dates.'
+---
+
+## Introduction
+
+The page people look for on every government website: tenders, jobs, circulars and public notices. Closed ones are hidden until someone asks for them.
+
+This is an **IndiaCN addition**. UX4G 3.4 has no pattern for it. It uses the same tokens and components as the UX4G patterns.
+
+## Preview
+
+<BlockPreview name='notice-board' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/notice-board.json`}
+/>
+
+This adds the page `app/notice-board/page.tsx`, filled with sample data from `data`, and its parts in `components/blocks/notice-board/`.
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<PortalShell header={<PortalHeader title="Department of Public Works" links={links} />}>
+  <PageHeading title="Notices" />
+  <NoticeList notices={notices} today="2026-04-16" />
+</PortalShell>`}
+/>
+
+Your app supplies:
+
+- The notices. The search and filters run in the browser on the list you pass, so for a long archive load one year at a time.
+- `today` from your server, in Indian time. A visitor's clock can be wrong, and it decides which tenders are open.
+- Documents that a screen reader can read, not scans.
+
+## Accessibility
+
+- The number of notices found is announced.
+- Each download link says the title, type and size of its file.
+- Open and closed are words, not only colours.
+
+## API Reference
+
+### NoticeList
+
+| Prop       | Type        | Default  | Description                |
+| ---------- | ----------- | -------- | -------------------------- |
+| `notices`  | `INotice[]` | Required | Shown newest first         |
+| `today`    | `string`    | Required | Date as `YYYY-MM-DD`       |
+| `pageSize` | `number`    | `5`      | Notices before "Show more" |
+
+### INotice
+
+| Field        | Type                                                         | Description                   |
+| ------------ | ------------------------------------------------------------ | ----------------------------- |
+| `id`         | `string`                                                     | Must be unique                |
+| `title`      | `string`                                                     | What it is about              |
+| `kind`       | `'tender' \| 'recruitment' \| 'circular' \| 'public-notice'` | Type                          |
+| `reference`  | `string`                                                     | Number on the document        |
+| `department` | `string`                                                     | Who published it              |
+| `published`  | `string`                                                     | Date as `YYYY-MM-DD`          |
+| `closes`     | `string`                                                     | Last day to respond. Optional |
+| `href`       | `string`                                                     | The document                  |
+| `note`       | `string`                                                     | Type and size of the file     |

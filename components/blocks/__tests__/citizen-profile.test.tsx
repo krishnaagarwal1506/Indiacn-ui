@@ -2,21 +2,19 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import { CitizenProfile } from '@/components/blocks/citizen-profile';
+import { ContactCard } from '@/components/blocks/citizen-profile/contact-card';
+import { DeleteAccount } from '@/components/blocks/citizen-profile/delete-account';
+import { NotificationSettings } from '@/components/blocks/citizen-profile/notification-settings';
 import {
   CitizenProfileDefault,
   CitizenProfileDeleteAccount,
   CitizenProfileEditing,
 } from '@/components/examples/blocks/citizen-profile-demo';
 
-/** Renders the block with sample props, plus overrides. */
-const renderPage = (props: Partial<Parameters<typeof CitizenProfile>[0]> = {}) =>
+/** Renders the contact card with sample props, plus overrides. */
+const renderPage = (props: Partial<Parameters<typeof ContactCard>[0]> = {}) =>
   render(
-    <CitizenProfile
-      header={null}
-      nav={[]}
-      user={{ name: 'Ramesh', avatar: 'R' }}
-      citizen={{ name: 'Ramesh Kumar', initials: 'RK' }}
+    <ContactCard
       contact={{ email: 'ramesh@example.com', mobile: '9876543210', language: 'en' }}
       languages={[
         { code: 'en', label: 'English' },
@@ -81,17 +79,19 @@ describe('CitizenProfile', () => {
   });
 
   it('puts a switch back when the change fails', async () => {
-    const onNotificationChange = vi.fn().mockRejectedValue(new Error('offline'));
-    renderPage({
-      onNotificationChange,
-      notifications: [{ id: 'sms', label: 'SMS', description: 'Text messages', enabled: true }],
-    });
+    const onChange = vi.fn().mockRejectedValue(new Error('offline'));
+    render(
+      <NotificationSettings
+        channels={[{ id: 'sms', label: 'SMS', description: 'Text messages', enabled: true }]}
+        onChange={onChange}
+      />,
+    );
     const toggle = screen.getByRole('switch', { name: 'SMS' });
     await act(async () => {
       fireEvent.click(toggle);
     });
 
-    expect(onNotificationChange).toHaveBeenCalledWith('sms', false);
+    expect(onChange).toHaveBeenCalledWith('sms', false);
     expect(toggle).toBeChecked();
     expect(screen.getByRole('alert')).toHaveTextContent('Please try again');
   });
@@ -99,7 +99,7 @@ describe('CitizenProfile', () => {
   it('deletes only after the dialog, which stays open while it runs', async () => {
     let finish: () => void = () => {};
     const onDelete = vi.fn(() => new Promise<void>(resolve => (finish = resolve)));
-    renderPage({ onDelete, deletePolicy: 'This cannot be undone.' });
+    render(<DeleteAccount policy='This cannot be undone.' onDelete={onDelete} />);
     await click('Delete my account');
     expect(onDelete).not.toHaveBeenCalled();
     expect(screen.getByRole('dialog')).toHaveAccessibleDescription('This cannot be undone.');

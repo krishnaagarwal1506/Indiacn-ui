@@ -3,7 +3,7 @@ import { ComponentProps } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import { ServiceFeedback } from '@/components/blocks/service-feedback';
+import { ServiceFeedback } from '@/components/blocks/service-feedback/service-feedback';
 import {
   ServiceFeedbackCompleted,
   ServiceFeedbackRatingDetails,

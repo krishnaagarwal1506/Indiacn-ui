@@ -37,6 +37,7 @@ export const SiteHeader = () => {
             {[
               { label: 'Components', href: '/#components' },
               { label: 'Docs', href: '/docs' },
+              { label: 'Blocks', href: '/blocks' },
             ].map(({ label, href }) => (
               <Link
                 key={label}

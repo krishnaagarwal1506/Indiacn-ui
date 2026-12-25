@@ -1,0 +1,84 @@
+---
+title: Service Centre Dashboard
+description: 'One counter of a service centre: the token being served, who is next, the waiting list and the fees collected.'
+---
+
+## Introduction
+
+For the operator at one counter of a service centre. The largest thing on the page is the token being served, and the main button calls the next one. Try it in the preview.
+
+This is an **IndiaCN addition**. UX4G 3.4 has no pattern for it. It uses the same tokens and components as the UX4G patterns.
+
+## Preview
+
+<BlockPreview name='service-centre-dashboard' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/service-centre-dashboard.json`}
+/>
+
+This adds the page `app/service-centre-dashboard/page.tsx`, filled with sample data from `data`, and its parts in `components/blocks/service-centre-dashboard/`.
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`const { waiting, current, doneCount, finish } = useTokenQueue(tokens);
+
+<DashboardShell nav={nav} user={user}>
+  <PageHeading title='Counter 3' />
+  <CentreStats
+    waiting={waiting.length}
+    served={doneCount}
+    averageWait={11}
+    collections={collections}
+  />
+  <CounterPanel counter='At the counter' current={current} next={waiting[0]} onFinish={finish} />
+  <WaitingList tokens={waiting} />
+</DashboardShell>
+`} />
+
+Your app supplies:
+
+- The queue. `useTokenQueue` keeps it in the page, which works for one counter. With more, replace the hook with calls to your server, so two counters cannot call the same token.
+- The rules for priority tokens. In the block they always go first.
+- The fees collected, from your payment records.
+
+## Accessibility
+
+- The token being served is announced when it changes.
+- The main button says which token it calls, such as "Call A-017".
+- Priority is a word in the list, not only a colour.
+
+## API Reference
+
+### CounterPanel
+
+The page puts these sections in a `DashboardShell`, which takes `nav`, `user`, `navFooter` and `header`.
+
+| Prop       | Type                                                       | Default  | Description            |
+| ---------- | ---------------------------------------------------------- | -------- | ---------------------- |
+| `counter`  | `string`                                                   | Required | Heading of the panel   |
+| `current`  | `IToken \| undefined`                                      | Required | Token at the counter   |
+| `next`     | `IToken \| undefined`                                      | Required | Token the button calls |
+| `onFinish` | `(result: 'done' \| 'no-show', callNext: boolean) => void` | Required | Ends the current token |
+
+### CentreStats
+
+| Prop          | Type            | Default  | Description            |
+| ------------- | --------------- | -------- | ---------------------- |
+| `waiting`     | `number`        | Required | People waiting         |
+| `served`      | `number`        | Required | Tokens finished today  |
+| `averageWait` | `number`        | Required | In minutes             |
+| `collections` | `ICollection[]` | Required | Added up for the total |
+
+### WaitingList
+
+Takes `tokens` in the order they are called, and filters them by service.
+
+### CollectionCard
+
+Takes `collections`: `service`, `count` and `amount` in rupees.

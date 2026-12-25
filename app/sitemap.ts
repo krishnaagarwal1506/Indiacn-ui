@@ -1,17 +1,17 @@
 import { SITE_URL } from '@/constants';
-import { source } from '@/utils/source';
+import { blockSource, source } from '@/utils/source';
 
 import type { MetadataRoute } from 'next';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date();
-  const params = await Promise.resolve(source.generateParams());
+  const pages = [...source.getPages(), ...blockSource.getPages()];
 
-  const docsRoutes = params.map(({ slug }) => ({
-    url: slug?.length ? `${SITE_URL}/docs/${slug.join('/')}` : `${SITE_URL}/docs`,
+  const docsRoutes = pages.map(({ url, slugs }) => ({
+    url: `${SITE_URL}${url}`,
     lastModified,
     changeFrequency: 'weekly' as const,
-    priority: slug?.length ? 0.8 : 0.9,
+    priority: slugs.length ? 0.8 : 0.9,
   }));
 
   return [

@@ -1,17 +1,13 @@
 'use client';
 
-import { type IServiceFeedbackProps, ServiceFeedback } from '@/components/blocks/service-feedback';
+import { DOCUMENT, noop } from '@/components/blocks/service-feedback/data';
+import {
+  type IServiceFeedbackProps,
+  ServiceFeedback,
+} from '@/components/blocks/service-feedback/service-feedback';
 import { Body1 } from '@/components/ui/typography';
 
-const DOCUMENT = {
-  name: 'income_certificate_2026.pdf',
-  note: '28 KB, PDF',
-  viewHref: '#view',
-  downloadHref: '#download',
-};
-
-/** Send the value to your server here. Return `{ error }` to show a message. */
-const noop = () => undefined;
+export { default as ServiceFeedbackCompleted } from '@/components/blocks/service-feedback/page';
 
 /** The block with sample data. */
 function ServiceFeedbackDemo(
@@ -27,10 +23,6 @@ function ServiceFeedbackDemo(
       {...props}
     />
   );
-}
-
-export function ServiceFeedbackCompleted() {
-  return <ServiceFeedbackDemo />;
 }
 
 export function ServiceFeedbackCompletedColumn() {

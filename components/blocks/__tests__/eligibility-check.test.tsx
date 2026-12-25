@@ -3,7 +3,10 @@ import userEvent from '@testing-library/user-event';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import { EligibilityCheck, type IEligibilityResult } from '@/components/blocks/eligibility-check';
+import {
+  EligibilityCheck,
+  type IEligibilityResult,
+} from '@/components/blocks/eligibility-check/eligibility-check';
 import {
   EligibilityCheckEligible,
   EligibilityCheckIncome,

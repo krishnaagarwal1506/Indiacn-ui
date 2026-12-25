@@ -1,9 +1,10 @@
 /**
  * Catches registry items that would not compile once installed with `shadcn add`:
  *
- * 1. Every `@/components/ui/<name>` or `@/components/blocks/<name>` import in an item's files must be listed in
- *    that item's `registryDependencies`, or the CLI writes a file whose import
- *    does not resolve in a fresh project.
+ * 1. Every `@/components/ui/<name>` import in an item's files must be listed in that item's
+ *    `registryDependencies`, and every `@/components/blocks/<block>/<file>` import must be one of
+ *    its files or a file of a block it depends on, or the CLI writes a file whose import does
+ *    not resolve in a fresh project.
  * 2. Every `code` snippet in `registry/index.ts` must import (or declare) each
  *    `<Component>` it renders, so the docs never show code that fails to build.
  */
@@ -33,16 +34,23 @@ for (const item of registry.items) {
   if (!item.files?.length) continue;
   itemsChecked += 1;
   const deps = new Set((item.registryDependencies ?? []).map(depName));
+  const installed = new Set(
+    [item, ...registry.items.filter(({ name }) => deps.has(name))].flatMap(({ files = [] }) =>
+      files.map(({ target, path }) => (target ?? path).replace(/\.tsx?$/, '')),
+    ),
+  );
   for (const file of item.files) {
     const source = read(file.path);
-    for (const [, dir, name] of source.matchAll(
-      /from\s+['"]@\/components\/(ui|blocks)\/([\w-]+)['"]/g,
-    )) {
+    for (const [, name] of source.matchAll(/from\s+['"]@\/components\/ui\/([\w-]+)['"]/g)) {
       if (name === item.name || deps.has(name)) continue;
       problems.push(
-        `${item.name}: ${file.path} imports @/components/${dir}/${name} but registryDependencies ` +
+        `${item.name}: ${file.path} imports @/components/ui/${name} but registryDependencies ` +
           `has no ${REGISTRY_URL}/${name}.json`,
       );
+    }
+    for (const [, path] of source.matchAll(/from\s+['"]@\/(components\/blocks\/[^'"]+)['"]/g)) {
+      if (installed.has(path)) continue;
+      problems.push(`${item.name}: ${file.path} imports @/${path}, which it does not install`);
     }
   }
 }

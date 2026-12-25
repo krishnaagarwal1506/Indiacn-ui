@@ -4,10 +4,9 @@ import { axe } from 'vitest-axe';
 
 import {
   ConsultationBooking,
-  type IBookingProvider,
   type IBookingResult,
   type IConsultationBookingProps,
-} from '@/components/blocks/consultation-booking';
+} from '@/components/blocks/consultation-booking/consultation-booking';
 import {
   ConsultationBookingConfirmed,
   ConsultationBookingProviders,
@@ -15,6 +14,8 @@ import {
   ConsultationBookingSlot,
   ConsultationBookingSummary,
 } from '@/components/examples/blocks/consultation-booking-demo';
+
+import type { IBookingProvider } from '@/components/blocks/consultation-booking/types';
 
 // Radix measures the radio with this, and jsdom does not have it.
 beforeAll(() => {

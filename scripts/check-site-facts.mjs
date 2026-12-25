@@ -27,7 +27,8 @@ const registry = JSON.parse(read('registry.json'));
 
 const actual = {
   COMPONENT_COUNT: registry.items.filter(i => i.type === 'registry:ui').length,
-  DOC_PAGE_COUNT: countPages(resolve(ROOT, 'content/docs')),
+  DOC_PAGE_COUNT:
+    countPages(resolve(ROOT, 'content/docs')) + countPages(resolve(ROOT, 'content/blocks')),
   TYPE_STYLE_COUNT: [
     ...read('components/ui/typography.tsx').matchAll(
       /^const (Display|Headline|Title|Body|Label)\d+:/gm,

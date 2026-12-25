@@ -1,0 +1,70 @@
+---
+title: Service Feedback
+description: Service completed, rating with comments, and thank-you screens.
+---
+
+## Introduction
+
+Service feedback asks how a service went at the moment it is finished. It follows UX4G 3.4's **Service Completion & Feedback** pattern ([Storybook](https://web.ux4g.gov.in/?path=/story/ux4g-patterns-feedback-communication-service-completion-feedback-card--01-frame-1)).
+
+UX4G rates with five stars. This block uses the five faces of [Feedback Widget](/docs/feedback-widget), because each face has a name.
+
+## Preview
+
+<BlockPreview name='service-feedback' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/service-feedback.json`}
+/>
+
+This adds the page `app/service-feedback/page.tsx`, filled with sample data from `data`, and its parts in `components/blocks/service-feedback/`.
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<ServiceFeedback
+  document={{
+    name: 'income_certificate_2026.pdf',
+    note: '28 KB, PDF',
+    viewHref: '/documents/42',
+    downloadHref: '/documents/42/download',
+  }}
+  description="Your income certificate has been downloaded."
+  onSaveToDigiLocker={saveToDigiLocker}
+  onSubmit={sendFeedback}
+  onClose={goToDashboard}
+/>`}
+/>
+
+Your app supplies the links to the document, the DigiLocker connection and the place where feedback is stored. `onSaveToDigiLocker` and `onSubmit` can be async. Return an object with `error` to show a message and stay on the screen.
+
+## Accessibility
+
+- Focus moves to the heading of each new screen.
+- Each face is a radio button with a name. The chosen name is also shown as text and announced.
+- Submitting without a rating shows an error and moves focus to the first face.
+- The comment is optional and has a visible label and a character count.
+
+## API Reference
+
+### ServiceFeedback
+
+| Prop                 | Type                                       | Default                     | Description                                        |
+| -------------------- | ------------------------------------------ | --------------------------- | -------------------------------------------------- |
+| `document`           | `IServiceDocument`                         | Required                    | `name`, `note`, `viewHref` and `downloadHref`      |
+| `onSubmit`           | `(value: IServiceFeedbackValue) => result` | Required                    | Called with `rating`, `improvements` and `comment` |
+| `onClose`            | `() => void`                               | Required                    | The citizen finished or skipped                    |
+| `description`        | `string`                                   | `'Your document is ready.'` | What was completed                                 |
+| `onSaveToDigiLocker` | `() => result`                             | —                           | Adds the Save to DigiLocker button                 |
+| `improvements`       | `string[]`                                 | Four choices                | Choices for what to improve                        |
+| `commentMaxLength`   | `number`                                   | `200`                       | Longest comment                                    |
+| `defaultStep`        | `'completed' \| 'rating' \| 'submitted'`   | `'completed'`               | Screen to start on                                 |
+| `defaultRating`      | `number`                                   | —                           | Rating at the start, 1 to 5                        |
+| `layout`             | `'card' \| 'column' \| 'full'`             | `'card'`                    | Page layout                                        |
+| `aside`              | `ReactNode`                                | —                           | Brand panel of the column layout, from 1024px      |
+| `header`             | `ReactNode`                                | `<PortalHeader />`          | Page header. `null` for none                       |
+| `footer`             | `ReactNode`                                | —                           | Line under the content                             |

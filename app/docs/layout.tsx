@@ -1,5 +1,4 @@
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-// import { DocsLayout } from 'fumadocs-ui/layouts/notebook';
+import { DocsLayout } from 'fumadocs-ui/layouts/notebook';
 import { ReactNode } from 'react';
 
 import { baseOptions } from '@/utils/layout.shared';

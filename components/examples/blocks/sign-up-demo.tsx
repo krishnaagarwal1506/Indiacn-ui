@@ -1,26 +1,12 @@
 'use client';
 
-import {
-  type TIdentityFrameProps,
-  type TIdentityResult,
-} from '@/components/blocks/otp-verification';
-import { SignUp } from '@/components/blocks/sign-up';
+import { type TIdentityFrameProps } from '@/components/blocks/otp-verification/otp-verification';
+import { CATEGORIES, verify, accept } from '@/components/blocks/sign-up/data';
+import { SignUp } from '@/components/blocks/sign-up/sign-up';
 
-const CATEGORIES = [
-  { value: 'general', label: 'General' },
-  { value: 'obc', label: 'OBC' },
-  { value: 'sc', label: 'SC' },
-  { value: 'st', label: 'ST' },
-];
+export { default as SignUpMobile } from '@/components/blocks/sign-up/page';
+
 const PROFILE = { name: 'Ramesh Kumar', email: '', category: 'general' };
-
-/** Stands in for your server. It accepts the OTP 123456. */
-const verify = async (code: string): Promise<TIdentityResult> =>
-  code === '123456'
-    ? { ok: true }
-    : { ok: false, message: 'Incorrect OTP', attemptsLeft: 2, maxAttempts: 3, lockMinutes: 30 };
-/** Accepts every request. */
-const accept = async (): Promise<TIdentityResult> => ({ ok: true });
 
 function BrandPanel() {
   return (
@@ -53,10 +39,6 @@ function DemoSignUp(
       {...props}
     />
   );
-}
-
-export function SignUpMobile() {
-  return <DemoSignUp />;
 }
 
 export function SignUpColumn() {

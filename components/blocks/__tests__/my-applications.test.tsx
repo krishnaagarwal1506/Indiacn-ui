@@ -2,8 +2,13 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import { type ICitizenApplication, MyApplications } from '@/components/blocks/my-applications';
+import { ApplicationList } from '@/components/blocks/my-applications/application-list';
+import { ApplicationStats } from '@/components/blocks/my-applications/application-stats';
+import { NoApplications } from '@/components/blocks/my-applications/no-applications';
+import { PageTitle } from '@/components/blocks/portal-shell/titles';
 import { MyApplicationsDefault } from '@/components/examples/blocks/my-applications-demo';
+
+import type { ICitizenApplication } from '@/components/blocks/my-applications/types';
 
 const APPLICATIONS: ICitizenApplication[] = [
   { id: 'A-1', service: 'Income Certificate', department: 'Revenue', status: 'active' },
@@ -27,16 +32,14 @@ const FULL: ICitizenApplication = {
   defaultOpen: true,
 };
 
-/** Renders the block with sample props, plus overrides. */
-const renderPage = (props: Partial<Parameters<typeof MyApplications>[0]> = {}) =>
+/** Renders the totals and the list with sample props, plus overrides. */
+const renderPage = (props: Partial<Parameters<typeof ApplicationList>[0]> = {}) =>
   render(
-    <MyApplications
-      header={null}
-      nav={[]}
-      user={{ name: 'Ramesh', avatar: 'R' }}
-      applications={APPLICATIONS}
-      {...props}
-    />,
+    <main id='main'>
+      <PageTitle>My applications</PageTitle>
+      <ApplicationStats applications={props.applications ?? APPLICATIONS} />
+      <ApplicationList applications={APPLICATIONS} {...props} />
+    </main>,
   );
 
 /** Rows of the list on the page. */
@@ -119,11 +122,15 @@ describe('MyApplications', () => {
   });
 
   it('suggests services when empty, without accessibility violations', async () => {
-    renderPage({
-      applications: [],
-      startHref: '#services',
-      popularServices: [{ name: 'Caste Certificate', description: 'Proof', href: '#caste' }],
-    });
+    render(
+      <main id='main'>
+        <PageTitle>My applications</PageTitle>
+        <NoApplications
+          startHref='#services'
+          popularServices={[{ name: 'Caste Certificate', description: 'Proof', href: '#caste' }]}
+        />
+      </main>,
+    );
     expect(screen.getByRole('link', { name: 'Start application' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Start now: Caste Certificate' })).toBeInTheDocument();
     expect(await axe(document.getElementById('main')!)).toHaveNoViolations();

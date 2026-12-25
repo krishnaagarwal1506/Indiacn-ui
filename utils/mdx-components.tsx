@@ -1,5 +1,6 @@
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 
+import { BlockGallery } from '@/components/docs/block-gallery';
 import { BlockPreview } from '@/components/docs/block-preview';
 import { ComponentPreview } from '@/components/docs/component-preview';
 import { ComponentPreviewTabs } from '@/components/docs/component-preview-tabs';
@@ -11,6 +12,7 @@ import type { MDXComponents } from 'mdx/types';
 export function getMDXComponents(components?: MDXComponents): MDXComponents {
   return {
     ...defaultMdxComponents,
+    BlockGallery,
     BlockPreview,
     ComponentPreview,
     ComponentPreviewTabs,

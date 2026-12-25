@@ -1,0 +1,118 @@
+---
+title: Save and Resume
+description: Offers a saved draft, shows its progress, saves as people type and guards unsaved changes.
+---
+
+## Introduction
+
+Lets people stop a long application and come back. `DraftLanding` offers a saved draft, `ResumeApplication` shows how far it got, and `DraftForm` with `useAutosave` saves the answers as they are typed. This is UX4G 3.4's **Save and Resume** pattern ([Storybook](https://web.ux4g.gov.in/?path=/story/ux4g-patterns-application-submission-save-resume-card--01-draft-banner-landing)).
+
+Your app stores the draft. `onSave` sends it, and the promise it returns must reject when saving fails. Requests can arrive out of order, so send a version number if an older draft must not replace a newer one.
+
+## Preview
+
+<BlockPreview name='save-resume' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/save-resume.json`}
+/>
+
+The files go to `components/blocks/save-resume/`.
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`import { DraftForm } from '@/components/blocks/save-resume/draft-form';
+import { useAutosave } from '@/components/blocks/save-resume/use-autosave';
+
+function PersonalDetails() {
+const [answers, setAnswers] = useState({ fullName: '' });
+const { status, time, dirty, save } = useAutosave({ value: answers, onSave: storeDraft });
+
+const saveDraft = async () => {
+if (!(await save())) return 'Check your connection and try again.';
+};
+
+return (
+
+<DraftForm
+  title='Personal information'
+  dirty={dirty}
+  draftStatus={status}
+  draftTime={time}
+  onSaveDraft={saveDraft}
+  onContinue={saveDraft}
+  onLeave={() => router.back()}
+>
+  {/* Fields */}
+</DraftForm>
+); }`} />
+
+## Accessibility
+
+- Saving and saved are read out without moving focus.
+- The dialogs keep focus inside, and Escape closes them without losing anything. Focus then returns to the button.
+- After a draft is discarded, its banner goes and focus moves to the page content.
+- While there are unsaved changes, the browser also asks before the tab closes.
+
+## API Reference
+
+### DraftLanding
+
+| Prop                 | Type                                                 | Default             | Description                                      |
+| -------------------- | ---------------------------------------------------- | ------------------- | ------------------------------------------------ |
+| `draft`              | `{ title: string; step: string; lastSaved: string }` | Required            | The saved draft                                  |
+| `resumeHref`         | `string`                                             | Required            | Where it continues                               |
+| `onDiscard`          | `() => string \| void`, or a promise of it           | Required            | Deletes the draft. Return a message if it failed |
+| `children`           | `ReactNode`                                          | Required            | The rest of the page, with its `PageTitle`       |
+| `defaultDiscardOpen` | `boolean`                                            | `false`             | Open the dialog at once                          |
+| `header`, `footer`   | `ReactNode`                                          | Portal header, none | Replace or add page parts                        |
+
+### ResumeApplication
+
+| Prop               | Type                                                                        | Default             | Description                                                           |
+| ------------------ | --------------------------------------------------------------------------- | ------------------- | --------------------------------------------------------------------- |
+| `sections`         | `{ title: string; status: 'completed' \| 'incomplete' \| 'not-started' }[]` | Required            | Parts of the application                                              |
+| `lastSaved`        | `string`                                                                    | Required            | When it was saved, already formatted                                  |
+| `continueHref`     | `string`                                                                    | Required            | The next section, or the first incomplete one                         |
+| `beginningHref`    | `string`                                                                    | Required            | The first section. Used when information is missing                   |
+| `onStartFresh`     | `() => string \| void`, or a promise of it                                  | Required            | Deletes the draft, after a question                                   |
+| `description`      | `string`                                                                    | —                   | Which application it is                                               |
+| `layout`           | `'card' \| 'column' \| 'full'`                                              | `'card'`            | Page layout                                                           |
+| `aside`            | `ReactNode`                                                                 | —                   | Panel beside the form in the `column` layout. Hidden on small screens |
+| `header`, `footer` | `ReactNode`                                                                 | Portal header, none | Replace or add page parts                                             |
+
+### DraftForm
+
+| Prop                       | Type                                       | Default             | Description                                                                   |
+| -------------------------- | ------------------------------------------ | ------------------- | ----------------------------------------------------------------------------- |
+| `title`                    | `string`                                   | Required            | Page heading                                                                  |
+| `children`                 | `ReactNode`                                | Required            | The fields                                                                    |
+| `dirty`                    | `boolean`                                  | Required            | Something changed since the last save                                         |
+| `onSaveDraft`              | `() => string \| void`, or a promise of it | Required            | Saves now. Return a message if it failed                                      |
+| `onContinue`               | `() => string \| void`, or a promise of it | Required            | Go to the next step                                                           |
+| `onLeave`                  | `() => void`                               | Required            | Leave the form                                                                |
+| `draftStatus`, `draftTime` | from `useAutosave`                         | —                   | State of the draft                                                            |
+| `expiry`                   | `{ message: string; date: string }`        | —                   | Shows the expiry banner and Save draft                                        |
+| `progress`                 | `{ steps: string[]; current: number }`     | —                   | Steps of the application, shown above the heading                             |
+| `description`              | `string`                                   | —                   | Text under the heading                                                        |
+| `defaultLeaveOpen`         | `boolean`                                  | `false`             | Open the dialog at once                                                       |
+| `focusOnMount`             | `boolean`                                  | `false`             | Move focus to the heading. Set it when this replaces another step on the page |
+| `layout`                   | `'card' \| 'column' \| 'full'`             | `'card'`            | Page layout                                                                   |
+| `aside`                    | `ReactNode`                                | —                   | Panel beside the form in the `column` layout. Hidden on small screens         |
+| `header`, `footer`         | `ReactNode`                                | Portal header, none | Replace or add page parts                                                     |
+
+### useAutosave
+
+| Prop          | Type                               | Default  | Description                                     |
+| ------------- | ---------------------------------- | -------- | ----------------------------------------------- |
+| `value`       | `TValue`                           | Required | The answers. Pass a new object when they change |
+| `onSave`      | `(value) => void \| Promise<void>` | Required | Stores the draft. Reject if it failed           |
+| `delay`       | `number`                           | `1500`   | Wait after the last change, in milliseconds     |
+| `initialTime` | `string`                           | —        | When it was last saved, already formatted       |
+
+`useAutosave` returns `status`, `time`, `dirty`, and `save`, which saves at once and resolves to whether it worked. A failed save is tried again at the next change.

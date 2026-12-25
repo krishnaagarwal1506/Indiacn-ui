@@ -2,8 +2,13 @@
 
 import { useCallback, useState } from 'react';
 
-import { PageTitle, PortalShell } from '@/components/blocks/portal-shell';
-import { type IReminder, Reminders, type TReminderKind } from '@/components/blocks/reminders';
+import { PortalShell } from '@/components/blocks/portal-shell/portal-shell';
+import { PageTitle } from '@/components/blocks/portal-shell/titles';
+import {
+  type IReminder,
+  Reminders,
+  type TReminderKind,
+} from '@/components/blocks/reminders/reminders';
 import { Body1 } from '@/components/ui/typography';
 
 const REMINDERS: Record<TReminderKind, IReminder> = {

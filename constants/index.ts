@@ -34,6 +34,6 @@ export const SITE_KEYWORDS = [
  * fails the build rather than quietly making the page wrong.
  */
 export const COMPONENT_COUNT = 75;
-export const DOC_PAGE_COUNT = 128;
+export const DOC_PAGE_COUNT = 137;
 export const TYPE_STYLE_COUNT = 21;
 export const SEMANTIC_SCALE_COUNT = 8;

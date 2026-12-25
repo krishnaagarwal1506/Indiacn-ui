@@ -1,12 +1,13 @@
 'use client';
 
 import {
-  type IMinistryPhoto,
-  type IMinistryVideo,
   type IPressRelease,
   MinistryMedia,
-} from '@/components/blocks/ministry-media';
-import { PageTitle, PortalShell } from '@/components/blocks/portal-shell';
+} from '@/components/blocks/ministry-media/ministry-media';
+import { PortalShell } from '@/components/blocks/portal-shell/portal-shell';
+import { PageTitle } from '@/components/blocks/portal-shell/titles';
+
+import type { IMinistryPhoto, IMinistryVideo } from '@/components/blocks/ministry-media/types';
 
 const RELEASES: IPressRelease[] = [
   {

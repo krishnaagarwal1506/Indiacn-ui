@@ -1841,7 +1841,6 @@
       "type": "registry:block",
       "title": "Portal Shell",
       "description": "Page layouts for service portals: government header, citizen flow (card, column, full) and signed-in dashboard.",
-      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
         "https://indiacn.in/r/avatar.json",
@@ -1852,18 +1851,74 @@
       ],
       "files": [
         {
-          "path": "components/blocks/portal-shell.tsx",
+          "path": "components/blocks/portal-shell/dashboard-nav.tsx",
           "type": "registry:component",
-          "target": "components/blocks/portal-shell.tsx"
+          "target": "components/blocks/portal-shell/dashboard-nav.tsx"
+        },
+        {
+          "path": "components/blocks/portal-shell/dashboard-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/portal-shell/dashboard-shell.tsx"
+        },
+        {
+          "path": "components/blocks/portal-shell/flow-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/portal-shell/flow-shell.tsx"
+        },
+        {
+          "path": "components/blocks/portal-shell/mobile.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/portal-shell/mobile.ts"
+        },
+        {
+          "path": "components/blocks/portal-shell/page-heading.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/portal-shell/page-heading.tsx"
+        },
+        {
+          "path": "components/blocks/portal-shell/page-section.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/portal-shell/page-section.tsx"
+        },
+        {
+          "path": "components/blocks/portal-shell/portal-header.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/portal-shell/portal-header.tsx"
+        },
+        {
+          "path": "components/blocks/portal-shell/portal-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/portal-shell/portal-shell.tsx"
+        },
+        {
+          "path": "components/blocks/portal-shell/sign-out-button.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/portal-shell/sign-out-button.tsx"
+        },
+        {
+          "path": "components/blocks/portal-shell/titles.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/portal-shell/titles.tsx"
+        },
+        {
+          "path": "components/blocks/portal-shell/use-action.ts",
+          "type": "registry:hook",
+          "target": "components/blocks/portal-shell/use-action.ts"
+        },
+        {
+          "path": "components/blocks/portal-shell/use-is-mounted.ts",
+          "type": "registry:hook",
+          "target": "components/blocks/portal-shell/use-is-mounted.ts"
         }
-      ]
+      ],
+      "categories": ["layout"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "eligibility-check",
       "type": "registry:block",
       "title": "Eligibility Check",
       "description": "Asks one question per screen and says whether someone can apply.",
-      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
         "https://indiacn.in/r/button.json",
@@ -1878,11 +1933,33 @@
       ],
       "files": [
         {
-          "path": "components/blocks/eligibility-check.tsx",
+          "path": "components/blocks/eligibility-check/page.tsx",
+          "type": "registry:page",
+          "target": "app/eligibility-check/page.tsx"
+        },
+        {
+          "path": "components/blocks/eligibility-check/data.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/eligibility-check/data.ts"
+        },
+        {
+          "path": "components/blocks/eligibility-check/eligibility-check.tsx",
           "type": "registry:component",
-          "target": "components/blocks/eligibility-check.tsx"
+          "target": "components/blocks/eligibility-check/eligibility-check.tsx"
+        },
+        {
+          "path": "components/blocks/eligibility-check/question-step.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/eligibility-check/question-step.tsx"
+        },
+        {
+          "path": "components/blocks/eligibility-check/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/eligibility-check/types.ts"
         }
-      ]
+      ],
+      "categories": ["application"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "journey-progress",
@@ -1901,26 +1978,46 @@
       ],
       "files": [
         {
-          "path": "components/blocks/journey-progress.tsx",
+          "path": "components/blocks/journey-progress/journey-progress.tsx",
           "type": "registry:component",
-          "target": "components/blocks/journey-progress.tsx"
+          "target": "components/blocks/journey-progress/journey-progress.tsx"
+        },
+        {
+          "path": "components/blocks/journey-progress/journey-step.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/journey-progress/journey-step.tsx"
+        },
+        {
+          "path": "components/blocks/journey-progress/step-alert.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/journey-progress/step-alert.tsx"
+        },
+        {
+          "path": "components/blocks/journey-progress/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/journey-progress/types.ts"
+        },
+        {
+          "path": "components/blocks/journey-progress/use-focus-invalid.ts",
+          "type": "registry:hook",
+          "target": "components/blocks/journey-progress/use-focus-invalid.ts"
         }
-      ]
+      ],
+      "categories": ["application"]
     },
     {
       "name": "government-form",
       "type": "registry:block",
       "title": "Government Form",
       "description": "Personal details form with inline errors, an error summary and a success screen.",
-      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
         "https://indiacn.in/r/button.json",
         "https://indiacn.in/r/checkbox.json",
         "https://indiacn.in/r/draft-status.json",
         "https://indiacn.in/r/form-field.json",
-        "https://indiacn.in/r/input.json",
         "https://indiacn.in/r/input-aadhaar.json",
+        "https://indiacn.in/r/input.json",
         "https://indiacn.in/r/journey-progress.json",
         "https://indiacn.in/r/link.json",
         "https://indiacn.in/r/portal-shell.json",
@@ -1931,18 +2028,49 @@
       ],
       "files": [
         {
-          "path": "components/blocks/government-form.tsx",
+          "path": "components/blocks/government-form/page.tsx",
+          "type": "registry:page",
+          "target": "app/government-form/page.tsx"
+        },
+        {
+          "path": "components/blocks/government-form/aadhaar-control.tsx",
           "type": "registry:component",
-          "target": "components/blocks/government-form.tsx"
+          "target": "components/blocks/government-form/aadhaar-control.tsx"
+        },
+        {
+          "path": "components/blocks/government-form/agreement.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/government-form/agreement.tsx"
+        },
+        {
+          "path": "components/blocks/government-form/data.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/government-form/data.ts"
+        },
+        {
+          "path": "components/blocks/government-form/government-form.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/government-form/government-form.tsx"
+        },
+        {
+          "path": "components/blocks/government-form/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/government-form/types.ts"
+        },
+        {
+          "path": "components/blocks/government-form/validation.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/government-form/validation.ts"
         }
-      ]
+      ],
+      "categories": ["application"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "document-upload",
       "type": "registry:block",
       "title": "Document Upload",
       "description": "Checklist of documents to upload, with progress and quality warnings.",
-      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
         "https://indiacn.in/r/button.json",
@@ -1956,11 +2084,38 @@
       ],
       "files": [
         {
-          "path": "components/blocks/document-upload.tsx",
+          "path": "components/blocks/document-upload/page.tsx",
+          "type": "registry:page",
+          "target": "app/document-upload/page.tsx"
+        },
+        {
+          "path": "components/blocks/document-upload/data.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/document-upload/data.ts"
+        },
+        {
+          "path": "components/blocks/document-upload/document-row.tsx",
           "type": "registry:component",
-          "target": "components/blocks/document-upload.tsx"
+          "target": "components/blocks/document-upload/document-row.tsx"
+        },
+        {
+          "path": "components/blocks/document-upload/document-upload.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/document-upload/document-upload.tsx"
+        },
+        {
+          "path": "components/blocks/document-upload/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/document-upload/types.ts"
+        },
+        {
+          "path": "components/blocks/document-upload/utils.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/document-upload/utils.ts"
         }
-      ]
+      ],
+      "categories": ["application"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "save-resume",
@@ -1980,18 +2135,38 @@
       ],
       "files": [
         {
-          "path": "components/blocks/save-resume.tsx",
+          "path": "components/blocks/save-resume/discard-draft-dialog.tsx",
           "type": "registry:component",
-          "target": "components/blocks/save-resume.tsx"
+          "target": "components/blocks/save-resume/discard-draft-dialog.tsx"
+        },
+        {
+          "path": "components/blocks/save-resume/draft-form.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/save-resume/draft-form.tsx"
+        },
+        {
+          "path": "components/blocks/save-resume/draft-landing.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/save-resume/draft-landing.tsx"
+        },
+        {
+          "path": "components/blocks/save-resume/resume-application.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/save-resume/resume-application.tsx"
+        },
+        {
+          "path": "components/blocks/save-resume/use-autosave.ts",
+          "type": "registry:hook",
+          "target": "components/blocks/save-resume/use-autosave.ts"
         }
-      ]
+      ],
+      "categories": ["application"]
     },
     {
       "name": "submission-acknowledgement",
       "type": "registry:block",
       "title": "Submission Acknowledgement",
       "description": "Confirms an application with its reference number, or says why it is not in yet.",
-      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
         "https://indiacn.in/r/button.json",
@@ -2003,18 +2178,34 @@
       ],
       "files": [
         {
-          "path": "components/blocks/submission-acknowledgement.tsx",
+          "path": "components/blocks/submission-acknowledgement/page.tsx",
+          "type": "registry:page",
+          "target": "app/submission-acknowledgement/page.tsx"
+        },
+        {
+          "path": "components/blocks/submission-acknowledgement/data.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/submission-acknowledgement/data.ts"
+        },
+        {
+          "path": "components/blocks/submission-acknowledgement/reference-card.tsx",
           "type": "registry:component",
-          "target": "components/blocks/submission-acknowledgement.tsx"
+          "target": "components/blocks/submission-acknowledgement/reference-card.tsx"
+        },
+        {
+          "path": "components/blocks/submission-acknowledgement/submission-acknowledgement.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/submission-acknowledgement/submission-acknowledgement.tsx"
         }
-      ]
+      ],
+      "categories": ["application"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "consent-capture",
       "type": "registry:block",
       "title": "Consent Capture",
       "description": "Ask for consent item by item, show what was shared, and let the citizen withdraw it.",
-      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
         "https://indiacn.in/r/alert.json",
@@ -2030,11 +2221,58 @@
       ],
       "files": [
         {
-          "path": "components/blocks/consent-capture.tsx",
+          "path": "components/blocks/consent-capture/page.tsx",
+          "type": "registry:page",
+          "target": "app/consent-capture/page.tsx"
+        },
+        {
+          "path": "components/blocks/consent-capture/consent-capture.tsx",
           "type": "registry:component",
-          "target": "components/blocks/consent-capture.tsx"
+          "target": "components/blocks/consent-capture/consent-capture.tsx"
+        },
+        {
+          "path": "components/blocks/consent-capture/consent-details.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/consent-capture/consent-details.tsx"
+        },
+        {
+          "path": "components/blocks/consent-capture/consent-history.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/consent-capture/consent-history.tsx"
+        },
+        {
+          "path": "components/blocks/consent-capture/consent-log.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/consent-capture/consent-log.tsx"
+        },
+        {
+          "path": "components/blocks/consent-capture/consent-status.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/consent-capture/consent-status.tsx"
+        },
+        {
+          "path": "components/blocks/consent-capture/data.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/consent-capture/data.tsx"
+        },
+        {
+          "path": "components/blocks/consent-capture/inline-alert.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/consent-capture/inline-alert.tsx"
+        },
+        {
+          "path": "components/blocks/consent-capture/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/consent-capture/types.ts"
+        },
+        {
+          "path": "components/blocks/consent-capture/utils.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/consent-capture/utils.ts"
         }
-      ]
+      ],
+      "categories": ["consent"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "declaration",
@@ -2053,11 +2291,22 @@
       ],
       "files": [
         {
-          "path": "components/blocks/declaration.tsx",
+          "path": "components/blocks/declaration/page.tsx",
+          "type": "registry:page",
+          "target": "app/declaration/page.tsx"
+        },
+        {
+          "path": "components/blocks/declaration/data.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/declaration/data.ts"
+        },
+        {
+          "path": "components/blocks/declaration/declaration.tsx",
           "type": "registry:component",
-          "target": "components/blocks/declaration.tsx"
+          "target": "components/blocks/declaration/declaration.tsx"
         }
-      ]
+      ],
+      "categories": ["consent"]
     },
     {
       "name": "payment",
@@ -2072,24 +2321,61 @@
         "https://indiacn.in/r/modal.json",
         "https://indiacn.in/r/payment-summary.json",
         "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/progress.json",
         "https://indiacn.in/r/radio-group.json",
         "https://indiacn.in/r/spinner.json",
-        "https://indiacn.in/r/tag.json"
+        "https://indiacn.in/r/tag.json",
+        "https://indiacn.in/r/typography.json"
       ],
       "files": [
         {
-          "path": "components/blocks/payment.tsx",
+          "path": "components/blocks/payment/page.tsx",
+          "type": "registry:page",
+          "target": "app/payment/page.tsx"
+        },
+        {
+          "path": "components/blocks/payment/action-link.tsx",
           "type": "registry:component",
-          "target": "components/blocks/payment.tsx"
+          "target": "components/blocks/payment/action-link.tsx"
+        },
+        {
+          "path": "components/blocks/payment/data.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/payment/data.tsx"
+        },
+        {
+          "path": "components/blocks/payment/fee-summary.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/payment/fee-summary.tsx"
+        },
+        {
+          "path": "components/blocks/payment/method-step.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/payment/method-step.tsx"
+        },
+        {
+          "path": "components/blocks/payment/payment.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/payment/payment.tsx"
+        },
+        {
+          "path": "components/blocks/payment/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/payment/types.ts"
+        },
+        {
+          "path": "components/blocks/payment/utils.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/payment/utils.ts"
         }
-      ]
+      ],
+      "categories": ["payment"]
     },
     {
       "name": "my-applications",
       "type": "registry:block",
       "title": "My Applications",
       "description": "A citizen's applications with totals, status filters, search, bulk selection, rows that open and an empty state with popular services.",
-      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
         "https://indiacn.in/r/alert.json",
@@ -2108,18 +2394,54 @@
       ],
       "files": [
         {
-          "path": "components/blocks/my-applications.tsx",
+          "path": "components/blocks/my-applications/page.tsx",
+          "type": "registry:page",
+          "target": "app/my-applications/page.tsx"
+        },
+        {
+          "path": "components/blocks/my-applications/application-list.tsx",
           "type": "registry:component",
-          "target": "components/blocks/my-applications.tsx"
+          "target": "components/blocks/my-applications/application-list.tsx"
+        },
+        {
+          "path": "components/blocks/my-applications/application-row.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/my-applications/application-row.tsx"
+        },
+        {
+          "path": "components/blocks/my-applications/application-stats.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/my-applications/application-stats.tsx"
+        },
+        {
+          "path": "components/blocks/my-applications/bulk-bar.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/my-applications/bulk-bar.tsx"
+        },
+        {
+          "path": "components/blocks/my-applications/data.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/my-applications/data.tsx"
+        },
+        {
+          "path": "components/blocks/my-applications/no-applications.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/my-applications/no-applications.tsx"
+        },
+        {
+          "path": "components/blocks/my-applications/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/my-applications/types.ts"
         }
-      ]
+      ],
+      "categories": ["dashboard"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "pending-tasks",
       "type": "registry:block",
       "title": "Pending Tasks",
       "description": "What a citizen still has to do, with due dates, an overdue alert, status filters and an all-clear state.",
-      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
         "https://indiacn.in/r/alert.json",
@@ -2134,18 +2456,49 @@
       ],
       "files": [
         {
-          "path": "components/blocks/pending-tasks.tsx",
+          "path": "components/blocks/pending-tasks/page.tsx",
+          "type": "registry:page",
+          "target": "app/pending-tasks/page.tsx"
+        },
+        {
+          "path": "components/blocks/pending-tasks/data.tsx",
           "type": "registry:component",
-          "target": "components/blocks/pending-tasks.tsx"
+          "target": "components/blocks/pending-tasks/data.tsx"
+        },
+        {
+          "path": "components/blocks/pending-tasks/overdue-alert.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/pending-tasks/overdue-alert.tsx"
+        },
+        {
+          "path": "components/blocks/pending-tasks/task-board.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/pending-tasks/task-board.tsx"
+        },
+        {
+          "path": "components/blocks/pending-tasks/task-list.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/pending-tasks/task-list.tsx"
+        },
+        {
+          "path": "components/blocks/pending-tasks/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/pending-tasks/types.ts"
+        },
+        {
+          "path": "components/blocks/pending-tasks/utils.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/pending-tasks/utils.ts"
         }
-      ]
+      ],
+      "categories": ["dashboard"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "citizen-profile",
       "type": "registry:block",
       "title": "Citizen Profile",
       "description": "Account details with an edit form, linked services, notification switches and account deletion behind a confirmation dialog.",
-      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
         "https://indiacn.in/r/alert.json",
@@ -2163,18 +2516,84 @@
       ],
       "files": [
         {
-          "path": "components/blocks/citizen-profile.tsx",
+          "path": "components/blocks/citizen-profile/page.tsx",
+          "type": "registry:page",
+          "target": "app/citizen-profile/page.tsx"
+        },
+        {
+          "path": "components/blocks/citizen-profile/contact-card.tsx",
           "type": "registry:component",
-          "target": "components/blocks/citizen-profile.tsx"
+          "target": "components/blocks/citizen-profile/contact-card.tsx"
+        },
+        {
+          "path": "components/blocks/citizen-profile/contact-form.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/citizen-profile/contact-form.tsx"
+        },
+        {
+          "path": "components/blocks/citizen-profile/data.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/citizen-profile/data.tsx"
+        },
+        {
+          "path": "components/blocks/citizen-profile/delete-account.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/citizen-profile/delete-account.tsx"
+        },
+        {
+          "path": "components/blocks/citizen-profile/identity-card.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/citizen-profile/identity-card.tsx"
+        },
+        {
+          "path": "components/blocks/citizen-profile/linked-account-row.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/citizen-profile/linked-account-row.tsx"
+        },
+        {
+          "path": "components/blocks/citizen-profile/linked-accounts.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/citizen-profile/linked-accounts.tsx"
+        },
+        {
+          "path": "components/blocks/citizen-profile/notification-row.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/citizen-profile/notification-row.tsx"
+        },
+        {
+          "path": "components/blocks/citizen-profile/notification-settings.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/citizen-profile/notification-settings.tsx"
+        },
+        {
+          "path": "components/blocks/citizen-profile/profile-card.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/citizen-profile/profile-card.tsx"
+        },
+        {
+          "path": "components/blocks/citizen-profile/profile-summary.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/citizen-profile/profile-summary.tsx"
+        },
+        {
+          "path": "components/blocks/citizen-profile/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/citizen-profile/types.ts"
+        },
+        {
+          "path": "components/blocks/citizen-profile/utils.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/citizen-profile/utils.ts"
         }
-      ]
+      ],
+      "categories": ["dashboard"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "officer-dashboard",
       "type": "registry:block",
       "title": "Officer Dashboard",
       "description": "A department officer's page with key figures, workload charts and an application queue to search, filter, sort and assign. An IndiaCN addition, not a UX4G pattern.",
-      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
         "https://indiacn.in/r/alert.json",
@@ -2199,18 +2618,74 @@
       ],
       "files": [
         {
-          "path": "components/blocks/officer-dashboard.tsx",
+          "path": "components/blocks/officer-dashboard/page.tsx",
+          "type": "registry:page",
+          "target": "app/officer-dashboard/page.tsx"
+        },
+        {
+          "path": "components/blocks/officer-dashboard/application-queue.tsx",
           "type": "registry:component",
-          "target": "components/blocks/officer-dashboard.tsx"
+          "target": "components/blocks/officer-dashboard/application-queue.tsx"
+        },
+        {
+          "path": "components/blocks/officer-dashboard/assign-form.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/officer-dashboard/assign-form.tsx"
+        },
+        {
+          "path": "components/blocks/officer-dashboard/data.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/officer-dashboard/data.tsx"
+        },
+        {
+          "path": "components/blocks/officer-dashboard/officer-stats.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/officer-dashboard/officer-stats.tsx"
+        },
+        {
+          "path": "components/blocks/officer-dashboard/queue-pagination.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/officer-dashboard/queue-pagination.tsx"
+        },
+        {
+          "path": "components/blocks/officer-dashboard/queue-row.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/officer-dashboard/queue-row.tsx"
+        },
+        {
+          "path": "components/blocks/officer-dashboard/sortable-head.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/officer-dashboard/sortable-head.tsx"
+        },
+        {
+          "path": "components/blocks/officer-dashboard/status-chart.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/officer-dashboard/status-chart.tsx"
+        },
+        {
+          "path": "components/blocks/officer-dashboard/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/officer-dashboard/types.ts"
+        },
+        {
+          "path": "components/blocks/officer-dashboard/utils.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/officer-dashboard/utils.ts"
+        },
+        {
+          "path": "components/blocks/officer-dashboard/volume-chart.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/officer-dashboard/volume-chart.tsx"
         }
-      ]
+      ],
+      "categories": ["dashboard"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "help-centre",
       "type": "registry:block",
       "title": "Help Centre",
       "description": "Help articles, contact options, live chat, complaints and a searchable list of service centres.",
-      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
         "https://indiacn.in/r/accordion.json",
@@ -2231,26 +2706,92 @@
       ],
       "files": [
         {
-          "path": "components/blocks/help-centre.tsx",
+          "path": "components/blocks/help-centre/page.tsx",
+          "type": "registry:page",
+          "target": "app/help-centre/page.tsx"
+        },
+        {
+          "path": "components/blocks/help-centre/centre-locator.tsx",
           "type": "registry:component",
-          "target": "components/blocks/help-centre.tsx"
+          "target": "components/blocks/help-centre/centre-locator.tsx"
+        },
+        {
+          "path": "components/blocks/help-centre/chat-message.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/help-centre/chat-message.tsx"
+        },
+        {
+          "path": "components/blocks/help-centre/complaint-form.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/help-centre/complaint-form.tsx"
+        },
+        {
+          "path": "components/blocks/help-centre/contact-options.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/help-centre/contact-options.tsx"
+        },
+        {
+          "path": "components/blocks/help-centre/data.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/help-centre/data.tsx"
+        },
+        {
+          "path": "components/blocks/help-centre/help-article.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/help-centre/help-article.tsx"
+        },
+        {
+          "path": "components/blocks/help-centre/help-centre.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/help-centre/help-centre.tsx"
+        },
+        {
+          "path": "components/blocks/help-centre/help-landing.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/help-centre/help-landing.tsx"
+        },
+        {
+          "path": "components/blocks/help-centre/help-parts.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/help-centre/help-parts.tsx"
+        },
+        {
+          "path": "components/blocks/help-centre/live-chat-ended.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/help-centre/live-chat-ended.tsx"
+        },
+        {
+          "path": "components/blocks/help-centre/live-chat-start.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/help-centre/live-chat-start.tsx"
+        },
+        {
+          "path": "components/blocks/help-centre/live-chat.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/help-centre/live-chat.tsx"
+        },
+        {
+          "path": "components/blocks/help-centre/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/help-centre/types.ts"
         }
-      ]
+      ],
+      "categories": ["help"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "inline-feedback",
       "type": "registry:block",
       "title": "Inline Feedback",
       "description": "Field messages, an officer's note and live document checks shown next to what they are about.",
-      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
         "https://indiacn.in/r/alert.json",
         "https://indiacn.in/r/button.json",
         "https://indiacn.in/r/file-upload.json",
         "https://indiacn.in/r/form-field.json",
-        "https://indiacn.in/r/input.json",
         "https://indiacn.in/r/input-aadhaar.json",
+        "https://indiacn.in/r/input.json",
         "https://indiacn.in/r/label.json",
         "https://indiacn.in/r/portal-shell.json",
         "https://indiacn.in/r/progress.json",
@@ -2260,18 +2801,59 @@
       ],
       "files": [
         {
-          "path": "components/blocks/inline-feedback.tsx",
+          "path": "components/blocks/inline-feedback/aadhaar-feedback.tsx",
           "type": "registry:component",
-          "target": "components/blocks/inline-feedback.tsx"
+          "target": "components/blocks/inline-feedback/aadhaar-feedback.tsx"
+        },
+        {
+          "path": "components/blocks/inline-feedback/category-feedback.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/inline-feedback/category-feedback.tsx"
+        },
+        {
+          "path": "components/blocks/inline-feedback/document-verification.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/inline-feedback/document-verification.tsx"
+        },
+        {
+          "path": "components/blocks/inline-feedback/income-feedback.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/inline-feedback/income-feedback.tsx"
+        },
+        {
+          "path": "components/blocks/inline-feedback/inline-frame.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/inline-feedback/inline-frame.tsx"
+        },
+        {
+          "path": "components/blocks/inline-feedback/mobile-feedback.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/inline-feedback/mobile-feedback.tsx"
+        },
+        {
+          "path": "components/blocks/inline-feedback/officer-note.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/inline-feedback/officer-note.tsx"
+        },
+        {
+          "path": "components/blocks/inline-feedback/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/inline-feedback/types.ts"
+        },
+        {
+          "path": "components/blocks/inline-feedback/utils.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/inline-feedback/utils.ts"
         }
-      ]
+      ],
+      "categories": ["help"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "service-feedback",
       "type": "registry:block",
       "title": "Service Feedback",
       "description": "Service completed, rating with comments, and thank-you screens.",
-      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
         "https://indiacn.in/r/button.json",
@@ -2286,11 +2868,43 @@
       ],
       "files": [
         {
-          "path": "components/blocks/service-feedback.tsx",
+          "path": "components/blocks/service-feedback/page.tsx",
+          "type": "registry:page",
+          "target": "app/service-feedback/page.tsx"
+        },
+        {
+          "path": "components/blocks/service-feedback/action-error.tsx",
           "type": "registry:component",
-          "target": "components/blocks/service-feedback.tsx"
+          "target": "components/blocks/service-feedback/action-error.tsx"
+        },
+        {
+          "path": "components/blocks/service-feedback/data.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/service-feedback/data.ts"
+        },
+        {
+          "path": "components/blocks/service-feedback/service-completed.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-feedback/service-completed.tsx"
+        },
+        {
+          "path": "components/blocks/service-feedback/service-feedback.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-feedback/service-feedback.tsx"
+        },
+        {
+          "path": "components/blocks/service-feedback/service-rating.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-feedback/service-rating.tsx"
+        },
+        {
+          "path": "components/blocks/service-feedback/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/service-feedback/types.ts"
         }
-      ]
+      ],
+      "categories": ["help"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "sign-in",
@@ -2299,29 +2913,83 @@
       "description": "Sign in with a mobile OTP, a password or Aadhaar, with a lockout and a success screen.",
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
-        "https://indiacn.in/r/aadhaar-authentication.json",
         "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/checkbox.json",
         "https://indiacn.in/r/divider.json",
         "https://indiacn.in/r/form-field.json",
+        "https://indiacn.in/r/input-aadhaar.json",
         "https://indiacn.in/r/input.json",
         "https://indiacn.in/r/link.json",
         "https://indiacn.in/r/otp-verification.json",
-        "https://indiacn.in/r/portal-shell.json"
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/radio-group.json",
+        "https://indiacn.in/r/typography.json"
       ],
       "files": [
         {
-          "path": "components/blocks/sign-in.tsx",
+          "path": "components/blocks/sign-in/page.tsx",
+          "type": "registry:page",
+          "target": "app/sign-in/page.tsx"
+        },
+        {
+          "path": "components/blocks/aadhaar-authentication/aadhaar-entry-step.tsx",
           "type": "registry:component",
-          "target": "components/blocks/sign-in.tsx"
+          "target": "components/blocks/aadhaar-authentication/aadhaar-entry-step.tsx"
+        },
+        {
+          "path": "components/blocks/aadhaar-authentication/aadhaar-field.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/aadhaar-authentication/aadhaar-field.tsx"
+        },
+        {
+          "path": "components/blocks/aadhaar-authentication/consent-field.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/aadhaar-authentication/consent-field.tsx"
+        },
+        {
+          "path": "components/blocks/aadhaar-authentication/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/aadhaar-authentication/types.ts"
+        },
+        {
+          "path": "components/blocks/sign-in/data.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/sign-in/data.ts"
+        },
+        {
+          "path": "components/blocks/sign-in/or-divider.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/sign-in/or-divider.tsx"
+        },
+        {
+          "path": "components/blocks/sign-in/password-step.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/sign-in/password-step.tsx"
+        },
+        {
+          "path": "components/blocks/sign-in/sign-in.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/sign-in/sign-in.tsx"
+        },
+        {
+          "path": "components/blocks/sign-in/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/sign-in/types.ts"
+        },
+        {
+          "path": "components/blocks/sign-in/utils.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/sign-in/utils.ts"
         }
-      ]
+      ],
+      "categories": ["authentication"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "sign-up",
       "type": "registry:block",
       "title": "Sign Up",
       "description": "Create an account: verify a mobile number, fill in a profile and set a password.",
-      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
         "https://indiacn.in/r/button.json",
@@ -2335,25 +3003,61 @@
       ],
       "files": [
         {
-          "path": "components/blocks/sign-up.tsx",
+          "path": "components/blocks/sign-up/page.tsx",
+          "type": "registry:page",
+          "target": "app/sign-up/page.tsx"
+        },
+        {
+          "path": "components/blocks/sign-up/data.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/sign-up/data.ts"
+        },
+        {
+          "path": "components/blocks/sign-up/new-password-step.tsx",
           "type": "registry:component",
-          "target": "components/blocks/sign-up.tsx"
+          "target": "components/blocks/sign-up/new-password-step.tsx"
+        },
+        {
+          "path": "components/blocks/sign-up/password-rules.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/sign-up/password-rules.tsx"
+        },
+        {
+          "path": "components/blocks/sign-up/profile-step.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/sign-up/profile-step.tsx"
+        },
+        {
+          "path": "components/blocks/sign-up/sign-up.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/sign-up/sign-up.tsx"
+        },
+        {
+          "path": "components/blocks/sign-up/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/sign-up/types.ts"
+        },
+        {
+          "path": "components/blocks/sign-up/utils.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/sign-up/utils.ts"
         }
-      ]
+      ],
+      "categories": ["authentication"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "otp-verification",
       "type": "registry:block",
       "title": "OTP Verification",
       "description": "Enter, resend and verify an OTP, with attempts left, a lockout and success.",
-      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
         "https://indiacn.in/r/alert.json",
         "https://indiacn.in/r/button.json",
         "https://indiacn.in/r/form-field.json",
-        "https://indiacn.in/r/input.json",
         "https://indiacn.in/r/input-otp.json",
+        "https://indiacn.in/r/input.json",
         "https://indiacn.in/r/link.json",
         "https://indiacn.in/r/portal-shell.json",
         "https://indiacn.in/r/session-timer.json",
@@ -2361,11 +3065,73 @@
       ],
       "files": [
         {
-          "path": "components/blocks/otp-verification.tsx",
+          "path": "components/blocks/otp-verification/back-action.tsx",
           "type": "registry:component",
-          "target": "components/blocks/otp-verification.tsx"
+          "target": "components/blocks/otp-verification/back-action.tsx"
+        },
+        {
+          "path": "components/blocks/otp-verification/failure-alert.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/otp-verification/failure-alert.tsx"
+        },
+        {
+          "path": "components/blocks/otp-verification/identity-form.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/otp-verification/identity-form.tsx"
+        },
+        {
+          "path": "components/blocks/otp-verification/locked-step.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/otp-verification/locked-step.tsx"
+        },
+        {
+          "path": "components/blocks/otp-verification/mobile-field.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/otp-verification/mobile-field.tsx"
+        },
+        {
+          "path": "components/blocks/otp-verification/mobile-step.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/otp-verification/mobile-step.tsx"
+        },
+        {
+          "path": "components/blocks/otp-verification/otp-step.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/otp-verification/otp-step.tsx"
+        },
+        {
+          "path": "components/blocks/otp-verification/otp-verification.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/otp-verification/otp-verification.tsx"
+        },
+        {
+          "path": "components/blocks/otp-verification/password-field.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/otp-verification/password-field.tsx"
+        },
+        {
+          "path": "components/blocks/otp-verification/result-step.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/otp-verification/result-step.tsx"
+        },
+        {
+          "path": "components/blocks/otp-verification/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/otp-verification/types.ts"
+        },
+        {
+          "path": "components/blocks/otp-verification/use-flow-step.ts",
+          "type": "registry:hook",
+          "target": "components/blocks/otp-verification/use-flow-step.ts"
+        },
+        {
+          "path": "components/blocks/otp-verification/utils.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/otp-verification/utils.ts"
         }
-      ]
+      ],
+      "categories": ["authentication"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "forgot-password",
@@ -2374,35 +3140,11 @@
       "description": "Reset a password after an OTP, or recover the account with Aadhaar.",
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
-        "https://indiacn.in/r/aadhaar-authentication.json",
-        "https://indiacn.in/r/button.json",
-        "https://indiacn.in/r/otp-verification.json",
-        "https://indiacn.in/r/portal-shell.json",
-        "https://indiacn.in/r/sign-up.json"
-      ],
-      "files": [
-        {
-          "path": "components/blocks/forgot-password.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/forgot-password.tsx"
-        }
-      ]
-    },
-    {
-      "name": "aadhaar-authentication",
-      "type": "registry:block",
-      "title": "Aadhaar Authentication",
-      "description": "Consent, OTP or face authentication, and every result, with an operator-assisted mode.",
-      "dependencies": ["lucide-react"],
-      "registryDependencies": [
-        "https://indiacn.in/r/theme.json",
-        "https://indiacn.in/r/alert.json",
-        "https://indiacn.in/r/biometric-capture.json",
         "https://indiacn.in/r/button.json",
         "https://indiacn.in/r/checkbox.json",
         "https://indiacn.in/r/form-field.json",
-        "https://indiacn.in/r/input.json",
         "https://indiacn.in/r/input-aadhaar.json",
+        "https://indiacn.in/r/input.json",
         "https://indiacn.in/r/otp-verification.json",
         "https://indiacn.in/r/portal-shell.json",
         "https://indiacn.in/r/radio-group.json",
@@ -2410,11 +3152,122 @@
       ],
       "files": [
         {
-          "path": "components/blocks/aadhaar-authentication.tsx",
+          "path": "components/blocks/forgot-password/page.tsx",
+          "type": "registry:page",
+          "target": "app/forgot-password/page.tsx"
+        },
+        {
+          "path": "components/blocks/aadhaar-authentication/aadhaar-entry-step.tsx",
           "type": "registry:component",
-          "target": "components/blocks/aadhaar-authentication.tsx"
+          "target": "components/blocks/aadhaar-authentication/aadhaar-entry-step.tsx"
+        },
+        {
+          "path": "components/blocks/aadhaar-authentication/aadhaar-field.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/aadhaar-authentication/aadhaar-field.tsx"
+        },
+        {
+          "path": "components/blocks/aadhaar-authentication/consent-field.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/aadhaar-authentication/consent-field.tsx"
+        },
+        {
+          "path": "components/blocks/aadhaar-authentication/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/aadhaar-authentication/types.ts"
+        },
+        {
+          "path": "components/blocks/forgot-password/data.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/forgot-password/data.ts"
+        },
+        {
+          "path": "components/blocks/forgot-password/forgot-password.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/forgot-password/forgot-password.tsx"
+        },
+        {
+          "path": "components/blocks/sign-up/new-password-step.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/sign-up/new-password-step.tsx"
+        },
+        {
+          "path": "components/blocks/sign-up/password-rules.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/sign-up/password-rules.tsx"
+        },
+        {
+          "path": "components/blocks/sign-up/utils.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/sign-up/utils.ts"
         }
-      ]
+      ],
+      "categories": ["authentication"],
+      "dependencies": ["lucide-react"]
+    },
+    {
+      "name": "aadhaar-authentication",
+      "type": "registry:block",
+      "title": "Aadhaar Authentication",
+      "description": "Consent, OTP or face authentication, and every result, with an operator-assisted mode.",
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/alert.json",
+        "https://indiacn.in/r/biometric-capture.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/checkbox.json",
+        "https://indiacn.in/r/form-field.json",
+        "https://indiacn.in/r/input-aadhaar.json",
+        "https://indiacn.in/r/input.json",
+        "https://indiacn.in/r/otp-verification.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/radio-group.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/aadhaar-authentication/page.tsx",
+          "type": "registry:page",
+          "target": "app/aadhaar-authentication/page.tsx"
+        },
+        {
+          "path": "components/blocks/aadhaar-authentication/aadhaar-authentication.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/aadhaar-authentication/aadhaar-authentication.tsx"
+        },
+        {
+          "path": "components/blocks/aadhaar-authentication/aadhaar-entry-step.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/aadhaar-authentication/aadhaar-entry-step.tsx"
+        },
+        {
+          "path": "components/blocks/aadhaar-authentication/aadhaar-field.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/aadhaar-authentication/aadhaar-field.tsx"
+        },
+        {
+          "path": "components/blocks/aadhaar-authentication/consent-field.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/aadhaar-authentication/consent-field.tsx"
+        },
+        {
+          "path": "components/blocks/aadhaar-authentication/data.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/aadhaar-authentication/data.ts"
+        },
+        {
+          "path": "components/blocks/aadhaar-authentication/operator-step.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/aadhaar-authentication/operator-step.tsx"
+        },
+        {
+          "path": "components/blocks/aadhaar-authentication/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/aadhaar-authentication/types.ts"
+        }
+      ],
+      "categories": ["authentication"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "auth-lockout",
@@ -2428,18 +3281,18 @@
       ],
       "files": [
         {
-          "path": "components/blocks/auth-lockout.tsx",
+          "path": "components/blocks/auth-lockout/auth-lockout.tsx",
           "type": "registry:component",
-          "target": "components/blocks/auth-lockout.tsx"
+          "target": "components/blocks/auth-lockout/auth-lockout.tsx"
         }
-      ]
+      ],
+      "categories": ["authentication"]
     },
     {
       "name": "session-timeout",
       "type": "registry:block",
       "title": "Session Timeout",
       "description": "Warns before a session ends, lets people stay signed in, and says when it has ended.",
-      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
         "https://indiacn.in/r/button.json",
@@ -2449,18 +3302,19 @@
       ],
       "files": [
         {
-          "path": "components/blocks/session-timeout.tsx",
+          "path": "components/blocks/session-timeout/session-timeout.tsx",
           "type": "registry:component",
-          "target": "components/blocks/session-timeout.tsx"
+          "target": "components/blocks/session-timeout/session-timeout.tsx"
         }
-      ]
+      ],
+      "categories": ["authentication"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "ministry-hero",
       "type": "registry:block",
       "title": "Ministry Hero",
       "description": "Banner with important information, a latest updates ticker that can be paused, and key figures.",
-      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
         "https://indiacn.in/r/button.json",
@@ -2472,18 +3326,29 @@
       ],
       "files": [
         {
-          "path": "components/blocks/ministry-hero.tsx",
+          "path": "components/blocks/ministry-hero/ministry-hero.tsx",
           "type": "registry:component",
-          "target": "components/blocks/ministry-hero.tsx"
+          "target": "components/blocks/ministry-hero/ministry-hero.tsx"
+        },
+        {
+          "path": "components/blocks/ministry-hero/ministry-ticker.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/ministry-hero/ministry-ticker.tsx"
+        },
+        {
+          "path": "components/blocks/ministry-hero/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/ministry-hero/types.ts"
         }
-      ]
+      ],
+      "categories": ["website"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "ministry-about",
       "type": "registry:block",
       "title": "Ministry About",
       "description": "What the ministry does and who its ministers are.",
-      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
         "https://indiacn.in/r/avatar.json",
@@ -2495,18 +3360,29 @@
       ],
       "files": [
         {
-          "path": "components/blocks/ministry-about.tsx",
+          "path": "components/blocks/ministry-about/minister-card.tsx",
           "type": "registry:component",
-          "target": "components/blocks/ministry-about.tsx"
+          "target": "components/blocks/ministry-about/minister-card.tsx"
+        },
+        {
+          "path": "components/blocks/ministry-about/ministry-about.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/ministry-about/ministry-about.tsx"
+        },
+        {
+          "path": "components/blocks/ministry-about/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/ministry-about/types.ts"
         }
-      ]
+      ],
+      "categories": ["website"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "ministry-services",
       "type": "registry:block",
       "title": "Ministry Services",
       "description": "Grid of services with one tab per category.",
-      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
         "https://indiacn.in/r/card.json",
@@ -2517,18 +3393,19 @@
       ],
       "files": [
         {
-          "path": "components/blocks/ministry-services.tsx",
+          "path": "components/blocks/ministry-services/ministry-services.tsx",
           "type": "registry:component",
-          "target": "components/blocks/ministry-services.tsx"
+          "target": "components/blocks/ministry-services/ministry-services.tsx"
         }
-      ]
+      ],
+      "categories": ["website"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "ministry-media",
       "type": "registry:block",
       "title": "Ministry Media",
       "description": "Press releases, photos with a viewer, and videos.",
-      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
         "https://indiacn.in/r/button.json",
@@ -2541,20 +3418,52 @@
       ],
       "files": [
         {
-          "path": "components/blocks/ministry-media.tsx",
+          "path": "components/blocks/ministry-media/media-picture.tsx",
           "type": "registry:component",
-          "target": "components/blocks/ministry-media.tsx"
+          "target": "components/blocks/ministry-media/media-picture.tsx"
+        },
+        {
+          "path": "components/blocks/ministry-media/ministry-media.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/ministry-media/ministry-media.tsx"
+        },
+        {
+          "path": "components/blocks/ministry-media/photo-gallery.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/ministry-media/photo-gallery.tsx"
+        },
+        {
+          "path": "components/blocks/ministry-media/tile-text.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/ministry-media/tile-text.tsx"
+        },
+        {
+          "path": "components/blocks/ministry-media/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/ministry-media/types.ts"
+        },
+        {
+          "path": "components/blocks/ministry-media/utils.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/ministry-media/utils.ts"
+        },
+        {
+          "path": "components/blocks/ministry-media/video-grid.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/ministry-media/video-grid.tsx"
         }
-      ]
+      ],
+      "categories": ["website"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "ministry-homepage",
       "type": "registry:block",
       "title": "Ministry Homepage",
       "description": "Full ministry home page with header, banner, about, services, media and footer.",
-      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/button.json",
         "https://indiacn.in/r/card.json",
         "https://indiacn.in/r/footer.json",
         "https://indiacn.in/r/link.json",
@@ -2568,18 +3477,39 @@
       ],
       "files": [
         {
-          "path": "components/blocks/ministry-homepage.tsx",
+          "path": "components/blocks/ministry-homepage/page.tsx",
+          "type": "registry:page",
+          "target": "app/ministry-homepage/page.tsx"
+        },
+        {
+          "path": "components/blocks/ministry-homepage/data.tsx",
           "type": "registry:component",
-          "target": "components/blocks/ministry-homepage.tsx"
+          "target": "components/blocks/ministry-homepage/data.tsx"
+        },
+        {
+          "path": "components/blocks/ministry-homepage/ministry-footer.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/ministry-homepage/ministry-footer.tsx"
+        },
+        {
+          "path": "components/blocks/ministry-homepage/ministry-quick-links.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/ministry-homepage/ministry-quick-links.tsx"
+        },
+        {
+          "path": "components/blocks/ministry-homepage/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/ministry-homepage/types.ts"
         }
-      ]
+      ],
+      "categories": ["website"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "notification-centre",
       "type": "registry:block",
       "title": "Notification Centre",
       "description": "A header bell with an unread count and a drawer that lists every alert for the person.",
-      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
         "https://indiacn.in/r/alert.json",
@@ -2593,18 +3523,19 @@
       ],
       "files": [
         {
-          "path": "components/blocks/notification-centre.tsx",
+          "path": "components/blocks/notification-centre/notification-centre.tsx",
           "type": "registry:component",
-          "target": "components/blocks/notification-centre.tsx"
+          "target": "components/blocks/notification-centre/notification-centre.tsx"
         }
-      ]
+      ],
+      "categories": ["notifications"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "notification-preferences",
       "type": "registry:block",
       "title": "Notification Preferences",
       "description": "A settings page for channels, frequency, services and WhatsApp consent.",
-      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
         "https://indiacn.in/r/accordion.json",
@@ -2620,18 +3551,44 @@
       ],
       "files": [
         {
-          "path": "components/blocks/notification-preferences.tsx",
+          "path": "components/blocks/notification-preferences/page.tsx",
+          "type": "registry:page",
+          "target": "app/notification-preferences/page.tsx"
+        },
+        {
+          "path": "components/blocks/notification-preferences/data.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/notification-preferences/data.ts"
+        },
+        {
+          "path": "components/blocks/notification-preferences/notification-preferences.tsx",
           "type": "registry:component",
-          "target": "components/blocks/notification-preferences.tsx"
+          "target": "components/blocks/notification-preferences/notification-preferences.tsx"
+        },
+        {
+          "path": "components/blocks/notification-preferences/preference-row.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/notification-preferences/preference-row.tsx"
+        },
+        {
+          "path": "components/blocks/notification-preferences/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/notification-preferences/types.ts"
+        },
+        {
+          "path": "components/blocks/notification-preferences/utils.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/notification-preferences/utils.ts"
         }
-      ]
+      ],
+      "categories": ["notifications"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "status-updates",
       "type": "registry:block",
       "title": "Proactive Status Updates",
       "description": "An application status page that updates itself and says when it cannot.",
-      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
         "https://indiacn.in/r/alert.json",
@@ -2644,11 +3601,23 @@
       ],
       "files": [
         {
-          "path": "components/blocks/status-updates.tsx",
+          "path": "components/blocks/status-updates/page.tsx",
+          "type": "registry:page",
+          "target": "app/status-updates/page.tsx"
+        },
+        {
+          "path": "components/blocks/status-updates/data.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/status-updates/data.ts"
+        },
+        {
+          "path": "components/blocks/status-updates/status-updates.tsx",
           "type": "registry:component",
-          "target": "components/blocks/status-updates.tsx"
+          "target": "components/blocks/status-updates/status-updates.tsx"
         }
-      ]
+      ],
+      "categories": ["notifications"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "reminders",
@@ -2661,11 +3630,12 @@
       ],
       "files": [
         {
-          "path": "components/blocks/reminders.tsx",
+          "path": "components/blocks/reminders/reminders.tsx",
           "type": "registry:component",
-          "target": "components/blocks/reminders.tsx"
+          "target": "components/blocks/reminders/reminders.tsx"
         }
-      ]
+      ],
+      "categories": ["notifications"]
     },
     {
       "name": "message-templates",
@@ -2680,42 +3650,43 @@
       ],
       "files": [
         {
-          "path": "components/blocks/message-templates.tsx",
+          "path": "components/blocks/message-templates/action-message.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/message-templates/action-message.ts"
+        },
+        {
+          "path": "components/blocks/message-templates/create-message.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/message-templates/create-message.ts"
+        },
+        {
+          "path": "components/blocks/message-templates/message-preview.tsx",
           "type": "registry:component",
-          "target": "components/blocks/message-templates.tsx"
+          "target": "components/blocks/message-templates/message-preview.tsx"
+        },
+        {
+          "path": "components/blocks/message-templates/status-message.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/message-templates/status-message.ts"
+        },
+        {
+          "path": "components/blocks/message-templates/submission-message.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/message-templates/submission-message.ts"
+        },
+        {
+          "path": "components/blocks/message-templates/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/message-templates/types.ts"
         }
-      ]
+      ],
+      "categories": ["notifications"]
     },
     {
       "name": "service-discovery",
       "type": "registry:block",
       "title": "Service Discovery",
       "description": "Portal homepage, category directory with filters, and a service page with documents, fees and steps (UX4G Global Service Discovery).",
-      "dependencies": ["lucide-react"],
-      "registryDependencies": [
-        "https://indiacn.in/r/theme.json",
-        "https://indiacn.in/r/button.json",
-        "https://indiacn.in/r/card.json",
-        "https://indiacn.in/r/link.json",
-        "https://indiacn.in/r/portal-shell.json",
-        "https://indiacn.in/r/service-search.json",
-        "https://indiacn.in/r/tag.json",
-        "https://indiacn.in/r/typography.json"
-      ],
-      "files": [
-        {
-          "path": "components/blocks/service-discovery.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/service-discovery.tsx"
-        }
-      ]
-    },
-    {
-      "name": "service-search",
-      "type": "registry:block",
-      "title": "Service Search",
-      "description": "Search home with suggestions, results with filters in a sidebar or drawer, and a no-results page (UX4G Search & Browse).",
-      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
         "https://indiacn.in/r/breadcrumb.json",
@@ -2739,22 +3710,205 @@
       ],
       "files": [
         {
-          "path": "components/blocks/service-search.tsx",
+          "path": "components/blocks/service-discovery/page.tsx",
+          "type": "registry:page",
+          "target": "app/service-discovery/page.tsx"
+        },
+        {
+          "path": "components/blocks/service-discovery/data.tsx",
           "type": "registry:component",
-          "target": "components/blocks/service-search.tsx"
+          "target": "components/blocks/service-discovery/data.tsx"
+        },
+        {
+          "path": "components/blocks/service-discovery/page-heading.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-discovery/page-heading.tsx"
+        },
+        {
+          "path": "components/blocks/service-discovery/service-category-page.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-discovery/service-category-page.tsx"
+        },
+        {
+          "path": "components/blocks/service-discovery/service-detail-page.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-discovery/service-detail-page.tsx"
+        },
+        {
+          "path": "components/blocks/service-discovery/service-discovery-home.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-discovery/service-discovery-home.tsx"
+        },
+        {
+          "path": "components/blocks/service-search/service-breadcrumb.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-search/service-breadcrumb.tsx"
+        },
+        {
+          "path": "components/blocks/service-search/service-card.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-search/service-card.tsx"
+        },
+        {
+          "path": "components/blocks/service-search/service-category-grid.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-search/service-category-grid.tsx"
+        },
+        {
+          "path": "components/blocks/service-search/service-filter-fields.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-search/service-filter-fields.tsx"
+        },
+        {
+          "path": "components/blocks/service-search/service-pagination.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-search/service-pagination.tsx"
+        },
+        {
+          "path": "components/blocks/service-search/service-results.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-search/service-results.tsx"
+        },
+        {
+          "path": "components/blocks/service-search/service-row.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-search/service-row.tsx"
+        },
+        {
+          "path": "components/blocks/service-search/service-search-box.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-search/service-search-box.tsx"
+        },
+        {
+          "path": "components/blocks/service-search/service-search-home.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-search/service-search-home.tsx"
+        },
+        {
+          "path": "components/blocks/service-search/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/service-search/types.ts"
+        },
+        {
+          "path": "components/blocks/service-search/utils.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/service-search/utils.ts"
         }
-      ]
+      ],
+      "categories": ["search"],
+      "dependencies": ["lucide-react"]
+    },
+    {
+      "name": "service-search",
+      "type": "registry:block",
+      "title": "Service Search",
+      "description": "Search home with suggestions, results with filters in a sidebar or drawer, and a no-results page (UX4G Search & Browse).",
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/breadcrumb.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/card.json",
+        "https://indiacn.in/r/checkbox.json",
+        "https://indiacn.in/r/chip.json",
+        "https://indiacn.in/r/drawer.json",
+        "https://indiacn.in/r/empty-state.json",
+        "https://indiacn.in/r/form-field.json",
+        "https://indiacn.in/r/label.json",
+        "https://indiacn.in/r/link.json",
+        "https://indiacn.in/r/pagination.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/radio-group.json",
+        "https://indiacn.in/r/result-list.json",
+        "https://indiacn.in/r/search.json",
+        "https://indiacn.in/r/select.json",
+        "https://indiacn.in/r/tag.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/service-search/page.tsx",
+          "type": "registry:page",
+          "target": "app/service-search/page.tsx"
+        },
+        {
+          "path": "components/blocks/service-search/data.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-search/data.tsx"
+        },
+        {
+          "path": "components/blocks/service-search/service-breadcrumb.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-search/service-breadcrumb.tsx"
+        },
+        {
+          "path": "components/blocks/service-search/service-card.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-search/service-card.tsx"
+        },
+        {
+          "path": "components/blocks/service-search/service-category-grid.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-search/service-category-grid.tsx"
+        },
+        {
+          "path": "components/blocks/service-search/service-filter-fields.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-search/service-filter-fields.tsx"
+        },
+        {
+          "path": "components/blocks/service-search/service-pagination.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-search/service-pagination.tsx"
+        },
+        {
+          "path": "components/blocks/service-search/service-results.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-search/service-results.tsx"
+        },
+        {
+          "path": "components/blocks/service-search/service-row.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-search/service-row.tsx"
+        },
+        {
+          "path": "components/blocks/service-search/service-search-box.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-search/service-search-box.tsx"
+        },
+        {
+          "path": "components/blocks/service-search/service-search-home.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-search/service-search-home.tsx"
+        },
+        {
+          "path": "components/blocks/service-search/service-search-results.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-search/service-search-results.tsx"
+        },
+        {
+          "path": "components/blocks/service-search/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/service-search/types.ts"
+        },
+        {
+          "path": "components/blocks/service-search/utils.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/service-search/utils.ts"
+        }
+      ],
+      "categories": ["search"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "consultation-booking",
       "type": "registry:block",
       "title": "Consultation Booking",
       "description": "Appointment flow with providers, date and time, summary, confirmation and reschedule (UX4G Consultation Slot Booking).",
-      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
         "https://indiacn.in/r/alert.json",
         "https://indiacn.in/r/avatar.json",
+        "https://indiacn.in/r/breadcrumb.json",
         "https://indiacn.in/r/button.json",
         "https://indiacn.in/r/card.json",
         "https://indiacn.in/r/form-field.json",
@@ -2768,18 +3922,59 @@
       ],
       "files": [
         {
-          "path": "components/blocks/consultation-booking.tsx",
+          "path": "components/blocks/consultation-booking/page.tsx",
+          "type": "registry:page",
+          "target": "app/consultation-booking/page.tsx"
+        },
+        {
+          "path": "components/blocks/consultation-booking/booking-card.tsx",
           "type": "registry:component",
-          "target": "components/blocks/consultation-booking.tsx"
+          "target": "components/blocks/consultation-booking/booking-card.tsx"
+        },
+        {
+          "path": "components/blocks/consultation-booking/consultation-booking.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/consultation-booking/consultation-booking.tsx"
+        },
+        {
+          "path": "components/blocks/consultation-booking/data.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/consultation-booking/data.tsx"
+        },
+        {
+          "path": "components/blocks/consultation-booking/provider-card.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/consultation-booking/provider-card.tsx"
+        },
+        {
+          "path": "components/blocks/consultation-booking/reschedule-step.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/consultation-booking/reschedule-step.tsx"
+        },
+        {
+          "path": "components/blocks/consultation-booking/slot-step.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/consultation-booking/slot-step.tsx"
+        },
+        {
+          "path": "components/blocks/consultation-booking/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/consultation-booking/types.ts"
+        },
+        {
+          "path": "components/blocks/consultation-booking/utils.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/consultation-booking/utils.ts"
         }
-      ]
+      ],
+      "categories": ["search"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "language-switcher",
       "type": "registry:block",
       "title": "Language Switcher",
       "description": "Interface language selector, inline form language toggle and a content-not-available notice (UX4G Language Switcher).",
-      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
         "https://indiacn.in/r/alert.json",
@@ -2791,18 +3986,64 @@
       ],
       "files": [
         {
-          "path": "components/blocks/language-switcher.tsx",
+          "path": "components/blocks/language-switcher/page.tsx",
+          "type": "registry:page",
+          "target": "app/language-switcher/page.tsx"
+        },
+        {
+          "path": "components/blocks/language-switcher/data.tsx",
           "type": "registry:component",
-          "target": "components/blocks/language-switcher.tsx"
+          "target": "components/blocks/language-switcher/data.tsx"
+        },
+        {
+          "path": "components/blocks/language-switcher/language-form-page.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/language-switcher/language-form-page.tsx"
+        },
+        {
+          "path": "components/blocks/language-switcher/language-header.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/language-switcher/language-header.tsx"
+        },
+        {
+          "path": "components/blocks/language-switcher/language-name.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/language-switcher/language-name.tsx"
+        },
+        {
+          "path": "components/blocks/language-switcher/language-select.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/language-switcher/language-select.tsx"
+        },
+        {
+          "path": "components/blocks/language-switcher/language-selector-page.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/language-switcher/language-selector-page.tsx"
+        },
+        {
+          "path": "components/blocks/language-switcher/language-toggle.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/language-switcher/language-toggle.tsx"
+        },
+        {
+          "path": "components/blocks/language-switcher/language-unavailable-page.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/language-switcher/language-unavailable-page.tsx"
+        },
+        {
+          "path": "components/blocks/language-switcher/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/language-switcher/types.ts"
         }
-      ]
+      ],
+      "categories": ["search"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "application-tracker",
       "type": "registry:block",
       "title": "Application Tracker",
       "description": "Where an application stands (UX4G 3.4 Application Status Tracker): under review, action needed, rejected, delayed or approved, with every stage and the next step.",
-      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
         "https://indiacn.in/r/alert.json",
@@ -2816,66 +4057,714 @@
       ],
       "files": [
         {
-          "path": "components/blocks/application-tracker.tsx",
+          "path": "components/blocks/application-tracker/page.tsx",
+          "type": "registry:page",
+          "target": "app/application-tracker/page.tsx"
+        },
+        {
+          "path": "components/blocks/application-tracker/application-tracker.tsx",
           "type": "registry:component",
-          "target": "components/blocks/application-tracker.tsx"
+          "target": "components/blocks/application-tracker/application-tracker.tsx"
+        },
+        {
+          "path": "components/blocks/application-tracker/data.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/application-tracker/data.ts"
+        },
+        {
+          "path": "components/blocks/application-tracker/reference-number.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/application-tracker/reference-number.tsx"
+        },
+        {
+          "path": "components/blocks/application-tracker/tracker-card.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/application-tracker/tracker-card.tsx"
+        },
+        {
+          "path": "components/blocks/application-tracker/tracker-facts.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/application-tracker/tracker-facts.tsx"
+        },
+        {
+          "path": "components/blocks/application-tracker/tracker-notice.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/application-tracker/tracker-notice.tsx"
+        },
+        {
+          "path": "components/blocks/application-tracker/tracker-summary.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/application-tracker/tracker-summary.tsx"
+        },
+        {
+          "path": "components/blocks/application-tracker/tracker-timeline.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/application-tracker/tracker-timeline.tsx"
+        },
+        {
+          "path": "components/blocks/application-tracker/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/application-tracker/types.ts"
         }
-      ]
+      ],
+      "categories": ["tracking"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "grievance-tracker",
       "type": "registry:block",
       "title": "Grievance Tracker",
       "description": "Follows a grievance (UX4G 3.4 Grievance Status Tracker): details, timeline, officer, escalation path, resolution feedback and reopening.",
-      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
-        "https://indiacn.in/r/application-tracker.json",
+        "https://indiacn.in/r/alert.json",
         "https://indiacn.in/r/button.json",
         "https://indiacn.in/r/escalation-path.json",
         "https://indiacn.in/r/feedback-widget.json",
         "https://indiacn.in/r/form-field.json",
+        "https://indiacn.in/r/journey-timeline.json",
         "https://indiacn.in/r/link.json",
         "https://indiacn.in/r/portal-shell.json",
         "https://indiacn.in/r/select.json",
+        "https://indiacn.in/r/sla-progress.json",
         "https://indiacn.in/r/tabs.json",
+        "https://indiacn.in/r/tag.json",
         "https://indiacn.in/r/textarea.json",
         "https://indiacn.in/r/typography.json"
       ],
       "files": [
         {
-          "path": "components/blocks/grievance-tracker.tsx",
+          "path": "components/blocks/grievance-tracker/page.tsx",
+          "type": "registry:page",
+          "target": "app/grievance-tracker/page.tsx"
+        },
+        {
+          "path": "components/blocks/application-tracker/reference-number.tsx",
           "type": "registry:component",
-          "target": "components/blocks/grievance-tracker.tsx"
+          "target": "components/blocks/application-tracker/reference-number.tsx"
+        },
+        {
+          "path": "components/blocks/application-tracker/tracker-card.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/application-tracker/tracker-card.tsx"
+        },
+        {
+          "path": "components/blocks/application-tracker/tracker-facts.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/application-tracker/tracker-facts.tsx"
+        },
+        {
+          "path": "components/blocks/application-tracker/tracker-notice.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/application-tracker/tracker-notice.tsx"
+        },
+        {
+          "path": "components/blocks/application-tracker/tracker-summary.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/application-tracker/tracker-summary.tsx"
+        },
+        {
+          "path": "components/blocks/application-tracker/tracker-timeline.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/application-tracker/tracker-timeline.tsx"
+        },
+        {
+          "path": "components/blocks/application-tracker/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/application-tracker/types.ts"
+        },
+        {
+          "path": "components/blocks/grievance-tracker/data.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/grievance-tracker/data.ts"
+        },
+        {
+          "path": "components/blocks/grievance-tracker/grievance-tracker.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/grievance-tracker/grievance-tracker.tsx"
+        },
+        {
+          "path": "components/blocks/grievance-tracker/officer-card.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/grievance-tracker/officer-card.tsx"
+        },
+        {
+          "path": "components/blocks/grievance-tracker/reopen-form.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/grievance-tracker/reopen-form.tsx"
+        },
+        {
+          "path": "components/blocks/grievance-tracker/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/grievance-tracker/types.ts"
         }
-      ]
+      ],
+      "categories": ["tracking"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "inspection-slot",
       "type": "registry:block",
       "title": "Inspection Slot",
       "description": "Books a field inspection or test (UX4G 3.4 Inspection and Test Slot): notice, slot, confirmation, reschedule and a slot picked by the officer.",
-      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://indiacn.in/r/theme.json",
-        "https://indiacn.in/r/application-tracker.json",
+        "https://indiacn.in/r/alert.json",
         "https://indiacn.in/r/button.json",
         "https://indiacn.in/r/form-field.json",
         "https://indiacn.in/r/input.json",
+        "https://indiacn.in/r/journey-timeline.json",
         "https://indiacn.in/r/link.json",
         "https://indiacn.in/r/portal-shell.json",
         "https://indiacn.in/r/select.json",
+        "https://indiacn.in/r/sla-progress.json",
         "https://indiacn.in/r/status-pipeline.json",
+        "https://indiacn.in/r/tag.json",
         "https://indiacn.in/r/time-slot.json",
         "https://indiacn.in/r/typography.json"
       ],
       "files": [
         {
-          "path": "components/blocks/inspection-slot.tsx",
+          "path": "components/blocks/inspection-slot/page.tsx",
+          "type": "registry:page",
+          "target": "app/inspection-slot/page.tsx"
+        },
+        {
+          "path": "components/blocks/application-tracker/reference-number.tsx",
           "type": "registry:component",
-          "target": "components/blocks/inspection-slot.tsx"
+          "target": "components/blocks/application-tracker/reference-number.tsx"
+        },
+        {
+          "path": "components/blocks/application-tracker/tracker-card.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/application-tracker/tracker-card.tsx"
+        },
+        {
+          "path": "components/blocks/application-tracker/tracker-facts.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/application-tracker/tracker-facts.tsx"
+        },
+        {
+          "path": "components/blocks/application-tracker/tracker-notice.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/application-tracker/tracker-notice.tsx"
+        },
+        {
+          "path": "components/blocks/application-tracker/tracker-summary.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/application-tracker/tracker-summary.tsx"
+        },
+        {
+          "path": "components/blocks/application-tracker/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/application-tracker/types.ts"
+        },
+        {
+          "path": "components/blocks/inspection-slot/data.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/inspection-slot/data.ts"
+        },
+        {
+          "path": "components/blocks/inspection-slot/inspection-slot.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/inspection-slot/inspection-slot.tsx"
+        },
+        {
+          "path": "components/blocks/inspection-slot/slot-field.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/inspection-slot/slot-field.tsx"
+        },
+        {
+          "path": "components/blocks/inspection-slot/utils.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/inspection-slot/utils.ts"
         }
-      ]
+      ],
+      "categories": ["tracking"],
+      "dependencies": ["lucide-react"]
+    },
+    {
+      "name": "scheme-dashboard",
+      "type": "registry:block",
+      "title": "Scheme Dashboard",
+      "description": "How a national scheme is doing in each state: key figures, an India map, enrolment against plan and the states furthest behind. An IndiaCN addition, not a UX4G pattern.",
+      "files": [
+        {
+          "path": "components/blocks/scheme-dashboard/page.tsx",
+          "type": "registry:page",
+          "target": "app/scheme-dashboard/page.tsx"
+        },
+        {
+          "path": "components/blocks/scheme-dashboard/data.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/scheme-dashboard/data.tsx"
+        },
+        {
+          "path": "components/blocks/scheme-dashboard/enrolment-chart.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/scheme-dashboard/enrolment-chart.tsx"
+        },
+        {
+          "path": "components/blocks/scheme-dashboard/scheme-stats.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/scheme-dashboard/scheme-stats.tsx"
+        },
+        {
+          "path": "components/blocks/scheme-dashboard/state-map.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/scheme-dashboard/state-map.tsx"
+        },
+        {
+          "path": "components/blocks/scheme-dashboard/state-table.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/scheme-dashboard/state-table.tsx"
+        },
+        {
+          "path": "components/blocks/scheme-dashboard/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/scheme-dashboard/types.ts"
+        },
+        {
+          "path": "components/blocks/scheme-dashboard/utils.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/scheme-dashboard/utils.ts"
+        }
+      ],
+      "categories": ["dashboard"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/card.json",
+        "https://indiacn.in/r/chart.json",
+        "https://indiacn.in/r/india-map.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/progress.json",
+        "https://indiacn.in/r/stat-card.json",
+        "https://indiacn.in/r/table.json",
+        "https://indiacn.in/r/tag.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "dependencies": ["lucide-react"]
+    },
+    {
+      "name": "grievance-dashboard",
+      "type": "registry:block",
+      "title": "Grievance Dashboard",
+      "description": "Open and overdue grievances of a district by subject and office, with the ones that need a decision now. An IndiaCN addition, not a UX4G pattern.",
+      "files": [
+        {
+          "path": "components/blocks/grievance-dashboard/page.tsx",
+          "type": "registry:page",
+          "target": "app/grievance-dashboard/page.tsx"
+        },
+        {
+          "path": "components/blocks/grievance-dashboard/category-chart.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/grievance-dashboard/category-chart.tsx"
+        },
+        {
+          "path": "components/blocks/grievance-dashboard/data.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/grievance-dashboard/data.tsx"
+        },
+        {
+          "path": "components/blocks/grievance-dashboard/escalation-list.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/grievance-dashboard/escalation-list.tsx"
+        },
+        {
+          "path": "components/blocks/grievance-dashboard/grievance-stats.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/grievance-dashboard/grievance-stats.tsx"
+        },
+        {
+          "path": "components/blocks/grievance-dashboard/office-table.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/grievance-dashboard/office-table.tsx"
+        },
+        {
+          "path": "components/blocks/grievance-dashboard/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/grievance-dashboard/types.ts"
+        }
+      ],
+      "categories": ["dashboard"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/card.json",
+        "https://indiacn.in/r/chart.json",
+        "https://indiacn.in/r/link.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/stat-card.json",
+        "https://indiacn.in/r/table.json",
+        "https://indiacn.in/r/tag.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "dependencies": ["lucide-react"]
+    },
+    {
+      "name": "service-centre-dashboard",
+      "type": "registry:block",
+      "title": "Service Centre Dashboard",
+      "description": "One counter of a service centre: the token being served, who is next, the waiting list and the fees collected. An IndiaCN addition, not a UX4G pattern.",
+      "files": [
+        {
+          "path": "components/blocks/service-centre-dashboard/page.tsx",
+          "type": "registry:page",
+          "target": "app/service-centre-dashboard/page.tsx"
+        },
+        {
+          "path": "components/blocks/service-centre-dashboard/centre-stats.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-centre-dashboard/centre-stats.tsx"
+        },
+        {
+          "path": "components/blocks/service-centre-dashboard/collection-card.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-centre-dashboard/collection-card.tsx"
+        },
+        {
+          "path": "components/blocks/service-centre-dashboard/counter-panel.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-centre-dashboard/counter-panel.tsx"
+        },
+        {
+          "path": "components/blocks/service-centre-dashboard/data.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-centre-dashboard/data.tsx"
+        },
+        {
+          "path": "components/blocks/service-centre-dashboard/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/service-centre-dashboard/types.ts"
+        },
+        {
+          "path": "components/blocks/service-centre-dashboard/use-token-queue.ts",
+          "type": "registry:hook",
+          "target": "components/blocks/service-centre-dashboard/use-token-queue.ts"
+        },
+        {
+          "path": "components/blocks/service-centre-dashboard/waiting-list.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/service-centre-dashboard/waiting-list.tsx"
+        }
+      ],
+      "categories": ["dashboard"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/card.json",
+        "https://indiacn.in/r/form-field.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/select.json",
+        "https://indiacn.in/r/stat-card.json",
+        "https://indiacn.in/r/table.json",
+        "https://indiacn.in/r/tag.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "dependencies": ["lucide-react"]
+    },
+    {
+      "name": "fund-dashboard",
+      "type": "registry:block",
+      "title": "Fund Dashboard",
+      "description": "Budget, releases and use of scheme money, with the utilisation certificates still to come. An IndiaCN addition, not a UX4G pattern.",
+      "files": [
+        {
+          "path": "components/blocks/fund-dashboard/page.tsx",
+          "type": "registry:page",
+          "target": "app/fund-dashboard/page.tsx"
+        },
+        {
+          "path": "components/blocks/fund-dashboard/certificate-list.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/fund-dashboard/certificate-list.tsx"
+        },
+        {
+          "path": "components/blocks/fund-dashboard/data.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/fund-dashboard/data.tsx"
+        },
+        {
+          "path": "components/blocks/fund-dashboard/fund-stats.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/fund-dashboard/fund-stats.tsx"
+        },
+        {
+          "path": "components/blocks/fund-dashboard/scheme-table.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/fund-dashboard/scheme-table.tsx"
+        },
+        {
+          "path": "components/blocks/fund-dashboard/spending-chart.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/fund-dashboard/spending-chart.tsx"
+        },
+        {
+          "path": "components/blocks/fund-dashboard/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/fund-dashboard/types.ts"
+        },
+        {
+          "path": "components/blocks/fund-dashboard/utils.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/fund-dashboard/utils.ts"
+        }
+      ],
+      "categories": ["dashboard"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/card.json",
+        "https://indiacn.in/r/chart.json",
+        "https://indiacn.in/r/link.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/progress.json",
+        "https://indiacn.in/r/stat-card.json",
+        "https://indiacn.in/r/table.json",
+        "https://indiacn.in/r/tag.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "dependencies": ["lucide-react"]
+    },
+    {
+      "name": "municipal-website",
+      "type": "registry:block",
+      "title": "Municipal Website",
+      "description": "Home page of a city corporation with services, a ward finder and helplines. An IndiaCN addition, not a UX4G pattern.",
+      "files": [
+        {
+          "path": "components/blocks/municipal-website/page.tsx",
+          "type": "registry:page",
+          "target": "app/municipal-website/page.tsx"
+        },
+        {
+          "path": "components/blocks/ministry-homepage/ministry-footer.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/ministry-homepage/ministry-footer.tsx"
+        },
+        {
+          "path": "components/blocks/ministry-homepage/ministry-quick-links.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/ministry-homepage/ministry-quick-links.tsx"
+        },
+        {
+          "path": "components/blocks/ministry-homepage/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/ministry-homepage/types.ts"
+        },
+        {
+          "path": "components/blocks/municipal-website/data.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/municipal-website/data.tsx"
+        },
+        {
+          "path": "components/blocks/municipal-website/helplines.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/municipal-website/helplines.tsx"
+        },
+        {
+          "path": "components/blocks/municipal-website/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/municipal-website/types.ts"
+        },
+        {
+          "path": "components/blocks/municipal-website/ward-finder.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/municipal-website/ward-finder.tsx"
+        }
+      ],
+      "categories": ["website"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/card.json",
+        "https://indiacn.in/r/footer.json",
+        "https://indiacn.in/r/form-field.json",
+        "https://indiacn.in/r/link.json",
+        "https://indiacn.in/r/ministry-hero.json",
+        "https://indiacn.in/r/ministry-services.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/select.json",
+        "https://indiacn.in/r/social-link.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "dependencies": ["lucide-react"]
+    },
+    {
+      "name": "district-website",
+      "type": "registry:block",
+      "title": "District Website",
+      "description": "Home page of a district with its facts, services, places to visit and a searchable list of offices. An IndiaCN addition, not a UX4G pattern.",
+      "files": [
+        {
+          "path": "components/blocks/district-website/page.tsx",
+          "type": "registry:page",
+          "target": "app/district-website/page.tsx"
+        },
+        {
+          "path": "components/blocks/district-website/data.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/district-website/data.tsx"
+        },
+        {
+          "path": "components/blocks/district-website/district-profile.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/district-website/district-profile.tsx"
+        },
+        {
+          "path": "components/blocks/district-website/office-directory.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/district-website/office-directory.tsx"
+        },
+        {
+          "path": "components/blocks/district-website/places.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/district-website/places.tsx"
+        },
+        {
+          "path": "components/blocks/district-website/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/district-website/types.ts"
+        },
+        {
+          "path": "components/blocks/ministry-homepage/ministry-footer.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/ministry-homepage/ministry-footer.tsx"
+        }
+      ],
+      "categories": ["website"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/card.json",
+        "https://indiacn.in/r/footer.json",
+        "https://indiacn.in/r/link.json",
+        "https://indiacn.in/r/ministry-hero.json",
+        "https://indiacn.in/r/ministry-services.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/search.json",
+        "https://indiacn.in/r/social-link.json",
+        "https://indiacn.in/r/table.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "dependencies": ["lucide-react"]
+    },
+    {
+      "name": "scheme-website",
+      "type": "registry:block",
+      "title": "Scheme Website",
+      "description": "Website of one scheme: who can apply, how to apply, key dates, documents and common questions. An IndiaCN addition, not a UX4G pattern.",
+      "files": [
+        {
+          "path": "components/blocks/scheme-website/page.tsx",
+          "type": "registry:page",
+          "target": "app/scheme-website/page.tsx"
+        },
+        {
+          "path": "components/blocks/ministry-homepage/ministry-footer.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/ministry-homepage/ministry-footer.tsx"
+        },
+        {
+          "path": "components/blocks/scheme-website/data.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/scheme-website/data.tsx"
+        },
+        {
+          "path": "components/blocks/scheme-website/dates-and-downloads.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/scheme-website/dates-and-downloads.tsx"
+        },
+        {
+          "path": "components/blocks/scheme-website/how-to-apply.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/scheme-website/how-to-apply.tsx"
+        },
+        {
+          "path": "components/blocks/scheme-website/scheme-overview.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/scheme-website/scheme-overview.tsx"
+        },
+        {
+          "path": "components/blocks/scheme-website/scheme-questions.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/scheme-website/scheme-questions.tsx"
+        },
+        {
+          "path": "components/blocks/scheme-website/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/scheme-website/types.ts"
+        }
+      ],
+      "categories": ["website"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/accordion.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/card.json",
+        "https://indiacn.in/r/footer.json",
+        "https://indiacn.in/r/link.json",
+        "https://indiacn.in/r/ministry-hero.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/social-link.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "dependencies": ["lucide-react"]
+    },
+    {
+      "name": "notice-board",
+      "type": "registry:block",
+      "title": "Notice Board",
+      "description": "Tenders, jobs, circulars and public notices with a search, a type filter and last dates. An IndiaCN addition, not a UX4G pattern.",
+      "files": [
+        {
+          "path": "components/blocks/notice-board/page.tsx",
+          "type": "registry:page",
+          "target": "app/notice-board/page.tsx"
+        },
+        {
+          "path": "components/blocks/notice-board/data.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/notice-board/data.ts"
+        },
+        {
+          "path": "components/blocks/notice-board/notice-item.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/notice-board/notice-item.tsx"
+        },
+        {
+          "path": "components/blocks/notice-board/notice-list.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/notice-board/notice-list.tsx"
+        },
+        {
+          "path": "components/blocks/notice-board/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/notice-board/types.ts"
+        },
+        {
+          "path": "components/blocks/notice-board/utils.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/notice-board/utils.ts"
+        }
+      ],
+      "categories": ["website"],
+      "registryDependencies": [
+        "https://indiacn.in/r/theme.json",
+        "https://indiacn.in/r/button.json",
+        "https://indiacn.in/r/card.json",
+        "https://indiacn.in/r/checkbox.json",
+        "https://indiacn.in/r/empty-state.json",
+        "https://indiacn.in/r/form-field.json",
+        "https://indiacn.in/r/label.json",
+        "https://indiacn.in/r/link.json",
+        "https://indiacn.in/r/portal-shell.json",
+        "https://indiacn.in/r/search.json",
+        "https://indiacn.in/r/select.json",
+        "https://indiacn.in/r/tag.json",
+        "https://indiacn.in/r/typography.json"
+      ],
+      "dependencies": ["lucide-react"]
     }
   ]
 }

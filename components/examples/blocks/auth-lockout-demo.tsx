@@ -2,11 +2,10 @@
 
 import { useState } from 'react';
 
-import { AuthLockout } from '@/components/blocks/auth-lockout';
-import {
-  type TIdentityFrameProps,
-  type TIdentityResult,
-} from '@/components/blocks/otp-verification';
+import { AuthLockout } from '@/components/blocks/auth-lockout/auth-lockout';
+
+import type { TIdentityFrameProps } from '@/components/blocks/otp-verification/otp-verification';
+import type { TIdentityResult } from '@/components/blocks/otp-verification/types';
 
 const FIRST_FAILURE = {
   ok: false,

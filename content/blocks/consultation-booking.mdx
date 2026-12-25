@@ -1,0 +1,99 @@
+---
+title: Consultation Booking
+description: Book an appointment with an officer or adviser, review it, confirm it and ask to reschedule.
+---
+
+## Introduction
+
+A guided flow to book a consultation: choose a person, pick a date and time, review, and confirm. The same block handles a request to reschedule. This is UX4G 3.4's **Consultation Slot Booking** pattern ([Storybook](https://web.ux4g.gov.in/?path=/story/ux4g-patterns-search-discovery-consultation-slot-booking--01-providers)).
+
+To add only the slot picker to your own page, use [Time Slot](/docs/time-slot).
+
+## Preview
+
+<BlockPreview name='consultation-booking' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/consultation-booking.json`}
+/>
+
+This adds the page `app/consultation-booking/page.tsx`, filled with sample data from `data`, and its parts in `components/blocks/consultation-booking/`.
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`import { ConsultationBooking } from '@/components/blocks/consultation-booking/consultation-booking';
+
+export function BookAdvocate({ providers }) {
+  return (
+    <ConsultationBooking
+      providers={providers}
+      authority="District Legal Services Authority, Pune"
+      providerNoun="an advocate"
+      providerLabel="Advocate"
+      onConfirm={async ({ provider, slot }) => {
+        const response = await bookSlot(provider.id, slot);
+        if (!response.ok) return { error: 'This slot was just taken. Choose another one.' };
+        return { reference: response.reference };
+      }}
+    />
+  );
+}`}
+/>
+
+Your app supplies:
+
+- **The providers and their slots.** More than seven days are shown a week at a time.
+- **The booking.** `onConfirm` runs once per press. Return a `reference`, or an `error` to show on the summary. Check on the server that the slot is still free.
+- **The hold, if there is one.** Set `holdMinutes` only when your server really holds the slot. Without it, the summary says that the slot is not reserved yet.
+- **The email and SMS.** The confirmation says they were sent. Change `sentNote` if you send something else.
+
+To reschedule from a dashboard, open the block with `initialStep`, `initialProviderId`, `initialSlot` and `initialBooking`.
+
+## Accessibility
+
+- Each new step moves focus to its heading, so a screen reader reads out the step, the confirmation and the reschedule result.
+- The slots are a grid with one tab stop. Arrow keys move between free slots, and each slot is named by day, time and places left.
+- Full slots, holidays and weekly offs are written out, not shown by colour alone.
+- The summary can be checked, and the slot changed, before anything is booked.
+- In the reschedule form, focus moves to the first part that is missing, and its message is linked to it.
+- An error from your server is announced at once. Buttons cannot be pressed twice while a request is running.
+
+## API Reference
+
+### ConsultationBooking
+
+| Prop                                                 | Type                                                     | Default        | Description                                                         |
+| ---------------------------------------------------- | -------------------------------------------------------- | -------------- | ------------------------------------------------------------------- |
+| `providers`                                          | `IBookingProvider[]`                                     | required       | People who can be booked.                                           |
+| `authority`                                          | `string`                                                 | required       | Office or authority.                                                |
+| `onConfirm`                                          | `(booking) => IBookingResult \| Promise<IBookingResult>` | required       | Books the slot. Returns `reference` and `calendarHref`, or `error`. |
+| `onReschedule`                                       | `(request) => { error? } \| void` or a promise           | -              | Sends the request. Leave out to hide Reschedule.                    |
+| `providerNoun`                                       | `string`                                                 | `'an adviser'` | Ends the heading "Select ...".                                      |
+| `providerLabel`                                      | `string`                                                 | `'Adviser'`    | Label in the summary.                                               |
+| `consultationType`                                   | `string`                                                 | `'In-person'`  | Shown in the summary.                                               |
+| `duration`                                           | `number`                                                 | `30`           | Length of a slot in minutes.                                        |
+| `holdMinutes`                                        | `number`                                                 | -              | Minutes your server holds the slot.                                 |
+| `documents`                                          | `string`                                                 | -              | What to carry, on the confirmation.                                 |
+| `sentNote`                                           | `string`                                                 | UX4G copy      | Line under "Appointment confirmed".                                 |
+| `rescheduleReasons`                                  | `string[]`                                               | three reasons  | "Other reason" also shows a text field.                             |
+| `initialStep`                                        | `TBookingStep`                                           | `'providers'`  | `providers`, `slot`, `summary`, `confirmed` or `reschedule`.        |
+| `initialProviderId`, `initialSlot`, `initialBooking` | -                                                        | -              | What the earlier steps would have chosen.                           |
+| `breadcrumb`                                         | `ReactNode`                                              | -              | Shown on the first two steps.                                       |
+| `header`, `footer`                                   | `ReactNode`                                              | portal header  | Page frame.                                                         |
+| `locale`                                             | `string`                                                 | `'en-IN'`      | Locale for dates.                                                   |
+| `today`                                              | `Date`                                                   | current day    | Day to mark as today.                                               |
+
+### IBookingProvider
+
+| Field                                | Type             | Description                                        |
+| ------------------------------------ | ---------------- | -------------------------------------------------- |
+| `id`, `name`, `speciality`, `office` | `string`         | Who it is, their field, and the room.              |
+| `days`                               | `ITimeSlotDay[]` | Days on offer, as in [Time Slot](/docs/time-slot). |
+| `experience`                         | `string`         | Such as "12 yrs experience".                       |
+| `languages`                          | `string[]`       | Languages the person speaks.                       |
+| `directionsHref`                     | `string`         | Adds "Get directions" to the confirmation.         |

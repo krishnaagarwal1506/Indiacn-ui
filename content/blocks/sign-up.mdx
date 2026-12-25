@@ -1,0 +1,93 @@
+---
+title: Sign Up
+description: 'Create an account: verify a mobile number, fill in a profile and set a password.'
+---
+
+## Introduction
+
+Use this to create a citizen account. This is UX4G 3.4's **Sign Up** pattern ([Storybook](https://web.ux4g.gov.in/?path=/story/ux4g-patterns-identity-access-sign-up-card--01-create-account)).
+
+UX4G asks for the mobile number again in the profile. Here the profile shows the number that was just verified.
+
+## Preview
+
+<BlockPreview name='sign-up' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/sign-up.json`}
+/>
+
+This adds the page `app/sign-up/page.tsx`, filled with sample data from `data`, and its parts in `components/blocks/sign-up/`.
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<SignUp
+  signInHref="/sign-in"
+  linkAadhaarHref="/profile/aadhaar"
+  continueHref="/services"
+  categories={[{ value: 'general', label: 'General' }]}
+  onSendOtp={mobile => api.sendOtp(mobile)}
+  onVerifyOtp={code => api.verifyOtp(code)}
+  onResendOtp={() => api.resendOtp()}
+  onCreateAccount={account => api.createAccount(account)}
+/>`}
+/>
+
+Your app must supply:
+
+- The server calls. If the number already has an account, still answer `{ ok: true }` and tell the person by SMS.
+- A check on the server that the mobile number was verified, and that the password follows the rules.
+- The categories, if your service needs them. Without them the field is not shown.
+
+## Accessibility
+
+- Every field has a visible label. A wrong field is marked, linked to its message and focused.
+- Focus moves to the heading of each new step.
+- Refusals are announced, and the submit button cannot be pressed twice.
+- The OTP is one field, so paste, SMS autofill and screen readers work as in any text field.
+- The waiting time and the lockout are timers, which are not read out every second.
+- The password rules are linked to the field. Each one says if it is met, not only by colour.
+
+## API Reference
+
+| Prop              | Type                                                                               | Default    | Description                              |
+| ----------------- | ---------------------------------------------------------------------------------- | ---------- | ---------------------------------------- |
+| `onSendOtp`       | `(mobile: string) => TIdentityResult \| Promise<...>`                              | Required   | Sends an OTP                             |
+| `onVerifyOtp`     | `(code: string) => TIdentityResult \| Promise<...>`                                | Required   | Checks the OTP                           |
+| `onResendOtp`     | `() => TIdentityResult \| Promise<...>`                                            | Required   | Sends a new OTP                          |
+| `onCreateAccount` | `({ mobile, name, email, category, password }) => TIdentityResult \| Promise<...>` | Required   | Creates the account                      |
+| `onCreated`       | `(result) => void`                                                                 | —          | The account was created                  |
+| `categories`      | `{ value: string; label: string }[]`                                               | —          | Options of the category field            |
+| `signInHref`      | `string`                                                                           | —          | Sign in link                             |
+| `linkAadhaarHref` | `string`                                                                           | —          | "Link Aadhaar now" on the success screen |
+| `continueHref`    | `string`                                                                           | —          | Where the success screen leads           |
+| `support`         | `{ label: string; href: string }`                                                  | —          | Help link, shown during a lockout        |
+| `resendSeconds`   | `number`                                                                           | `30`       | Wait before a new OTP can be asked for   |
+| `initialStep`     | `'mobile' \| 'otp' \| 'profile' \| 'password' \| 'success'`                        | `'mobile'` | Screen to start on                       |
+| `initialMobile`   | `string`                                                                           | `''`       | Fills in the mobile number               |
+| `initialProfile`  | `{ name, email, category }`                                                        | —          | Fills in the profile                     |
+| `initialFailure`  | `IIdentityFailure`                                                                 | —          | A refusal to show when the page opens    |
+
+The password needs 8 characters, a capital letter, a number and a special character. To change that, edit `PASSWORD_RULES` in the block.
+
+The callbacks that talk to your server return `{ ok: true }` or a refusal. The numbers in it come from your server, which counts the attempts and sets the lockout:
+
+| Field           | Type      | Description                                                   |
+| --------------- | --------- | ------------------------------------------------------------- |
+| `ok`            | `boolean` | Whether the server accepted                                   |
+| `reference`     | `string`  | When accepted: transaction ID                                 |
+| `resendSeconds` | `number`  | When a code was sent: wait before the next one                |
+| `message`       | `string`  | When refused: shown as it is                                  |
+| `attemptsLeft`  | `number`  | When refused: attempts before a lockout                       |
+| `maxAttempts`   | `number`  | When refused: attempts in total                               |
+| `lockMinutes`   | `number`  | When refused: length of the lockout that would follow         |
+| `lockedUntil`   | `number`  | When locked out now: when it ends, in milliseconds since 1970 |
+
+If a callback throws, the block says that the request could not be completed.
+
+It also takes `layout`, `aside`, `header` and `footer`, which go to `FlowShell`.

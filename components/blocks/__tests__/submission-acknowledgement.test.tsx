@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import { SubmissionAcknowledgement } from '@/components/blocks/submission-acknowledgement';
+import { SubmissionAcknowledgement } from '@/components/blocks/submission-acknowledgement/submission-acknowledgement';
 import {
   SubmissionAcknowledgementError,
   SubmissionAcknowledgementQueued,

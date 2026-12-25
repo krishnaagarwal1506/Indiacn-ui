@@ -1,0 +1,76 @@
+---
+title: District Website
+description: 'Home page of a district with its facts, services, places to visit and a searchable list of offices.'
+---
+
+## Introduction
+
+A district website for the collector's office: what the district is, which services it gives, where its offices are and what to see there.
+
+This is an **IndiaCN addition**. UX4G 3.4 has no pattern for it. It uses the same tokens and components as the UX4G patterns.
+
+## Preview
+
+<BlockPreview name='district-website' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/district-website.json`}
+/>
+
+This adds the page `app/district-website/page.tsx`, filled with sample data from `data`, and its parts in `components/blocks/district-website/`.
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<PortalShell
+  header={<PortalHeader title="..." links={links} />}
+  footer={<MinistryFooter name="..." columns={columns} copyright="..." />}
+  mainClassName="mobile:p-0 max-w-none p-0"
+>
+  <MinistryHero title="Welcome to Suryapura district" notices={notices} />
+  <DistrictProfile title="About the district" facts={facts}>{text}</DistrictProfile>
+  <MinistryServices groups={groups} />
+  <Places places={places} />
+  <OfficeDirectory offices={offices} />
+</PortalShell>`}
+/>
+
+Your app supplies:
+
+- Facts with their source and date. The preview shows zeros, because the district is made up.
+- Photos you have the right to use, with a text for each.
+- The offices, with the post in charge rather than a name that changes.
+
+## Accessibility
+
+- The page has one `h1`, a skip link, and `header`, `main` and `footer` landmarks.
+- Every section is named by its heading.
+- The number of offices found is announced while searching.
+- Each phone link says which office it calls.
+
+## API Reference
+
+### DistrictProfile
+
+| Prop       | Type              | Default  | Description                  |
+| ---------- | ----------------- | -------- | ---------------------------- |
+| `title`    | `string`          | Required | Heading of the section       |
+| `children` | `ReactNode`       | Required | Text about the district      |
+| `facts`    | `IDistrictFact[]` | Required | `label` and `value`          |
+| `note`     | `string`          | —        | Source and date of the facts |
+
+### OfficeDirectory
+
+| Prop      | Type                | Default  | Description                              |
+| --------- | ------------------- | -------- | ---------------------------------------- |
+| `offices` | `IDistrictOffice[]` | Required | `name`, `officer`, `address` and `phone` |
+
+### Places
+
+| Prop     | Type       | Default  | Description                                            |
+| -------- | ---------- | -------- | ------------------------------------------------------ |
+| `places` | `IPlace[]` | Required | `title`, `description`, `distance`, `href` and `image` |

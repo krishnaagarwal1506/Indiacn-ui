@@ -2,7 +2,7 @@ import type { ComponentType } from 'react';
 
 /** One full-page state of a block, shown in the docs through an iframe. */
 export interface IBlockScreen {
-  /** URL segment: /blocks/<block>/<id>. */
+  /** URL segment: /view/<block>/<id>. */
   id: string;
   title: string;
   component: ComponentType;

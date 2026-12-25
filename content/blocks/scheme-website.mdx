@@ -1,0 +1,82 @@
+---
+title: Scheme Website
+description: 'Website of one scheme: who can apply, how to apply, key dates, documents and common questions.'
+---
+
+## Introduction
+
+A small website for one scheme. It puts the benefit, the rules, the steps and the dates on one page, so people know if it is for them before they start a form.
+
+This is an **IndiaCN addition**. UX4G 3.4 has no pattern for it. It uses the same tokens and components as the UX4G patterns.
+
+## Preview
+
+<BlockPreview name='scheme-website' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/scheme-website.json`}
+/>
+
+This adds the page `app/scheme-website/page.tsx`, filled with sample data from `data`, and its parts in `components/blocks/scheme-website/`.
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<PortalShell
+  header={<PortalHeader title="..." links={links} />}
+  footer={<MinistryFooter name="..." columns={columns} copyright="..." />}
+  mainClassName="mobile:p-0 max-w-none p-0"
+>
+  <MinistryHero title="Up to ₹20,000 a year for college students" actions={actions} />
+  <SchemeOverview benefits={benefits} eligibility={eligibility} documents={documents} />
+  <HowToApply steps={steps} action={applyButton} />
+  <DatesAndDownloads dates={dates} downloads={downloads} />
+  <SchemeQuestions questions={questions} />
+</PortalShell>`}
+/>
+
+Your app supplies:
+
+- The rules in short, plain sentences. The scheme in the preview is made up.
+- The pages behind the buttons: [Eligibility Check](/blocks/eligibility-check), [Government Form](/blocks/government-form) and [Application Tracker](/blocks/application-tracker).
+
+## Accessibility
+
+- The page has one `h1`, a skip link, and `header`, `main` and `footer` landmarks.
+- Every section is named by its heading.
+- The steps are an ordered list, so their number is read out.
+- Dates use `time`, and downloads say their type and size.
+
+## API Reference
+
+### SchemeOverview
+
+| Prop          | Type       | Default  | Description     |
+| ------------- | ---------- | -------- | --------------- |
+| `benefits`    | `string[]` | Required | What people get |
+| `eligibility` | `string[]` | Required | Who can apply   |
+| `documents`   | `string[]` | Required | What they need  |
+
+### HowToApply
+
+| Prop     | Type            | Default  | Description               |
+| -------- | --------------- | -------- | ------------------------- |
+| `steps`  | `ISchemeStep[]` | Required | `title` and `description` |
+| `action` | `ReactNode`     | —        | Button under the steps    |
+
+### DatesAndDownloads
+
+| Prop        | Type                | Default  | Description                    |
+| ----------- | ------------------- | -------- | ------------------------------ |
+| `dates`     | `ISchemeDate[]`     | Required | `label`, `date` and `dateTime` |
+| `downloads` | `ISchemeDownload[]` | Required | `title`, `href` and `note`     |
+
+### SchemeQuestions
+
+| Prop        | Type                | Default  | Description             |
+| ----------- | ------------------- | -------- | ----------------------- |
+| `questions` | `ISchemeQuestion[]` | Required | `question` and `answer` |

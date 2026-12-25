@@ -3,7 +3,7 @@ import { ComponentProps } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import { HelpCentre } from '@/components/blocks/help-centre';
+import { HelpCentre } from '@/components/blocks/help-centre/help-centre';
 import {
   HelpCentreArticle,
   HelpCentreCentres,

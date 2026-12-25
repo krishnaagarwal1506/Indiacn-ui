@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import { type IReminder, Reminders } from '@/components/blocks/reminders';
+import { type IReminder, Reminders } from '@/components/blocks/reminders/reminders';
 import {
   RemindersDraftExpired,
   RemindersSeveral,

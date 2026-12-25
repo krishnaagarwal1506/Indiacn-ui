@@ -5,8 +5,9 @@ import { useState } from 'react';
 import {
   OtpVerification,
   type TIdentityFrameProps,
-  type TIdentityResult,
-} from '@/components/blocks/otp-verification';
+} from '@/components/blocks/otp-verification/otp-verification';
+
+import type { TIdentityResult } from '@/components/blocks/otp-verification/types';
 
 const FAILURE = {
   ok: false,

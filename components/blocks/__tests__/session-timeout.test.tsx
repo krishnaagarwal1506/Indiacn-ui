@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import { SessionTimeout } from '@/components/blocks/session-timeout';
+import { SessionTimeout } from '@/components/blocks/session-timeout/session-timeout';
 import {
   SessionTimeoutEnded,
   SessionTimeoutExpiring,

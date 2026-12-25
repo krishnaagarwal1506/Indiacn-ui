@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import { MinistryTicker } from '@/components/blocks/ministry-hero';
+import { MinistryTicker } from '@/components/blocks/ministry-hero/ministry-ticker';
 import { MinistryHeroDefault } from '@/components/examples/blocks/ministry-hero-demo';
 
 const UPDATES = [

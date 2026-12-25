@@ -2,34 +2,24 @@
 
 import { useCallback, useMemo, useState } from 'react';
 
-import { AadhaarAuthentication } from '@/components/blocks/aadhaar-authentication';
+import { AadhaarAuthentication } from '@/components/blocks/aadhaar-authentication/aadhaar-authentication';
 import {
-  type TIdentityFrameProps,
-  type TIdentityResult,
-} from '@/components/blocks/otp-verification';
+  FAILURE,
+  SUPPORT,
+  verify,
+  accept,
+  goBack,
+} from '@/components/blocks/aadhaar-authentication/data';
+import { type TIdentityFrameProps } from '@/components/blocks/otp-verification/otp-verification';
 import { type TBiometricCaptureStage } from '@/components/ui/biometric-capture';
 
-const FAILURE = {
-  ok: false,
-  message: 'The OTP is not correct.',
-  attemptsLeft: 2,
-  maxAttempts: 3,
-  lockMinutes: 30,
-} as const;
+export { default as AadhaarAuthenticationEntry } from '@/components/blocks/aadhaar-authentication/page';
+
 const OPERATOR = {
   name: 'Ramesh Kumar',
   id: 'VLE-MH-2024-00387',
   note: 'Certified by MeitY',
 };
-const SUPPORT = { label: 'Contact UIDAI support', href: '#uidai-support' };
-
-/** Stands in for your server. It accepts the OTP 123456. */
-const verify = async (code: string): Promise<TIdentityResult> =>
-  code === '123456' ? { ok: true, reference: 'TXN-2024-AAD-78432' } : FAILURE;
-/** Accepts every request. */
-const accept = async (): Promise<TIdentityResult> => ({ ok: true });
-/** Leaves the flow. */
-const goBack = () => window.history.back();
 
 function BrandPanel() {
   return (
@@ -71,10 +61,6 @@ function DemoAadhaar(
       {...props}
     />
   );
-}
-
-export function AadhaarAuthenticationEntry() {
-  return <DemoAadhaar />;
 }
 
 export function AadhaarAuthenticationColumn() {

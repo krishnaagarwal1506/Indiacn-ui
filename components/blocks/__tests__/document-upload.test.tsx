@@ -3,13 +3,15 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import { DocumentUpload, type IDocumentRequirement } from '@/components/blocks/document-upload';
+import { DocumentUpload } from '@/components/blocks/document-upload/document-upload';
 import {
   DocumentUploadChecklist,
   DocumentUploadComplete,
   DocumentUploadUploading,
   DocumentUploadWarning,
 } from '@/components/examples/blocks/document-upload-demo';
+
+import type { IDocumentRequirement } from '@/components/blocks/document-upload/types';
 
 const INCOME: IDocumentRequirement = {
   id: 'income',

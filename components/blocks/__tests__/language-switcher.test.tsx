@@ -2,12 +2,14 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import { LanguageToggle, type ILanguage } from '@/components/blocks/language-switcher';
+import { LanguageToggle } from '@/components/blocks/language-switcher/language-toggle';
 import {
   LanguageSwitcherInline,
   LanguageSwitcherSelector,
   LanguageSwitcherUnavailable,
 } from '@/components/examples/blocks/language-switcher-demo';
+
+import type { ILanguage } from '@/components/blocks/language-switcher/types';
 
 const LANGUAGES: ILanguage[] = [
   { code: 'en', label: 'English', name: 'English' },

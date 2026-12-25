@@ -1,18 +1,10 @@
 'use client';
 
-import { ForgotPassword } from '@/components/blocks/forgot-password';
-import {
-  type TIdentityFrameProps,
-  type TIdentityResult,
-} from '@/components/blocks/otp-verification';
+import { verify, accept } from '@/components/blocks/forgot-password/data';
+import { ForgotPassword } from '@/components/blocks/forgot-password/forgot-password';
+import { type TIdentityFrameProps } from '@/components/blocks/otp-verification/otp-verification';
 
-/** Stands in for your server. It accepts the OTP 123456. */
-const verify = async (code: string): Promise<TIdentityResult> =>
-  code === '123456'
-    ? { ok: true }
-    : { ok: false, message: 'Incorrect OTP', attemptsLeft: 2, maxAttempts: 3, lockMinutes: 30 };
-/** Accepts every request. */
-const accept = async (): Promise<TIdentityResult> => ({ ok: true });
+export { default as ForgotPasswordMobile } from '@/components/blocks/forgot-password/page';
 
 function BrandPanel() {
   return (
@@ -45,10 +37,6 @@ function DemoForgotPassword(
       {...props}
     />
   );
-}
-
-export function ForgotPasswordMobile() {
-  return <DemoForgotPassword />;
 }
 
 export function ForgotPasswordColumn() {
