@@ -1,26 +1,17 @@
 import { SITE_URL } from '@/constants';
-import { blockSource, source } from '@/utils/source';
+import { blockSource, getLastModified, source } from '@/utils/source';
 
 import type { MetadataRoute } from 'next';
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const lastModified = new Date();
+/** Google ignores `priority` and `changefreq`, and trusts `lastmod` only when it is accurate. */
+export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [...source.getPages(), ...blockSource.getPages()];
 
-  const docsRoutes = pages.map(({ url, slugs }) => ({
-    url: `${SITE_URL}${url}`,
-    lastModified,
-    changeFrequency: 'weekly' as const,
-    priority: slugs.length ? 0.8 : 0.9,
-  }));
-
   return [
-    {
-      url: SITE_URL,
-      lastModified,
-      changeFrequency: 'weekly',
-      priority: 1,
-    },
-    ...docsRoutes,
+    { url: SITE_URL },
+    ...pages.map(({ url, data }) => ({
+      url: `${SITE_URL}${url}`,
+      lastModified: getLastModified(data),
+    })),
   ];
 }

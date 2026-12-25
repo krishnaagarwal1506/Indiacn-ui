@@ -16,29 +16,33 @@ const nextConfig = {
       },
     },
   },
-  // Components renamed in UX4G 3.4. Temporary (307) rather than permanent, so
-  // `npx shadcn add <old>.json` follows them and they can be dropped later.
+  // Pages that moved for good redirect permanently (308), so search engines pass
+  // the old address's ranking to the new one. The registry files of components
+  // renamed in UX4G 3.4 stay temporary (307): `npx shadcn add <old>.json` follows
+  // them, and they can be dropped later.
   async redirects() {
     return [
       // Blocks moved out of the docs into a section of their own.
-      { source: '/docs/blocks/:path*', destination: '/blocks/:path*', permanent: false },
+      { source: '/docs/blocks/:path*', destination: '/blocks/:path*', permanent: true },
+      // The page was published under a misspelt address.
+      { source: '/docs/typograpy', destination: '/docs/typography', permanent: true },
       // Indicator became the 3.4 Badge (the old text-label Badge is now Tag).
-      { source: '/docs/indicator', destination: '/docs/badge', permanent: false },
+      { source: '/docs/indicator', destination: '/docs/badge', permanent: true },
       { source: '/r/indicator.json', destination: '/r/badge.json', permanent: false },
       // Offcanvas became the 3.4 Drawer.
-      { source: '/docs/offcanvas', destination: '/docs/drawer', permanent: false },
+      { source: '/docs/offcanvas', destination: '/docs/drawer', permanent: true },
       { source: '/r/offcanvas.json', destination: '/r/drawer.json', permanent: false },
       // Switch became the 3.4 Toggle.
-      { source: '/docs/switch', destination: '/docs/toggle', permanent: false },
+      { source: '/docs/switch', destination: '/docs/toggle', permanent: true },
       { source: '/r/switch.json', destination: '/r/toggle.json', permanent: false },
       // Separator became the 3.4 Divider.
-      { source: '/docs/separator', destination: '/docs/divider', permanent: false },
+      { source: '/docs/separator', destination: '/docs/divider', permanent: true },
       { source: '/r/separator.json', destination: '/r/divider.json', permanent: false },
       // Toast folded into the 3.4 Alert (type='toast', ToastProvider, useToast).
-      { source: '/docs/toast', destination: '/docs/alert#toast', permanent: false },
+      { source: '/docs/toast', destination: '/docs/alert#toast', permanent: true },
       { source: '/r/toast.json', destination: '/r/alert.json', permanent: false },
       // ListGroup became the 3.4 List.
-      { source: '/docs/list-group', destination: '/docs/list', permanent: false },
+      { source: '/docs/list-group', destination: '/docs/list', permanent: true },
       { source: '/r/list-group.json', destination: '/r/list.json', permanent: false },
     ];
   },
@@ -59,7 +63,10 @@ const nextConfig = {
       // The block pages show these full-page previews in an iframe on the same site.
       {
         source: '/view/:path*',
-        headers: [{ key: 'X-Frame-Options', value: 'SAMEORIGIN' }],
+        headers: [
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'X-Robots-Tag', value: 'noindex' },
+        ],
       },
       {
         source: '/r/:path*.json',
@@ -68,6 +75,7 @@ const nextConfig = {
           { key: 'Access-Control-Allow-Methods', value: 'GET, OPTIONS' },
           { key: 'Content-Type', value: 'application/json; charset=utf-8' },
           { key: 'Cache-Control', value: 'public, max-age=300, must-revalidate' },
+          { key: 'X-Robots-Tag', value: 'noindex' },
         ],
       },
       {

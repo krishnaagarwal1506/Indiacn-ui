@@ -129,6 +129,7 @@ export default defineConfig([
             '**/*.config.{js,cjs,mjs,ts,tsx}',
             '**/app/**/sitemap.{tsx,ts,js,jsx}',
             '**/app/**/robots.{tsx,ts,js,jsx}',
+            '**/app/**/opengraph-image.{tsx,ts,js,jsx}',
             // Installed to app/<block>/page.tsx.
             '**/components/blocks/*/page.tsx',
           ],
@@ -163,7 +164,7 @@ export default defineConfig([
   {
     /* Next's ImageResponse renders through satori, which only accepts inline
      * styles, so hoisting them is not possible here. */
-    files: ['app/**/opengraph-image.tsx', 'app/**/twitter-image.tsx'],
+    files: ['utils/social-card.tsx'],
     rules: {
       'eslint-frontend-rules/no-inline-static-style-object': 'off',
     },
