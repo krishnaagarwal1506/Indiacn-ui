@@ -2,9 +2,18 @@ import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layo
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { notFound } from 'next/navigation';
 
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/constants';
+import { JsonLd } from '@/components/docs/json-ld';
+import { SITE_NAME, SITE_URL } from '@/constants';
 import { getMDXComponents } from '@/utils/mdx-components';
-import { blockSource, source } from '@/utils/source';
+import {
+  getArticleSchema,
+  getBreadcrumbSchema,
+  getOgImageUrl,
+  getSeoDescription,
+  getSeoTitle,
+} from '@/utils/seo';
+import { SOCIAL_CARD_SIZE } from '@/utils/social-card';
+import { blockSource, getLastModified, source } from '@/utils/source';
 
 import type { Metadata } from 'next';
 
@@ -21,40 +30,42 @@ interface IContentPageProps {
   slug: string[] | undefined;
 }
 
-/** Finds the page of a slug, with its full address. */
-function findPage({ section, slug }: IContentPageProps) {
+/** Finds the page of a slug, with what search engines and social cards need to know about it. */
+function findPage({ section, slug = [] }: IContentPageProps) {
   const page = SECTIONS[section].source.getPage(slug);
   if (!page) notFound();
-  return { page, url: `${SITE_URL}/${[section, ...(slug ?? [])].join('/')}` };
+  return {
+    page,
+    seo: {
+      title: getSeoTitle(section, page.data),
+      description: getSeoDescription(section, page.data),
+      url: `${SITE_URL}${page.url}`,
+      image: getOgImageUrl(section, page.slugs),
+      lastModified: getLastModified(page.data),
+    },
+  };
+}
+
+/** The section, any pages above this one (Chart, for a chart type), then the page. */
+function getBreadcrumbs({ section, slug = [] }: IContentPageProps) {
+  const { title, source: pages } = SECTIONS[section];
+  const parents = slug.flatMap((_, index) => {
+    const page = pages.getPage(slug.slice(0, index + 1));
+    return page ? [{ name: page.data.title, path: page.url }] : [];
+  });
+  return [{ name: title, path: `/${section}` }, ...parents];
 }
 
 /** A page of the docs or of the blocks. */
 export function ContentPage({ section, slug }: IContentPageProps) {
-  const { page, url } = findPage({ section, slug });
+  const { page, seo } = findPage({ section, slug });
   const MDX = page.data.body;
   const { toc, full, title, description } = page.data;
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: SECTIONS[section].title,
-        item: `${SITE_URL}/${section}`,
-      },
-      ...(slug?.length ? [{ '@type': 'ListItem', position: 3, name: title, item: url }] : []),
-    ],
-  };
-
   return (
     <>
-      <script
-        type='application/ld+json'
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
+      <JsonLd data={getBreadcrumbSchema(getBreadcrumbs({ section, slug }))} />
+      <JsonLd data={getArticleSchema(seo)} />
       <DocsPage toc={toc} full={full}>
         <DocsTitle>{title}</DocsTitle>
         <DocsDescription>{description}</DocsDescription>
@@ -73,39 +84,30 @@ export function ContentPage({ section, slug }: IContentPageProps) {
 
 /** Title, description and social cards of a page. */
 export function getContentMetadata(props: IContentPageProps): Metadata {
-  const { page, url } = findPage(props);
-  const description = page.data.description || SITE_DESCRIPTION;
-  const modifiedTime = new Date().toISOString();
+  const { title, description, url, image, lastModified } = findPage(props).seo;
+  const images = [{ url: image, ...SOCIAL_CARD_SIZE, alt: title }];
 
   return {
-    title: page.data.title,
+    title,
     description,
     alternates: {
       canonical: url,
     },
     openGraph: {
-      title: page.data.title,
+      title,
       description,
       url,
       siteName: SITE_NAME,
+      locale: 'en_IN',
       type: 'article',
-      publishedTime: '2025-01-01T00:00:00.000Z',
-      modifiedTime,
-      authors: ['IndiaCN Community'],
-      images: [
-        {
-          url: '/opengraph-image',
-          width: 1200,
-          height: 630,
-          alt: page.data.title,
-        },
-      ],
+      modifiedTime: lastModified?.toISOString(),
+      images,
     },
     twitter: {
       card: 'summary_large_image',
-      title: page.data.title,
+      title,
       description,
-      images: ['/twitter-image'],
+      images,
     },
   };
 }

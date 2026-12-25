@@ -50,7 +50,8 @@
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "shiki": "^3.20.0",
-    "tailwind-merge": "^3.4.0"
+    "tailwind-merge": "^3.4.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@commitlint/cli": "^20.1.0",

@@ -250,9 +250,13 @@ export const ComponentsSection = () => (
       {/* Full component name strip */}
       <div className='mt-14 flex flex-wrap gap-x-5 gap-y-2.5 border-t border-b border-neutral-200 py-5'>
         {COMPONENTS.map(c => (
-          <Label2 key={c} className='text-neutral-600'>
-            {c}
-          </Label2>
+          <Link
+            key={c}
+            href={`/docs/${c.toLowerCase().replaceAll(' ', '-')}`}
+            className='hover:text-neutral text-neutral-600 no-underline transition-colors hover:underline'
+          >
+            <Label2>{c}</Label2>
+          </Link>
         ))}
       </div>
     </div>
