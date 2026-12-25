@@ -13,6 +13,7 @@ const FOOTER_COLS: {
     heading: 'Library',
     links: [
       { label: 'Components', href: '/docs' },
+      { label: 'Blocks', href: '/blocks' },
       { label: 'Themes', href: '/docs' },
       { label: 'Changelog', href: `${GITHUB_URL}/releases`, external: true },
     ],

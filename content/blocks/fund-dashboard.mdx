@@ -1,0 +1,75 @@
+---
+title: Fund Dashboard
+description: 'Budget, releases and use of scheme money, with the utilisation certificates still to come.'
+---
+
+## Introduction
+
+For the finance division of a ministry or department. It follows the money of each scheme from budget to release to use, and lists the offices that still owe a utilisation certificate.
+
+This is an **IndiaCN addition**. UX4G 3.4 has no pattern for it. It uses the same tokens and components as the UX4G patterns.
+
+## Preview
+
+<BlockPreview name='fund-dashboard' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/fund-dashboard.json`}
+/>
+
+This adds the page `app/fund-dashboard/page.tsx`, filled with sample data from `data`, and its parts in `components/blocks/fund-dashboard/`.
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<DashboardShell nav={nav} user={user}>
+  <PageHeading title="Scheme funds" />
+  <FundStats schemes={schemes} certificates={certificates} />
+  <SpendingChart months={months} />
+  <CertificateList certificates={certificates} />
+  <SchemeTable schemes={schemes} />
+</DashboardShell>`}
+/>
+
+Your app supplies:
+
+- All amounts in crore rupees. `formatCrore` in `utils.ts` writes them out, so change it there for lakh.
+- Which certificates are late, as `late`.
+- The financial year and the date of the figures.
+
+## Accessibility
+
+- Amounts carry their unit in every cell.
+- Each progress bar has a name and its percentage beside it.
+- Late certificates say so in words.
+
+## API Reference
+
+### FundStats
+
+The page puts these sections in a `DashboardShell`, which takes `nav`, `user`, `navFooter` and `header`.
+
+| Prop           | Type                    | Default  | Description                                |
+| -------------- | ----------------------- | -------- | ------------------------------------------ |
+| `schemes`      | `ISchemeFund[]`         | Required | `name`, `allocated`, `released` and `used` |
+| `certificates` | `IPendingCertificate[]` | Required | The late ones are counted                  |
+
+### SpendingChart
+
+| Prop     | Type           | Default  | Description                    |
+| -------- | -------------- | -------- | ------------------------------ |
+| `months` | `IFundMonth[]` | Required | `label`, `released` and `used` |
+
+### CertificateList
+
+| Prop           | Type                    | Default  | Description                                            |
+| -------------- | ----------------------- | -------- | ------------------------------------------------------ |
+| `certificates` | `IPendingCertificate[]` | Required | `office`, `scheme`, `amount`, `due`, `late` and `href` |
+
+### SchemeTable
+
+Takes `schemes`.

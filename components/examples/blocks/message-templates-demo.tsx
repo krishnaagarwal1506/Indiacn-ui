@@ -1,13 +1,15 @@
+import { createActionMessage } from '@/components/blocks/message-templates/action-message';
+import { createMessage } from '@/components/blocks/message-templates/create-message';
 import {
-  createActionMessage,
-  createMessage,
-  createStatusMessage,
-  createSubmissionMessage,
-  type IMessage,
   type IMessagePreviewProps,
   MessagePreview,
-} from '@/components/blocks/message-templates';
-import { PageTitle, PortalShell } from '@/components/blocks/portal-shell';
+} from '@/components/blocks/message-templates/message-preview';
+import { createStatusMessage } from '@/components/blocks/message-templates/status-message';
+import { createSubmissionMessage } from '@/components/blocks/message-templates/submission-message';
+import { PortalShell } from '@/components/blocks/portal-shell/portal-shell';
+import { PageTitle } from '@/components/blocks/portal-shell/titles';
+
+import type { IMessage } from '@/components/blocks/message-templates/types';
 
 const APPLICATION = {
   recipientName: 'Ramesh Kumar',

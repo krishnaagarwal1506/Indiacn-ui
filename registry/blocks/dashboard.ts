@@ -3,6 +3,8 @@ import {
   CitizenProfileDeleteAccount,
   CitizenProfileEditing,
 } from '@/components/examples/blocks/citizen-profile-demo';
+import { FundDashboardDefault } from '@/components/examples/blocks/fund-dashboard-demo';
+import { GrievanceDashboardDefault } from '@/components/examples/blocks/grievance-dashboard-demo';
 import {
   MyApplicationsBulkSelect,
   MyApplicationsDefault,
@@ -16,6 +18,8 @@ import {
   PendingTasksDefault,
   PendingTasksEmpty,
 } from '@/components/examples/blocks/pending-tasks-demo';
+import { SchemeDashboardDefault } from '@/components/examples/blocks/scheme-dashboard-demo';
+import { ServiceCentreDashboardDefault } from '@/components/examples/blocks/service-centre-dashboard-demo';
 
 import type { IBlock } from '@/registry/blocks/types';
 
@@ -63,5 +67,29 @@ export const DASHBOARD_BLOCKS: IBlock[] = [
         height: 900,
       },
     ],
+  },
+  {
+    name: 'scheme-dashboard',
+    title: 'Scheme Dashboard',
+    screens: [{ id: 'default', title: 'Default', component: SchemeDashboardDefault, height: 1300 }],
+  },
+  {
+    name: 'grievance-dashboard',
+    title: 'Grievance Dashboard',
+    screens: [
+      { id: 'default', title: 'Default', component: GrievanceDashboardDefault, height: 1150 },
+    ],
+  },
+  {
+    name: 'service-centre-dashboard',
+    title: 'Service Centre Dashboard',
+    screens: [
+      { id: 'default', title: 'Default', component: ServiceCentreDashboardDefault, height: 1000 },
+    ],
+  },
+  {
+    name: 'fund-dashboard',
+    title: 'Fund Dashboard',
+    screens: [{ id: 'default', title: 'Default', component: FundDashboardDefault, height: 1100 }],
   },
 ];

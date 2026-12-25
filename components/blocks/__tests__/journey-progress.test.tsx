@@ -3,7 +3,8 @@ import userEvent from '@testing-library/user-event';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import { JourneyProgress, JourneyStep } from '@/components/blocks/journey-progress';
+import { JourneyProgress } from '@/components/blocks/journey-progress/journey-progress';
+import { JourneyStep } from '@/components/blocks/journey-progress/journey-step';
 import {
   JourneyProgressDefault,
   JourneyProgressError,

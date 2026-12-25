@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import { MinistryAbout } from '@/components/blocks/ministry-about';
+import { MinistryAbout } from '@/components/blocks/ministry-about/ministry-about';
 import { MinistryAboutDefault } from '@/components/examples/blocks/ministry-about-demo';
 
 describe('MinistryAbout', () => {

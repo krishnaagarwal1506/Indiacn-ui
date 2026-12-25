@@ -16,7 +16,8 @@
     "theme:check": "node scripts/sync-theme-registry.mjs --check",
     "check:contrast": "node scripts/check-contrast.mjs",
     "check:facts": "node scripts/check-site-facts.mjs",
-    "check:registry": "node scripts/check-registry.mjs",
+    "blocks:sync": "node scripts/sync-block-registry.mjs",
+    "check:registry": "node scripts/sync-block-registry.mjs --check && node scripts/check-registry.mjs",
     "test": "vitest run"
   },
   "dependencies": {

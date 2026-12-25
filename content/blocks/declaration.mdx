@@ -1,0 +1,69 @@
+---
+title: Declaration
+description: A declaration the citizen reads to the end, agrees to and signs with their typed name.
+---
+
+## Introduction
+
+Use this before the last step of an application, when the citizen must confirm that their information is true. This is UX4G 3.4's **Declaration Before Submission** pattern ([Storybook](https://web.ux4g.gov.in/?path=/story/ux4g-patterns-consent-declaration-declaration-before-submission-card--01-declaration)).
+
+## Preview
+
+<BlockPreview name='declaration' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/declaration.json`}
+/>
+
+This adds the page `app/declaration/page.tsx`, filled with sample data from `data`, and its parts in `components/blocks/declaration/`.
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<Declaration
+  clauses={[
+    'All the information in this application is true to the best of my knowledge.',
+    'All the documents I uploaded are genuine.',
+  ]}
+  warning="Furnishing false information is a punishable offence under the law."
+  onSubmit={async ({ name }) => {
+    const { error } = await submitApplication({ signature: name });
+    if (error) return error;
+    router.push('/submitted');
+  }}
+/>`}
+/>
+
+Your app must supply:
+
+- The clauses and the warning, checked by your legal team. The UX4G sample names a section of a law and its penalty. Our example leaves that out, because it must match the law that applies to your service now.
+- A server that stores the text version, the name, the date and the time, and matches the name if you need that. The check in the browser is a prompt to read, not proof.
+
+## Accessibility
+
+- The text is a scroll box that takes focus, so the arrow keys, Page Down and End work. The "Scroll to read more" button does the same with one press at a time.
+- A text that fits without scrolling counts as read.
+- The line above the checkbox says what to do next, and is announced when it changes. It also explains why Submit is off.
+- When the button brings the citizen to the end, focus moves to the checkbox.
+- The checkbox is never ticked for the citizen. There is no preview of the signed state for that reason: tick the box in "After reading" to see it.
+- An empty name shows a linked error and moves focus to the field.
+
+## API Reference
+
+| Prop           | Type                                            | Default                | Description                                                             |
+| -------------- | ----------------------------------------------- | ---------------------- | ----------------------------------------------------------------------- |
+| `clauses`      | `ReactNode[]`                                   | Required               | The numbered statements                                                 |
+| `onSubmit`     | `(signature) => string \| void \| Promise<...>` | Required               | Gets an object with the typed `name`. Return a message to show an error |
+| `title`        | `string`                                        | `'Declaration'`        | Page heading                                                            |
+| `description`  | `ReactNode`                                     | UX4G text              | Text under the heading                                                  |
+| `intro`        | `ReactNode`                                     | UX4G text              | Opening line above the clauses                                          |
+| `warning`      | `ReactNode`                                     | —                      | Warning above the button                                                |
+| `nameHelpText` | `string`                                        | A sentence             | Text under the name field                                               |
+| `submitLabel`  | `string`                                        | `'Submit application'` | Text of the button                                                      |
+| `initialStep`  | `'read' \| 'agree'`                             | `'read'`               | `agree` counts the text as read, for a citizen who comes back           |
+
+It also takes `layout`, `size`, `aside`, `header` and `footer`, which go to `FlowShell`.

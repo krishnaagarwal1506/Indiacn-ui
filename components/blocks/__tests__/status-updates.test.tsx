@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import { StatusUpdates } from '@/components/blocks/status-updates';
+import { StatusUpdates } from '@/components/blocks/status-updates/status-updates';
 import {
   StatusUpdatesInApp,
   StatusUpdatesOffline,

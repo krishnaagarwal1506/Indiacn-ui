@@ -129,6 +129,8 @@ export default defineConfig([
             '**/*.config.{js,cjs,mjs,ts,tsx}',
             '**/app/**/sitemap.{tsx,ts,js,jsx}',
             '**/app/**/robots.{tsx,ts,js,jsx}',
+            // Installed to app/<block>/page.tsx.
+            '**/components/blocks/*/page.tsx',
           ],
         },
       ],

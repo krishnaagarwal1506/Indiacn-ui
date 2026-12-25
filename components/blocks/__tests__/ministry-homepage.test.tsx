@@ -2,7 +2,11 @@ import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import { MinistryHomepage } from '@/components/blocks/ministry-homepage';
+import { MinistryFooter } from '@/components/blocks/ministry-homepage/ministry-footer';
+import { MinistryQuickLinks } from '@/components/blocks/ministry-homepage/ministry-quick-links';
+import { PortalHeader } from '@/components/blocks/portal-shell/portal-header';
+import { PortalShell } from '@/components/blocks/portal-shell/portal-shell';
+import { PageTitle } from '@/components/blocks/portal-shell/titles';
 import { MinistryHomepageDefault } from '@/components/examples/blocks/ministry-homepage-demo';
 
 describe('MinistryHomepage', () => {
@@ -18,34 +22,28 @@ describe('MinistryHomepage', () => {
     expect(footer.getByRole('link', { name: 'Privacy policy' })).toBeInTheDocument();
   });
 
-  it('leaves out the sections it gets no data for', () => {
-    render(
-      <MinistryHomepage
-        header={{ title: 'Ministry' }}
-        hero={{ title: 'Welcome' }}
-        footer={{ name: 'Ministry', columns: [], copyright: '© 2026' }}
-      />,
-    );
-
-    expect(within(screen.getByRole('main')).queryByRole('heading', { level: 2 })).toBeNull();
-  });
-
   // The four sections have their own checks; the whole page takes axe too long in CI.
   it('has no accessibility violations in the page frame, quick links and footer', async () => {
     const { container } = render(
-      <MinistryHomepage
-        header={{ title: 'Ministry' }}
-        hero={{ title: 'Welcome' }}
-        quickLinks={[{ title: 'Jobs', description: 'Open jobs.', href: '#j', linkLabel: 'View' }]}
-        footer={{
-          name: 'Ministry',
-          copyright: '© 2026',
-          address: 'New Delhi',
-          social: [{ platform: 'x', href: '#x' }],
-          columns: [{ title: 'Help', links: [{ label: 'Contact us', href: '#c' }] }],
-          policies: [{ label: 'Privacy policy', href: '#p' }],
-        }}
-      />,
+      <PortalShell
+        header={<PortalHeader title='Ministry' />}
+        footer={
+          <MinistryFooter
+            name='Ministry'
+            copyright='© 2026'
+            address='New Delhi'
+            social={[{ platform: 'x', href: '#x' }]}
+            columns={[{ title: 'Help', links: [{ label: 'Contact us', href: '#c' }] }]}
+            policies={[{ label: 'Privacy policy', href: '#p' }]}
+          />
+        }
+      >
+        <PageTitle>Ministry</PageTitle>
+        <MinistryQuickLinks
+          title='Work with us'
+          links={[{ title: 'Jobs', description: 'Open jobs.', href: '#j', linkLabel: 'View' }]}
+        />
+      </PortalShell>,
     );
 
     expect(await axe(container)).toHaveNoViolations();

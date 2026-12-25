@@ -2,8 +2,11 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import { type IQueueApplication, OfficerDashboard } from '@/components/blocks/officer-dashboard';
+import { ApplicationQueue } from '@/components/blocks/officer-dashboard/application-queue';
+import { PageTitle } from '@/components/blocks/portal-shell/titles';
 import { OfficerDashboardDefault } from '@/components/examples/blocks/officer-dashboard-demo';
+
+import type { IQueueApplication } from '@/components/blocks/officer-dashboard/types';
 
 // Chart.js needs a canvas, which jsdom does not have.
 vi.mock('@/components/ui/chart', () => ({
@@ -33,21 +36,18 @@ const APPLICATIONS = [
   application('D-4', -9, '2026-03-01', 'approved'),
 ];
 
-/** Renders the block with sample props, plus overrides. */
-const renderPage = (props: Partial<Parameters<typeof OfficerDashboard>[0]> = {}) =>
+/** Renders the queue with sample props, plus overrides. */
+const renderPage = (props: Partial<Parameters<typeof ApplicationQueue>[0]> = {}) =>
   render(
-    <OfficerDashboard
-      header={null}
-      nav={[]}
-      user={{ name: 'Rahul', avatar: 'R' }}
-      stats={[]}
-      volume={[]}
-      statusCounts={[]}
-      applications={APPLICATIONS}
-      officers={[{ id: 'pn', name: 'Priya Nair' }]}
-      onAssign={vi.fn()}
-      {...props}
-    />,
+    <main id='main'>
+      <PageTitle>Applications</PageTitle>
+      <ApplicationQueue
+        applications={APPLICATIONS}
+        officers={[{ id: 'pn', name: 'Priya Nair' }]}
+        onAssign={vi.fn()}
+        {...props}
+      />
+    </main>,
   );
 
 /** The reference in each row, in order. */
@@ -147,7 +147,7 @@ describe('OfficerDashboard', () => {
   });
 
   it('has no accessibility violations by default', async () => {
-    renderPage({ stats: [{ value: 1, label: 'SLA breached', attention: true }], pageSize: 2 });
+    renderPage({ pageSize: 2 });
     fireEvent.click(screen.getByLabelText('Select B-2'));
     expect(await axe(document.getElementById('main')!)).toHaveNoViolations();
   });
@@ -167,6 +167,10 @@ describe('OfficerDashboard', () => {
 
   it('works out the sample figures from the queue', () => {
     render(<OfficerDashboardDefault />);
+    const figures = within(screen.getByRole('group', { name: 'Key figures' }));
+
+    expect(figures.getByText('SLA breached').closest('[data-slot]')).toBeInTheDocument();
+    expect(figures.getAllByText('2').length).toBeGreaterThan(0);
     expect(screen.getByText('Showing 1 to 5 of 12 applications')).toBeInTheDocument();
   });
 });

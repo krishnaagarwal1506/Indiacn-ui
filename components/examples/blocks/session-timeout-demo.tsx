@@ -2,8 +2,9 @@
 
 import { useCallback, useState } from 'react';
 
-import { PageTitle, PortalShell, SectionTitle } from '@/components/blocks/portal-shell';
-import { SessionTimeout } from '@/components/blocks/session-timeout';
+import { PortalShell } from '@/components/blocks/portal-shell/portal-shell';
+import { PageTitle, SectionTitle } from '@/components/blocks/portal-shell/titles';
+import { SessionTimeout } from '@/components/blocks/session-timeout/session-timeout';
 import { Card, CardContent } from '@/components/ui/card';
 import { Body2 } from '@/components/ui/typography';
 

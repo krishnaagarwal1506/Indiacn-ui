@@ -2,9 +2,12 @@
 
 import { Landmark } from 'lucide-react';
 
-import { type IMinister, MinistryAbout } from '@/components/blocks/ministry-about';
-import { PageTitle, PortalShell } from '@/components/blocks/portal-shell';
+import { MinistryAbout } from '@/components/blocks/ministry-about/ministry-about';
+import { PortalShell } from '@/components/blocks/portal-shell/portal-shell';
+import { PageTitle } from '@/components/blocks/portal-shell/titles';
 import { Body1 } from '@/components/ui/typography';
+
+import type { IMinister } from '@/components/blocks/ministry-about/types';
 
 const MINISTERS: IMinister[] = [
   { name: "Prime Minister's name", role: 'Prime Minister', href: '#prime-minister' },

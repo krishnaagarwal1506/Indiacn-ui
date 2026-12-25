@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import { GovernmentForm } from '@/components/blocks/government-form';
+import { GovernmentForm } from '@/components/blocks/government-form/government-form';
 import {
   GovernmentFormDefault,
   GovernmentFormErrorSummary,
@@ -18,6 +18,7 @@ const VALID = {
   aadhaar: '234567890124',
   state: 'Kerala',
   maritalStatus: 'single',
+  income: 3.2,
   confirmed: true,
   termsAccepted: true,
 };
@@ -62,7 +63,7 @@ describe('GovernmentForm', () => {
 
     expect(onSubmit).not.toHaveBeenCalled();
     const summary = screen.getByRole('alert');
-    expect(summary).toHaveTextContent('7 fields need your attention');
+    expect(summary).toHaveTextContent('8 fields need your attention');
     const mobile = screen.getByLabelText(/Mobile number/);
     await waitFor(() => expect(mobile).toHaveFocus());
     expect(mobile).toHaveAccessibleDescription('Mobile number must be 10 digits.');

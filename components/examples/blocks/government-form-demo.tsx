@@ -2,17 +2,16 @@
 
 import { useCallback, useState } from 'react';
 
+import { PROGRESS, STATES, acceptForm } from '@/components/blocks/government-form/data';
 import {
   GovernmentForm,
   type IGovernmentFormProps,
-  type TGovernmentFormField,
-} from '@/components/blocks/government-form';
+} from '@/components/blocks/government-form/government-form';
+import { type TGovernmentFormField } from '@/components/blocks/government-form/types';
+import { type TDraftStatus } from '@/components/ui/draft-status';
 import { Body1, Label1 } from '@/components/ui/typography';
 
-import type { TDraftStatus } from '@/components/ui/draft-status';
-
-const PROGRESS = { steps: ['Eligibility', 'Personal', 'Documents', 'Submit'], current: 1 };
-const STATES = ['Karnataka', 'Maharashtra', 'Tamil Nadu'];
+export { default as GovernmentFormDefault } from '@/components/blocks/government-form/page';
 
 const DRAFT = {
   mobile: '9876543210',
@@ -24,10 +23,9 @@ const DRAFT = {
   confirmed: true,
   termsAccepted: true,
 };
+
 const EMAIL_TOUCHED: TGovernmentFormField[] = ['email'];
 
-/** Accepts every form. A real app sends the answers to its server. */
-const acceptForm = () => undefined;
 /** Fails every form, to show the message. */
 const failForm = () => 'The server did not respond. Try again in a few minutes.';
 
@@ -52,10 +50,6 @@ function PersonalInformation(props: Partial<IGovernmentFormProps>) {
       {...props}
     />
   );
-}
-
-export function GovernmentFormDefault() {
-  return <PersonalInformation />;
 }
 
 export function GovernmentFormColumn() {

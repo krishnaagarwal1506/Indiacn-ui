@@ -1,0 +1,107 @@
+---
+title: SMS and Email Templates
+description: Functions that build the email, its plain-text part and the SMS, with a preview.
+---
+
+## Introduction
+
+These functions write the messages a service sends: submission confirmation, status update and action required. Each returns the finished email as HTML, a plain-text version and an SMS. They follow UX4G 3.4's **SMS & Email Notifications** pattern ([Storybook](https://web.ux4g.gov.in/?path=/story/ux4g-patterns-notifications-sms-email-notifications--01-submission-confirmation-email)).
+
+The HTML uses tables and inline styles, because mail clients drop most other CSS. The colours are the light theme's values written out, for the same reason. If you change your theme, change `EMAIL_COLORS` in the file as well.
+
+## Preview
+
+<BlockPreview name='message-templates' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/message-templates.json`}
+/>
+
+The files go to `components/blocks/message-templates/`.
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`import { createActionMessage } from '@/components/blocks/message-templates/action-message';
+const { subject, html, text, sms } = createActionMessage({
+  recipientName: 'Ramesh Kumar',
+  serviceName: 'Income Certificate',
+  reference: 'INC-2026-MH-04127',
+  department: { name: 'Revenue Department', government: 'Government of Maharashtra' },
+  url: 'https://services.example.gov.in/applications/INC-2026-MH-04127',
+  requirement: 'Updated income proof',
+  deadline: '15 Apr 2026',
+  reason: 'We need a clearer copy of your income proof.',
+});`}
+/>
+
+The functions run on the server or in the browser. Your app sends the result through its own email and SMS services: send `html` and `text` as the two parts of one email.
+
+- **Escaping:** every value is escaped in the HTML and kept on one line, so a name cannot add markup, an email header or an extra line.
+- **Links:** only full `https` addresses without sign-in details are accepted. Anything else throws an error, so handle it where you send. Build the address on your server and never take it from a form.
+- **Names:** a phone or mail app can turn text such as a web address into a link by itself. Check names when people enter them.
+- **Private details:** do not put Aadhaar numbers, passwords or one-time passwords in these messages.
+
+For another language or another message, use `createMessage` with your own wording and set `lang`. The three ready-made messages are in English. Test the result in the mail clients your users have.
+
+## Accessibility
+
+- The email has a language, a title, headings in order and a table of details with row headers.
+- Each step says its state in text as well as in colour.
+- The link in the email says what it does. The full address is in the plain-text part and the SMS.
+- The SMS starts with the news, or with what the person has to do.
+- The preview shows the email in a frame with an empty `sandbox`, so nothing in it can run.
+
+## API Reference
+
+### Functions
+
+| Function                  | Extra fields                                              | Returns    |
+| ------------------------- | --------------------------------------------------------- | ---------- |
+| `createSubmissionMessage` | `submittedOn`, `expectedBy`, `processingTime`             | `IMessage` |
+| `createStatusMessage`     | `currentStatus`, `previousStatus`, `updatedOn`, `summary` | `IMessage` |
+| `createActionMessage`     | `requirement`, `deadline`, `reason`, `actionLabel?`       | `IMessage` |
+| `createMessage`           | Takes `IMessageContent`: all the wording is yours         | `IMessage` |
+
+The first three also take `recipientName`, `serviceName`, `reference`, `department`, `url` and `steps?`.
+
+### IMessage
+
+| Field     | Type     | Description               |
+| --------- | -------- | ------------------------- |
+| `subject` | `string` | Subject line              |
+| `html`    | `string` | Complete HTML document    |
+| `text`    | `string` | Plain-text part           |
+| `sms`     | `string` | SMS, ending with the link |
+
+### IMessageContent
+
+| Field        | Type                             | Default  | Description                    |
+| ------------ | -------------------------------- | -------- | ------------------------------ |
+| `subject`    | `string`                         | Required | Subject and heading            |
+| `greeting`   | `string`                         | Required | First line                     |
+| `paragraphs` | `string[]`                       | Required | Message                        |
+| `details`    | `{ label, value }[]`             | Required | Table of facts                 |
+| `department` | `{ name, government }`           | Required | Sender                         |
+| `link`       | `{ label, href }`                | Required | Button. `href` must be `https` |
+| `sms`        | `string`                         | Required | SMS without the link           |
+| `lang`       | `string`                         | `'en'`   | Language of the text           |
+| `dir`        | `'ltr' \| 'rtl'`                 | `'ltr'`  | Direction of the text          |
+| `banner`     | `string`                         | —        | Red line for a deadline        |
+| `next`       | `{ title, description?, steps }` | —        | What happens next              |
+| `stepLabels` | `{ completed, active, pending }` | English  | Words for the state of a step  |
+
+### MessagePreview
+
+| Prop          | Type                         | Default   | Description                               |
+| ------------- | ---------------------------- | --------- | ----------------------------------------- |
+| `message`     | `IMessage`                   | Required  | Message to show                           |
+| `from`        | `string`                     | Required  | Sender's address                          |
+| `to`          | `string`                     | Required  | Recipient's address                       |
+| `date`        | `string`                     | Required  | Date as shown                             |
+| `defaultView` | `'email' \| 'text' \| 'sms'` | `'email'` | Tab shown first                           |
+| `lang`        | `string`                     | —         | Language, when it is not that of the page |

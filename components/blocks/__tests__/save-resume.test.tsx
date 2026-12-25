@@ -3,7 +3,9 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import { DraftForm, DraftLanding, useAutosave } from '@/components/blocks/save-resume';
+import { DraftForm } from '@/components/blocks/save-resume/draft-form';
+import { DraftLanding } from '@/components/blocks/save-resume/draft-landing';
+import { useAutosave } from '@/components/blocks/save-resume/use-autosave';
 import {
   SaveResumeAutosave,
   SaveResumeBanner,

@@ -1,0 +1,78 @@
+---
+title: Scheme Dashboard
+description: 'How a national scheme is doing in each state: key figures, an India map, enrolment against plan and the states furthest behind.'
+---
+
+## Introduction
+
+For the ministry or mission that runs a scheme across the country. It answers three questions: how many people are enrolled, is that on plan, and which states need help.
+
+This is an **IndiaCN addition**. UX4G 3.4 has no pattern for it. It uses the same tokens and components as the UX4G patterns.
+
+## Preview
+
+<BlockPreview name='scheme-dashboard' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/scheme-dashboard.json`}
+/>
+
+This adds the page `app/scheme-dashboard/page.tsx`, filled with sample data from `data`, and its parts in `components/blocks/scheme-dashboard/`.
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<DashboardShell nav={nav} user={user}>
+  <PageHeading title="Scheme overview" description="Updated 31 March 2026" />
+  <SchemeStats states={states} />
+  <StateMap states={states} selected={selected} onSelect={setSelected} />
+  <EnrolmentChart months={months} />
+  <StateTable states={states} selected={selected} />
+</DashboardShell>`}
+/>
+
+Your app supplies:
+
+- `states`: the enrolment and target of each state. The figures, map and table are all worked out from it, so they always agree.
+- `months`: the running totals and the plan.
+- The period and the date of the figures, in the page heading.
+
+The map uses data that asks for a credit line. Keep the credit under it. `LOW_PROGRESS` in `utils.ts` sets when a state counts as behind.
+
+## Accessibility
+
+- The map is a set of buttons with the same figures in a table for screen readers.
+- The figures of the chosen state are announced, and its row is always in the table.
+- States that are behind say so in words, not only in red.
+
+## API Reference
+
+### SchemeStats
+
+Takes `states` and shows the totals. The page puts these sections in a `DashboardShell`, which takes `nav`, `user`, `navFooter` and `header`.
+
+### StateMap
+
+| Prop       | Type                      | Default  | Description                             |
+| ---------- | ------------------------- | -------- | --------------------------------------- |
+| `states`   | `IStateEnrolment[]`       | Required | `code`, `name`, `enrolled` and `target` |
+| `selected` | `TIndiaStateCode \| null` | Required | The chosen state                        |
+| `onSelect` | `(code) => void`          | Required | Called with a code, or `null` to clear  |
+
+### EnrolmentChart
+
+| Prop     | Type                | Default  | Description                                      |
+| -------- | ------------------- | -------- | ------------------------------------------------ |
+| `months` | `IEnrolmentMonth[]` | Required | `label`, and the `enrolled` and `planned` totals |
+
+### StateTable
+
+| Prop          | Type                      | Default  | Description                      |
+| ------------- | ------------------------- | -------- | -------------------------------- |
+| `states`      | `IStateEnrolment[]`       | Required | Sorted by progress, lowest first |
+| `selected`    | `TIndiaStateCode \| null` | —        | Row to highlight                 |
+| `initialRows` | `number`                  | `6`      | Rows before "Show all"           |

@@ -3,15 +3,11 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import {
-  DashboardShell,
-  FlowActions,
-  FlowHeader,
-  FlowShell,
-  PageTitle,
-  PortalHeader,
-  PortalShell,
-} from '@/components/blocks/portal-shell';
+import { DashboardShell } from '@/components/blocks/portal-shell/dashboard-shell';
+import { FlowActions, FlowHeader, FlowShell } from '@/components/blocks/portal-shell/flow-shell';
+import { PortalHeader } from '@/components/blocks/portal-shell/portal-header';
+import { PortalShell } from '@/components/blocks/portal-shell/portal-shell';
+import { PageTitle } from '@/components/blocks/portal-shell/titles';
 
 const NAV = [
   { label: 'My applications', href: '#a', icon: <svg aria-hidden />, active: true },

@@ -1,0 +1,58 @@
+---
+title: Build a Government Website
+description: Which block to use for each page of a ministry, city, district or scheme website.
+---
+
+## Start with an example
+
+Pick the one that is closest to your website, install it, and replace its sample content.
+
+<BlockGallery
+  names={['ministry-homepage', 'municipal-website', 'district-website', 'scheme-website']}
+/>
+
+The names, people and figures in them are made up. Use the emblem and name of a government body only if you work for it.
+
+## The pages around it
+
+| Page                      | Block                                                                                    |
+| ------------------------- | ---------------------------------------------------------------------------------------- |
+| Find a service            | [Service Discovery](/blocks/service-discovery), [Service Search](/blocks/service-search) |
+| Tenders, jobs and notices | [Notice Board](/blocks/notice-board)                                                     |
+| Help and contact          | [Help Centre](/blocks/help-centre)                                                       |
+| Feedback                  | [Service Feedback](/blocks/service-feedback)                                             |
+| Choose a language         | [Language Switcher](/blocks/language-switcher)                                           |
+
+## A service from start to finish
+
+These blocks fit together in this order. All of them use the same header and layouts from `portal-shell`.
+
+1. **Can I apply?** [Eligibility Check](/blocks/eligibility-check)
+2. **Sign in.** [Sign In](/blocks/sign-in) or [Sign Up](/blocks/sign-up)
+3. **Apply.** [Government Form](/blocks/government-form), [Document Upload](/blocks/document-upload) and [Save and Resume](/blocks/save-resume)
+4. **Agree.** [Consent Capture](/blocks/consent-capture) and [Declaration](/blocks/declaration)
+5. **Pay.** [Payment](/blocks/payment)
+6. **Get a receipt.** [Submission Acknowledgement](/blocks/submission-acknowledgement)
+7. **Follow it.** [Application Tracker](/blocks/application-tracker) and [My Applications](/blocks/my-applications)
+8. **Complain, if it goes wrong.** [Grievance Tracker](/blocks/grievance-tracker)
+
+## The office side
+
+| Who                     | Block                                                        |
+| ----------------------- | ------------------------------------------------------------ |
+| Officer who decides     | [Officer Dashboard](/blocks/officer-dashboard)               |
+| Operator at a counter   | [Service Centre Dashboard](/blocks/service-centre-dashboard) |
+| Nodal grievance officer | [Grievance Dashboard](/blocks/grievance-dashboard)           |
+| Head of a scheme        | [Scheme Dashboard](/blocks/scheme-dashboard)                 |
+| Finance division        | [Fund Dashboard](/blocks/fund-dashboard)                     |
+
+## Before you publish
+
+A website of the Government of India also has to follow [GIGW](https://guidelines.india.gov.in), the guidelines for government websites. The blocks help with the interface, but they do not make a website compliant. Check at least these yourself:
+
+- Pages for the accessibility statement, privacy policy, terms, copyright, contact and sitemap. The footer has links for them.
+- The date each page was last updated, and who is responsible for it.
+- Every page in the languages your users read, checked by someone who speaks them.
+- Documents that can be read by a screen reader.
+- A test with a keyboard, a screen reader and people with disabilities.
+- A security audit of your app, which the blocks do not replace.

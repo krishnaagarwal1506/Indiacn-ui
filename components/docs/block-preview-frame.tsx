@@ -1,8 +1,9 @@
 'use client';
 
 import { ExternalLink, Monitor, Smartphone, Tablet } from 'lucide-react';
-import { ReactNode, useCallback, useState } from 'react';
+import { useCallback, useState } from 'react';
 
+import { BlockFiles } from '@/components/docs/block-files';
 import { cn } from '@/lib/utils';
 
 const WIDTHS = [
@@ -20,11 +21,10 @@ interface IBlockPreviewFrameProps {
   name: string;
   title: string;
   screens: { id: string; title: string; height?: number }[];
-  source: ReactNode;
 }
 
 /** The interactive part of BlockPreview: screen picker, width picker and code view. */
-export function BlockPreviewFrame({ name, title, screens, source }: IBlockPreviewFrameProps) {
+export function BlockPreviewFrame({ name, title, screens }: IBlockPreviewFrameProps) {
   const [screenId, setScreenId] = useState(screens[0].id);
   const [widthId, setWidthId] = useState<string>('desktop');
   const [codeShown, setCodeShown] = useState(false);
@@ -34,7 +34,7 @@ export function BlockPreviewFrame({ name, title, screens, source }: IBlockPrevie
   const { width } = WIDTHS.find(({ id }) => id === widthId) ?? WIDTHS[0];
   const height = screen.height ?? DEFAULT_HEIGHT;
   const scale = available ? Math.min(1, available / width) : 1;
-  const url = `/blocks/${name}/${screen.id}`;
+  const url = `/view/${name}/${screen.id}`;
 
   // The docs column is narrower than a desktop, so the page is drawn at full size and scaled.
   const measure = useCallback((node: HTMLDivElement | null) => {
@@ -123,7 +123,7 @@ export function BlockPreviewFrame({ name, title, screens, source }: IBlockPrevie
           )}
         </div>
       </div>
-      <div hidden={!codeShown}>{source}</div>
+      {codeShown && <BlockFiles name={name} />}
     </div>
   );
 }

@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import { InspectionSlot } from '@/components/blocks/inspection-slot';
+import { InspectionSlot } from '@/components/blocks/inspection-slot/inspection-slot';
 import {
   InspectionSlotAutoScheduled,
   InspectionSlotConfirmation,

@@ -2,7 +2,8 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import { MobileStep, OtpVerification } from '@/components/blocks/otp-verification';
+import { MobileStep } from '@/components/blocks/otp-verification/mobile-step';
+import { OtpVerification } from '@/components/blocks/otp-verification/otp-verification';
 import {
   OtpVerificationEnter,
   OtpVerificationLast,

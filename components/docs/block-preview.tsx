@@ -1,10 +1,9 @@
 import { BlockPreviewFrame } from '@/components/docs/block-preview-frame';
-import { ComponentSource } from '@/components/docs/component-source';
 import { getBlock } from '@/registry/blocks';
 
 /**
- * Full-page previews of a block, with the source of its examples. `screens` limits it to
- * some of them.
+ * Full-page previews of a block, with the files it installs. `screens` limits it to some of
+ * the previews.
  */
 export function BlockPreview({ name, screens }: { name: string; screens?: string[] }) {
   const block = getBlock(name);
@@ -23,9 +22,6 @@ export function BlockPreview({ name, screens }: { name: string; screens?: string
       name={name}
       title={block.title}
       screens={shown.map(({ id, title, height }) => ({ id, title, height }))}
-      source={
-        <ComponentSource src={`components/examples/blocks/${name}-demo.tsx`} title='example.tsx' />
-      }
     />
   );
 }

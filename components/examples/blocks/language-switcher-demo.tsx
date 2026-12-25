@@ -2,33 +2,15 @@
 
 import { useState } from 'react';
 
-import {
-  LanguageFormPage,
-  LanguageSelectorPage,
-  LanguageUnavailablePage,
-  type ILanguage,
-} from '@/components/blocks/language-switcher';
-import { SectionTitle } from '@/components/blocks/portal-shell';
+import { LANGUAGES, ASIDE } from '@/components/blocks/language-switcher/data';
+import { LanguageFormPage } from '@/components/blocks/language-switcher/language-form-page';
+import { LanguageSelectorPage } from '@/components/blocks/language-switcher/language-selector-page';
+import { LanguageUnavailablePage } from '@/components/blocks/language-switcher/language-unavailable-page';
+import { type TFlowLayout } from '@/components/blocks/portal-shell/flow-shell';
 import { FormField } from '@/components/ui/form-field';
 import { Input } from '@/components/ui/input';
-import { Body1 } from '@/components/ui/typography';
 
-import type { TFlowLayout } from '@/components/blocks/portal-shell';
-
-const LANGUAGES: ILanguage[] = [
-  { code: 'en', label: 'English', name: 'English' },
-  { code: 'hi', label: 'हिन्दी', name: 'Hindi' },
-  { code: 'bn', label: 'বাংলা', name: 'Bengali' },
-  { code: 'mr', label: 'मराठी', name: 'Marathi' },
-  { code: 'gu', label: 'ગુજરાતી', name: 'Gujarati' },
-  { code: 'ta', label: 'தமிழ்', name: 'Tamil' },
-  { code: 'te', label: 'తెలుగు', name: 'Telugu' },
-  { code: 'kn', label: 'ಕನ್ನಡ', name: 'Kannada' },
-  { code: 'ml', label: 'മലയാളം', name: 'Malayalam' },
-  { code: 'pa', label: 'ਪੰਜਾਬੀ', name: 'Punjabi' },
-  { code: 'or', label: 'ଓଡ଼ିଆ', name: 'Odia' },
-  { code: 'as', label: 'অসমীয়া', name: 'Assamese' },
-];
+export { default as LanguageSwitcherSelector } from '@/components/blocks/language-switcher/page';
 
 const FORM_TEXT: Record<string, { title: string; name: string; parent: string; income: string }> = {
   en: {
@@ -91,13 +73,6 @@ const AVAILABLE = [
   { code: 'hi', href: '#hindi' },
 ];
 
-const ASIDE = (
-  <div className='flex max-w-md flex-col gap-3'>
-    <SectionTitle className='text-primary-foreground'>One portal, many languages</SectionTitle>
-    <Body1>Read about services and apply for them in the language you know best.</Body1>
-  </div>
-);
-
 /** The selector page in one of the flow layouts. */
 function SelectorScreen({ layout }: { layout: TFlowLayout }) {
   const [language, setLanguage] = useState('en');
@@ -110,10 +85,6 @@ function SelectorScreen({ layout }: { layout: TFlowLayout }) {
       onValueChange={setLanguage}
     />
   );
-}
-
-export function LanguageSwitcherSelector() {
-  return <SelectorScreen layout='card' />;
 }
 
 export function LanguageSwitcherSelectorColumn() {

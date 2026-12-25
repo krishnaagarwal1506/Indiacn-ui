@@ -1,0 +1,97 @@
+---
+title: Payment
+description: Fee summary, payment method, redirect to the gateway, then a receipt, a retry or a fee waiver.
+---
+
+## Introduction
+
+Use this when a service charges a fee. This is UX4G 3.4's **Payment and Confirmation** pattern ([Storybook](https://web.ux4g.gov.in/?path=/story/ux4g-patterns-payment-transactions-payment-confirmation-card--01-summary)).
+
+The block does not take payments. It asks which method the citizen wants, and your app sends them to your payment gateway. It has no field for a card number, UPI ID, PIN or bank login.
+
+## Preview
+
+<BlockPreview name='payment' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/payment.json`}
+/>
+
+This adds the page `app/payment/page.tsx`, filled with sample data from `data`, and its parts in `components/blocks/payment/`.
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<Payment
+  serviceName="Income Certificate"
+  payee="Revenue Department, Maharashtra"
+  fees={[
+    { label: 'Application fee', amount: 30 },
+    { label: 'Processing charge', amount: 5 },
+  ]}
+  methods={[
+    { id: 'upi', label: 'UPI', description: 'Pay with any UPI app' },
+    { id: 'card', label: 'Debit / Credit Card' },
+  ]}
+  onPay={async methodId => {
+    const order = await createOrder(methodId);
+    if (order.error) return order.error;
+    window.location.assign(order.gatewayUrl);
+  }}
+/>`}
+/>
+
+When the citizen comes back from the gateway, render the block again with the result:
+
+<ComponentSource
+  collapsible={false}
+  code={`<Payment {...payment} receipt={receipt} />
+<Payment {...payment} failure={failure} />`}
+/>
+
+Your app must supply:
+
+- The fees, from your server. The server must work out the amount again when it creates the order.
+- The order and the redirect, in `onPay`.
+- The result, checked by your server with the gateway. Do not trust the address the browser returns to.
+- In a failure, a message that says whether money was taken. If you do not know yet, say so, and do not offer a retry until you do.
+
+The "Redirecting" dialog stays open until the page changes. It closes if `onPay` returns a message or fails, or if the citizen comes back with the browser's Back button.
+
+## Accessibility
+
+- The fees are a description list with a clear total, in rupees with the ₹ sign.
+- The methods are a radio group. None is chosen at the start, and an error is announced if the citizen goes on without one.
+- Focus moves to the heading of each new step.
+- The dialog holds focus and is read out when it opens. It has no close button, because leaving halfway is not safe.
+- Success, failure and waiver are said in the heading, not only by the icon and colour.
+- The transaction ID and application number can be selected, and have named copy buttons.
+- The receipt link says that it is a PDF.
+
+## API Reference
+
+| Prop                       | Type                                                   | Default  | Description                                                                  |
+| -------------------------- | ------------------------------------------------------ | -------- | ---------------------------------------------------------------------------- |
+| `serviceName`              | `string`                                               | Required | What the fee is for                                                          |
+| `payee`                    | `string`                                               | Required | Who gets the money                                                           |
+| `fees`                     | `{ label: string; amount: number }[]`                  | Required | Fee lines, in rupees                                                         |
+| `methods`                  | `IPaymentMethod[]`                                     | Required | `id`, `label`, and an optional `description` and `tag`                       |
+| `onPay`                    | `(methodId: string) => string \| void \| Promise<...>` | Required | Starts the redirect. Return a message to show an error                       |
+| `gatewayName`              | `string`                                               | —        | Name of the gateway, in the note                                             |
+| `waiverReason`             | `string`                                               | —        | Why no fee is due. Starts on the fee waived screen                           |
+| `onContinueWithoutPayment` | `() => string \| void \| Promise<...>`                 | —        | Goes on after a waiver                                                       |
+| `receipt`                  | `IPaymentReceipt`                                      | —        | `amount`, `transactionId`, `method`, `paidAt`, and `applicationNumber`       |
+| `failure`                  | `IPaymentFailure`                                      | —        | `message`, `reason`, `amount`, `methodId`, `attemptedAt`                     |
+| `initialStep`              | `TPaymentStep \| 'redirecting'`                        | —        | `summary`, `method`, `success`, `failure` or `waived`, to override the start |
+| `progress`                 | `ReactNode`                                            | —        | Progress through the application, above the heading                          |
+| `backHref`                 | `string`                                               | —        | Back to review                                                               |
+| `trackHref`                | `string`                                               | —        | Track my application                                                         |
+| `receiptHref`              | `string`                                               | —        | Receipt as a PDF                                                             |
+| `servicesHref`             | `string`                                               | —        | Return to services                                                           |
+| `cscHref`                  | `string`                                               | —        | How to pay at a CSC centre, on the failure screen                            |
+
+It also takes `layout`, `size`, `aside`, `header` and `footer`, which go to `FlowShell`. In a single-page app, give the block a new `key` when `receipt` or `failure` changes.

@@ -2,13 +2,13 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { axe } from 'vitest-axe';
 
+import { createActionMessage } from '@/components/blocks/message-templates/action-message';
 import {
-  createActionMessage,
   createMessage,
-  createStatusMessage,
-  createSubmissionMessage,
   type IMessageContent,
-} from '@/components/blocks/message-templates';
+} from '@/components/blocks/message-templates/create-message';
+import { createStatusMessage } from '@/components/blocks/message-templates/status-message';
+import { createSubmissionMessage } from '@/components/blocks/message-templates/submission-message';
 import {
   MessageTemplatesAction,
   MessageTemplatesSms,

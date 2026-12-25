@@ -2,7 +2,9 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import { ConsentCapture, ConsentHistory, ConsentLog } from '@/components/blocks/consent-capture';
+import { ConsentCapture } from '@/components/blocks/consent-capture/consent-capture';
+import { ConsentHistory } from '@/components/blocks/consent-capture/consent-history';
+import { ConsentLog } from '@/components/blocks/consent-capture/consent-log';
 import {
   ConsentCaptureDataSharing,
   ConsentCaptureDefault,

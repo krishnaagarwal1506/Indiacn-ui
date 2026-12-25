@@ -2,17 +2,18 @@
 
 import { ChangeEvent, useCallback, useState } from 'react';
 
-import { PageTitle, SectionTitle } from '@/components/blocks/portal-shell';
+import { PageTitle, SectionTitle } from '@/components/blocks/portal-shell/titles';
+import { DraftForm, type IDraftFormProps } from '@/components/blocks/save-resume/draft-form';
 import {
-  DraftForm,
   DraftLanding,
-  type IDraftFormProps,
   type IDraftLandingProps,
+} from '@/components/blocks/save-resume/draft-landing';
+import {
   type IDraftSection,
   type IResumeApplicationProps,
   ResumeApplication,
-  useAutosave,
-} from '@/components/blocks/save-resume';
+} from '@/components/blocks/save-resume/resume-application';
+import { useAutosave } from '@/components/blocks/save-resume/use-autosave';
 import { FormField } from '@/components/ui/form-field';
 import { Input } from '@/components/ui/input';
 import { Body2 } from '@/components/ui/typography';

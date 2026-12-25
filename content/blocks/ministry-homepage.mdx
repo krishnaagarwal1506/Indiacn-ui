@@ -1,0 +1,70 @@
+---
+title: Ministry Homepage
+description: Full ministry home page with header, banner, about, services, media and footer.
+---
+
+## Introduction
+
+A complete home page. It puts [Ministry Hero](/blocks/ministry-hero), [Ministry About](/blocks/ministry-about), [Ministry Services](/blocks/ministry-services) and [Ministry Media](/blocks/ministry-media) between the portal header and the [Footer](/docs/footer). It is based on UX4G's website templates ([template 1](https://www.ux4g.gov.in/assets/images/web-templates/html-template-1/index.html), [template 2](https://www.ux4g.gov.in/assets/images/web-templates/html-template-2/index.html), [template 3](https://www.ux4g.gov.in/assets/images/web-templates/html-template-3/index.html)). UX4G's website templates are older than UX4G 3.4, so this block keeps their content and draws it again in the 3.4 style.
+
+## Preview
+
+<BlockPreview name='ministry-homepage' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/ministry-homepage.json`}
+/>
+
+This adds the page `app/ministry-homepage/page.tsx`, filled with sample data from `data`, and its parts in `components/blocks/ministry-homepage/`.
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<PortalShell
+  header={<PortalHeader title="Ministry of Public Services" links={links} />}
+  footer={<MinistryFooter name="Ministry of Public Services" columns={columns} copyright={copyright} />}
+  mainClassName="mobile:p-0 max-w-none p-0"
+>
+  <MinistryHero title="Services and schemes for every citizen" notices={notices} />
+  <MinistryAbout title="About the ministry" ministers={ministers}>{aboutText}</MinistryAbout>
+  <MinistryServices groups={groups} />
+  <MinistryMedia releases={releases} photos={photos} />
+  <MinistryQuickLinks title="Work with us" links={quickLinks} />
+</PortalShell>`}
+/>
+
+Your app supplies all text, names, links and pictures. Delete or move a section in `page.tsx` to hide it or change the order.
+
+## Accessibility
+
+- The page has one `h1`, a skip link, and `header`, `main` and `footer` landmarks.
+- Every section is named by its heading.
+- See the pages of the four blocks for the ticker, the tabs and the photo viewer.
+
+## API Reference
+
+The hero, about, services and media sections are described on their own pages.
+
+### MinistryQuickLinks
+
+| Prop    | Type                   | Default  | Description                                    |
+| ------- | ---------------------- | -------- | ---------------------------------------------- |
+| `links` | `IMinistryQuickLink[]` | Required | `title`, `description`, `href` and `linkLabel` |
+| `title` | `string`               | Required | Heading of the section                         |
+
+### MinistryFooter
+
+| Prop          | Type                    | Default  | Description                             |
+| ------------- | ----------------------- | -------- | --------------------------------------- |
+| `name`        | `string`                | Required | Name of the ministry                    |
+| `columns`     | `{ title, links }[]`    | Required | Groups of links with `label` and `href` |
+| `copyright`   | `string`                | Required | Copyright line                          |
+| `address`     | `ReactNode`             | —        | Postal address                          |
+| `tagline`     | `string`                | —        | Line under the name                     |
+| `social`      | `{ platform, href }[]`  | —        | Social media links                      |
+| `policies`    | `IMinistryFooterLink[]` | —        | Links in the bottom bar                 |
+| `lastUpdated` | `string`                | —        | Date the site was last updated          |

@@ -5,50 +5,17 @@ import { useCallback, useState } from 'react';
 
 import {
   ConsentCapture,
-  ConsentHistory,
-  ConsentLog,
-  type IConsentLogItem,
-  type IConsentRecord,
   type IConsentRequestItem,
-} from '@/components/blocks/consent-capture';
+} from '@/components/blocks/consent-capture/consent-capture';
+import {
+  ConsentHistory,
+  type IConsentRecord,
+} from '@/components/blocks/consent-capture/consent-history';
+import { ConsentLog, type IConsentLogItem } from '@/components/blocks/consent-capture/consent-log';
+import { noop, REQUEST } from '@/components/blocks/consent-capture/data';
 import { Body2 } from '@/components/ui/typography';
 
-/** Stands in for a call to your server. */
-const noop = () => undefined;
-
-const ITEMS: IConsentRequestItem[] = [
-  {
-    id: 'documents',
-    title: 'Documents',
-    subItems: [
-      { id: 'aadhaar', label: 'Aadhaar Card', required: true },
-      { id: 'pan', label: 'PAN' },
-      { id: 'driving-licence', label: 'Driving Licence' },
-    ],
-  },
-  {
-    id: 'profile',
-    title: 'Profile information',
-    description: 'Name, Date of Birth, Gender',
-    icon: <CircleUserRound />,
-    required: true,
-  },
-  { id: 'email', title: 'Get your email', icon: <Mail /> },
-  { id: 'picture', title: 'Get your profile picture', icon: <UserRound /> },
-  { id: 'location', title: 'Location', icon: <MapPin /> },
-];
-
-const REQUEST = {
-  items: ITEMS,
-  description:
-    'The Revenue Department needs these details to check your Income Certificate application.',
-  validUntil: '8 Oct 2026',
-  validityNote: 'Today + 30 days',
-  onEditValidity: noop,
-  onAllow: noop,
-  onDeny: noop,
-  footer: 'Revenue Department, Government of Maharashtra',
-};
+export { default as ConsentCaptureDefault } from '@/components/blocks/consent-capture/page';
 
 const LOG_ITEMS: IConsentLogItem[] = [
   {
@@ -168,10 +135,6 @@ const RECORDS: IConsentRecord[] = [
     href: '#consent-4',
   },
 ];
-
-export function ConsentCaptureDefault() {
-  return <ConsentCapture {...REQUEST} />;
-}
 
 export function ConsentCaptureColumn() {
   return (

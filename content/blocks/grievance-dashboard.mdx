@@ -1,0 +1,79 @@
+---
+title: Grievance Dashboard
+description: 'Open and overdue grievances of a district by subject and office, with the ones that need a decision now.'
+---
+
+## Introduction
+
+For the nodal officer who answers for the grievances of a district or department. The cases past their time limit come first, then the subjects and offices behind them. Citizens follow a single case with the [Grievance Tracker](/blocks/grievance-tracker).
+
+This is an **IndiaCN addition**. UX4G 3.4 has no pattern for it. It uses the same tokens and components as the UX4G patterns.
+
+## Preview
+
+<BlockPreview name='grievance-dashboard' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/grievance-dashboard.json`}
+/>
+
+This adds the page `app/grievance-dashboard/page.tsx`, filled with sample data from `data`, and its parts in `components/blocks/grievance-dashboard/`.
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<DashboardShell nav={nav} user={user}>
+  <PageHeading title="Grievances" />
+  <GrievanceStats offices={offices} closed={{ value: 214 }} limitDays={21} />
+  <EscalationList grievances={escalated} />
+  <CategoryChart categories={categories} />
+  <OfficeTable offices={offices} limitDays={21} />
+</DashboardShell>`}
+/>
+
+Your app supplies:
+
+- The time limit your rules set, as `limitDays`. The 21 days in the preview are only an example.
+- The grievances past that limit, and the level each one has reached.
+- Counts by office and by subject.
+
+## Accessibility
+
+- Every "over the limit" mark is in words.
+- The table has a caption and row headers, and scrolls inside its own box on small screens.
+- The chart has the same numbers in a table for screen readers.
+
+## API Reference
+
+### GrievanceStats
+
+The page puts these sections in a `DashboardShell`, which takes `nav`, `user`, `navFooter` and `header`.
+
+| Prop        | Type                 | Default  | Description                                 |
+| ----------- | -------------------- | -------- | ------------------------------------------- |
+| `offices`   | `IGrievanceOffice[]` | Required | Open and overdue are added up from it       |
+| `closed`    | `{ value, trend }`   | Required | Same fields as [Stat Card](/docs/stat-card) |
+| `limitDays` | `number`             | Required | Allowed days to close a grievance           |
+
+### EscalationList
+
+| Prop         | Type                    | Default  | Description                                               |
+| ------------ | ----------------------- | -------- | --------------------------------------------------------- |
+| `grievances` | `IEscalatedGrievance[]` | Required | `id`, `subject`, `office`, `daysOver`, `level` and `href` |
+
+### CategoryChart
+
+| Prop         | Type                   | Default  | Description        |
+| ------------ | ---------------------- | -------- | ------------------ |
+| `categories` | `IGrievanceCategory[]` | Required | `label` and `open` |
+
+### OfficeTable
+
+| Prop        | Type                 | Default  | Description                                 |
+| ----------- | -------------------- | -------- | ------------------------------------------- |
+| `offices`   | `IGrievanceOffice[]` | Required | `name`, `open`, `overdue` and `averageDays` |
+| `limitDays` | `number`             | Required | Marks the offices that take longer          |

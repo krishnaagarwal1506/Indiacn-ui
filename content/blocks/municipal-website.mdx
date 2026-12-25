@@ -1,0 +1,71 @@
+---
+title: Municipal Website
+description: 'Home page of a city corporation with services, a ward finder and helplines.'
+---
+
+## Introduction
+
+A city website that starts with what residents come for: pay, report, apply. The ward finder answers who to call and when the water and the waste van come.
+
+This is an **IndiaCN addition**. UX4G 3.4 has no pattern for it. It uses the same tokens and components as the UX4G patterns.
+
+## Preview
+
+<BlockPreview name='municipal-website' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/municipal-website.json`}
+/>
+
+This adds the page `app/municipal-website/page.tsx`, filled with sample data from `data`, and its parts in `components/blocks/municipal-website/`.
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<PortalShell
+  header={<PortalHeader title="..." links={links} />}
+  footer={<MinistryFooter name="..." columns={columns} copyright="..." />}
+  mainClassName="mobile:p-0 max-w-none p-0"
+>
+  <MinistryHero title="City services, without the queue" notices={notices} />
+  <MinistryServices groups={groups} />
+  <WardFinder wards={wards} />
+  <Helplines helplines={helplines} />
+  <MinistryQuickLinks title="Open government" links={links} />
+</PortalShell>`}
+/>
+
+Your app supplies:
+
+- The wards with their areas, office, timings and councillor.
+- Helpline numbers. The city, the people and the phone numbers in the preview are made up, except the national helplines 112 and 1098.
+- The pages behind the links. [Build a Government Website](/blocks/government-website) says which block fits each one.
+
+## Accessibility
+
+- The page has one `h1`, a skip link, and `header`, `main` and `footer` landmarks.
+- Every section is named by its heading.
+- The details of a ward are announced when an area is chosen.
+- Each helpline is one link that says whom it calls.
+
+## API Reference
+
+### WardFinder
+
+| Prop    | Type      | Default  | Description                                                                |
+| ------- | --------- | -------- | -------------------------------------------------------------------------- |
+| `wards` | `IWard[]` | Required | `name`, `areas`, `office`, `phone`, `councillor`, `water` and `collection` |
+
+### Helplines
+
+| Prop        | Type          | Default  | Description                              |
+| ----------- | ------------- | -------- | ---------------------------------------- |
+| `helplines` | `IHelpline[]` | Required | `label`, `number` and an optional `note` |
+
+### Other sections
+
+[Ministry Hero](/blocks/ministry-hero), [Ministry Services](/blocks/ministry-services), and the quick links and footer of [Ministry Homepage](/blocks/ministry-homepage).

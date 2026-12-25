@@ -1,0 +1,71 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fund-dashboard",
+  "title": "Fund Dashboard",
+  "description": "Budget, releases and use of scheme money, with the utilisation certificates still to come. An IndiaCN addition, not a UX4G pattern.",
+  "dependencies": ["lucide-react"],
+  "registryDependencies": [
+    "https://indiacn.in/r/theme.json",
+    "https://indiacn.in/r/card.json",
+    "https://indiacn.in/r/chart.json",
+    "https://indiacn.in/r/link.json",
+    "https://indiacn.in/r/portal-shell.json",
+    "https://indiacn.in/r/progress.json",
+    "https://indiacn.in/r/stat-card.json",
+    "https://indiacn.in/r/table.json",
+    "https://indiacn.in/r/tag.json",
+    "https://indiacn.in/r/typography.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/fund-dashboard/page.tsx",
+      "content": "import { CertificateList } from '@/components/blocks/fund-dashboard/certificate-list';\nimport {\n  CERTIFICATES,\n  HEADER,\n  MONTHS,\n  NAV,\n  SCHEMES,\n  USER,\n} from '@/components/blocks/fund-dashboard/data';\nimport { FundStats } from '@/components/blocks/fund-dashboard/fund-stats';\nimport { SchemeTable } from '@/components/blocks/fund-dashboard/scheme-table';\nimport { SpendingChart } from '@/components/blocks/fund-dashboard/spending-chart';\nimport { DashboardShell } from '@/components/blocks/portal-shell/dashboard-shell';\nimport { PageHeading } from '@/components/blocks/portal-shell/page-heading';\nimport { SignOutButton } from '@/components/blocks/portal-shell/sign-out-button';\n\n/** Budget, releases and use of scheme money. Replace the sample data with your own. */\nexport default function Page() {\n  return (\n    <DashboardShell header={HEADER} nav={NAV} user={USER} navFooter={<SignOutButton />}>\n      <PageHeading\n        title='Scheme funds'\n        description='Sample figures for 2025-26, in crore rupees. Updated 31 March 2026.'\n      />\n      <FundStats schemes={SCHEMES} certificates={CERTIFICATES} />\n      <div className='grid gap-4 xl:grid-cols-2'>\n        <SpendingChart months={MONTHS} />\n        <CertificateList certificates={CERTIFICATES} />\n      </div>\n      <SchemeTable schemes={SCHEMES} />\n    </DashboardShell>\n  );\n}\n",
+      "type": "registry:page",
+      "target": "app/fund-dashboard/page.tsx"
+    },
+    {
+      "path": "components/blocks/fund-dashboard/certificate-list.tsx",
+      "content": "import { formatCrore } from '@/components/blocks/fund-dashboard/utils';\nimport { SectionTitle } from '@/components/blocks/portal-shell/titles';\nimport { Card } from '@/components/ui/card';\nimport { Link } from '@/components/ui/link';\nimport { Tag } from '@/components/ui/tag';\nimport { Body2 } from '@/components/ui/typography';\n\nimport type { IPendingCertificate } from '@/components/blocks/fund-dashboard/types';\n\n/** Utilisation certificates that offices still have to send. */\nfunction CertificateList({ certificates }: { certificates: IPendingCertificate[] }) {\n  return (\n    <Card className='min-w-0 gap-4 p-5'>\n      <SectionTitle>Utilisation certificates to come</SectionTitle>\n      {certificates.length === 0 ? (\n        <Body2 className='m-0 text-neutral-700'>Every certificate has been received.</Body2>\n      ) : (\n        <ul className='m-0 flex list-none flex-col divide-y divide-neutral-100 p-0'>\n          {certificates.map(({ id, office, scheme, amount, due, late, href }) => (\n            <li\n              key={id}\n              className='flex flex-wrap items-start justify-between gap-2 py-3 first:pt-0 last:pb-0'\n            >\n              <div className='flex min-w-0 flex-col gap-0.5'>\n                <Link href={href}>{office}</Link>\n                <Body2 className='m-0 text-neutral-700'>\n                  {scheme}, {formatCrore(amount)}\n                </Body2>\n              </div>\n              <Tag color={late ? 'error' : 'neutral'} size='s'>\n                {late ? `Late, was due ${due}` : `Due ${due}`}\n              </Tag>\n            </li>\n          ))}\n        </ul>\n      )}\n    </Card>\n  );\n}\n\nexport { CertificateList };\n",
+      "type": "registry:component",
+      "target": "components/blocks/fund-dashboard/certificate-list.tsx"
+    },
+    {
+      "path": "components/blocks/fund-dashboard/data.tsx",
+      "content": "import { Banknote, ChartNoAxesCombined, CircleQuestionMark, FileText } from 'lucide-react';\n\nimport { PortalHeader } from '@/components/blocks/portal-shell/portal-header';\n\nimport type {\n  IFundMonth,\n  IPendingCertificate,\n  ISchemeFund,\n} from '@/components/blocks/fund-dashboard/types';\n\n/* Sample figures, not real accounts. */\n\nconst HEADER = <PortalHeader title='Scheme Funds' subtitle='Finance Division' />;\n\nconst NAV = [\n  {\n    label: 'Overview',\n    href: '#overview',\n    icon: <ChartNoAxesCombined aria-hidden />,\n    active: true,\n  },\n  { label: 'Releases', href: '#releases', icon: <Banknote aria-hidden /> },\n  { label: 'Certificates', href: '#certificates', icon: <FileText aria-hidden /> },\n  { label: 'Help', href: '#help', icon: <CircleQuestionMark aria-hidden /> },\n];\n\nconst USER = { name: 'Suresh Rao', avatar: 'SR', description: 'Finance officer' };\n\nconst SCHEMES: ISchemeFund[] = [\n  { id: 'scholarship', name: 'Post-matric scholarship', allocated: 420, released: 336, used: 301 },\n  { id: 'housing', name: 'Rural housing', allocated: 1250, released: 940, used: 612.5 },\n  { id: 'water', name: 'Village water supply', allocated: 860, released: 645, used: 548 },\n  { id: 'skills', name: 'Skill training', allocated: 180, released: 90, used: 38 },\n];\n\nconst MONTHS: IFundMonth[] = [\n  { label: 'Oct', released: 310, used: 180 },\n  { label: 'Nov', released: 220, used: 235 },\n  { label: 'Dec', released: 405, used: 262 },\n  { label: 'Jan', released: 286, used: 241 },\n  { label: 'Feb', released: 390, used: 254 },\n  { label: 'Mar', released: 400, used: 327.5 },\n];\n\nconst CERTIFICATES: IPendingCertificate[] = [\n  {\n    id: 'uc-1',\n    office: 'State housing department',\n    scheme: 'Rural housing',\n    amount: 210,\n    due: '28 Feb 2026',\n    late: true,\n    href: '#uc-1',\n  },\n  {\n    id: 'uc-2',\n    office: 'State skills mission',\n    scheme: 'Skill training',\n    amount: 30,\n    due: '15 Mar 2026',\n    late: true,\n    href: '#uc-2',\n  },\n  {\n    id: 'uc-3',\n    office: 'District water board',\n    scheme: 'Village water supply',\n    amount: 74.5,\n    due: '30 Apr 2026',\n    href: '#uc-3',\n  },\n];\n\nexport { CERTIFICATES, HEADER, MONTHS, NAV, SCHEMES, USER };\n",
+      "type": "registry:component",
+      "target": "components/blocks/fund-dashboard/data.tsx"
+    },
+    {
+      "path": "components/blocks/fund-dashboard/fund-stats.tsx",
+      "content": "import { Banknote, ChartPie, FileClock, Landmark } from 'lucide-react';\n\nimport { formatCrore, shareOf } from '@/components/blocks/fund-dashboard/utils';\nimport { StatCard, StatCardGroup } from '@/components/ui/stat-card';\n\nimport type { IPendingCertificate, ISchemeFund } from '@/components/blocks/fund-dashboard/types';\n\ninterface IFundStatsProps {\n  schemes: ISchemeFund[];\n  certificates: IPendingCertificate[];\n}\n\n/** Key figures, worked out from the schemes. */\nfunction FundStats({ schemes, certificates }: IFundStatsProps) {\n  const sum = (key: 'allocated' | 'released' | 'used') =>\n    schemes.reduce((total, scheme) => total + scheme[key], 0);\n  const late = certificates.filter(certificate => certificate.late).length;\n\n  return (\n    <StatCardGroup aria-label='Key figures'>\n      <StatCard value={formatCrore(sum('allocated'))} label='Budget' icon={<Landmark />} />\n      <StatCard value={formatCrore(sum('released'))} label='Released' icon={<Banknote />} />\n      <StatCard\n        value={`${shareOf(sum('used'), sum('released'))}%`}\n        label='Used, of what was released'\n        icon={<ChartPie />}\n      />\n      <StatCard value={late} label='Certificates late' icon={<FileClock />} attention={late > 0} />\n    </StatCardGroup>\n  );\n}\n\nexport { FundStats };\n",
+      "type": "registry:component",
+      "target": "components/blocks/fund-dashboard/fund-stats.tsx"
+    },
+    {
+      "path": "components/blocks/fund-dashboard/scheme-table.tsx",
+      "content": "import { formatCrore, shareOf } from '@/components/blocks/fund-dashboard/utils';\nimport { SectionTitle } from '@/components/blocks/portal-shell/titles';\nimport { Progress } from '@/components/ui/progress';\nimport {\n  Table,\n  TableBody,\n  TableCaption,\n  TableCell,\n  TableHead,\n  TableHeader,\n  TableRow,\n  TableRowHeader,\n} from '@/components/ui/table';\nimport { Body2 } from '@/components/ui/typography';\n\nimport type { ISchemeFund } from '@/components/blocks/fund-dashboard/types';\n\n/** Budget, releases and use of each scheme. */\nfunction SchemeTable({ schemes }: { schemes: ISchemeFund[] }) {\n  return (\n    <section className='flex min-w-0 flex-col gap-4'>\n      <SectionTitle>Schemes</SectionTitle>\n      <Table className='min-w-[48rem]'>\n        <TableCaption className='sr-only'>Budget, money released and money used</TableCaption>\n        <TableHeader>\n          <TableRow>\n            <TableHead>Scheme</TableHead>\n            <TableHead className='text-end'>Budget</TableHead>\n            <TableHead className='text-end'>Released</TableHead>\n            <TableHead className='text-end'>Used</TableHead>\n            <TableHead className='w-1/4'>Used, of released</TableHead>\n          </TableRow>\n        </TableHeader>\n        <TableBody>\n          {schemes.map(({ id, name, allocated, released, used }) => {\n            const share = shareOf(used, released);\n            return (\n              <TableRow key={id}>\n                <TableRowHeader>{name}</TableRowHeader>\n                {[allocated, released, used].map((amount, index) => (\n                  <TableCell key={index} className='text-end whitespace-nowrap tabular-nums'>\n                    {formatCrore(amount)}\n                  </TableCell>\n                ))}\n                <td className='px-4 py-3 align-middle'>\n                  <div className='flex items-center gap-3'>\n                    <Progress\n                      value={Math.min(share, 100)}\n                      height='0.5rem'\n                      aria-label={`${name}, used of released`}\n                      className='min-w-20 flex-1'\n                    />\n                    <Body2 className='m-0 w-10 text-end tabular-nums'>{share}%</Body2>\n                  </div>\n                </td>\n              </TableRow>\n            );\n          })}\n        </TableBody>\n      </Table>\n    </section>\n  );\n}\n\nexport { SchemeTable };\n",
+      "type": "registry:component",
+      "target": "components/blocks/fund-dashboard/scheme-table.tsx"
+    },
+    {
+      "path": "components/blocks/fund-dashboard/spending-chart.tsx",
+      "content": "'use client';\n\nimport { useMemo } from 'react';\n\nimport { Card } from '@/components/ui/card';\nimport { Chart } from '@/components/ui/chart';\n\nimport type { IFundMonth } from '@/components/blocks/fund-dashboard/types';\n\n/** Money released and used in each month. */\nfunction SpendingChart({ months }: { months: IFundMonth[] }) {\n  const data = useMemo(\n    () => ({\n      labels: months.map(({ label }) => label),\n      datasets: [\n        { label: 'Released', data: months.map(({ released }) => released) },\n        { label: 'Used', data: months.map(({ used }) => used) },\n      ],\n    }),\n    [months],\n  );\n\n  return (\n    <Card className='min-w-0 p-5'>\n      <Chart\n        type='bar'\n        data={data}\n        title='Released and used (₹ crore)'\n        summary='Money released and used in each month, in crore rupees.'\n        height={300}\n      />\n    </Card>\n  );\n}\n\nexport { SpendingChart };\n",
+      "type": "registry:component",
+      "target": "components/blocks/fund-dashboard/spending-chart.tsx"
+    },
+    {
+      "path": "components/blocks/fund-dashboard/types.ts",
+      "content": "interface ISchemeFund {\n  id: string;\n  name: string;\n  /** Amounts in crore rupees. */\n  allocated: number;\n  released: number;\n  used: number;\n}\n\ninterface IFundMonth {\n  label: string;\n  /** Amounts in crore rupees. */\n  released: number;\n  used: number;\n}\n\ninterface IPendingCertificate {\n  id: string;\n  /** Office that has to send it. */\n  office: string;\n  scheme: string;\n  /** Amount in crore rupees. */\n  amount: number;\n  due: string;\n  href: string;\n  late?: boolean;\n}\n\nexport type { IFundMonth, IPendingCertificate, ISchemeFund };\n",
+      "type": "registry:lib",
+      "target": "components/blocks/fund-dashboard/types.ts"
+    },
+    {
+      "path": "components/blocks/fund-dashboard/utils.ts",
+      "content": "const CRORE = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 1 });\n\n/** `1250.5` as `₹1,250.5 crore`. */\nconst formatCrore = (amount: number) => `₹${CRORE.format(amount)} crore`;\n\n/** A part of a whole, as a whole percentage. */\nconst shareOf = (part: number, whole: number) => (whole > 0 ? Math.round((part / whole) * 100) : 0);\n\nexport { formatCrore, shareOf };\n",
+      "type": "registry:lib",
+      "target": "components/blocks/fund-dashboard/utils.ts"
+    }
+  ],
+  "categories": ["dashboard"],
+  "type": "registry:block"
+}

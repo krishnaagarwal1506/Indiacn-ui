@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import { Declaration } from '@/components/blocks/declaration';
+import { Declaration } from '@/components/blocks/declaration/declaration';
 import {
   DeclarationAfterScroll,
   DeclarationDefault,

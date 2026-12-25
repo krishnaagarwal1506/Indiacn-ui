@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import { SignIn } from '@/components/blocks/sign-in';
+import { SignIn } from '@/components/blocks/sign-in/sign-in';
 import {
   SignInAadhaar,
   SignInError,

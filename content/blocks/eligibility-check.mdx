@@ -1,0 +1,81 @@
+---
+title: Eligibility Check
+description: Asks one question per screen and says whether someone can apply.
+---
+
+## Introduction
+
+Tells people whether they qualify before they fill in a long form. It has a start screen, one question per screen, and a result: eligible, not eligible, or may be eligible. This is UX4G 3.4's **Check Eligibility** pattern ([Storybook](https://web.ux4g.gov.in/?path=/story/ux4g-patterns-application-submission-check-eligibility-card--00-start-screen)).
+
+Your app supplies the questions and the rules. `onCheck` gets the answers and returns the result, so the rules can run on your server. Check them again when the application arrives.
+
+## Preview
+
+<BlockPreview name='eligibility-check' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/eligibility-check.json`}
+/>
+
+This adds the page `app/eligibility-check/page.tsx`, filled with sample data from `data`, and its parts in `components/blocks/eligibility-check/`.
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`import { EligibilityCheck } from '@/components/blocks/eligibility-check/eligibility-check';
+
+<EligibilityCheck
+  serviceName='Income certificate'
+  questions={[
+    {
+      id: 'residency',
+      title: 'Are you a resident of Maharashtra?',
+      options: [
+        { value: 'yes', label: 'Yes' },
+        { value: 'no', label: 'No' },
+      ],
+    },
+  ]}
+  onCheck={answers => checkEligibility(answers)}
+  applyHref='/apply'
+  alternativesHref='/services'
+/>
+`} />
+
+## Accessibility
+
+- Focus moves to the heading of each new screen. The question is the page heading and names the radio group.
+- No answer is chosen in advance. Continuing without one shows a message, and focus goes to the first option.
+- Each criterion says Met, Not met or Not confirmed in text, not only in colour.
+
+## API Reference
+
+### EligibilityCheck
+
+| Prop               | Type                                                            | Default             | Description                                                           |
+| ------------------ | --------------------------------------------------------------- | ------------------- | --------------------------------------------------------------------- |
+| `serviceName`      | `string`                                                        | Required            | Shown above the start heading                                         |
+| `questions`        | `IEligibilityQuestion[]`                                        | Required            | `id`, `title`, `options`, and an optional `description`               |
+| `onCheck`          | `(answers) => IEligibilityResult \| string`, or a promise of it | Required            | Applies the rules. Return a string to show it as an error             |
+| `applyHref`        | `string`                                                        | Required            | Where the application starts                                          |
+| `alternativesHref` | `string`                                                        | Required            | Other services, for people who are not eligible                       |
+| `trackHref`        | `string`                                                        | —                   | Adds "Track your application" to the start screen                     |
+| `facts`            | `string[]`                                                      | `[]`                | What to expect, listed after the number of questions                  |
+| `initialStep`      | `'start' \| 'result' \| number`                                 | `'start'`           | Screen to open                                                        |
+| `initialAnswers`   | `Record<string, string>`                                        | —                   | Answers by question `id`                                              |
+| `initialResult`    | `IEligibilityResult`                                            | —                   | Needed when `initialStep` is `'result'`                               |
+| `layout`           | `'card' \| 'column' \| 'full'`                                  | `'card'`            | Page layout                                                           |
+| `aside`            | `ReactNode`                                                     | —                   | Panel beside the form in the `column` layout. Hidden on small screens |
+| `header`, `footer` | `ReactNode`                                                     | Portal header, none | Replace or add page parts                                             |
+
+### IEligibilityResult
+
+| Prop          | Type                                                               | Default  | Description               |
+| ------------- | ------------------------------------------------------------------ | -------- | ------------------------- |
+| `status`      | `'eligible' \| 'not-eligible' \| 'may-be-eligible'`                | Required | The outcome               |
+| `criteria`    | `{ label: string; status: 'met' \| 'not-met' \| 'unconfirmed' }[]` | Required | What it is based on       |
+| `description` | `string`                                                           | —        | Replaces the default text |

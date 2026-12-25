@@ -1,0 +1,101 @@
+---
+title: Officer Dashboard
+description: A department officer's page with key figures, workload charts and an application queue.
+---
+
+## Introduction
+
+The other side of [My Applications](/blocks/my-applications): the page of the officer who decides on them. It shows what is new, what is late, how the workload changes, and the queue to work through.
+
+This is an **IndiaCN addition**. UX4G 3.4 has no pattern for officers, so there is no UX4G page to compare it with. It uses the same tokens, components and dashboard layout as the UX4G patterns.
+
+## Preview
+
+<BlockPreview name='officer-dashboard' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/officer-dashboard.json`}
+/>
+
+This adds the page `app/officer-dashboard/page.tsx`, filled with sample data from `data`, and its parts in `components/blocks/officer-dashboard/`.
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`<DashboardShell nav={nav} user={{ name: 'Rahul Sharma', avatar: 'RS' }}>
+  <PageTitle>Applications</PageTitle>
+  <OfficerStats applications={applications} decided={{ value: 42 }} />
+  <VolumeChart volume={volume} />
+  <StatusChart counts={countByStatus(applications)} />
+  <ApplicationQueue
+    applications={applications}
+    officers={officers}
+    onAssign={assignApplications}
+  />
+</DashboardShell>`}
+/>
+
+Your app supplies:
+
+- The figures, chart data and applications. Search, filters, sorting and pages run in the browser on the list you pass. For very long queues, load only the open applications.
+- `daysLeft` for each application, from your own service limits and holidays.
+- `onAssign`, and the new `applications` once it is done. Return `{ error }` to show a message in the dialog.
+- Access control. Check on the server that the officer may see and assign each application.
+
+## Accessibility
+
+- The queue is a real table with a caption, column headers and the reference as the row header.
+- Sorted columns set `aria-sort`, and the sort controls are buttons.
+- The number of results and of selected applications is announced when it changes.
+- Time left and status are in words, not only in colour.
+- On small screens the table scrolls sideways inside its own box, so the page does not.
+- Closing the assign dialog returns focus to the button that opened it.
+- Each chart has the same numbers in a table for screen readers, and the second line is dashed.
+
+## API Reference
+
+The page puts these sections in a `DashboardShell`, which takes `nav`, `user`, `navFooter` and `header`.
+
+### OfficerStats
+
+| Prop           | Type                  | Default  | Description                                                    |
+| -------------- | --------------------- | -------- | -------------------------------------------------------------- |
+| `applications` | `IQueueApplication[]` | Required | New, due and late applications are counted from it             |
+| `decided`      | `{ value, trend }`    | Required | Decided this week. Same fields as [Stat Card](/docs/stat-card) |
+
+### VolumeChart and StatusChart
+
+| Prop     | Type             | Default  | Description                                                           |
+| -------- | ---------------- | -------- | --------------------------------------------------------------------- |
+| `volume` | `IVolumePoint[]` | Required | `label`, `received` and `decided` of each period, oldest first        |
+| `counts` | `IStatusCount[]` | Required | Applications in each status. `countByStatus(applications)` returns it |
+
+### ApplicationQueue
+
+| Prop           | Type                                                      | Default  | Description                                            |
+| -------------- | --------------------------------------------------------- | -------- | ------------------------------------------------------ |
+| `applications` | `IQueueApplication[]`                                     | Required | The queue                                              |
+| `officers`     | `IOfficer[]`                                              | Required | `id` and `name` of officers to assign to               |
+| `onAssign`     | `(ids: string[], officerId: string) => TResult`           | Required | Assigns one or more applications                       |
+| `rowActions`   | `{ label: string; onSelect: (application) => TResult }[]` | `[]`     | More items for the menu of each open application       |
+| `dueSoonDays`  | `number`                                                  | `2`      | Days left at which an application is marked "Due soon" |
+| `pageSize`     | `number`                                                  | `10`     | Rows on a page                                         |
+
+`TResult` is `void`, `{ error: string }` or `{ message: string }`, or a promise of any of them.
+
+### IQueueApplication
+
+| Field        | Type                                                                       | Description                                           |
+| ------------ | -------------------------------------------------------------------------- | ----------------------------------------------------- |
+| `id`         | `string`                                                                   | Reference number. Must be unique                      |
+| `applicant`  | `string`                                                                   | Name of the applicant                                 |
+| `service`    | `string`                                                                   | Name of the service                                   |
+| `receivedOn` | `string`                                                                   | Date as `YYYY-MM-DD`                                  |
+| `status`     | `'new' \| 'in-review' \| 'awaiting-documents' \| 'approved' \| 'rejected'` | Decided applications cannot be selected or assigned   |
+| `daysLeft`   | `number`                                                                   | Days left against the limit. Negative when it is over |
+| `href`       | `string`                                                                   | Page where the officer works on it                    |
+| `assignedTo` | `string`                                                                   | Name of the officer it is with. Optional              |

@@ -16,8 +16,8 @@ IndiaCN is an **open-source design system** built for India's digital services �
 🟢 **Active development**
 
 - **75 components**, each measured against UX4G rather than approximated
-- **40 blocks**: full pages and flows such as dashboards, sign-in, payments and tracking, at [indiacn.in/docs/blocks](https://indiacn.in/docs/blocks)
-- **128 documentation pages** at [indiacn.in/docs](https://indiacn.in/docs)
+- **48 blocks**: full pages and flows such as dashboards, sign-in, payments and tracking, at [indiacn.in/blocks](https://indiacn.in/blocks)
+- **137 documentation pages** at [indiacn.in/docs](https://indiacn.in/docs)
 - UX4G 3.4 theme: 8 semantic colour scales, light/dark ramps with a per-theme semantic layer, focus ring, elevation shadows
 - Installable today by registry URL. A listing in the public
   [shadcn registry directory](https://ui.shadcn.com/registry) has been submitted and is not yet accepted — the URL install works regardless.

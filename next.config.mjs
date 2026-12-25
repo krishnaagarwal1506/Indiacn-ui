@@ -20,6 +20,8 @@ const nextConfig = {
   // `npx shadcn add <old>.json` follows them and they can be dropped later.
   async redirects() {
     return [
+      // Blocks moved out of the docs into a section of their own.
+      { source: '/docs/blocks/:path*', destination: '/blocks/:path*', permanent: false },
       // Indicator became the 3.4 Badge (the old text-label Badge is now Tag).
       { source: '/docs/indicator', destination: '/docs/badge', permanent: false },
       { source: '/r/indicator.json', destination: '/r/badge.json', permanent: false },
@@ -54,9 +56,9 @@ const nextConfig = {
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
         ],
       },
-      // The docs show these full-page previews in an iframe on the same site.
+      // The block pages show these full-page previews in an iframe on the same site.
       {
-        source: '/blocks/:path*',
+        source: '/view/:path*',
         headers: [{ key: 'X-Frame-Options', value: 'SAMEORIGIN' }],
       },
       {

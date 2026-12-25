@@ -5,7 +5,7 @@ import { axe } from 'vitest-axe';
 import {
   type INotificationPreferencesProps,
   NotificationPreferences,
-} from '@/components/blocks/notification-preferences';
+} from '@/components/blocks/notification-preferences/notification-preferences';
 import {
   NotificationPreferencesChannels,
   NotificationPreferencesFrequency,

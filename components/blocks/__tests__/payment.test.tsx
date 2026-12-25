@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import { Payment } from '@/components/blocks/payment';
+import { Payment } from '@/components/blocks/payment/payment';
 import {
   PaymentDefault,
   PaymentFailure,

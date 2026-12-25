@@ -1,0 +1,99 @@
+---
+title: Document Upload
+description: Checklist of documents to upload, with progress and quality warnings.
+---
+
+## Introduction
+
+Lists the documents an application needs. Each has its own upload, progress, and a warning when a scan is hard to read. It uses [File Upload](/docs/file-upload) for the picker. This is UX4G 3.4's **Document Upload** pattern ([Storybook](https://web.ux4g.gov.in/?path=/story/ux4g-patterns-application-submission-document-upload-card--01-checklist)).
+
+Your app owns the list. Start sending the file in `onUpload`, then update that document's `file` as it goes. Check the type and size again on the server, and scan files for malware. The quality check and DigiLocker are also yours to connect.
+
+## Preview
+
+<BlockPreview name='document-upload' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/document-upload.json`}
+/>
+
+This adds the page `app/document-upload/page.tsx`, filled with sample data from `data`, and its parts in `components/blocks/document-upload/`.
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`import { DocumentUpload } from '@/components/blocks/document-upload/document-upload';
+
+<DocumentUpload
+  documents={[
+    {
+      id: 'income',
+      title: 'Proof of income',
+      hint: 'Salary slip or income tax return',
+      required: true,
+      file: { name: 'income_proof.pdf', status: 'uploading', progress: 65 },
+    },
+  ]}
+  onUpload={(id, file) => startUpload(id, file)}
+  onRemove={id => removeFile(id)}
+  onContinue={saveDocuments}
+/>
+`} />
+
+## Accessibility
+
+- The count of uploaded, flagged and failed files is read out when it changes.
+- Every button names its document, such as "Upload Proof of income".
+- Continuing without a required document lists what is missing, with links, and focus goes to the first one.
+- After a file is chosen, focus returns to the document's heading, because the picker closes.
+- Status is always in text as well as in an icon.
+
+## API Reference
+
+### DocumentUpload
+
+| Prop                   | Type                                                 | Default                     | Description                                                                   |
+| ---------------------- | ---------------------------------------------------- | --------------------------- | ----------------------------------------------------------------------------- |
+| `documents`            | `IDocumentRequirement[]`                             | Required                    | The checklist                                                                 |
+| `onUpload`             | `(documentId, file: File) => void`                   | Required                    | Start sending a file                                                          |
+| `onRemove`             | `(documentId) => void`                               | Required                    | Remove a file, or cancel its upload                                           |
+| `onContinue`           | `() => string \| void`, or a promise of it           | Required                    | Called once every required document is in. Return a message if it failed      |
+| `onRetry`              | `(documentId) => void`                               | —                           | Send a failed file again                                                      |
+| `onFetch`              | `(documentId) => string \| void`, or a promise of it | —                           | Get the document from DigiLocker                                              |
+| `onBack`               | `() => void`                                         | —                           | Shows a Back button                                                           |
+| `progress`             | `{ steps: string[]; current: number }`               | —                           | Steps of the application, shown above the heading                             |
+| `accept`               | `string`                                             | `'.pdf,.jpg,.jpeg'`         | Allowed types                                                                 |
+| `maxSizeMB`            | `number`                                             | `5`                         | Largest file allowed                                                          |
+| `fileHint`             | `string`                                             | `'PDF or JPG, up to 5 MB.'` | The same rule in words. Change it with `accept` and `maxSizeMB`               |
+| `title`, `description` | `string`                                             | Upload documents            | Heading and text                                                              |
+| `note`                 | `string`                                             | —                           | Text under the list                                                           |
+| `focusOnMount`         | `boolean`                                            | `false`                     | Move focus to the heading. Set it when this replaces another step on the page |
+| `layout`               | `'card' \| 'column' \| 'full'`                       | `'card'`                    | Page layout                                                                   |
+| `aside`                | `ReactNode`                                          | —                           | Panel beside the form in the `column` layout. Hidden on small screens         |
+| `header`, `footer`     | `ReactNode`                                          | Portal header, none         | Replace or add page parts                                                     |
+
+### IDocumentRequirement
+
+| Prop         | Type            | Default  | Description                        |
+| ------------ | --------------- | -------- | ---------------------------------- |
+| `id`         | `string`        | Required | Passed to the callbacks            |
+| `title`      | `string`        | Required | Name of the document               |
+| `required`   | `boolean`       | `false`  | Needed to continue                 |
+| `hint`       | `string`        | —        | Which papers are accepted          |
+| `digilocker` | `boolean`       | `false`  | Offer to fetch it. Needs `onFetch` |
+| `file`       | `IDocumentFile` | —        | The uploaded file                  |
+
+### IDocumentFile
+
+| Prop          | Type                                                | Default  | Description                                   |
+| ------------- | --------------------------------------------------- | -------- | --------------------------------------------- |
+| `name`        | `string`                                            | Required | File name                                     |
+| `status`      | `'uploading' \| 'uploaded' \| 'flagged' \| 'error'` | Required | `flagged` is uploaded but may be hard to read |
+| `progress`    | `number`                                            | —        | Percentage sent                               |
+| `description` | `string`                                            | —        | Size, or what went wrong                      |
+| `warning`     | `string`                                            | —        | What the quality check found                  |
+| `viewHref`    | `string`                                            | —        | Opens the file                                |

@@ -2,16 +2,18 @@
 
 import { useState } from 'react';
 
+import { AadhaarFeedback } from '@/components/blocks/inline-feedback/aadhaar-feedback';
 import {
-  AadhaarFeedback,
   CategoryFeedback,
+  type ISocialCategory,
+} from '@/components/blocks/inline-feedback/category-feedback';
+import {
   DocumentVerification,
   type IDocumentCheck,
-  IncomeFeedback,
-  type ISocialCategory,
-  MobileFeedback,
-  OfficerNote,
-} from '@/components/blocks/inline-feedback';
+} from '@/components/blocks/inline-feedback/document-verification';
+import { IncomeFeedback } from '@/components/blocks/inline-feedback/income-feedback';
+import { MobileFeedback } from '@/components/blocks/inline-feedback/mobile-feedback';
+import { OfficerNote } from '@/components/blocks/inline-feedback/officer-note';
 import { formatFileSize, type IUploadFile } from '@/components/ui/file-upload';
 import { Body1 } from '@/components/ui/typography';
 

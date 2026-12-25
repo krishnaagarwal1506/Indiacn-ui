@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import { SignUp } from '@/components/blocks/sign-up';
+import { SignUp } from '@/components/blocks/sign-up/sign-up';
 import {
   SignUpMobile,
   SignUpOtp,

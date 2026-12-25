@@ -14,8 +14,9 @@ import {
 import {
   type IMinistryServiceGroup,
   MinistryServices,
-} from '@/components/blocks/ministry-services';
-import { PageTitle, PortalShell } from '@/components/blocks/portal-shell';
+} from '@/components/blocks/ministry-services/ministry-services';
+import { PortalShell } from '@/components/blocks/portal-shell/portal-shell';
+import { PageTitle } from '@/components/blocks/portal-shell/titles';
 
 const GROUPS: IMinistryServiceGroup[] = [
   {

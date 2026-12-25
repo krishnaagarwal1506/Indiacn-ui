@@ -4,9 +4,8 @@ import { useCallback, useState } from 'react';
 
 import {
   type IJourneyStepProps,
-  type IStepError,
   JourneyStep,
-} from '@/components/blocks/journey-progress';
+} from '@/components/blocks/journey-progress/journey-step';
 import {
   Checkbox,
   CheckboxContent,
@@ -19,6 +18,8 @@ import { Input } from '@/components/ui/input';
 import { InputPanCard } from '@/components/ui/input-pan-card';
 import { Select } from '@/components/ui/select';
 import { Body1, Label1 } from '@/components/ui/typography';
+
+import type { IStepError } from '@/components/blocks/journey-progress/types';
 
 const STEPS = ['Eligibility', 'Personal', 'Documents', 'Submit'];
 const PURPOSES = ['Education', 'Employment', 'Housing', 'Scholarship'];

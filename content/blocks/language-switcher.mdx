@@ -1,0 +1,91 @@
+---
+title: Language Switcher
+description: Choose the language of the portal, switch the language of a form, and say when a page is not translated.
+---
+
+## Introduction
+
+Three ways to handle language in a public service: a page to choose the interface language, a row of languages above a form, and a notice for a page that is not translated yet. This is UX4G 3.4's **Language Switcher** pattern ([Storybook](https://web.ux4g.gov.in/?path=/story/ux4g-patterns-feedback-communication-language-switcher-card--01-header-selector)).
+
+## Preview
+
+<BlockPreview name='language-switcher' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/language-switcher.json`}
+/>
+
+This adds the page `app/language-switcher/page.tsx`, filled with sample data from `data`, and its parts in `components/blocks/language-switcher/`.
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`import { LanguageSelectorPage } from '@/components/blocks/language-switcher/language-selector-page';
+
+const languages = [
+{ code: 'en', label: 'English', name: 'English' },
+{ code: 'hi', label: 'हिन्दी', name: 'Hindi' },
+];
+
+export function ChooseLanguage({ locale, setLocale }) {
+  return (
+    <LanguageSelectorPage languages={languages} value={locale} onValueChange={setLocale} />
+  );
+}`}
+/>
+
+Your app supplies the translations. In `onValueChange`, load the text, remember the choice, and set `lang` on the `html` element. If your portal reloads or opens another address for each language, change `helpText` on the selector page to match.
+
+On a form, keep the same fields mounted when the language changes, so that nothing typed is lost. On a page that is not translated, open the translated page when the person picks a language it has.
+
+`LanguageSelect` and `LanguageToggle` also work on their own inside your pages.
+
+## Accessibility
+
+- Each language is written in its own script and has its own `lang`, so a screen reader can use the right voice.
+- The menu also gives the name in the language of the page, such as "हिन्दी (Hindi)".
+- The language in use has a check mark in the menu and a pressed state in the row, not colour alone.
+- After a change on the selector page, the new language is announced.
+- "+3 more" moves focus to the first language it reveals.
+- The form has the `lang` of the language in use, set by the block.
+- The notice links to each available language with `hreflang`.
+
+## API Reference
+
+All three pages take these props:
+
+| Prop              | Type                           | Default  | Description                                                                |
+| ----------------- | ------------------------------ | -------- | -------------------------------------------------------------------------- |
+| `languages`       | `ILanguage[]`                  | required | `code`, `label` in its own script, and `name` in the language of the page. |
+| `value`           | `string`                       | required | Code of the language in use.                                               |
+| `onValueChange`   | `(code: string) => void`       | required | Called with the new code.                                                  |
+| `header`          | `IPortalHeaderProps`           | -        | Props of the portal header. Its language menu follows `value`.             |
+| `layout`          | `'card' \| 'column' \| 'full'` | `'card'` | Layout of the page.                                                        |
+| `aside`, `footer` | `ReactNode`                    | -        | Panel of the `column` layout, and the line under the box.                  |
+
+### LanguageSelectorPage
+
+| Prop                               | Type     | Default   | Description       |
+| ---------------------------------- | -------- | --------- | ----------------- |
+| `title`, `description`, `helpText` | `string` | UX4G copy | Text of the page. |
+
+### LanguageFormPage
+
+| Prop       | Type        | Default   | Description                       |
+| ---------- | ----------- | --------- | --------------------------------- |
+| `title`    | `string`    | required  | Heading, in the language in use.  |
+| `children` | `ReactNode` | required  | The form, in the language in use. |
+| `hint`     | `string`    | UX4G copy | Line above the languages.         |
+| `visible`  | `number`    | `5`       | Languages shown before "more".    |
+
+### LanguageUnavailablePage
+
+| Prop        | Type               | Default  | Description                        |
+| ----------- | ------------------ | -------- | ---------------------------------- |
+| `available` | `{ code, href }[]` | required | Languages the page can be read in. |
+| `pageName`  | `string`           | required | Such as "Income Certificate".      |
+| `expected`  | `string`           | -        | When the translation is expected.  |

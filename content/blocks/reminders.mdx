@@ -1,0 +1,82 @@
+---
+title: Reminders
+description: Cards that remind people of appointments, certificates and drafts before a date passes.
+---
+
+## Introduction
+
+Reminders appear in the corner of the page before something is due: an appointment, a certificate that needs renewal, or a draft that will be deleted. A draft gets a stronger reminder as its last day comes closer. They follow UX4G 3.4's **Reminder Sequences** pattern ([Storybook](https://web.ux4g.gov.in/?path=/story/ux4g-patterns-notifications-reminder-sequences--01-appointment-reminder)).
+
+## Preview
+
+<BlockPreview name='reminders' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/reminders.json`}
+/>
+
+The files go to `components/blocks/reminders/`.
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`import { Reminders } from '@/components/blocks/reminders/reminders';
+<Reminders
+  reminders={[
+    {
+      id: 'draft-7',
+      kind: 'draft-expiring',
+      title: '5 days before expiry',
+      message: 'Your Income Certificate draft expires in 5 days (16 Apr).',
+      link: { label: 'Resume application', href: '/drafts/7' },
+    },
+  ]}
+  onDismiss={rememberDismissed}
+/>`}
+/>
+
+Your app decides when each reminder is due and stores which ones were closed. Keep the component on the page even with an empty list, so a reminder that arrives later is announced. On a small screen the cards cover the bottom of the page, so show one or two at a time, or use `placement='inline'`.
+
+## Accessibility
+
+- The kind of reminder is read before the title, so it does not depend on the colour or icon.
+- New reminders are announced politely and do not take focus.
+- Closing one moves focus to the next control. Each close button is named after its reminder.
+- Links say what they do. UX4G prints short addresses in the message; here the link is separate.
+- Reminders do not close by themselves.
+
+## API Reference
+
+### Reminders
+
+| Prop        | Type                   | Default       | Description                                 |
+| ----------- | ---------------------- | ------------- | ------------------------------------------- |
+| `reminders` | `IReminder[]`          | Required      | Most urgent first                           |
+| `onDismiss` | `(id: string) => void` | —             | Called when one is closed                   |
+| `placement` | `'fixed' \| 'inline'`  | `'fixed'`     | Bottom corner of the window, or in the page |
+| `label`     | `string`               | `'Reminders'` | Name of the region                          |
+| `className` | `string`               | —             | Classes for the region                      |
+
+### IReminder
+
+| Field     | Type              | Description       |
+| --------- | ----------------- | ----------------- |
+| `id`      | `string`          | Unique id         |
+| `kind`    | `TReminderKind`   | See below         |
+| `title`   | `string`          | Short summary     |
+| `message` | `string`          | Details and dates |
+| `link`    | `{ label, href }` | Next step         |
+
+| `kind`                 | Status  |
+| ---------------------- | ------- |
+| `appointment`          | Success |
+| `certificate-ready`    | Success |
+| `certificate-expiring` | Info    |
+| `draft-expiring`       | Warning |
+| `draft-last-days`      | Error   |
+| `draft-expired`        | Error   |
+| `submission-error`     | Error   |

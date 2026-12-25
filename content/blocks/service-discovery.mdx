@@ -1,0 +1,91 @@
+---
+title: Service Discovery
+description: Portal homepage, category directory with filters, and a page about one service.
+---
+
+## Introduction
+
+A directory for people who browse: a homepage with categories and schemes, a list of the services in a category, and a service page with documents, fees, steps and a link to apply. This is UX4G 3.4's **Global Service Discovery** pattern ([Storybook](https://web.ux4g.gov.in/?path=/story/ux4g-patterns-search-discovery-global-service-discovery--01-homepage)).
+
+The cards, filters and search box come from [Service Search](/blocks/service-search), which is installed with it.
+
+## Preview
+
+<BlockPreview name='service-discovery' />
+
+## Installation
+
+<ComponentSource
+  collapsible={false}
+  code={`npx shadcn@latest add https://indiacn.in/r/service-discovery.json`}
+/>
+
+This adds the page `app/service-discovery/page.tsx`, filled with sample data from `data`, and its parts in `components/blocks/service-discovery/`.
+
+## Usage
+
+<ComponentSource
+  collapsible={false}
+  code={`import { ServiceCategoryPage } from '@/components/blocks/service-discovery/service-category-page';
+
+const breadcrumb = [{ label: 'Home', href: '/' }, { label: 'Health' }];
+
+export function HealthServices({ services }) {
+  return (
+    <ServiceCategoryPage
+      title="Health services"
+      description="Hospitals, certificates, insurance and disability services"
+      breadcrumb={breadcrumb}
+      services={services}
+    />
+  );
+}`}
+/>
+
+Your app supplies the services, their links and the text of each service page. Show `recommended` only to a signed-in person, and say what the list is based on. Set `isVerified` only for services your portal has checked.
+
+## Accessibility
+
+- Categories are a list of links. Each one has its name and number of services.
+- The number of services is announced politely when a filter changes. See [Service Search](/blocks/service-search) for how the filters work.
+- The service page has one `h1`. The links at its top go to the heading of each section.
+- Documents are a list and steps are a numbered list, so screen readers say how many there are.
+- Apply is a real link with the name of the service. It comes before the details, so it is quick to reach by keyboard.
+
+## API Reference
+
+### ServiceDiscoveryHome
+
+Takes the props of [`ServiceSearchHome`](/blocks/service-search#servicesearchhome), and:
+
+| Prop          | Type                               | Default | Description                     |
+| ------------- | ---------------------------------- | ------- | ------------------------------- |
+| `recommended` | `{ title, description, services }` | -       | Services picked for the person. |
+
+### ServiceCategoryPage
+
+Takes the props of [`ServiceResults`](/blocks/service-search#serviceresults), and:
+
+| Prop               | Type                 | Default       | Description                                             |
+| ------------------ | -------------------- | ------------- | ------------------------------------------------------- |
+| `title`            | `string`             | required      | Heading of the page.                                    |
+| `description`      | `string`             | -             | Line under the heading.                                 |
+| `icon`             | `ReactNode`          | -             | Icon beside the heading, hidden on small screens.       |
+| `breadcrumb`       | `{ label, href? }[]` | -             | Pages above this one, then this page without an `href`. |
+| `header`, `footer` | `ReactNode`          | portal header | Page frame.                                             |
+
+### ServiceDetailPage
+
+| Prop               | Type                        | Default       | Description                            |
+| ------------------ | --------------------------- | ------------- | -------------------------------------- |
+| `service`          | `IService`                  | required      | Name, department, fee, time and links. |
+| `about`            | `ReactNode`                 | required      | What the service is.                   |
+| `eligibility`      | `string[]`                  | required      | One condition per line.                |
+| `documents`        | `{ name, note? }[]`         | required      | Documents to have ready.               |
+| `steps`            | `{ title, description? }[]` | required      | Steps, in order.                       |
+| `fees`             | `{ label, amount }[]`       | `service.fee` | Fees that depend on the case.          |
+| `timeNote`         | `string`                    | -             | More about the processing time.        |
+| `isVerified`       | `boolean`                   | `false`       | Shows "Government verified".           |
+| `related`          | `IService[]`                | -             | Cards at the end of the page.          |
+| `breadcrumb`       | `{ label, href? }[]`        | -             | As for the category page.              |
+| `header`, `footer` | `ReactNode`                 | portal header | Page frame.                            |

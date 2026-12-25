@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import { ForgotPassword } from '@/components/blocks/forgot-password';
+import { ForgotPassword } from '@/components/blocks/forgot-password/forgot-password';
 import {
   ForgotPasswordMobile,
   ForgotPasswordNew,

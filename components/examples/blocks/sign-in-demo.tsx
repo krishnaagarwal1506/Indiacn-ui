@@ -1,34 +1,16 @@
 'use client';
 
+import { type TIdentityFrameProps } from '@/components/blocks/otp-verification/otp-verification';
 import {
-  type TIdentityFrameProps,
-  type TIdentityResult,
-} from '@/components/blocks/otp-verification';
-import { SignIn } from '@/components/blocks/sign-in';
+  WRONG_PASSWORD,
+  verify,
+  accept,
+  refusePassword,
+  openFacePage,
+} from '@/components/blocks/sign-in/data';
+import { SignIn } from '@/components/blocks/sign-in/sign-in';
 
-const WRONG_OTP = {
-  ok: false,
-  message: 'Incorrect OTP',
-  attemptsLeft: 2,
-  maxAttempts: 3,
-  lockMinutes: 30,
-} as const;
-const WRONG_PASSWORD = {
-  ok: false,
-  message: 'The username or password is not correct.',
-  attemptsLeft: 4,
-  maxAttempts: 5,
-} as const;
-
-/** Stands in for your server. It accepts the OTP 123456 and refuses every password. */
-const verify = async (code: string): Promise<TIdentityResult> =>
-  code === '123456' ? { ok: true } : WRONG_OTP;
-/** Accepts every request. */
-const accept = async (): Promise<TIdentityResult> => ({ ok: true });
-/** Refuses without saying which detail was wrong. */
-const refusePassword = async (): Promise<TIdentityResult> => WRONG_PASSWORD;
-/** Opens the page that runs the camera. */
-const openFacePage = () => window.location.assign('#face');
+export { default as SignInMobile } from '@/components/blocks/sign-in/page';
 
 function BrandPanel() {
   return (
@@ -65,10 +47,6 @@ function DemoSignIn(
       {...props}
     />
   );
-}
-
-export function SignInMobile() {
-  return <DemoSignIn />;
 }
 
 export function SignInColumn() {
