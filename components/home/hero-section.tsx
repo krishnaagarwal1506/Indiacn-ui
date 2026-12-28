@@ -1,8 +1,5 @@
 'use client';
 
-import { ArrowRight, Check, Github, Shield, Sparkles } from 'lucide-react';
-import Link from 'next/link';
-import { useState } from 'react';
 
 import { Alert, AlertDescription, AlertIcon, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
@@ -11,6 +8,9 @@ import { Step, Stepper } from '@/components/ui/stepper';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Body1, Body2, Headline1, Label1, Label3 } from '@/components/ui/typography';
 import { GITHUB_URL, UX_4G_URL } from '@/constants';
+import { ArrowRight, Check, Github, Shield, Sparkles } from 'lucide-react';
+import Link from 'next/link';
+import { useState } from 'react';
 
 import { ChakraBg } from './chakra-bg';
 import { WindowChromeDots } from './window-chrome-dots';

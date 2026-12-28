@@ -1,9 +1,9 @@
 'use client';
 
+import { cn } from '@/lib/utils';
 import * as TabsPrimitive from '@radix-ui/react-tabs';
 import { ComponentProps, createContext, useContext } from 'react';
 
-import { cn } from '@/lib/utils';
 
 /*
  * UX4G nav variants:

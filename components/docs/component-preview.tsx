@@ -1,9 +1,9 @@
-import Image from 'next/image';
 
 import { ComponentPreviewTabs } from '@/components/docs/component-preview-tabs';
 import { ComponentSource } from '@/components/docs/component-source';
 import { Body1 } from '@/components/ui/typography';
 import { Index } from '@/registry/index';
+import Image from 'next/image';
 
 export function ComponentPreview({
   name,

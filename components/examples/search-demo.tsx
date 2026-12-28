@@ -1,8 +1,8 @@
 'use client';
 
+import { Search } from '@/components/ui/search';
 import { useCallback, useState } from 'react';
 
-import { Search } from '@/components/ui/search';
 
 export function SearchDefault() {
   const [value, setValue] = useState('');

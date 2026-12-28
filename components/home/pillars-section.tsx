@@ -1,7 +1,7 @@
-import { Accessibility, Code2, Layers } from 'lucide-react';
 
 import { Body1, Body2, Headline2, Headline5, Label2 } from '@/components/ui/typography';
 import { cn } from '@/lib/utils';
+import { Accessibility, Code2, Layers } from 'lucide-react';
 
 const PILLARS = [
   {

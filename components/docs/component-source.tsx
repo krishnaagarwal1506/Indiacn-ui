@@ -1,14 +1,14 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { Braces, FileCode, FileCode2, FileType } from 'lucide-react';
-import * as React from 'react';
 
 import { CodeCollapsibleWrapper } from '@/components/docs/code-collapsible-wrapper';
 import { CopyButton } from '@/components/docs/copy-button';
 import { highlightCode } from '@/components/docs/highlight-code';
 import { cn } from '@/lib/utils';
 import { Index } from '@/registry/index';
+import { Braces, FileCode, FileCode2, FileType } from 'lucide-react';
+import * as React from 'react';
 
 /** Maps a language/file extension string to a Lucide file icon. */
 function getIconForLanguageExtension(lang: string) {

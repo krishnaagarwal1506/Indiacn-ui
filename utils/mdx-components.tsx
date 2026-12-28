@@ -1,8 +1,8 @@
-import defaultMdxComponents from 'fumadocs-ui/mdx';
 
 import { ComponentPreview } from '@/components/docs/component-preview';
 import { ComponentPreviewTabs } from '@/components/docs/component-preview-tabs';
 import { ComponentSource } from '@/components/docs/component-source';
+import defaultMdxComponents from 'fumadocs-ui/mdx';
 
 import type { MDXComponents } from 'mdx/types';
 

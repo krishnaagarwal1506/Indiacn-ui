@@ -1,11 +1,11 @@
 'use client';
 
+import { Body2, Headline6 } from '@/components/ui/typography';
+import { cn } from '@/lib/utils';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { X } from 'lucide-react';
 import { ComponentProps, useState } from 'react';
 
-import { Body2, Headline6 } from '@/components/ui/typography';
-import { cn } from '@/lib/utils';
 
 /*
  * UX4G alert: border-radius 0.25rem, padding 1rem, border 1px solid.

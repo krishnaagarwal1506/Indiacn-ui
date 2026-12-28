@@ -1,10 +1,10 @@
 'use client';
 
+import { WindowChromeDots } from '@/components/home/window-chrome-dots';
+import { Body1, Body2, Headline2, Label2, Label3, Label1 } from '@/components/ui/typography';
 import { Check, Copy } from 'lucide-react';
 import { useState } from 'react';
 
-import { WindowChromeDots } from '@/components/home/window-chrome-dots';
-import { Body1, Body2, Headline2, Label2, Label3, Label1 } from '@/components/ui/typography';
 
 export const InstallSection = () => {
   const [copied, setCopied] = useState(false);

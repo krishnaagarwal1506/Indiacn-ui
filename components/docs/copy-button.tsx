@@ -1,9 +1,9 @@
 'use client';
 
+import { cn } from '@/lib/utils';
 import { Check, Copy } from 'lucide-react';
 import * as React from 'react';
 
-import { cn } from '@/lib/utils';
 
 export function CopyButton({ value, className }: { value: string; className?: string }) {
   const [copied, setCopied] = React.useState(false);

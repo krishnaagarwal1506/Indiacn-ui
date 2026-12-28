@@ -1,9 +1,9 @@
-import { ArrowRight, Github } from 'lucide-react';
-import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
 import { Body1, Body2, Headline2, Label1, Label2, Label3 } from '@/components/ui/typography';
 import { GITHUB_URL } from '@/constants';
+import { ArrowRight, Github } from 'lucide-react';
+import Link from 'next/link';
 
 import { ChakraBgDark } from './chakra-bg';
 

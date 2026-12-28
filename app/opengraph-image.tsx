@@ -1,6 +1,6 @@
+import { SITE_NAME, SITE_TITLE } from '@/constants';
 import { ImageResponse } from 'next/og';
 
-import { SITE_NAME, SITE_TITLE } from '@/constants';
 
 export const alt = SITE_TITLE;
 export const size = {

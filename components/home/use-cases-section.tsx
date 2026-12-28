@@ -1,7 +1,7 @@
+import { Body1, Headline2, Label1, Label2, Label3 } from '@/components/ui/typography';
 import { ArrowRight, BookOpen, CreditCard, Grid, Layers, Shield, Zap } from 'lucide-react';
 import Link from 'next/link';
 
-import { Body1, Headline2, Label1, Label2, Label3 } from '@/components/ui/typography';
 
 const USE_CASES = [
   {

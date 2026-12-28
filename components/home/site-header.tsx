@@ -1,12 +1,12 @@
 'use client';
 
+import { Button } from '@/components/ui/button';
+import { GITHUB_URL } from '@/constants';
+import { cn } from '@/lib/utils';
 import { ArrowRight, Github } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
-import { Button } from '@/components/ui/button';
-import { GITHUB_URL } from '@/constants';
-import { cn } from '@/lib/utils';
 
 import { BrandName } from './brand-name';
 import { ChakraMark } from './chakra-mark';

@@ -1,9 +1,9 @@
 'use client';
 
+import { Chip } from '@/components/ui/chip';
 import { Check, Star, User } from 'lucide-react';
 import { useState } from 'react';
 
-import { Chip } from '@/components/ui/chip';
 
 /** No-op callback for demo purposes. */
 const noop = () => {};

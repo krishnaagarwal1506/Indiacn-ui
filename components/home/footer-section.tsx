@@ -1,9 +1,9 @@
-import Link from 'next/link';
 
 import { BrandName } from '@/components/home/brand-name';
 import { ChakraMark } from '@/components/home/chakra-mark';
 import { Body2, Label3 } from '@/components/ui/typography';
 import { GITHUB_URL, UX_4G_URL } from '@/constants';
+import Link from 'next/link';
 
 const FOOTER_COLS: {
   heading: string;

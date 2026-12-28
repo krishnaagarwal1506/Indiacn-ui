@@ -1,8 +1,8 @@
 'use client';
 
+import { Alert, AlertDescription, AlertIcon, AlertLink, AlertTitle } from '@/components/ui/alert';
 import { AlertCircle, CheckCircle2, Info, TriangleAlert } from 'lucide-react';
 
-import { Alert, AlertDescription, AlertIcon, AlertLink, AlertTitle } from '@/components/ui/alert';
 
 export function AlertDefault() {
   return (

@@ -1,6 +1,6 @@
+import { Button } from '@/components/ui/button';
 import { ArrowRight, Download, Search } from 'lucide-react';
 
-import { Button } from '@/components/ui/button';
 
 export function ButtonDefault() {
   return <Button>Primary Action</Button>;

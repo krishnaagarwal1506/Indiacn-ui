@@ -1,5 +1,3 @@
-import { Slash } from 'lucide-react';
-
 import {
   Breadcrumb,
   BreadcrumbEllipsis,
@@ -9,6 +7,8 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
+import { Slash } from 'lucide-react';
+
 
 export function BreadcrumbDefault() {
   return (

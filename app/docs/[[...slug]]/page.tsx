@@ -1,11 +1,11 @@
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/constants';
+import { getMDXComponents } from '@/utils/mdx-components';
+import { source } from '@/utils/source';
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
 // import { DocsPage, DocsDescription, DocsTitle, DocsBody } from 'fumadocs-ui/layouts/notebook/page';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { notFound } from 'next/navigation';
 
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/constants';
-import { getMDXComponents } from '@/utils/mdx-components';
-import { source } from '@/utils/source';
 
 import type { Metadata } from 'next';
 

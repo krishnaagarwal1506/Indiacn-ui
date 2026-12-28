@@ -1,10 +1,10 @@
 'use client';
 /* eslint-disable eslint-frontend-rules/no-direct-colors */
 
+import { cn } from '@/lib/utils';
 import { ChevronsDownUp, ChevronsUpDown } from 'lucide-react';
 import * as React from 'react';
 
-import { cn } from '@/lib/utils';
 
 export function CodeCollapsibleWrapper({ children, className }: React.ComponentProps<'div'>) {
   const [isExpanded, setIsExpanded] = React.useState(false);

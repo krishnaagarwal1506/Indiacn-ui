@@ -1,7 +1,3 @@
-import { RootProvider } from 'fumadocs-ui/provider/next';
-import { Noto_Sans } from 'next/font/google';
-import { ReactNode } from 'react';
-
 import {
   GITHUB_URL,
   SITE_DESCRIPTION,
@@ -11,6 +7,10 @@ import {
   SITE_URL,
 } from '@/constants';
 import { cn } from '@/lib/utils';
+import { RootProvider } from 'fumadocs-ui/provider/next';
+import { Noto_Sans } from 'next/font/google';
+import { ReactNode } from 'react';
+
 
 import type { Metadata, Viewport } from 'next';
 

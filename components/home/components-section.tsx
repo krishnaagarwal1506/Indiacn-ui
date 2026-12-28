@@ -1,6 +1,3 @@
-import { ArrowRight, Check } from 'lucide-react';
-import Link from 'next/link';
-import React from 'react';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -10,6 +7,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Body1, Body2, Headline2, Label1, Label2, Label3 } from '@/components/ui/typography';
 import { COMPONENTS } from '@/constants/home';
 import { cn } from '@/lib/utils';
+import { ArrowRight, Check } from 'lucide-react';
+import Link from 'next/link';
+import React from 'react';
 
 /* ── Component tile wrapper ─────────────────────────────────── */
 
