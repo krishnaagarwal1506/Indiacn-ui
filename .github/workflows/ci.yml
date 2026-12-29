@@ -43,6 +43,9 @@ jobs:
       - name: Registry installs and snippets compile
         run: npm run check:registry
 
+      - name: Published registry in sync with sources
+        run: npm run registry:check
+
       # The build generates .source and .next/types, which tsc needs, so it runs first.
       - name: Build
         run: npm run build

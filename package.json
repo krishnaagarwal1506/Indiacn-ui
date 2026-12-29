@@ -12,6 +12,7 @@
     "lint:fix": "eslint . --ext ts,tsx,js,jsx --report-unused-disable-directives --max-warnings 0 --fix",
     "prepare": "husky",
     "registry:build": "npx --yes shadcn@latest build && prettier --write \"public/r/*.json\"",
+    "registry:check": "node scripts/check-public-registry.mjs",
     "theme:sync": "node scripts/sync-theme-registry.mjs",
     "theme:check": "node scripts/sync-theme-registry.mjs --check",
     "check:contrast": "node scripts/check-contrast.mjs",
