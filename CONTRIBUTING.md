@@ -156,6 +156,7 @@ For design-system contributions that touch theme tokens, color ramps, or accessi
 | `npm run format`         | Run Prettier formatter                                          |
 | `npm run lint:format`    | Run lint and format together                                    |
 | `npm run registry:build` | Build the component registry                                    |
+| `npm run registry:check` | Verify `public/r` matches `registry.json` and source files      |
 | `npm run theme:check`    | Verify registry metadata matches the source theme configuration |
 | `npm run check:contrast` | Fail if any theme color pair drops below WCAG AA                |
 | `npm run check:facts`    | Fail if a figure quoted on the site drifts from its source      |
